@@ -1,0 +1,124 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+const publicRoutes = [
+  "/",
+  "/about",
+  "/thinking",
+  "/principles",
+  "/contact",
+  "/privacy",
+  "/accessibility",
+];
+const historicalRoutes = ["/about-founder", "/ecosystem", "/execution", "/writing", "/god-architect"];
+
+test("public and historical routes resolve with the correct disclosure policy", async ({ request }) => {
+  for (const route of [...publicRoutes, ...historicalRoutes]) {
+    const response = await request.get(route);
+    expect(response.status(), route).toBe(200);
+    const html = await response.text();
+    if (historicalRoutes.includes(route)) {
+      expect(html, route).toContain('name="robots" content="noindex, nofollow"');
+    } else {
+      const canonical =
+        route === "/" ? "https://evansjep.vercel.app" : `https://evansjep.vercel.app${route}`;
+      expect(html).toMatch(new RegExp(`rel="canonical" href="${canonical.replaceAll(".", "\\.")}"`));
+    }
+  }
+  const redirect = await request.get("/philosophy", { maxRedirects: 0 });
+  expect(redirect.status()).toBe(308);
+  expect(redirect.headers().location).toBe("/principles");
+  expect((await request.get("/unavailable-section")).status()).toBe(404);
+  expect((await request.get("/thinking/unavailable-record")).status()).toBe(404);
+});
+
+test("discovery documents and social imagery return the expected format", async ({ request }) => {
+  const home = await request.get("/");
+  expect(home.headers()["x-robots-tag"]).toContain("noindex");
+  expect(home.headers()["content-security-policy"]).toContain("frame-ancestors 'none'");
+  expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /");
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  for (const route of publicRoutes)
+    expect(sitemap).toContain(`<loc>https://evansjep.vercel.app${route}</loc>`);
+  expect(sitemap).not.toContain("god-architect");
+  const rss = await request.get("/feed.xml");
+  expect(rss.headers()["content-type"]).toContain("application/rss+xml");
+  expect(await rss.text()).toContain("<rss");
+  const image = await request.get("/opengraph-image");
+  expect(image.headers()["content-type"]).toContain("image/png");
+});
+
+test("home and editorial pages render and their internal links resolve", async ({ page, request }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Thinking in systems.");
+  await page.getByRole("link", { name: "Explore Thinking" }).click();
+  await expect(page).toHaveURL(/\/thinking$/u);
+  const links = new Set<string>();
+  for (const route of publicRoutes) {
+    await page.goto(route);
+    for (const link of await page
+      .locator("a[href]")
+      .evaluateAll((anchors) => anchors.map((anchor) => anchor.getAttribute("href")))) {
+      if (link?.startsWith("/") && !link.startsWith("//")) links.add(link);
+    }
+  }
+  for (const link of links) expect((await request.get(link)).ok(), link).toBeTruthy();
+});
+
+test("layouts fit the supported widths and mobile navigation is keyboard operable", async ({ page }) => {
+  for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of ["/", "/thinking", "/contact"]) {
+      await page.goto(path);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+        `${path} at ${width}px`,
+      ).toBeLessThanOrEqual(width);
+    }
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#main-content")).toBeFocused();
+  const menu = page.locator("summary");
+  await menu.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("navigation", { name: "Primary" })).toBeVisible();
+  await page.keyboard.press("Tab");
+  await expect(
+    page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "About" }),
+  ).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeFocused();
+  await expect(page.getByRole("navigation", { name: "Primary" })).toHaveCount(0);
+});
+
+test("representative public pages have no axe findings", async ({ page }) => {
+  for (const path of ["/", "/about", "/thinking", "/contact", "/principles"]) {
+    await page.goto(path);
+    const result = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(result.violations, path).toEqual([]);
+  }
+});
+
+test("contact refuses unavailable, malformed and oversized requests without persistence", async ({
+  request,
+}) => {
+  const path = "/api/contact";
+  const data = { email: "sample@example.invalid", message: "Synthetic test correspondence." };
+  expect((await request.post(path, { data })).status()).toBe(503);
+  expect((await request.post(path, { data: { email: "unknown", message: "" } })).status()).toBe(400);
+  expect(
+    (await request.post(path, { headers: { "content-type": "text/plain" }, data: "hello" })).status(),
+  ).toBe(415);
+  expect((await request.post(path, { data: { ...data, message: "A".repeat(25_000) } })).status()).toBe(
+    413,
+  );
+  expect(
+    (await request.post(path, { headers: { "sec-fetch-site": "cross-site" }, data })).status(),
+  ).toBe(403);
+});

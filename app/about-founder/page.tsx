@@ -1,5 +1,8 @@
 import Image from "next/image";
 
+export const metadata = { title: "About Founder", robots: { index: false, follow: false } };
+
+
 const doctrines = [
   {
     label: "Operating Role",

@@ -1,3 +1,6 @@
+
+export const metadata = { title: "God Architect", robots: { index: false, follow: false } };
+
 export default function GodArchitect() {
   return (
     <main className="main-content">

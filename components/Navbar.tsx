@@ -2,48 +2,49 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { siteConfig } from "@/lib/site-config";
+import { useRef } from "react";
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/philosophy", label: "Philosophy" },
-  { href: "/ecosystem", label: "Ecosystem" },
-  { href: "/about-founder", label: "About" },
-  { href: "/execution", label: "Execution" },
-  { href: "/writing", label: "Writing" },
-  { href: "/contact", label: "Contact" },
-  { href: "/god-architect", label: "God Architect" },
-];
+export function Navbar({ links }: { links: { href: string; label: string }[] }) {
+  const pathname = usePathname();
+  const menu = useRef<HTMLDetailsElement>(null);
+  const trigger = useRef<HTMLElement>(null);
 
-export function Navbar() {
-  const pathname = usePathname() || "/";
+  function navigation() {
+    return links.map(({ href, label }) => (
+      <Link
+        key={href}
+        href={href}
+        aria-current={pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined}
+        onClick={() => {
+          if (menu.current) menu.current.open = false;
+        }}
+      >
+        {label}
+      </Link>
+    ));
+  }
 
   return (
-    <nav className="site-nav">
-      <Link href="/" className="site-nav__brand">
-        {siteConfig.name}
+    <header className="masthead">
+      <Link href="/" className="wordmark">
+        Evans Jep
       </Link>
-
-      <div className="site-nav__links">
-        {navLinks.map((link) => {
-          const isActive =
-            link.href === "/"
-              ? pathname === "/"
-              : pathname.startsWith(link.href);
-
-          return (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`site-nav__link ${
-                isActive ? "site-nav__link--active" : ""
-              }`}
-            >
-              {link.label}
-            </Link>
-          );
-        })}
-      </div>
-    </nav>
+      <nav className="desktop-nav" aria-label="Primary">
+        {navigation()}
+      </nav>
+      <details
+        className="mobile-nav"
+        ref={menu}
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && menu.current?.open) {
+            menu.current.open = false;
+            trigger.current?.focus();
+          }
+        }}
+      >
+        <summary ref={trigger}>Menu</summary>
+        <nav aria-label="Primary">{navigation()}</nav>
+      </details>
+    </header>
   );
 }

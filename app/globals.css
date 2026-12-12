@@ -183,7 +183,7 @@ svg {
 @media (min-width: 900px) {
   .hero-panel {
     grid-template-columns: 1.3fr 0.7fr;
-    align-items: start;
+    align-items: flex-start;
     padding: var(--spacing-6xl) 0 var(--spacing-4xl);
   }
 }
@@ -222,7 +222,7 @@ svg {
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacing-sm);
-  align-content: start;
+  align-content: flex-start;
 }
 
 .status-pill {
@@ -821,7 +821,7 @@ svg {
 .founder-profile {
   display: grid;
   gap: var(--spacing-3xl);
-  align-items: start;
+  align-items: flex-start;
 }
 
 @media (min-width: 960px) {
