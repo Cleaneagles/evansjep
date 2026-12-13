@@ -20,7 +20,7 @@ export default async function PillarPage({params}: Props) {
   const previous = pillars[index-1], next = pillars[index+1];
   return <article className={styles.platform}>
     <header className={styles.hero}>
-      <p className={styles.eyebrow}>Pillar {String(index+1).padStart(2,"0")} / 12</p>
+      
       <h1>{pillar.title}</h1>
       <p>Foundational Scripture: {pillar.reference}</p>
     </header>
