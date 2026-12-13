@@ -9,7 +9,7 @@ export default function CreationPage() {
   return (
     <article className={styles.platform}>
       <header className={styles.hero}>
-        <p className={styles.eyebrow}>The Genesis Foundation</p>
+        
         <h1>Before Humanity Built Anything, God Was Already the Creator.</h1>
         <blockquote>In the beginning God created the heaven and the earth.</blockquote>
         <p>Genesis 1:1 · KJV</p>
