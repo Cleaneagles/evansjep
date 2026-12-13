@@ -5,7 +5,7 @@
   --da-text: #475569;
   --da-green: #263b32;
   --da-gold: #c9ac73;
-  --da-accent: #80632f;
+  --da-accent: #475569;
   --da-sand: #e8e0d2;
   --da-border: #d8d0c4;
   --da-editorial: Georgia, "Times New Roman", serif;
@@ -18,12 +18,12 @@
   gap: var(--spacing-lg, 1.5rem);
   padding: clamp(1.5rem, 6vw, 5rem);
   background: var(--da-canvas);
-  border-top: 3px solid var(--da-accent);
+  border-top: 1px solid var(--da-border);
   border-bottom: 1px solid var(--da-border);
 }
 .hero h1 {
   font-family: inherit;
-  font-size: clamp(2.25rem, 7vw, 5rem);
+  font-size: clamp(1.875rem, 4vw, 3rem);
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -.04em;
@@ -41,7 +41,7 @@
 .hero blockquote {
   margin: 0;
   padding: clamp(1rem, 3vw, 2rem);
-  border-inline-start: 3px solid var(--da-gold);
+  border-inline-start: 3px solid #687164;
   background: var(--da-green);
   color: #f7f4ee;
   font-family: var(--da-editorial);
@@ -73,7 +73,7 @@
     --da-paper: #1e293b;
     --da-text: #d8d0c4;
     --da-green: #c3d5c7;
-    --da-accent: #c9ac73;
+    --da-accent: #d8d0c4;
     --da-sand: #263b32;
     --da-border: #526174;
   }
@@ -93,3 +93,7 @@
 .directory p { font-size: .875rem; font-weight: 400; }
 .section .pager { display: grid; gap: 1rem; padding: 1rem; }
 @media (max-width: 640px) { .section .directory { grid-template-columns: minmax(0,1fr); } }
+
+.platform .eyebrow { display: none; }
+.section :is(ol, ul) { list-style-type: disc; }
+.section .directory { list-style: none; }
