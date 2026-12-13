@@ -18,7 +18,7 @@ export default async function CollectionPage({params}:Props){
  if(!item) notFound();
  const previous=collections[index-1], next=collections[index+1];
  return <article className={styles.platform}>
-  <header className={styles.hero}><p className={styles.eyebrow}>Editorial Collection {String(index+1).padStart(2,"0")} / 15</p><h1>{item.title}</h1><p>Foundational reading: {item.reference}</p></header>
+  <header className={styles.hero}><h1>{item.title}</h1><p>Foundational reading: {item.reference}</p></header>
   <section className={styles.section} aria-labelledby="reflection">
    <h2 id="reflection">Reading and contemplation</h2>
    <p>Read the passage in context. Consider its central thought, the distinction between Scripture and personal interpretation, and questions for further study.</p>
