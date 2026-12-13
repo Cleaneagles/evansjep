@@ -12,7 +12,7 @@ export default function DivineArchitecture() {
   return (
     <main className={styles.platform}>
       <header className={styles.hero}>
-        <p className={styles.eyebrow}>Evans JEP / The Divine Architecture</p>
+        
         <h1>The Divine Architecture</h1>
         <p>From the Creator of All Things to the Development of Human Potential.</p>
         <p>Created in His Image. Entrusted with Purpose. Called to Build.</p>
