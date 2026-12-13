@@ -24,6 +24,7 @@ export default function DivineArchitecture() {
           <Link href="/divine-architecture/creation">The Genesis Foundation</Link>
           <Link href="/divine-architecture/created-in-his-image">Created in His Image</Link>
           <Link href="/divine-architecture/pillars">The Twelve Pillars</Link>
+          <Link href="/divine-architecture/reflections">Editorial Collections</Link>
         </nav>
         <Link href="/god-architect">Explore the existing God Architect section</Link>
       </section>
