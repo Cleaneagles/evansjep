@@ -83,3 +83,13 @@
   .hero, .section { padding-inline: 1rem; }
   .section nav { padding: 1rem; }
 }
+
+.section .directory { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.directory li { min-width: 0; border: 1px solid var(--da-border); background: var(--da-canvas); }
+.directory li a { display: grid; gap: .75rem; padding: 1.25rem; text-decoration: none; height: 100%; }
+.directory li a:hover h3 { text-decoration: underline; text-underline-offset: .2em; }
+.directory .eyebrow { color: var(--da-accent); font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; }
+.directory h3 { color: var(--da-ink); font-size: 1.125rem; overflow-wrap: anywhere; }
+.directory p { font-size: .875rem; font-weight: 400; }
+.section .pager { display: grid; gap: 1rem; padding: 1rem; }
+@media (max-width: 640px) { .section .directory { grid-template-columns: minmax(0,1fr); } }
