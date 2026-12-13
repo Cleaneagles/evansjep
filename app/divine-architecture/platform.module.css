@@ -1,0 +1,9 @@
+.platform { --da-ink: #111820; --da-ivory: #f7f4ea; --da-gold: #c9ac73; padding-block: var(--spacing-xl, 2rem); }
+.hero { background: var(--da-ink); color: var(--da-ivory); padding: clamp(1.5rem, 6vw, 5rem); display: grid; gap: 1.5rem; }
+.hero h1 { font-family: Georgia, serif; font-size: clamp(2.2rem, 7vw, 5rem); font-weight: 400; line-height: 1.08; overflow-wrap: anywhere; }
+.hero p { color: var(--da-ivory); max-width: 65ch; }
+.hero .eyebrow { color: var(--da-gold); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; }
+.section { padding: clamp(1rem, 4vw, 3rem); display: grid; gap: 1.5rem; background: var(--da-ivory); color: var(--da-ink); }
+.section h2 { font-family: Georgia, serif; font-weight: 400; }
+.section a { text-decoration: underline; text-underline-offset: .2em; }
+.section a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
