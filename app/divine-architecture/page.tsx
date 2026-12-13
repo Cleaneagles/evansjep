@@ -20,6 +20,10 @@ export default function DivineArchitecture() {
       <section className={styles.section} aria-labelledby="foundation">
         <h2 id="foundation">Understanding the Creator. Developing the Created. Building with Purpose.</h2>
         <p>This platform is under development. Studies and Scripture resources will become available following editorial verification.</p>
+        <nav aria-label="Foundational reading" className={styles.section}>
+          <Link href="/divine-architecture/creation">The Genesis Foundation</Link>
+          <Link href="/divine-architecture/created-in-his-image">Created in His Image</Link>
+        </nav>
         <Link href="/god-architect">Explore the existing God Architect section</Link>
       </section>
     </main>
