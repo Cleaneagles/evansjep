@@ -9,7 +9,7 @@ export default function ImagePage() {
   return (
     <article className={styles.platform}>
       <header className={styles.hero}>
-        <p className={styles.eyebrow}>The Divine Architecture / Imago Dei</p>
+        
         <h1>Created in His Image</h1>
         <p>Created in His Image. Entrusted with Purpose. Called to Build.</p>
       </header>
