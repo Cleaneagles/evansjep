@@ -8,7 +8,7 @@ import Link from "next/link";
 import { Container } from "@/components/Container";
 import { Navbar } from "@/components/Navbar";
 import { canIndex, identity } from "@/lib/identity";
-import { collectionNames, publications } from "@/lib/publications";
+
 
 export const metadata: Metadata = {
   metadataBase: new URL(identity.url),
@@ -18,16 +18,12 @@ export const metadata: Metadata = {
   alternates: { types: { "application/rss+xml": "/feed.xml" } },
 };
 
-const additionalCollections = [...new Set(publications.map(({ collection }) => collection))]
-  .filter((collection) => collection !== "thinking")
-  .map((collection) => ({ href: `/${collection}`, label: collectionNames[collection] }));
-
 const links = [
-  { href: "/about", label: "About" },
-  { href: "/thinking", label: "Thinking" },
-  ...additionalCollections,
-  { href: "/principles", label: "Principles" },
-  { href: "/contact", label: "Contact" },
+ {href:"/about",label:"About"},
+ {href:"/pectran",label:"Pectran"},
+ {href:"/thinking",label:"Insights"},
+ {href:"/focus",label:"Focus"},
+ {href:"/contact",label:"Contact"},
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -43,16 +39,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div id="main-content" tabIndex={-1}>
               {children}
             </div>
-            <footer className="editorial-footer">
-              <Link href="/" className="wordmark">
-                Evans Jep
-              </Link>
-              <nav aria-label="Footer">
-                <Link href="/privacy">Privacy</Link>
-                <Link href="/accessibility">Accessibility</Link>
-                <a href="/feed.xml">RSS feed</a>
-              </nav>
-            </footer>
+            <footer className="editorial-footer expanded-footer">
+ <div><Link href="/" className="wordmark">Evans Jep</Link><p>Creating lasting value and advancing God’s purpose.</p></div>
+ <nav aria-label="Discover"><strong>Discover</strong><Link href="/about">Biography</Link><Link href="/thinking">Insights</Link><Link href="/focus">Focus</Link><Link href="/principles">Principles</Link></nav>
+ <nav aria-label="Knowledge"><strong>Knowledge</strong><Link href="/engineering">Engineering Library</Link><Link href="/books">Books &amp; Publications</Link></nav>
+ <nav aria-label="Engage"><strong>Engage</strong><Link href="/pectran">Pectran</Link><Link href="/collaboration">Ideas &amp; Collaboration</Link><Link href="/contact">Contact</Link></nav>
+ <div className="footer-bottom"><small>© {new Date().getFullYear()} Evans Jep</small><nav aria-label="Website information"><Link href="/privacy">Privacy</Link><Link href="/accessibility">Accessibility</Link><a href="/feed.xml">RSS</a></nav></div>
+ </footer>
           </Container>
         </div>
       </body>
