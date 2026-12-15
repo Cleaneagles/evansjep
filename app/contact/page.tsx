@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { findPathway } from "@/lib/collaboration";
 import { ContactForm } from "@/components/ContactForm";
 import { Editorial } from "@/components/Editorial";
 import { pageMetadata } from "@/lib/metadata";
@@ -11,7 +12,9 @@ export const metadata = pageMetadata(
 );
 export const dynamic = "force-dynamic";
 
-export default function Contact() {
+export default async function Contact({searchParams}: {searchParams: Promise<{topic?: string | string[]}>}) {
+  const {topic} = await searchParams;
+  const pathway = typeof topic === "string" ? findPathway(topic) : undefined;
   const available = Boolean(contactClient());
   return (
     <Editorial
@@ -22,7 +25,8 @@ export default function Contact() {
           : "The contact form is currently unavailable."
       }
     >
-      {available && <ContactForm />}
+      {pathway && <section><h2>{pathway.title}</h2><p>{pathway.prompt}</p><p>Do not submit confidential information or trade secrets.</p></section>}
+      {available && <ContactForm initialMessage={pathway ? `Inquiry: ${pathway.title}\n\n` : ""} />}
       <Link className="text-link" href="/privacy">
         How contact information is handled
       </Link>
