@@ -1,0 +1,3 @@
+import Link from "next/link";
+export const metadata = {title:"Focus",robots:{index:false,follow:false}};
+export default function Focus(){return <main className="editorial"><h1>Focus</h1><p>Areas of inquiry and development.</p><ul className="editorial-list"><li><Link href="/engineering">Engineering and technology</Link></li><li><Link href="/thinking">Intellectual exploration</Link></li><li><Link href="/collaboration">Ideas and collaboration</Link></li></ul></main>}
