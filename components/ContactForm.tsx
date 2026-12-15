@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 
-export function ContactForm() {
+export function ContactForm({initialMessage = ""}: {initialMessage?: string}) {
   const [message, setMessage] = useState("");
   const [pending, setPending] = useState(false);
 
@@ -45,7 +45,7 @@ export function ContactForm() {
       </label>
       <label className="form-field">
         Message
-        <textarea name="message" rows={6} minLength={10} maxLength={4000} required />
+        <textarea defaultValue={initialMessage} name="message" rows={6} minLength={10} maxLength={4000} required />
       </label>
       <button type="submit" className="primary-link" disabled={pending}>
         {pending ? "Sending…" : "Send message"}
