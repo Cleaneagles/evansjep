@@ -1,0 +1,8 @@
+"use client";
+import {useState} from "react";
+export function Reflection({year}:{year:number}){
+ const [word,setWord]=useState("");const [prayer,setPrayer]=useState("");const [commitments,setCommitments]=useState("");const [status,setStatus]=useState("");
+ async function share(){try{if(navigator.share){await navigator.share({title:"My Word — "+year,url:location.href});}else{await navigator.clipboard.writeText(location.href);setStatus("Link copied.");}}catch{setStatus("Sharing was not completed.");}}
+ function download(){const url=URL.createObjectURL(new Blob(["My Word — "+year+"\n\n"+word+"\n\nPrayer\n"+prayer+"\n\nCommitments\n"+commitments],{type:"text/plain"}));const a=document.createElement("a");a.href=url;a.download="my-reflection-"+year+".txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+ return <><button type="button" onClick={share}>Share declaration</button><p role="status">{status}</p><details><summary>Your private reflection</summary><p>Nothing is submitted or saved by this page. Download your reflection before leaving. Anyone with access to your device or downloaded file may read it.</p><label>Your word<input value={word} onChange={e=>setWord(e.target.value)} maxLength={200}/></label><label>Your prayer<textarea value={prayer} onChange={e=>setPrayer(e.target.value)} rows={5}/></label><label>Your commitments<textarea value={commitments} onChange={e=>setCommitments(e.target.value)} rows={5}/></label><button type="button" onClick={download}>Download private reflection</button><button type="button" onClick={()=>{setWord("");setPrayer("");setCommitments("");}}>Clear reflection</button></details></>;
+}
