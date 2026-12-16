@@ -42,7 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <footer className="editorial-footer expanded-footer">
  <div><Link href="/" className="wordmark">Evans Jep</Link><p>Creating lasting value and advancing God’s purpose.</p></div>
  <nav aria-label="Discover"><strong>Discover</strong><Link href="/about">Biography</Link><Link href="/thinking">Insights</Link><Link href="/focus">Focus</Link><Link href="/principles">Principles</Link><Link href="/my-word/2027">My Word — 2027</Link></nav>
- <nav aria-label="Knowledge"><strong>Knowledge</strong><Link href="/engineering">Engineering Library</Link><Link href="/books">Books &amp; Publications</Link></nav>
+ <nav aria-label="Knowledge"><strong>Knowledge</strong><Link href="/engineering">Engineering Library</Link><Link href="/books">Books &amp; Publications</Link><Link href="/my-library">My Library</Link></nav>
  <nav aria-label="Engage"><strong>Engage</strong><Link href="/pectran">Pectran</Link><Link href="/collaboration">Ideas &amp; Collaboration</Link><Link href="/community">Community</Link><Link href="/contact">Contact</Link></nav>
  <div className="footer-bottom"><small>© {new Date().getFullYear()} Evans Jep</small><nav aria-label="Website information"><Link href="/privacy">Privacy</Link><Link href="/accessibility">Accessibility</Link><a href="/feed.xml">RSS</a></nav></div>
  </footer>
