@@ -12,6 +12,7 @@ export const annualWords = [{
  "Father, establish what You have entrusted to me. Consecrate my thoughts, intentions, abilities and ambitions. Grant me wisdom beyond knowledge, discernment beyond intelligence, discipline beyond motivation, and faith beyond what I can presently see.",
  "Let everything I build, write, engineer, lead and establish become an expression of purpose, excellence, stewardship and service.",
  "May the work of my hands outlive temporary recognition and contribute meaningfully to generations beyond my own.",
+ "May my life reveal Christ. May I become more like Him in thought, character, love and deed. May my life be a living testament to His grace and mercy. I am a trophy of His victory, not of my own accomplishments.",
  "Let Your will prevail above my ambitions.","Amen."
  ]
 }] as const;
