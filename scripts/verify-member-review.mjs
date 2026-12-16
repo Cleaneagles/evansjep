@@ -11,6 +11,7 @@ const child = spawn(
     env: {
       ...process.env,
       EJ_MEMBER_REVIEW: "true",
+      EJ_APPWRITE_ACCEPTANCE: "false",
       EJ_MEMBER_ORIGIN: origin,
       VERCEL: "",
       VERCEL_ENV: "",
@@ -49,6 +50,7 @@ try {
     ["/account", {}, 200, "Local engineering review only"],
     ["/api/member/auth", {}, 401, "Sign in required."],
     ["/api/member/profile", {}, 403, "Verified member required."],
+    ["/api/member/catalogue", {}, 503, "Catalogue unavailable."],
     ["/api/member/download/book-a", {}, 403, "Verified member required."],
     ["/api/member/auth", post({ action: "logout" }, "http://external.invalid"), 403, "Request denied."],
     [

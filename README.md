@@ -32,6 +32,7 @@ The site builds without credentials. Copy `.env.example` to `.env.local` only wh
 | `npm run test:e2e` | Run browser, metadata, link, contact and axe checks against the built app |
 | `npm run test:publishing` | Build and verify approved and draft fixture behavior in an isolated temporary application |
 | `npm run verify` | Run lint, types, unit tests, build, browser checks and dependency audit |
+| `npm run test:appwrite-live` | Fail-closed local preflight; see [isolated acceptance](docs/engineering/appwrite-acceptance.md) for explicitly authorized live tests |
 
 Set `CHROMIUM_EXECUTABLE_PATH` to use local Chromium. See the [operations runbook](docs/operations/runbook.md) for preview and release boundaries.
 

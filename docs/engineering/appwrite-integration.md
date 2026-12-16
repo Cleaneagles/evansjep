@@ -37,3 +37,7 @@ Seven-day sessions (604800 seconds); at most five sessions; 12-character minimum
 - Keep spiritual journals, prayers, personal reflections and drafts device-local; professional inquiries and correspondence require separate restricted workflows.
 
 No team, function, table, bucket, payment, environment or hosting deployment was added in EJ-APPWRITE-003.
+
+## EJ-APPWRITE-004 update
+
+The local review provider path is now restricted to the exact dedicated acceptance project and requires an explicit acceptance flag. Canonical project requests are not permitted by the local application review clients. See [isolated acceptance](appwrite-acceptance.md) for target, provisioning prerequisites, opt-in live test runner and release boundaries. The public editorial catalogue remains Git-based; the local-only acceptance catalogue projects approved metadata without file IDs.

@@ -11,7 +11,12 @@ test("default account page and member APIs fail closed", async ({ page, request 
   const account = await request.get("/account");
   expect(account.headers()["referrer-policy"]).toBe("no-referrer");
 
-  for (const path of ["/api/member/auth", "/api/member/profile", "/api/member/download/book-a"]) {
+  for (const path of [
+    "/api/member/auth",
+    "/api/member/profile",
+    "/api/member/catalogue",
+    "/api/member/download/book-a",
+  ]) {
     const result = await request.get(path);
     expect(result.status()).toBe(503);
     expect(result.headers()["cache-control"]).toContain("no-store");

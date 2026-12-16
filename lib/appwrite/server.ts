@@ -1,7 +1,8 @@
 import "server-only";
 import { Account, Client, ID, Permission, Query, Role, Storage, TablesDB } from "node-appwrite";
 import { cookies } from "next/headers";
-import { APPWRITE, assertAppwriteConfigured } from "./config";
+import { acceptanceTarget } from "./acceptance";
+import { assertAppwriteConfigured } from "./config";
 import { isVerifiedMember, reviewOrigin, type VerifiedIdentity } from "./policy";
 
 export const SESSION_COOKIE = "ej_review_session";
@@ -13,8 +14,9 @@ export function configuredOrigin() {
 
 function baseClient() {
   assertAppwriteConfigured();
-  if (!configuredOrigin()) throw new Error("Member review disabled");
-  return new Client().setEndpoint(APPWRITE.endpoint).setProject(APPWRITE.projectId);
+  const target = acceptanceTarget(process.env);
+  if (!target) throw new Error("Isolated member acceptance not configured");
+  return new Client().setEndpoint(target.endpoint).setProject(target.projectId);
 }
 
 export function publicAccount() {
