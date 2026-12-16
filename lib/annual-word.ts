@@ -1,5 +1,5 @@
 export const annualWords = [{
- year:2027, word:"Establishment", motto:"Rooted in God. Established in purpose. Fruitful in works.",
+ year:2027, word:"Establishment", motto:"Rooted in Christ. Established in purpose. Fruitful in works.",
  scripture:"And establish thou the work of our hands upon us; yea, the work of our hands establish thou it.",
  reference:"Psalm 90:17 (KJV)",
  introduction:"2027 represents a personal commitment to building upon divine foundations, transforming knowledge into meaningful works, exercising wisdom in leadership, and creating enduring value through faith, discipline and purposeful innovation.",
