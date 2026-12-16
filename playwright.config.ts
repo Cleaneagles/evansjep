@@ -11,7 +11,7 @@ export default defineConfig({
   webServer: {
     command: "npm run start -- --hostname 127.0.0.1 --port 4173",
     url: "http://127.0.0.1:4173",
-    env: { CONTACT_ENABLED: "false" },
+    env: { CONTACT_ENABLED: "false", EJ_MEMBER_REVIEW: "false" },
     reuseExistingServer: false,
   },
 });

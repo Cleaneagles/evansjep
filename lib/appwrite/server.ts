@@ -1,0 +1,78 @@
+import "server-only";
+import { Account, Client, ID, Permission, Query, Role, Storage, TablesDB } from "node-appwrite";
+import { cookies } from "next/headers";
+import { APPWRITE, assertAppwriteConfigured } from "./config";
+import { isVerifiedMember, reviewOrigin, type VerifiedIdentity } from "./policy";
+
+export const SESSION_COOKIE = "ej_review_session";
+export const SESSION_SECONDS = 604800;
+
+export function configuredOrigin() {
+  return reviewOrigin(process.env);
+}
+
+function baseClient() {
+  assertAppwriteConfigured();
+  if (!configuredOrigin()) throw new Error("Member review disabled");
+  return new Client().setEndpoint(APPWRITE.endpoint).setProject(APPWRITE.projectId);
+}
+
+export function publicAccount() {
+  return new Account(baseClient());
+}
+
+export function loginAccount() {
+  const key = process.env.APPWRITE_SESSION_KEY;
+  if (!key) throw new Error("Member review not configured");
+  return new Account(baseClient().setKey(key));
+}
+
+export function dataClient() {
+  const key = process.env.APPWRITE_CONTENT_READ_KEY;
+  if (!key) throw new Error("Content review not configured");
+  const client = baseClient().setKey(key);
+  return { tables: new TablesDB(client), storage: new Storage(client) };
+}
+
+export function profileClient() {
+  const key = process.env.APPWRITE_PROFILE_KEY;
+  if (!key) throw new Error("Profile review not configured");
+  return new TablesDB(baseClient().setKey(key));
+}
+
+export async function sessionAccount() {
+  const session = (await cookies()).get(SESSION_COOKIE)?.value;
+  return session ? new Account(baseClient().setSession(session)) : null;
+}
+
+export async function currentMember() {
+  const account = await sessionAccount();
+  if (!account) return null;
+  const user = await account.get();
+  return user.status && user.$id ? user : null;
+}
+
+export async function storeSession(secret: string, expiry: string) {
+  const seconds = Math.min(SESSION_SECONDS, Math.floor((Date.parse(expiry) - Date.now()) / 1000));
+  if (!secret || !Number.isFinite(seconds) || seconds <= 0) throw new Error("Invalid session");
+  // Only loopback HTTP is permitted in this review package; hosted HTTPS is not yet enabled.
+  (await cookies()).set(SESSION_COOKIE, secret, {
+    httpOnly: true,
+    secure: false,
+    sameSite: "strict",
+    path: "/",
+    maxAge: seconds,
+  });
+}
+
+export async function clearSession() {
+  (await cookies()).delete(SESSION_COOKIE);
+}
+
+export function ownProfilePermissions(user: VerifiedIdentity) {
+  if (!isVerifiedMember(user)) throw new Error("Verified member required");
+  // No client update or create grants; all mutations are server mediated.
+  return [Permission.read(Role.user(user.$id, "verified"))];
+}
+
+export { ID, Query };
