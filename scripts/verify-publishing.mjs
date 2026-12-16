@@ -1,11 +1,24 @@
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdtempSync, rmSync, symlinkSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const root = process.cwd();
 const fixture = mkdtempSync(join(tmpdir(), "evansjep-publishing-"));
-const env = { ...process.env, PUBLICATION_FIXTURE_TEST: "1", CONTACT_ENABLED: "false" };
+const env = {
+  ...process.env,
+  PUBLICATION_FIXTURE_TEST: "1",
+  CONTACT_ENABLED: "false",
+  EJ_MEMBER_REVIEW: "false",
+  EJ_APPWRITE_ACCEPTANCE: "false",
+  EJ_WORKSPACE_REVIEW: "false",
+  EJ_COMPLIMENTARY_REVIEW: "false",
+  EJ_EDITORIAL_REVIEW: "false",
+  EJ_LIBRARY_REVIEW: "false",
+};
+// Fixture routes do not require provider credentials or mailbox secrets.
+for (const key of Object.keys(env))
+  if (/^(APPWRITE_|EJ_ACCEPTANCE_|NEXT_PUBLIC_SUPABASE_|SUPABASE_)/.test(key)) delete env[key];
 
 function run(entry, args) {
   const result = spawnSync(process.execPath, [join(root, entry), ...args], {
@@ -37,9 +50,29 @@ try {
   cpSync(join(root, "tests/fixtures/free-books"), join(fixture, "public/free-books"), {
     recursive: true,
   });
+  // This harness exists only in the disposable build. The real application
+  // retains its exact Appwrite gate and never trusts fixture identity headers.
+  mkdirSync(join(fixture, "app/fixture-review"), { recursive: true });
+  cpSync(
+    join(root, "tests/fixtures/workspace-review/page.txt"),
+    join(fixture, "app/fixture-review/page.tsx"),
+  );
+  cpSync(
+    join(root, "tests/fixtures/workspace-review/editorial.txt"),
+    join(fixture, "app/api/member/editorial/route.ts"),
+  );
+  cpSync(
+    join(root, "tests/fixtures/workspace-review/collection.txt"),
+    join(fixture, "app/api/member/collection/route.ts"),
+  );
   symlinkSync(join(root, "node_modules"), join(fixture, "node_modules"), "junction");
   run("node_modules/next/dist/bin/next", ["build"]);
-  run("node_modules/playwright/cli.js", ["test", "publication-render.spec.ts", "books-render.spec.ts"]);
+  run("node_modules/playwright/cli.js", [
+    "test",
+    "publication-render.spec.ts",
+    "books-render.spec.ts",
+    "workspace-review.spec.ts",
+  ]);
 } finally {
   rmSync(fixture, { recursive: true, force: true });
 }

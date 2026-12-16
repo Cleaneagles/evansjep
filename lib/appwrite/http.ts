@@ -23,11 +23,11 @@ export function gate(request: Request, mutation = false) {
   return null;
 }
 
-export async function readJson(request: Request): Promise<unknown> {
+export async function readJson(request: Request, maxBytes = 8192): Promise<unknown> {
   if (
     request.headers.get("content-type")?.split(";")[0].trim() !== "application/json" ||
     !request.body ||
-    Number(request.headers.get("content-length")) > 8192
+    Number(request.headers.get("content-length")) > maxBytes
   )
     throw new Error("Invalid body");
   const reader = request.body.getReader();
@@ -39,7 +39,7 @@ export async function readJson(request: Request): Promise<unknown> {
       const { value, done } = await reader.read();
       if (done) break;
       size += value.byteLength;
-      if (size > 8192) {
+      if (size > maxBytes) {
         await reader.cancel();
         throw new Error("Invalid body");
       }

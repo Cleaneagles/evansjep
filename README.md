@@ -49,3 +49,7 @@ Read the [publishing guide](docs/editorial/publishing.md), [technology register]
 ## Non-payment platform review
 
 The Engineering Library and Divine Architecture reading framework provide searchable learning routes and device-local bookmarks; My Library provides progress, export and clearing. The 2027 declaration includes SVG/PNG export; private spiritual notes remain in page memory. Books use an approved-only empty-by-default catalogue. Forum, collaboration, moderation, member library and complimentary grants have acceptance-only server contracts and are disabled pending live project authorization. See [workspace security](docs/engineering/non-payment-workspace.md). No payments or production deployment authorized.
+
+## Editorial and knowledge operations (EJ-PLATFORM-002)
+
+The isolated review candidate adds authoring and independent approval with immutable revisions, a published-only reading surface, consented account collection import/export and erasure, saved discussions and participation, inquiry correspondence, transactional decision audit and structured curricula. Public Git content remains unchanged. The new cloud-dependent capabilities are off by default until live acceptance passes. See [EJ-PLATFORM-002 architecture and acceptance](docs/engineering/platform-002.md); the publishing test now includes disposable synthetic editorial and library browser workflows.

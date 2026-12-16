@@ -1,0 +1,14 @@
+import { NextResponse } from "next/server";
+import { randomUUID } from "node:crypto";
+import { ownedLibrary,mutateLibrary,visibleLibrary,type LibrarySnapshot,type LibraryStore,type Resource } from "@/lib/member-library";
+import { WorkspaceError } from "@/lib/workspace";
+const rows=new Map<string,LibrarySnapshot>();
+const store:LibraryStore={newVersion:randomUUID,async get(owner){const r=rows.get(owner);return r?structuredClone(r):null;},async commit(owner,expected,next){if((rows.get(owner)?.version??null)!==expected)return false;if(next)rows.set(owner,structuredClone(next));else rows.delete(owner);return true;}};
+const resource:Resource={id:"engineering:software",title:"Contracts before implementation",href:"/engineering/software",kind:"engineering"};
+const resolve=async(id:string)=>id===resource.id?resource:null;
+export const dynamic="force-dynamic";
+function actor(request:Request){const value=request.headers.get("x-ej-fixture-actor");return {id:value??"guest",verified:value==="member-a"||value==="member-b",labels:[]};}
+const reply=(value:unknown,status=200)=>NextResponse.json(value,{status,headers:{"Cache-Control":"no-store"}});
+const failure=(e:unknown)=>e instanceof WorkspaceError?reply({error:e.message},e.status):reply({error:"Fixture failure"},503);
+export async function GET(request:Request){try{return reply(await visibleLibrary(await ownedLibrary(store,actor(request)),resolve));}catch(e){return failure(e);}}
+export async function POST(request:Request){try{return reply(await visibleLibrary(await mutateLibrary(store,actor(request),await request.json(),resolve),resolve));}catch(e){return failure(e);}}

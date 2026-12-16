@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { findLesson, lessons } from "../../../lib/engineering-lessons";
 import { SaveResource } from "../../../components/LocalLibrary";
+import { curriculum } from "../../../lib/learning-curriculum";
+import { Assessment } from "./assessment";
 import { Lab } from "./lab";
 import styles from "../../intellectual.module.css";
 type Props = { params: Promise<{ id: string }> };
@@ -18,11 +20,31 @@ export async function generateMetadata({ params }: Props) {
 export default async function LessonPage({ params }: Props) {
   const l = findLesson((await params).id);
   if (!l) notFound();
+  const plan = curriculum[l.id];
   return (
     <main className={styles.page}>
       <Link href="/engineering">Engineering Library</Link>
       <p>{l.domain}</p>
       <h1>{l.title}</h1>
+      {plan && (
+        <section>
+          <p>
+            {plan.level} · Suggested {plan.minutes} minutes
+          </p>
+          <h2>Prerequisites</h2>
+          {plan.prerequisites.length ? (
+            <ul>
+              {plan.prerequisites.map((id) => (
+                <li key={id}>
+                  <Link href={"/engineering/" + id}>{findLesson(id)?.title}</Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>No formal prerequisites.</p>
+          )}
+        </section>
+      )}
       <SaveResource
         resource={{
           id: "engineering:" + l.id,
@@ -39,6 +61,24 @@ export default async function LessonPage({ params }: Props) {
         <p>{l.example}</p>
       </section>
       {l.lab && <Lab kind={l.lab} />}
+      {plan?.diagram && (
+        <section>
+          <h2>Architecture flow</h2>
+          <pre className="workspace-preview">{plan.diagram}</pre>
+        </section>
+      )}
+      {plan?.code && (
+        <section>
+          <h2>Reproducible JavaScript example</h2>
+          <p>
+            Run locally with Node.js or a browser console. This is a synthetic teaching example, not a
+            production system.
+          </p>
+          <pre className="workspace-preview">
+            <code>{plan.code}</code>
+          </pre>
+        </section>
+      )}
       <section>
         <h2>Practical exercise</h2>
         <p>{l.exercise}</p>
@@ -49,6 +89,7 @@ export default async function LessonPage({ params }: Props) {
         <h2>Further reading</h2>
         <a href={l.reference.url}>{l.reference.title}</a>
       </section>
+      <Assessment id={l.id} />
       <Link href="/my-library">Review learning progress</Link>
     </main>
   );

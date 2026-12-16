@@ -1,4 +1,6 @@
-import { workspaceAvailable } from "@/lib/appwrite/server";
+import { workspaceAvailable, libraryAvailable } from "@/lib/appwrite/server";
+import { ParticipationHistory } from "@/components/MemberWorkspace";
+import { AccountLibrary } from "@/components/AccountLibrary";
 import { MemberEntitlements } from "@/components/ComplimentaryReview";
 import Link from "next/link";
 import { LibraryWorkspace } from "../../components/LocalLibrary";
@@ -11,6 +13,7 @@ export default function Library() {
       <h1>My Library</h1>
       <p>A personal knowledge and learning workspace.</p>
       <LibraryWorkspace />
+      {libraryAvailable() && <AccountLibrary />}
       <section>
         <h2>Explore and learn</h2>
         <ul className={styles.directory}>
@@ -42,7 +45,12 @@ export default function Library() {
       </section>
       <section>
         <h2>Member library</h2>
-        {workspaceAvailable() && <MemberEntitlements />}
+        {workspaceAvailable() && (
+          <>
+            <MemberEntitlements />
+            <ParticipationHistory />
+          </>
+        )}
         <p>
           Account-based access, protected downloads, personal history and collaboration records remain
           disabled until live account ownership is independently verified.

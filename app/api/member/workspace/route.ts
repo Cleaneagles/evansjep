@@ -7,6 +7,9 @@ import {
   forumView,
   ownerInquiries,
   reviewQueue,
+  participation,
+  inquiryConversation,
+  workspaceAudit,
   WorkspaceError,
 } from "@/lib/workspace";
 export const runtime = "nodejs";
@@ -33,6 +36,10 @@ export async function GET(request: Request) {
     if (view === "forum") return reply(await forumView(store, user, params.get("category") ?? ""));
     if (view === "inquiries") return reply({ inquiries: await ownerInquiries(store, user) });
     if (view === "review") return reply(await reviewQueue(store, user));
+    if (view === "participation") return reply({ records: await participation(store, user) });
+    if (view === "conversation")
+      return reply({ messages: await inquiryConversation(store, user, params.get("id") ?? "") });
+    if (view === "audit") return reply({ events: await workspaceAudit(store, user) });
     return reply({ error: "Invalid view." }, 400);
   } catch (error) {
     return errorReply(error);

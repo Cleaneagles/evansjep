@@ -13,3 +13,26 @@ test("learning lab models queue growth and idempotency", () => {
   assert.match(simulateIdempotency(true, true), /Conflict/);
   assert.match(simulateIdempotency(true, false), /no duplicate/);
 });
+import { curriculum } from "../lib/learning-curriculum.ts";
+import { runInNewContext } from "node:vm";
+test("all curriculum modules have assessments and acyclic prerequisites; executable examples pass", () => {
+  assert.equal(Object.keys(curriculum).length, 14);
+  function visit(id: string, seen = new Set<string>()) {
+    assert.ok(!seen.has(id));
+    const curr = curriculum[id];
+    assert.ok(curr);
+    for (const dep of curr.prerequisites) visit(dep, new Set([...seen, id]));
+  }
+  for (const lesson of lessons) {
+    const value = curriculum[lesson.id];
+    assert.ok(value.minutes > 0);
+    assert.ok(value.options[value.correct]);
+    visit(lesson.id);
+    if (value.code)
+      runInNewContext(
+        value.code,
+        { console: { assert: (condition: boolean) => assert.ok(condition) } },
+        { timeout: 1000 },
+      );
+  }
+});

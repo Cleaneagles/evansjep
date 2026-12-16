@@ -89,3 +89,76 @@ export function relatedReadings(record: ReadingRecord) {
     .filter((r) => r.id !== record.id && r.reference.match(/^(?:[123] )?[A-Za-z]+/)?.[0] === book)
     .slice(0, 6);
 }
+
+// Explicit taxonomy links (not interpretive claims). Study titles remain in review.
+export const readingPathways = [
+  {
+    id: "creation-stewardship",
+    title: "Creation, image and stewardship",
+    ids: [
+      "creation:creation",
+      "creation:image",
+      "pillar:identity",
+      "creation:cultivation",
+      "pillar:stewardship",
+      "study:002",
+    ],
+  },
+  {
+    id: "craft-and-systems",
+    title: "Craft, wisdom and systems",
+    ids: [
+      "pillar:creativity",
+      "subject:bezalel",
+      "subject:aholiab",
+      "study:003",
+      "subject:jethro",
+      "pillar:systems",
+      "study:005",
+    ],
+  },
+  {
+    id: "character-and-responsibility",
+    title: "Character and responsibility",
+    ids: [
+      "subject:joseph",
+      "study:004",
+      "subject:daniel",
+      "study:007",
+      "subject:david",
+      "study:008",
+      "subject:abigail",
+      "study:009",
+    ],
+  },
+  {
+    id: "christ-centered-reading",
+    title: "Christ-centred reading",
+    ids: ["subject:jesus-christ", "subject:paul", "collection:perspectives", "collection:contemplate"],
+  },
+] as const;
+function chapterRange(reference: string) {
+  const m = reference.match(/^((?:[123] )?[A-Za-z]+(?: [A-Za-z]+)*) (\d+)(?:–(\d+))?/);
+  return m ? { book: m[1], start: Number(m[2]), end: Number(m[3] ?? m[2]) } : null;
+}
+export function crossReferences(record: ReadingRecord) {
+  const current = chapterRange(record.reference);
+  const pathways = readingPathways.filter((p) => p.ids.some((id) => id === record.id));
+  const linked = new Set<string>(pathways.flatMap((p) => [...p.ids]));
+  return readingRecords
+    .filter((r) => {
+      if (r.id === record.id) return false;
+      const other = chapterRange(r.reference);
+      return (
+        linked.has(r.id) ||
+        Boolean(
+          current &&
+            other &&
+            current.book === other.book &&
+            current.start <= other.end &&
+            other.start <= current.end,
+        )
+      );
+    })
+    .slice(0, 12);
+}

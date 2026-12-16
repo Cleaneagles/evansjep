@@ -5,6 +5,11 @@ import {
   forumView,
   ownerInquiries,
   reviewQueue,
+  participation,
+  inquiryConversation,
+  workspaceAudit,
+  type WorkspaceAudit,
+  type Correspondence,
   WorkspaceError,
   type RecordKind,
   type ForumRecord,
@@ -16,6 +21,8 @@ type Row<K extends RecordKind> = K extends "forum" ? ForumRecord : Inquiry;
 function fixture(): WorkspaceStore {
   const collections = { forum: new Map<string, ForumRecord>(), inquiry: new Map<string, Inquiry>() };
   const rate = new Set<string>();
+  const events: WorkspaceAudit[] = [];
+  const messages: Correspondence[] = [];
   let id = 0;
   const map = <K extends RecordKind>(kind: K) => collections[kind] as Map<string, Row<K>>;
   return {
@@ -33,9 +40,30 @@ function fixture(): WorkspaceStore {
     async insert<K extends RecordKind>(kind: K, record: Row<K>) {
       map(kind).set(record.id, record);
     },
-    async update<K extends RecordKind>(kind: K, id: string, record: Partial<Row<K>>) {
+    async update<K extends RecordKind>(
+      kind: K,
+      id: string,
+      record: Partial<Row<K>>,
+      expected: Row<K>,
+      audit: WorkspaceAudit,
+    ) {
       const old = map(kind).get(id);
-      if (old) map(kind).set(id, { ...old, ...record });
+      if (old !== expected) throw new WorkspaceError(409, "changed");
+      if (old) {
+        map(kind).set(id, { ...old, ...record });
+        events.push(audit);
+      }
+    },
+    async correspondence(id) {
+      return messages.filter((x) => x.inquiryId === id);
+    },
+    async appendCorrespondence(record, expected, audit) {
+      if (collections.inquiry.get(expected.id) !== expected) throw new WorkspaceError(409, "changed");
+      messages.push(record);
+      events.push(audit);
+    },
+    async audit() {
+      return events;
     },
     async claim(actor, action, slot) {
       const key = JSON.stringify([actor, action, slot]);
@@ -122,4 +150,112 @@ test("inquiries restrict owner records and reviewer scope; body cannot set owner
   await executeWorkspace(s, admin, { action: "inquiry-review", id: r.id, decision: "reviewing" }, now);
   await executeWorkspace(s, admin, { action: "inquiry-review", id: r.id, decision: "closed" }, now);
   assert.equal((await ownerInquiries(s, a))[0].status, "closed");
+});
+test("discussion edits return to moderation; restrictions and appeals are independently enforced", async () => {
+  const s = fixture();
+  const r = await executeWorkspace(
+    s,
+    a,
+    { action: "thread", topic: "engineering", title: "Test thread", body: "Synthetic discussion body." },
+    now,
+  );
+  await executeWorkspace(s, mod, { action: "moderate", id: r.id, decision: "published" }, now);
+  await assert.rejects(
+    executeWorkspace(
+      s,
+      b,
+      { action: "edit-discussion", id: r.id, body: "Unauthorized alteration." },
+      now,
+    ),
+    reject(404),
+  );
+  await executeWorkspace(
+    s,
+    a,
+    {
+      action: "edit-discussion",
+      id: r.id,
+      title: "Revised title",
+      body: "Synthetic edited discussion.",
+    },
+    now,
+  );
+  assert.equal((await forumView(s, b, "engineering")).threads.length, 0);
+  assert.equal((await participation(s, a))[0].status, "pending");
+  assert.deepEqual(await participation(s, b), []);
+  await executeWorkspace(s, mod, { action: "moderate", id: r.id, decision: "rejected" }, now);
+  await executeWorkspace(
+    s,
+    { ...a, labels: ["ej-restricted"] },
+    { action: "appeal", id: r.id, body: "Synthetic independent appeal." },
+    now,
+  );
+  await assert.rejects(
+    executeWorkspace(
+      s,
+      { ...a, labels: ["ej-restricted"] },
+      {
+        action: "thread",
+        topic: "engineering",
+        title: "Another thread",
+        body: "Restricted submission.",
+      },
+      now,
+    ),
+    reject(403),
+  );
+  await executeWorkspace(s, mod, { action: "moderate", id: r.id, decision: "published" }, now);
+  assert.equal((await forumView(s, b, "engineering")).threads.length, 1);
+  await assert.rejects(workspaceAudit(s, mod), reject(403));
+  const events = await workspaceAudit(s, admin);
+  assert.equal(events.length, 4);
+  assert.ok(events.every((e) => !("body" in e)));
+});
+test("inquiry correspondence is owner/admin only and lifecycle locks closed records", async () => {
+  const s = fixture();
+  const r = await executeWorkspace(
+    s,
+    a,
+    {
+      action: "inquiry",
+      pathway: "research",
+      title: "Synthetic inquiry",
+      body: "Confidentiality-safe synthetic test.",
+      consent: true,
+    },
+    now,
+  );
+  await assert.rejects(
+    executeWorkspace(s, a, { action: "correspond", id: r.id, body: "Not yet reviewing." }, now),
+    reject(409),
+  );
+  await executeWorkspace(s, admin, { action: "inquiry-review", id: r.id, decision: "reviewing" }, now);
+  await executeWorkspace(
+    s,
+    admin,
+    { action: "inquiry-review", id: r.id, decision: "discussion-requested" },
+    now,
+  );
+  await executeWorkspace(
+    s,
+    a,
+    { action: "correspond", id: r.id, body: "Synthetic member response." },
+    now,
+  );
+  await executeWorkspace(
+    s,
+    admin,
+    { action: "correspond", id: r.id, body: "Synthetic admin response." },
+    now,
+  );
+  await assert.rejects(inquiryConversation(s, b, r.id), reject(404));
+  await assert.rejects(inquiryConversation(s, mod, r.id), reject(404));
+  assert.equal((await inquiryConversation(s, a, r.id)).length, 2);
+  await executeWorkspace(s, admin, { action: "inquiry-review", id: r.id, decision: "accepted" }, now);
+  await executeWorkspace(s, admin, { action: "inquiry-review", id: r.id, decision: "closed" }, now);
+  await assert.rejects(
+    executeWorkspace(s, a, { action: "correspond", id: r.id, body: "Closed message test." }, now),
+    reject(409),
+  );
+  assert.ok((await workspaceAudit(s, admin)).some((e) => e.operation === "correspond"));
 });

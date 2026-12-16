@@ -15,6 +15,13 @@ const profiles = "member_profiles";
 const publications = "publications";
 const entitlements = "purchase_entitlements";
 const bucketId = "publication_covers";
+const platform = process.argv.includes("--platform");
+const platformGates = [
+  "Account-owned library and direct isolation",
+  "Independent editorial and moderation controls",
+  "Private inquiry correspondence and audit",
+  "Complimentary grant issue and revocation",
+];
 const names = [
   "Preflight",
   "Registration and login",
@@ -28,6 +35,7 @@ const names = [
   "Catalogue and authorized fixture issuance",
   "Protected download and direct storage denial",
   "Entitlement revocation",
+  ...(platform ? platformGates : []),
   "Logout and invalid-session rejection",
   "Password recovery and revocation",
   "Concurrent session limit",
@@ -42,11 +50,21 @@ const keys = [
   "APPWRITE_PROFILE_KEY",
   "APPWRITE_CONTENT_READ_KEY",
   "APPWRITE_ACCEPTANCE_FIXTURE_KEY",
+  ...(platform
+    ? [
+        "APPWRITE_LIBRARY_KEY",
+        "APPWRITE_EDITORIAL_KEY",
+        "APPWRITE_WORKSPACE_KEY",
+        "APPWRITE_COMPLIMENTARY_KEY",
+        "APPWRITE_ACCEPTANCE_ROLE_KEY",
+      ]
+    : []),
 ];
 const { EJ_ACCEPTANCE_EMAIL_A: emailA, EJ_ACCEPTANCE_EMAIL_B: emailB } = process.env;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/u;
 const supported =
   process.argv.includes("--run") &&
+  (!platform || process.env.EJ_PLATFORM_ACCEPTANCE === "true") &&
   process.env.EJ_APPWRITE_ACCEPTANCE === "true" &&
   process.env.EJ_ACCEPTANCE_EMAILS_CONTROLLED === "true" &&
   !process.env.CI &&
@@ -185,7 +203,9 @@ function syntheticPdf() {
 async function run() {
   if (!supported) {
     console.log(
-      "BLOCKED: isolated target, four distinct scoped keys, two controlled unused email destinations, explicit mail approval and interactive terminal required. No provider calls made.",
+      platform
+        ? "BLOCKED: isolated platform target, nine distinct scoped keys, explicit platform and controlled-mail approval, two controlled unused email destinations and interactive terminal required. No provider calls made."
+        : "BLOCKED: isolated target, four distinct scoped keys, two controlled unused email destinations, explicit mail approval and interactive terminal required. No provider calls made.",
     );
     process.exitCode = 2;
     return;
@@ -218,7 +238,22 @@ async function run() {
       ),
     );
     // Preflight all required tables without exposing any data.
-    for (const tableId of [profiles, publications, entitlements]) {
+    for (const tableId of [
+      profiles,
+      publications,
+      entitlements,
+      ...(platform
+        ? [
+            "member_collections",
+            "editorial_revisions",
+            "forum_records",
+            "collaboration_inquiries",
+            "workspace_rate",
+            "inquiry_messages",
+            "workspace_audit",
+          ]
+        : []),
+    ]) {
       const rows = await admin.listRows({
         databaseId: db,
         tableId,
@@ -250,6 +285,18 @@ async function run() {
       APPWRITE_SESSION_KEY: process.env.APPWRITE_SESSION_KEY,
       APPWRITE_PROFILE_KEY: process.env.APPWRITE_PROFILE_KEY,
       APPWRITE_CONTENT_READ_KEY: process.env.APPWRITE_CONTENT_READ_KEY,
+      ...(platform
+        ? {
+            EJ_LIBRARY_REVIEW: "true",
+            EJ_EDITORIAL_REVIEW: "true",
+            EJ_WORKSPACE_REVIEW: "true",
+            EJ_COMPLIMENTARY_REVIEW: "true",
+            APPWRITE_LIBRARY_KEY: process.env.APPWRITE_LIBRARY_KEY,
+            APPWRITE_EDITORIAL_KEY: process.env.APPWRITE_EDITORIAL_KEY,
+            APPWRITE_WORKSPACE_KEY: process.env.APPWRITE_WORKSPACE_KEY,
+            APPWRITE_COMPLIMENTARY_KEY: process.env.APPWRITE_COMPLIMENTARY_KEY,
+          }
+        : {}),
     };
     server = spawn(
       process.execPath,
@@ -478,6 +525,210 @@ async function run() {
     await admin.updateRow({ ...grant, data: { status: "revoked" } });
     await request(download(bookId), 404, undefined, a);
   });
+  if (platform) {
+    const library = "/api/member/collection",
+      editorial = "/api/member/editorial",
+      workspace = "/api/member/workspace",
+      complimentary = "/api/member/complimentary";
+    const read = async (path, session) => (await request(path, 200, undefined, session)).json();
+    const send = async (path, status, data, session) =>
+      (await request(path, status, data, session)).json();
+    const roleOperator = new Users(client().setKey(process.env.APPWRITE_ACCEPTANCE_ROLE_KEY));
+    const cleanup = [];
+    try {
+      await stage("Account-owned library and direct isolation", async () => {
+        await request(library, 403);
+        await request(editorial, 403, undefined, a);
+        await request(library + "?view=closures", 403, undefined, a);
+        const a0 = await read(library, a);
+        const saved = await send(
+          library,
+          200,
+          {
+            action: "import",
+            expected: a0.version,
+            consent: true,
+            items: [
+              { id: "engineering:software", progress: 20 },
+              { id: "engineering:software", progress: 70 },
+            ],
+          },
+          a,
+        );
+        check(saved.items.length === 1 && saved.items[0].progress === 70);
+        check((await read(library, b)).items.length === 0);
+        await request(
+          library,
+          400,
+          { action: "remove", expected: saved.version, id: "engineering:software", owner: idB },
+          a,
+        );
+        await request(
+          library,
+          409,
+          { action: "remove", expected: a0.version, id: "engineering:software" },
+          a,
+        );
+        for (const session of [a, b, undefined]) {
+          const t = new TablesDB(session ? sessionClient(session) : client());
+          await denied(() => t.getRow({ databaseId: db, tableId: "member_collections", rowId: idA }));
+          await denied(() =>
+            t.updateRow({
+              databaseId: db,
+              tableId: "member_collections",
+              rowId: idA,
+              data: { owner: idB },
+            }),
+          );
+          await denied(() => t.deleteRow({ databaseId: db, tableId: "member_collections", rowId: idA }));
+        }
+        const cleared = await send(
+          library,
+          200,
+          { action: "erase", expected: saved.version, confirm: "ERASE LIBRARY" },
+          a,
+        );
+        check(cleared.version === null && cleared.items.length === 0);
+      });
+      await stage("Independent editorial and moderation controls", async () => {
+        // Only accounts created and verified by this exact run receive temporary labels.
+        for (const [userId, name, labels] of [
+          [idA, rowA.displayName, ["ej-editor"]],
+          [idB, rowB.displayName, ["ej-admin"]],
+        ]) {
+          const u = await users.get({ userId });
+          check(u.name === name && u.emailVerification && u.labels.length === 0);
+          cleanup.push(userId);
+          await roleOperator.updateLabels({ userId, labels });
+        }
+        const slug = fixtureId("editorial"),
+          document = {
+            kind: "essay",
+            title: "Synthetic acceptance record",
+            summary: "Test only",
+            author: "Synthetic editorial team",
+            attribution: "editorial",
+            body: "Harmless synthetic acceptance text.",
+            references: [],
+            related: [],
+            topics: [],
+            scripture: [],
+            classification: "instructional",
+          };
+        const draft = await send(editorial, 201, { action: "create", slug, document }, a);
+        check(draft.record.status === "draft");
+        await send(editorial, 201, { action: "submit", slug, revision: 1 }, a);
+        await request(
+          editorial,
+          403,
+          { action: "approve", slug, revision: 2, reviewed: true, evidence: "Synthetic approval" },
+          a,
+        );
+        await send(
+          editorial,
+          201,
+          { action: "approve", slug, revision: 2, reviewed: true, evidence: "Synthetic approval" },
+          b,
+        );
+        await send(editorial, 201, { action: "publish", slug, revision: 3 }, b);
+        await send(editorial, 201, { action: "archive", slug, revision: 4 }, b);
+        const history = await read(editorial + "?slug=" + slug, b);
+        check(history.history.length === 5);
+        const thread = await send(
+          workspace,
+          201,
+          {
+            action: "thread",
+            topic: "engineering",
+            title: "Synthetic acceptance discussion",
+            body: "Harmless synthetic thread.",
+          },
+          a,
+        );
+        await request(workspace, 403, { action: "moderate", id: thread.id, decision: "published" }, a);
+        await send(workspace, 201, { action: "moderate", id: thread.id, decision: "published" }, b);
+        const view = await read(workspace + "?view=forum&category=engineering", b);
+        check(view.threads.some((r) => r.id === thread.id));
+        await send(workspace, 201, { action: "moderate", id: thread.id, decision: "hidden" }, b);
+        check(
+          !(await read(workspace + "?view=forum&category=engineering", a)).threads.some(
+            (r) => r.id === thread.id,
+          ),
+        );
+      });
+      await stage("Private inquiry correspondence and audit", async () => {
+        const inquiry = await send(
+          workspace,
+          201,
+          {
+            action: "inquiry",
+            pathway: "research",
+            title: "Synthetic acceptance inquiry",
+            body: "Harmless synthetic inquiry.",
+            consent: true,
+          },
+          a,
+        );
+        await send(
+          workspace,
+          201,
+          { action: "inquiry-review", id: inquiry.id, decision: "reviewing" },
+          b,
+        );
+        await send(
+          workspace,
+          201,
+          { action: "correspond", id: inquiry.id, body: "Synthetic reviewer message." },
+          b,
+        );
+        check((await read(workspace + "?view=conversation&id=" + inquiry.id, a)).messages.length === 1);
+        await request(workspace + "?view=audit", 403, undefined, a);
+        check(
+          (await read(workspace + "?view=audit", b)).events.some(
+            (e) => e.resourceId === inquiry.id && e.operation === "correspond" && !("body" in e),
+          ),
+        );
+        await send(workspace, 201, { action: "inquiry-review", id: inquiry.id, decision: "closed" }, b);
+      });
+      await stage("Complimentary grant issue and revocation", async () => {
+        // Original grant for A is revoked; use an approved second edition record for independent grant.
+        const newBook = fixtureId("complimentary");
+        await admin.createRow({
+          databaseId: db,
+          tableId: publications,
+          rowId: newBook,
+          data: {
+            slug: newBook,
+            title: "SYNTHETIC ACCEPTANCE FIXTURE",
+            summary: "Test only",
+            status: "approved",
+            format: "pdf",
+            private_file_id: fileId,
+          },
+          permissions: [],
+        });
+        await request(complimentary, 403, { action: "issue", memberId: idA, publicationId: newBook }, a);
+        await send(complimentary, 200, { action: "issue", memberId: idA, publicationId: newBook }, b);
+        check(
+          Buffer.from(await (await request(download(newBook), 200, undefined, a)).arrayBuffer()).equals(
+            pdf,
+          ),
+        );
+        await request(download(newBook), 404, undefined, b);
+        await send(complimentary, 200, { action: "revoke", memberId: idA, publicationId: newBook }, b);
+        await request(download(newBook), 404, undefined, a);
+      });
+    } finally {
+      for (const userId of cleanup) {
+        try {
+          await roleOperator.updateLabels({ userId, labels: [] });
+        } catch {
+          console.error("BLOCKED: synthetic label cleanup requires authorized operator review.");
+          process.exitCode = 1;
+        }
+      }
+    }
+  }
   await stage("Logout and invalid-session rejection", async () => {
     await request(auth, 200, { action: "logout" }, b);
     await request(auth, 401, undefined, b);

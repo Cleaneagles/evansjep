@@ -68,6 +68,34 @@ export function complimentaryClient() {
   return { tables: new TablesDB(client), users: new Users(client) };
 }
 
+export function editorialAvailable() {
+  return Boolean(
+    configuredOrigin() &&
+      acceptanceTarget(process.env) &&
+      process.env.EJ_EDITORIAL_REVIEW === "true" &&
+      process.env.APPWRITE_EDITORIAL_KEY,
+  );
+}
+export function libraryAvailable() {
+  return Boolean(
+    configuredOrigin() &&
+      acceptanceTarget(process.env) &&
+      process.env.EJ_LIBRARY_REVIEW === "true" &&
+      process.env.APPWRITE_LIBRARY_KEY,
+  );
+}
+export function editorialClient() {
+  if (!editorialAvailable()) throw new Error("Editorial review unavailable");
+  const key = process.env.APPWRITE_EDITORIAL_KEY;
+  if (!key) throw Error("Editorial key unavailable");
+  return new TablesDB(baseClient().setKey(key));
+}
+export function libraryClient() {
+  if (!libraryAvailable()) throw new Error("Library review unavailable");
+  const key = process.env.APPWRITE_LIBRARY_KEY;
+  if (!key) throw Error("Library key unavailable");
+  return new TablesDB(baseClient().setKey(key));
+}
 export function profileClient() {
   const key = process.env.APPWRITE_PROFILE_KEY;
   if (!key) throw new Error("Profile review not configured");

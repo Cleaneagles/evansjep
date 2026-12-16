@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { forumTopics } from "../../../lib/forum";
-import { workspaceAvailable } from "@/lib/appwrite/server";
+import { workspaceAvailable, libraryAvailable } from "@/lib/appwrite/server";
 import { ForumWorkspace } from "@/components/MemberWorkspace";
 import styles from "../../intellectual.module.css";
 type Props = { params: Promise<{ id: string }> };
@@ -26,7 +26,7 @@ export default async function Topic({ params }: Props) {
       <h1>{topic.title}</h1>
       <p>{topic.description}</p>
       {workspaceAvailable() ? (
-        <ForumWorkspace category={id} />
+        <ForumWorkspace category={id} allowSave={libraryAvailable()} />
       ) : (
         <section>
           <h2>Discussions</h2>

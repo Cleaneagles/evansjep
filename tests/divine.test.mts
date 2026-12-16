@@ -16,3 +16,12 @@ test("recovered taxonomy retains exact record cardinalities and resolved reading
   assert.ok(relatedReadings(readingRecords[0]).length);
   assert.match(scriptureLink("Genesis 1:1"), /^https:\/\/www.biblegateway.com\/passage\//);
 });
+import { readingPathways, crossReferences } from "../lib/divine-architecture/reading.ts";
+test("structured pathways reference established records and related chapter ranges", () => {
+  assert.ok(readingPathways.every((p) => p.ids.every((id) => readingRecords.some((r) => r.id === id))));
+  const first = readingRecords.find((r) => r.id === "creation:image");
+  assert.ok(first);
+  const refs = crossReferences(first);
+  assert.ok(refs.some((r) => r.id === "pillar:identity"));
+  assert.ok(refs.every((r) => r.id !== first.id));
+});

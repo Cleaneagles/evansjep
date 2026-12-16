@@ -468,3 +468,14 @@ a {
 .workspace-list input {
   width: 100%;
 }
+
+/* Private editorial workspace: responsive, quiet, form-first. */
+.workspace-fields { display:grid; gap:1rem; min-width:0; border:1px solid var(--line, #757a77); padding:1rem; }
+.workspace-fields label { display:grid; gap:.4rem; min-width:0; }
+.workspace-fields input, .workspace-fields textarea, .workspace-fields select { min-width:0; max-width:100%; width:100%; }
+.workspace-preview { overflow-wrap:anywhere; min-width:0; border:1px solid var(--line,#757a77); padding:1rem; }
+.workspace-preview pre { overflow:auto; max-width:100%; }
+.workspace-preview table { display:block; overflow:auto; max-width:100%; }
+.workspace-fields input[type="radio"], .workspace-fields input[type="checkbox"] { width:auto; }
+.workspace-preview { max-width:100%; overflow:auto; }
+.workspace-preview pre, pre.workspace-preview { white-space:pre-wrap; overflow-wrap:anywhere; }

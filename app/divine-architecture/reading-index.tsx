@@ -1,13 +1,21 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { readingRecords, scriptureLink, relatedReadings } from "../../lib/divine-architecture/reading";
+import {
+  readingRecords,
+  scriptureLink,
+  crossReferences,
+  readingPathways,
+} from "../../lib/divine-architecture/reading";
 import styles from "./platform.module.css";
 export function ReadingIndex() {
   const [q, setQ] = useState(""),
     [kind, setKind] = useState("All");
+  const [path, setPath] = useState("");
+  const selectedPath = readingPathways.find((p) => p.id === path);
   const results = readingRecords.filter(
     (r) =>
+      (!selectedPath || selectedPath.ids.some((id) => id === r.id)) &&
       (kind === "All" || r.kind === kind) &&
       [r.title, r.reference].join(" ").toLowerCase().includes(q.trim().toLowerCase()),
   );
@@ -31,6 +39,17 @@ export function ReadingIndex() {
             ))}
           </select>
         </label>
+        <label>
+          Scripture learning pathway
+          <select value={path} onChange={(e) => setPath(e.target.value)}>
+            <option value="">All pathways</option>
+            {readingPathways.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.title}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
       <p role="status">{results.length} reading records</p>
       <ul>
@@ -40,9 +59,9 @@ export function ReadingIndex() {
             <a href={scriptureLink(r.reference)}>{r.reference}</a>
             {r.kind === "Study topic" && " (awaiting editorial review)"}
             <details>
-              <summary>Related readings by biblical book</summary>
+              <summary>Structured cross-references</summary>
               <ul>
-                {relatedReadings(r).map((x) => (
+                {crossReferences(r).map((x) => (
                   <li key={x.id}>
                     <Link href={x.href}>{x.title}</Link> — {x.reference}
                   </li>

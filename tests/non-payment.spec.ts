@@ -97,3 +97,28 @@ test("new reading and learning views reflow and pass automated accessibility che
     expect(result.violations, route).toEqual([]);
   }
 });
+test("new private APIs are fail-closed and technical assessment works", async ({ page, request }) => {
+  expect((await request.get("/api/member/editorial")).status()).toBe(503);
+  expect(
+    (
+      await request.post("/api/member/editorial", {
+        data: { action: "publish", slug: "synthetic", revision: 1 },
+      })
+    ).status(),
+  ).toBe(503);
+  expect((await request.get("/api/member/collection?view=closures")).status()).toBe(503);
+  expect(
+    (
+      await request.post("/api/member/collection", {
+        data: { action: "erase", expected: null, confirm: "ERASE LIBRARY" },
+      })
+    ).status(),
+  ).toBe(503);
+  await page.goto("/editorial-library");
+  await expect(
+    page.getByText("The independently reviewed editorial reading service is not available."),
+  ).toBeVisible();
+  await page.goto("/engineering/software");
+  await page.getByRole("radio", { name: "Reject the conflicting replay" }).check();
+  await expect(page.getByText(/Correct. An idempotency identifier/)).toBeVisible();
+});
