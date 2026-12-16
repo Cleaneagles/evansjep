@@ -2,7 +2,7 @@
 
 ## Precondition and target
 
-The canonical project is `6b227c8b00256d8a12d4` (NYC). It is not a test target. The Free organization plan has no native Appwrite project environments, includes two project slots and currently exposes one project. A separate free project named **Evans Jep Acceptance** (`evans-jep-acceptance`, NYC) is the proposed isolated target, subject to founder approval of the free slot. It must contain synthetic fixtures only. Do not populate the canonical project, use a paid addon, migrate data, or repurpose an unrelated project.
+The canonical project is `6b227c8b00256d8a12d4` (NYC). It is not a test target. The Free organization plan has no native Appwrite project environments, includes two project slots and now has two projects after founder-authorized EJ-APPWRITE-004B provisioning. **Evans Jep Acceptance** (`evans-jep-acceptance`, NYC) exists, but the connected plugin returns HTTP 401 region/access for its authenticated services. No acceptance schema or policy hardening has been verified. It must contain synthetic fixtures only. Do not populate the canonical project, use a paid addon, migrate data, or repurpose an unrelated project.
 
 Copy only the verified schema, not data. Keep the production project and policies unchanged. The isolated project must have:
 

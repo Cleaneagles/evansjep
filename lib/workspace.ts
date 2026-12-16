@@ -1,0 +1,266 @@
+import { z } from "zod";
+import { forumTopics } from "./forum.ts";
+import { pathways } from "./collaboration.ts";
+const id = z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,35}$/);
+const title = z.string().trim().min(5).max(160);
+const body = z.string().trim().min(10).max(2400);
+const topic = z.string().refine((t) => forumTopics.some((x) => x.id === t));
+const pathway = z.string().refine((t) => pathways.some((x) => x.id === t));
+export const workspaceAction = z.discriminatedUnion("action", [
+  z.object({ action: z.literal("thread"), topic, title, body }).strict(),
+  z.object({ action: z.literal("reply"), threadId: id, parentId: id.optional(), body }).strict(),
+  z.object({ action: z.literal("report"), threadId: id, targetId: id, body }).strict(),
+  z
+    .object({
+      action: z.literal("moderate"),
+      id,
+      decision: z.enum(["published", "rejected", "hidden", "resolved"]),
+    })
+    .strict(),
+  z.object({ action: z.literal("inquiry"), pathway, title, body, consent: z.literal(true) }).strict(),
+  z
+    .object({ action: z.literal("inquiry-review"), id, decision: z.enum(["reviewing", "closed"]) })
+    .strict(),
+]);
+export type Action = z.infer<typeof workspaceAction>;
+export type Actor = { id: string; verified: boolean; labels: readonly string[] };
+export type ForumRecord = {
+  id: string;
+  kind: "thread" | "reply" | "report";
+  owner: string;
+  topic: string;
+  threadId: string;
+  parentId: string;
+  title: string;
+  body: string;
+  status: "pending" | "published" | "rejected" | "hidden" | "resolved";
+  reviewer: string;
+  reviewedAt: string;
+};
+export type Inquiry = {
+  id: string;
+  owner: string;
+  pathway: string;
+  title: string;
+  body: string;
+  status: "submitted" | "reviewing" | "closed";
+  reviewer: string;
+  reviewedAt: string;
+};
+export type RecordKind = "forum" | "inquiry";
+export type RecordShape = ForumRecord | Inquiry;
+export type Filters = Readonly<Record<string, string>>;
+export interface WorkspaceStore {
+  list<K extends RecordKind>(
+    kind: K,
+    filters: Filters,
+  ): Promise<(K extends "forum" ? ForumRecord : Inquiry)[]>;
+  get<K extends RecordKind>(
+    kind: K,
+    id: string,
+  ): Promise<(K extends "forum" ? ForumRecord : Inquiry) | null>;
+  insert<K extends RecordKind>(
+    kind: K,
+    record: K extends "forum" ? ForumRecord : Inquiry,
+  ): Promise<void>;
+  update<K extends RecordKind>(
+    kind: K,
+    id: string,
+    record: Partial<K extends "forum" ? ForumRecord : Inquiry>,
+  ): Promise<void>;
+  claim(actor: string, action: string, slot: number): Promise<boolean>;
+  newId(): string;
+}
+export class WorkspaceError extends Error {
+  status: number;
+  constructor(status: number, message: string) {
+    super(message);
+    this.status = status;
+  }
+}
+export const canModerate = (a: Actor) =>
+  a.verified && (a.labels.includes("ej-moderator") || a.labels.includes("ej-admin"));
+export const canReviewInquiries = (a: Actor) => a.verified && a.labels.includes("ej-admin");
+function member(a: Actor) {
+  if (!a.verified || !id.safeParse(a.id).success)
+    throw new WorkspaceError(403, "Verified membership required.");
+}
+function requireFound<T>(record: T | null): T {
+  if (!record) throw new WorkspaceError(404, "Record unavailable.");
+  return record;
+}
+function visibleForum(r: ForumRecord) {
+  return {
+    id: r.id,
+    kind: r.kind,
+    topic: r.topic,
+    threadId: r.threadId,
+    parentId: r.parentId,
+    title: r.title,
+    body: r.body,
+  };
+}
+export async function forumView(store: WorkspaceStore, a: Actor, category: string) {
+  member(a);
+  if (!topic.safeParse(category).success) throw new WorkspaceError(400, "Invalid category.");
+  const threads = (
+    await store.list("forum", { topic: category, kind: "thread", status: "published" })
+  ).filter((t) => t.kind === "thread" && t.status === "published" && t.topic === category);
+  const records = (
+    await store.list("forum", { topic: category, kind: "reply", status: "published" })
+  ).filter((r) => r.kind === "reply" && r.status === "published" && r.topic === category);
+  const parents = new Map(records.map((r) => [r.id, r]));
+  const threadIds = new Set(threads.map((t) => t.id));
+  const reachable = (r: ForumRecord) => {
+    if (!threadIds.has(r.threadId)) return false;
+    let parent = r.parentId;
+    const seen = new Set([r.id]);
+    while (parent) {
+      if (seen.has(parent)) return false;
+      seen.add(parent);
+      const p = parents.get(parent);
+      if (!p || p.threadId !== r.threadId) return false;
+      parent = p.parentId;
+    }
+    return true;
+  };
+  return { threads: threads.map(visibleForum), replies: records.filter(reachable).map(visibleForum) };
+}
+export async function ownerInquiries(store: WorkspaceStore, a: Actor) {
+  member(a);
+  return (await store.list("inquiry", { owner: a.id }))
+    .filter((r) => r.owner === a.id)
+    .map(({ id, pathway, title, body, status }) => ({ id, pathway, title, body, status }));
+}
+export async function reviewQueue(store: WorkspaceStore, a: Actor) {
+  member(a);
+  if (!canModerate(a) && !canReviewInquiries(a))
+    throw new WorkspaceError(403, "Review authority required.");
+  const pending = canModerate(a) ? await store.list("forum", { status: "pending" }) : [];
+  const published = canModerate(a) ? await store.list("forum", { status: "published" }) : [];
+  const inquiries = canReviewInquiries(a) ? await store.list("inquiry", {}) : [];
+  return {
+    forum: [...pending, ...published].filter((r) => r.status === "pending" || r.status === "published"),
+    inquiries,
+  };
+}
+export async function executeWorkspace(
+  store: WorkspaceStore,
+  a: Actor,
+  input: unknown,
+  now = Date.now(),
+) {
+  member(a);
+  const parsed = workspaceAction.safeParse(input);
+  if (!parsed.success) throw new WorkspaceError(400, "Invalid action.");
+  const command = parsed.data;
+  async function rate(seconds: number) {
+    if (!(await store.claim(a.id, command.action, Math.floor(now / (seconds * 1000)))))
+      throw new WorkspaceError(429, "Please wait before submitting again.");
+  }
+  const recordId = store.newId();
+  if (command.action === "thread") {
+    await rate(60);
+    await store.insert("forum", {
+      id: recordId,
+      kind: "thread",
+      owner: a.id,
+      topic: command.topic,
+      threadId: "",
+      parentId: "",
+      title: command.title,
+      body: command.body,
+      status: "pending",
+      reviewer: "",
+      reviewedAt: "",
+    });
+  } else if (command.action === "reply" || command.action === "report") {
+    const thread = requireFound(await store.get("forum", command.threadId));
+    if (thread.kind !== "thread" || thread.status !== "published")
+      throw new WorkspaceError(404, "Discussion unavailable.");
+    const parentId = command.action === "reply" ? (command.parentId ?? "") : command.targetId;
+    if (parentId && parentId !== thread.id) {
+      const parent = requireFound(await store.get("forum", parentId));
+      if (parent.threadId !== thread.id || parent.kind !== "reply" || parent.status !== "published")
+        throw new WorkspaceError(404, "Discussion unavailable.");
+    }
+    if (command.action === "reply" && parentId === thread.id)
+      throw new WorkspaceError(400, "Use the thread reply option.");
+    await rate(command.action === "report" ? 60 : 15);
+    await store.insert("forum", {
+      id: recordId,
+      kind: command.action,
+      owner: a.id,
+      topic: thread.topic,
+      threadId: thread.id,
+      parentId,
+      title: "",
+      body: command.body,
+      status: "pending",
+      reviewer: "",
+      reviewedAt: "",
+    });
+  } else if (command.action === "moderate") {
+    if (!canModerate(a)) throw new WorkspaceError(403, "Moderator authority required.");
+    const record = requireFound(await store.get("forum", command.id));
+    if (record.owner === a.id) throw new WorkspaceError(403, "Independent review required.");
+    const allowed =
+      record.kind === "report"
+        ? record.status === "pending" && command.decision === "resolved"
+        : record.status === "pending"
+          ? ["published", "rejected"].includes(command.decision)
+          : record.status === "published" && command.decision === "hidden";
+    if (!allowed) throw new WorkspaceError(409, "Invalid moderation transition.");
+    if (record.kind === "reply" && command.decision === "published") {
+      const thread = await store.get("forum", record.threadId);
+      if (thread?.kind !== "thread" || thread.status !== "published")
+        throw new WorkspaceError(409, "Parent discussion is not published.");
+      if (record.parentId) {
+        const parent = await store.get("forum", record.parentId);
+        if (
+          !parent ||
+          parent.threadId !== record.threadId ||
+          parent.status !== "published" ||
+          parent.kind !== "reply"
+        )
+          throw new WorkspaceError(409, "Parent reply unavailable.");
+      }
+    }
+    await store.update("forum", record.id, {
+      status: command.decision,
+      reviewer: a.id,
+      reviewedAt: new Date(now).toISOString(),
+    });
+    return { id: record.id };
+  } else if (command.action === "inquiry") {
+    await rate(120);
+    await store.insert("inquiry", {
+      id: recordId,
+      owner: a.id,
+      pathway: command.pathway,
+      title: command.title,
+      body: command.body,
+      status: "submitted",
+      reviewer: "",
+      reviewedAt: "",
+    });
+  } else {
+    if (!canReviewInquiries(a)) throw new WorkspaceError(403, "Administrative authority required.");
+    const record = requireFound(await store.get("inquiry", command.id));
+    if (record.owner === a.id) throw new WorkspaceError(403, "Independent review required.");
+    if (
+      !(
+        (record.status === "submitted" && command.decision === "reviewing") ||
+        (record.status === "reviewing" && command.decision === "closed")
+      )
+    )
+      throw new WorkspaceError(409, "Invalid inquiry transition.");
+    await store.update("inquiry", record.id, {
+      status: command.decision,
+      reviewer: a.id,
+      reviewedAt: new Date(now).toISOString(),
+    });
+    return { id: record.id };
+  }
+  return { id: recordId };
+}

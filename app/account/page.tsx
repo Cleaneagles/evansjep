@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { configuredOrigin } from "@/lib/appwrite/server";
+import { configuredOrigin, workspaceAvailable } from "@/lib/appwrite/server";
 import styles from "../intellectual.module.css";
 import { MemberReview } from "./member-review";
 
@@ -17,6 +17,12 @@ export default function AccountPage() {
       {configuredOrigin() ? <MemberReview /> : <p>Member account services are not available yet.</p>}
       <p>
         <Link href="/my-library">Return to My Library</Link>
+        {workspaceAvailable() && (
+          <>
+            {" "}
+            · <Link href="/administration">Administrative review</Link>
+          </>
+        )}
       </p>
     </main>
   );

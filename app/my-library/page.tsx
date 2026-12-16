@@ -1,12 +1,54 @@
+import { workspaceAvailable } from "@/lib/appwrite/server";
+import { MemberEntitlements } from "@/components/ComplimentaryReview";
 import Link from "next/link";
+import { LibraryWorkspace } from "../../components/LocalLibrary";
 import styles from "../intellectual.module.css";
-export const metadata={title:"My Library",robots:{index:false,follow:false}};
-const areas=[
- {title:"Purchased publications",description:"Your future purchased editions and authorized downloads.",href:"/books",label:"Browse publications"},
- {title:"Saved insights",description:"Explore intellectual publications before personal bookmarks become available.",href:"/thinking",label:"Explore insights"},
- {title:"Learning journey",description:"Discover technical learning resources.",href:"/engineering",label:"Engineering Library"},
- {title:"Personal reflection",description:"Write and export a reflection without submitting it to a server.",href:"/my-word/2027",label:"Annual reflection"},
- {title:"Community",description:"Explore discussion areas and community guidelines.",href:"/community",label:"The Forum"},
- {title:"Collaboration",description:"Explore professional inquiry pathways.",href:"/collaboration",label:"Ideas and collaboration"}
-] as const;
-export default function Library(){return <main className={styles.page}><h1>My Library</h1><p>A personal knowledge and learning workspace.</p><p>Account-based storage, purchase history and saved progress are not yet available. This page does not display or collect private account records.</p><ul className={styles.directory}>{areas.map(a=><li key={a.title}><h2>{a.title}</h2><p>{a.description}</p><Link href={a.href}>{a.label}</Link></li>)}</ul></main>;}
+export const dynamic = "force-dynamic";
+export const metadata = { title: "My Library", robots: { index: false, follow: false } };
+export default function Library() {
+  return (
+    <main className={styles.page}>
+      <h1>My Library</h1>
+      <p>A personal knowledge and learning workspace.</p>
+      <LibraryWorkspace />
+      <section>
+        <h2>Explore and learn</h2>
+        <ul className={styles.directory}>
+          <li>
+            <h3>
+              <Link href="/books">Books and publications</Link>
+            </h3>
+            <p>Browse approved editions.</p>
+          </li>
+          <li>
+            <h3>
+              <Link href="/engineering">Engineering Library</Link>
+            </h3>
+            <p>Study technical concepts and exercises.</p>
+          </li>
+          <li>
+            <h3>
+              <Link href="/divine-architecture">The Divine Architecture</Link>
+            </h3>
+            <p>Explore the Scripture reading framework.</p>
+          </li>
+          <li>
+            <h3>
+              <Link href="/community">Forum</Link>
+            </h3>
+            <p>Explore community guidelines.</p>
+          </li>
+        </ul>
+      </section>
+      <section>
+        <h2>Member library</h2>
+        {workspaceAvailable() && <MemberEntitlements />}
+        <p>
+          Account-based access, protected downloads, personal history and collaboration records remain
+          disabled until live account ownership is independently verified.
+        </p>
+        <Link href="/account">Account settings</Link>
+      </section>
+    </main>
+  );
+}

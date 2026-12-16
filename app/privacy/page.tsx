@@ -17,6 +17,12 @@ export default function Privacy() {
           <p>Search and topic filtering run in your browser.</p>
         </section>
         <section className="reading-section">
+          <h2>Device-local learning and reflections</h2>
+          <p>
+            My Library stores public resource bookmarks and manually entered progress in your browser; it
+            does not synchronize to an account. You can export or clear those records there. Spiritual
+            reflections remain in page memory unless you choose to download a local file.
+          </p>
           <h2>Correspondence</h2>
           <p>
             When the contact form is available, it sends your email address and message to the site’s

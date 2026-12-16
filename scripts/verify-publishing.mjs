@@ -33,9 +33,13 @@ try {
     cpSync(join(root, source), join(fixture, source), { recursive: true });
   }
   cpSync(join(root, "tests/fixtures/publications.json"), join(fixture, "content/publications.json"));
+  cpSync(join(root, "tests/fixtures/books.json"), join(fixture, "content/books.json"));
+  cpSync(join(root, "tests/fixtures/free-books"), join(fixture, "public/free-books"), {
+    recursive: true,
+  });
   symlinkSync(join(root, "node_modules"), join(fixture, "node_modules"), "junction");
   run("node_modules/next/dist/bin/next", ["build"]);
-  run("node_modules/playwright/cli.js", ["test", "publication-render.spec.ts"]);
+  run("node_modules/playwright/cli.js", ["test", "publication-render.spec.ts", "books-render.spec.ts"]);
 } finally {
   rmSync(fixture, { recursive: true, force: true });
 }

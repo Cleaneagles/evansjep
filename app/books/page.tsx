@@ -1,11 +1,31 @@
-import Link from "next/link";
-import { availablePublications } from "../../lib/intellectual-platform";
+import { books } from "../../lib/books";
+import { Catalogue } from "./catalogue";
 import styles from "../intellectual.module.css";
-export const metadata = {title:"Books & Publications | Evans Jep",robots:{index:false,follow:false}};
-export default function BooksPage(){
- const books=availablePublications();
- return <main className={styles.page}><h1>Books &amp; Publications</h1>
- <p>Original ideas developed into enduring works.</p>
- {books.length ? <ul className={styles.directory}>{books.map(book=><li key={book.slug}><h2><Link href={`/books/${book.slug}`}>{book.title}</Link></h2><p>{book.description}</p><p>{book.formats.join(", ")}</p></li>)}</ul> : <p>No publications are currently listed. Online purchasing is not yet available.</p>}
- </main>;
+export const metadata = { title: "Books & Publications", robots: { index: false, follow: false } };
+export default function BooksPage() {
+  const records = books().map(({ slug, title, description, author, topics, editions, status }) => ({
+    slug,
+    title,
+    description,
+    author,
+    topics,
+    editions: editions.map((e) => ({
+      id: e.id,
+      format: e.format,
+      label: e.label,
+      status: e.status,
+      access: "restricted" as const,
+    })),
+    status,
+    contents: [],
+    samples: [],
+    related: [],
+  }));
+  return (
+    <main className={styles.page}>
+      <h1>Books &amp; Publications</h1>
+      <p>Explore approved publications and freely available reading material.</p>
+      <Catalogue records={records} />
+    </main>
+  );
 }

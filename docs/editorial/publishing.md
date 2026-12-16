@@ -21,3 +21,9 @@ Markdown supports GFM lists, tables, code blocks and links. Rendering drops raw 
 | `/contact` | Same URL, form requires availability gate | Founder approval and operational verification precede enablement |
 
 About and the homepage use the positioning supplied in the mandate. The approved-only register is intentionally empty pending ratification of founder-attributed material. Biography, public relationships, photography and correspondence require founder decisions.
+
+## Books and digital editions
+
+The separate books register lives in `content/books.json`. It is empty until actual works have explicit editorial approval. The validated schema accepts approved publication timestamps, real author and optional approved biography/cover, topics, table of contents, sample paragraphs, related published works and approved PDF/EPUB editions. Do not put an unpublished manuscript or a draft private file in Git. Only intentionally free, approved assets may live under `public/free-books/`; covers under `public/covers/` must be authorized. Protected editions must remain in Appwrite with server-controlled entitlements, not public paths. No price, checkout, subscriptions or payment processing is exposed. Complimentary grants are acceptance-only and require verified administrative authority.
+
+The two synthetic fixtures in `tests/fixtures` exist only to validate rendering and free download behavior in a temporary build. They are not Evans Jep publications.

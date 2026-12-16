@@ -1,0 +1,125 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  executeWorkspace,
+  forumView,
+  ownerInquiries,
+  reviewQueue,
+  WorkspaceError,
+  type RecordKind,
+  type ForumRecord,
+  type Inquiry,
+  type WorkspaceStore,
+  type Filters,
+} from "../lib/workspace.ts";
+type Row<K extends RecordKind> = K extends "forum" ? ForumRecord : Inquiry;
+function fixture(): WorkspaceStore {
+  const collections = { forum: new Map<string, ForumRecord>(), inquiry: new Map<string, Inquiry>() };
+  const rate = new Set<string>();
+  let id = 0;
+  const map = <K extends RecordKind>(kind: K) => collections[kind] as Map<string, Row<K>>;
+  return {
+    newId: () => String(++id),
+    async list<K extends RecordKind>(kind: K, filter: Filters) {
+      return [...map(kind).values()].filter((r) =>
+        Object.entries(filter).every(([k, v]) =>
+          Object.entries(r).some(([rk, rv]) => rk === k && rv === v),
+        ),
+      );
+    },
+    async get<K extends RecordKind>(kind: K, id: string) {
+      return map(kind).get(id) ?? null;
+    },
+    async insert<K extends RecordKind>(kind: K, record: Row<K>) {
+      map(kind).set(record.id, record);
+    },
+    async update<K extends RecordKind>(kind: K, id: string, record: Partial<Row<K>>) {
+      const old = map(kind).get(id);
+      if (old) map(kind).set(id, { ...old, ...record });
+    },
+    async claim(actor, action, slot) {
+      const key = JSON.stringify([actor, action, slot]);
+      if (rate.has(key)) return false;
+      rate.add(key);
+      return true;
+    },
+  };
+}
+const a = { id: "member-a", verified: true, labels: [] };
+const b = { id: "member-b", verified: true, labels: [] };
+const mod = { id: "moderator", verified: true, labels: ["ej-moderator"] };
+const admin = { id: "admin", verified: true, labels: ["ej-admin"] };
+const guest = { id: "guest", verified: false, labels: [] };
+const now = 1736000000000;
+const reject = (status: number) => (error: unknown) =>
+  error instanceof WorkspaceError && error.status === status;
+test("moderation, nested replies, rate gates and invalid/unauthorized operations", async () => {
+  const s = fixture();
+  const payload = {
+    action: "thread",
+    topic: "engineering",
+    title: "Synthetic thread",
+    body: "Synthetic discussion for testing.",
+  };
+  await assert.rejects(executeWorkspace(s, guest, payload, now), reject(403));
+  await assert.rejects(executeWorkspace(s, a, { ...payload, owner: b.id }, now), reject(400));
+  const t = await executeWorkspace(s, a, payload, now);
+  assert.deepEqual((await forumView(s, b, "engineering")).threads, []);
+  await assert.rejects(executeWorkspace(s, a, payload, now), reject(429));
+  await assert.rejects(
+    executeWorkspace(s, a, { action: "moderate", id: t.id, decision: "published" }, now),
+    reject(403),
+  );
+  await executeWorkspace(s, mod, { action: "moderate", id: t.id, decision: "published" }, now);
+  assert.equal((await forumView(s, b, "engineering")).threads[0].id, t.id);
+  const reply = await executeWorkspace(
+    s,
+    b,
+    { action: "reply", threadId: t.id, body: "A synthetic reply." },
+    now,
+  );
+  assert.deepEqual((await forumView(s, a, "engineering")).replies, []);
+  await executeWorkspace(s, mod, { action: "moderate", id: reply.id, decision: "published" }, now);
+  const nested = await executeWorkspace(
+    s,
+    a,
+    { action: "reply", threadId: t.id, parentId: reply.id, body: "A synthetic nested response." },
+    now,
+  );
+  await executeWorkspace(s, mod, { action: "moderate", id: nested.id, decision: "published" }, now);
+  assert.equal((await forumView(s, b, "engineering")).replies.length, 2);
+  const report = await executeWorkspace(
+    s,
+    a,
+    { action: "report", threadId: t.id, targetId: reply.id, body: "Synthetic moderation report." },
+    now,
+  );
+  assert.equal((await forumView(s, b, "engineering")).replies.length, 2);
+  await executeWorkspace(s, mod, { action: "moderate", id: reply.id, decision: "hidden" }, now);
+  assert.equal((await forumView(s, a, "engineering")).replies.length, 0);
+  await executeWorkspace(s, mod, { action: "moderate", id: report.id, decision: "resolved" }, now);
+  await assert.rejects(reviewQueue(s, a), reject(403));
+});
+test("inquiries restrict owner records and reviewer scope; body cannot set owner or status", async () => {
+  const s = fixture();
+  const body = {
+    action: "inquiry",
+    pathway: "research",
+    title: "Synthetic inquiry",
+    body: "Testing private inquiry isolation.",
+    consent: true,
+  };
+  await assert.rejects(executeWorkspace(s, a, { ...body, owner: b.id }, now), reject(400));
+  await assert.rejects(executeWorkspace(s, a, { ...body, consent: false }, now), reject(400));
+  const r = await executeWorkspace(s, a, body, now);
+  assert.equal((await ownerInquiries(s, a)).length, 1);
+  assert.deepEqual(await ownerInquiries(s, b), []);
+  assert.deepEqual((await reviewQueue(s, mod)).inquiries, []);
+  await assert.rejects(
+    executeWorkspace(s, mod, { action: "inquiry-review", id: r.id, decision: "reviewing" }, now),
+    reject(403),
+  );
+  await executeWorkspace(s, admin, { action: "inquiry-review", id: r.id, decision: "reviewing" }, now);
+  await executeWorkspace(s, admin, { action: "inquiry-review", id: r.id, decision: "closed" }, now);
+  assert.equal((await ownerInquiries(s, a))[0].status, "closed");
+});

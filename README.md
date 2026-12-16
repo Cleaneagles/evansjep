@@ -45,3 +45,7 @@ Set `CHROMIUM_EXECUTABLE_PATH` to use local Chromium. See the [operations runboo
 - `tests/` contains synthetic fixtures and browser verification.
 
 Read the [publishing guide](docs/editorial/publishing.md), [technology register](docs/engineering/technology-register.md), [security policy](SECURITY.md) and [contribution guide](CONTRIBUTING.md) before submitting changes.
+
+## Non-payment platform review
+
+The Engineering Library and Divine Architecture reading framework provide searchable learning routes and device-local bookmarks; My Library provides progress, export and clearing. The 2027 declaration includes SVG/PNG export; private spiritual notes remain in page memory. Books use an approved-only empty-by-default catalogue. Forum, collaboration, moderation, member library and complimentary grants have acceptance-only server contracts and are disabled pending live project authorization. See [workspace security](docs/engineering/non-payment-workspace.md). No payments or production deployment authorized.

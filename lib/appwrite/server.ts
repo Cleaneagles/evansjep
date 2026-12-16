@@ -1,5 +1,5 @@
 import "server-only";
-import { Account, Client, ID, Permission, Query, Role, Storage, TablesDB } from "node-appwrite";
+import { Account, Client, ID, Permission, Query, Role, Storage, TablesDB, Users } from "node-appwrite";
 import { cookies } from "next/headers";
 import { acceptanceTarget } from "./acceptance";
 import { assertAppwriteConfigured } from "./config";
@@ -34,6 +34,38 @@ export function dataClient() {
   if (!key) throw new Error("Content review not configured");
   const client = baseClient().setKey(key);
   return { tables: new TablesDB(client), storage: new Storage(client) };
+}
+
+export function workspaceClient() {
+  const key = process.env.APPWRITE_WORKSPACE_KEY;
+  if (process.env.EJ_WORKSPACE_REVIEW !== "true" || !key || !configuredOrigin())
+    throw new Error("Workspace review not configured");
+  return new TablesDB(baseClient().setKey(key));
+}
+
+export function workspaceAvailable() {
+  return Boolean(
+    configuredOrigin() &&
+      acceptanceTarget(process.env) &&
+      process.env.EJ_WORKSPACE_REVIEW === "true" &&
+      process.env.APPWRITE_WORKSPACE_KEY,
+  );
+}
+
+export function complimentaryAvailable() {
+  return Boolean(
+    workspaceAvailable() &&
+      process.env.EJ_COMPLIMENTARY_REVIEW === "true" &&
+      process.env.APPWRITE_COMPLIMENTARY_KEY,
+  );
+}
+
+export function complimentaryClient() {
+  if (!complimentaryAvailable()) throw new Error("Complimentary review unavailable");
+  const key = process.env.APPWRITE_COMPLIMENTARY_KEY;
+  if (!key) throw new Error("Missing scoped service key");
+  const client = baseClient().setKey(key);
+  return { tables: new TablesDB(client), users: new Users(client) };
 }
 
 export function profileClient() {
