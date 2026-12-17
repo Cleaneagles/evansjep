@@ -9,13 +9,13 @@ export default function About() {
   return (
     <Editorial title={identity.name} intro={identity.description}>
       <section className="reading reading-section">
-        <h2>Intellectual direction</h2>
+        <h2>{identity.positioning}</h2>
+        <p>{identity.principle} {identity.foundation}</p>
         <p>
-          {identity.positioning} This platform brings together thinking on systems, engineering,
-          technology and enterprise.
+          This platform brings together intellectual inquiry, engineering, research, technology development and enterprise creation as expressions of purposeful building.
         </p>
         <p>
-          <Link href="/thinking">Explore the topics</Link>
+          <Link href="/thinking">Explore Insights</Link> · <Link href="/principles">Read the principles</Link>
         </p>
       </section>
     </Editorial>
