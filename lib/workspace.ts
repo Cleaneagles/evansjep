@@ -94,6 +94,7 @@ export interface WorkspaceStore {
   insert<K extends RecordKind>(
     kind: K,
     record: K extends "forum" ? ForumRecord : Inquiry,
+    forumGuards?: readonly ForumRecord[],
   ): Promise<void>;
   update<K extends RecordKind>(
     kind: K,
@@ -101,6 +102,7 @@ export interface WorkspaceStore {
     record: Partial<K extends "forum" ? ForumRecord : Inquiry>,
     expected: K extends "forum" ? ForumRecord : Inquiry,
     audit: WorkspaceAudit,
+    forumGuards?: readonly ForumRecord[],
   ): Promise<void>;
   correspondence(inquiryId: string): Promise<Correspondence[]>;
   appendCorrespondence(record: Correspondence, expected: Inquiry, audit: WorkspaceAudit): Promise<void>;
@@ -140,12 +142,12 @@ function visibleForum(r: ForumRecord) {
 export async function forumView(store: WorkspaceStore, a: Actor, category: string) {
   member(a);
   if (!topic.safeParse(category).success) throw new WorkspaceError(400, "Invalid category.");
-  const threads = (
-    await store.list("forum", { topic: category, kind: "thread", status: "published" })
-  ).filter((t) => t.kind === "thread" && t.status === "published" && t.topic === category);
-  const records = (
-    await store.list("forum", { topic: category, kind: "reply", status: "published" })
-  ).filter((r) => r.kind === "reply" && r.status === "published" && r.topic === category);
+  // One published projection avoids separately fetching a stale thread set and replies.
+  const published = (await store.list("forum", { topic: category, status: "published" })).filter(
+    (r) => r.topic === category && r.status === "published",
+  );
+  const threads = published.filter((r) => r.kind === "thread");
+  const records = published.filter((r) => r.kind === "reply");
   const parents = new Map(records.map((r) => [r.id, r]));
   const threadIds = new Set(threads.map((t) => t.id));
   const reachable = (r: ForumRecord) => {
@@ -153,7 +155,7 @@ export async function forumView(store: WorkspaceStore, a: Actor, category: strin
     let parent = r.parentId;
     const seen = new Set([r.id]);
     while (parent) {
-      if (seen.has(parent)) return false;
+      if (seen.has(parent) || seen.size >= 13) return false;
       seen.add(parent);
       const p = parents.get(parent);
       if (!p || p.threadId !== r.threadId) return false;
@@ -217,6 +219,39 @@ export async function workspaceAudit(store: WorkspaceStore, a: Actor) {
   if (!canReviewInquiries(a)) throw new WorkspaceError(403, "Administrative authority required.");
   return store.audit();
 }
+// All ancestors must be published, in the same thread and topic, and acyclic.
+// Return exact snapshots to the store so the mutation can conflict with a concurrent hide.
+async function publishedLineage(
+  store: WorkspaceStore,
+  threadId: string,
+  parentId: string,
+  status: number,
+) {
+  const unavailable = () => new WorkspaceError(status, "Parent discussion is unavailable.");
+  const thread = await store.get("forum", threadId);
+  if (!thread || thread.id !== threadId || thread.kind !== "thread" || thread.status !== "published")
+    throw unavailable();
+  const guards = [thread];
+  let cursor = parentId;
+  const seen = new Set([threadId]);
+  while (cursor) {
+    if (seen.has(cursor) || guards.length >= 12) throw unavailable();
+    seen.add(cursor);
+    const parent = await store.get("forum", cursor);
+    if (
+      !parent ||
+      parent.id !== cursor ||
+      parent.kind !== "reply" ||
+      parent.threadId !== threadId ||
+      parent.topic !== thread.topic ||
+      parent.status !== "published"
+    )
+      throw unavailable();
+    guards.push(parent);
+    cursor = parent.parentId;
+  }
+  return guards;
+}
 export async function executeWorkspace(
   store: WorkspaceStore,
   a: Actor,
@@ -265,31 +300,34 @@ export async function executeWorkspace(
       reviewedAt: "",
     });
   } else if (command.action === "reply" || command.action === "report") {
-    const thread = requireFound(await store.get("forum", command.threadId));
-    if (thread.kind !== "thread" || thread.status !== "published")
-      throw new WorkspaceError(404, "Discussion unavailable.");
     const parentId = command.action === "reply" ? (command.parentId ?? "") : command.targetId;
-    if (parentId && parentId !== thread.id) {
-      const parent = requireFound(await store.get("forum", parentId));
-      if (parent.threadId !== thread.id || parent.kind !== "reply" || parent.status !== "published")
-        throw new WorkspaceError(404, "Discussion unavailable.");
-    }
-    if (command.action === "reply" && parentId === thread.id)
+    if (command.action === "reply" && parentId === command.threadId)
       throw new WorkspaceError(400, "Use the thread reply option.");
+    const guards = await publishedLineage(
+      store,
+      command.threadId,
+      parentId === command.threadId ? "" : parentId,
+      404,
+    );
+    const thread = guards[0];
     await rate(command.action === "report" ? 60 : 15);
-    await store.insert("forum", {
-      id: recordId,
-      kind: command.action,
-      owner: a.id,
-      topic: thread.topic,
-      threadId: thread.id,
-      parentId,
-      title: "",
-      body: command.body,
-      status: "pending",
-      reviewer: "",
-      reviewedAt: "",
-    });
+    await store.insert(
+      "forum",
+      {
+        id: recordId,
+        kind: command.action,
+        owner: a.id,
+        topic: thread.topic,
+        threadId: thread.id,
+        parentId,
+        title: "",
+        body: command.body,
+        status: "pending",
+        reviewer: "",
+        reviewedAt: "",
+      },
+      guards,
+    );
   } else if (command.action === "edit-discussion") {
     const record = requireFound(await store.get("forum", command.id));
     if (record.owner !== a.id || record.kind === "report")
@@ -368,21 +406,12 @@ export async function executeWorkspace(
             ? command.decision === "hidden"
             : ["hidden", "rejected"].includes(record.status) && command.decision === "published";
     if (!allowed) throw new WorkspaceError(409, "Invalid moderation transition.");
-    if (record.kind === "reply" && command.decision === "published") {
-      const thread = await store.get("forum", record.threadId);
-      if (thread?.kind !== "thread" || thread.status !== "published")
-        throw new WorkspaceError(409, "Parent discussion is not published.");
-      if (record.parentId) {
-        const parent = await store.get("forum", record.parentId);
-        if (
-          !parent ||
-          parent.threadId !== record.threadId ||
-          parent.status !== "published" ||
-          parent.kind !== "reply"
-        )
-          throw new WorkspaceError(409, "Parent reply unavailable.");
-      }
-    }
+    const guards =
+      record.kind === "reply" && command.decision === "published"
+        ? await publishedLineage(store, record.threadId, record.parentId, 409)
+        : [];
+    if (guards.length && guards[0].topic !== record.topic)
+      throw new WorkspaceError(409, "Parent discussion is unavailable.");
     await store.update(
       "forum",
       record.id,
@@ -393,6 +422,7 @@ export async function executeWorkspace(
       },
       record,
       audit("forum", record.id),
+      guards,
     );
     return { id: record.id };
   } else if (command.action === "inquiry") {

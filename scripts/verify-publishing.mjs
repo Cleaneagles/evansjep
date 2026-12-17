@@ -15,6 +15,7 @@ const env = {
   EJ_COMPLIMENTARY_REVIEW: "false",
   EJ_EDITORIAL_REVIEW: "false",
   EJ_LIBRARY_REVIEW: "false",
+  EJ_MEMBER_EXPORT_REVIEW: "false",
 };
 // Fixture routes do not require provider credentials or mailbox secrets.
 for (const key of Object.keys(env))
@@ -65,6 +66,14 @@ try {
     join(root, "tests/fixtures/workspace-review/collection.txt"),
     join(fixture, "app/api/member/collection/route.ts"),
   );
+  cpSync(
+    join(root, "tests/fixtures/workspace-review/distribution-reader.txt"),
+    join(fixture, "lib/appwrite/editorial-reader.ts"),
+  );
+  cpSync(
+    join(root, "tests/fixtures/workspace-review/data-export.txt"),
+    join(fixture, "app/api/member/data-export/route.ts"),
+  );
   symlinkSync(join(root, "node_modules"), join(fixture, "node_modules"), "junction");
   run("node_modules/next/dist/bin/next", ["build"]);
   run("node_modules/playwright/cli.js", [
@@ -72,6 +81,7 @@ try {
     "publication-render.spec.ts",
     "books-render.spec.ts",
     "workspace-review.spec.ts",
+    "editorial-distribution.spec.ts",
   ]);
 } finally {
   rmSync(fixture, { recursive: true, force: true });

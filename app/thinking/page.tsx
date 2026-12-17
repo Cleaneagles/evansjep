@@ -1,3 +1,4 @@
+import { EditorialDistribution } from "@/components/EditorialDistribution";
 import Link from "next/link";
 import { Editorial } from "@/components/Editorial";
 import { PublicationArchive } from "@/components/PublicationArchive";
@@ -6,6 +7,7 @@ import { publications } from "@/lib/publications";
 
 const description = "Systems thinking, first principles and the practice of building for the long term.";
 
+export const dynamic = "force-dynamic";
 export const metadata = pageMetadata("Insights", description, "/thinking");
 
 const topics = [
@@ -28,21 +30,35 @@ const topics = [
 export default function Thinking() {
   return (
     <Editorial title="Insights" intro={description}>
+      <EditorialDistribution section="insights" />
       <section aria-labelledby="knowledge-library">
         <h2 id="knowledge-library">Explore the knowledge library</h2>
         <ul className="editorial-list">
-          <li><h3><Link href="/engineering">Engineering Library</Link></h3><p>Technical concepts, systems and learning resources.</p></li>
-          <li><h3><Link href="/books">Books &amp; Publications</Link></h3><p>Original publications and available editions.</p></li>
-          <li><h3><Link href="/collaboration">Ideas &amp; Collaboration</Link></h3><p>Professional exchange and shared inquiry.</p></li>
+          <li>
+            <h3>
+              <Link href="/engineering">Engineering Library</Link>
+            </h3>
+            <p>Technical concepts, systems and learning resources.</p>
+          </li>
+          <li>
+            <h3>
+              <Link href="/books">Books &amp; Publications</Link>
+            </h3>
+            <p>Original publications and available editions.</p>
+          </li>
+          <li>
+            <h3>
+              <Link href="/collaboration">Ideas &amp; Collaboration</Link>
+            </h3>
+            <p>Professional exchange and shared inquiry.</p>
+          </li>
         </ul>
       </section>
       {publications.some(({ collection }) => collection === "thinking") ? (
         <PublicationArchive collection="thinking" />
       ) : (
         <section aria-labelledby="thinking-topics">
-          <h2 id="thinking-topics">
-            Topics
-          </h2>
+          <h2 id="thinking-topics">Topics</h2>
           <ul className="editorial-list">
             {topics.map(({ title, description }) => (
               <li key={title}>

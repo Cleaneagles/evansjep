@@ -1,5 +1,6 @@
-import { workspaceAvailable, libraryAvailable } from "@/lib/appwrite/server";
+import { workspaceAvailable, libraryAvailable, memberExportAvailable } from "@/lib/appwrite/server";
 import { ParticipationHistory } from "@/components/MemberWorkspace";
+import { MemberDataExport } from "@/components/MemberDataExport";
 import { AccountLibrary } from "@/components/AccountLibrary";
 import { MemberEntitlements } from "@/components/ComplimentaryReview";
 import Link from "next/link";
@@ -14,6 +15,7 @@ export default function Library() {
       <p>A personal knowledge and learning workspace.</p>
       <LibraryWorkspace />
       {libraryAvailable() && <AccountLibrary />}
+      {memberExportAvailable() && <MemberDataExport />}
       <section>
         <h2>Explore and learn</h2>
         <ul className={styles.directory}>

@@ -23,7 +23,13 @@ const nextConfig = {
             : []),
         ],
       },
-      ...["/account", "/administration", "/api/member/:path*"].map((source) => ({
+      ...[
+        "/account",
+        "/administration",
+        "/my-library",
+        "/editorial-library/:path*",
+        "/api/member/:path*",
+      ].map((source) => ({
         source,
         headers: [
           { key: "Cache-Control", value: "private, no-store" },

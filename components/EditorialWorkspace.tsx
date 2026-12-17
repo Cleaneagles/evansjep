@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import Markdown from "react-markdown";
-import remarkGfm from "remark-gfm";
+import { EditorialMarkdown } from "./EditorialMarkdown";
 import { contentKinds, type EditorialDocument, type EditorialRevision } from "../lib/editorial-workflow";
 
 const blank: EditorialDocument = {
@@ -32,9 +31,7 @@ function Preview({ doc }: { doc: EditorialDocument }) {
         {doc.author} · {doc.classification}
       </p>
       <p>{doc.summary}</p>
-      <Markdown skipHtml remarkPlugins={[remarkGfm]} disallowedElements={["img"]}>
-        {doc.body}
-      </Markdown>
+      <EditorialMarkdown body={doc.body} />
       {doc.references.length > 0 && (
         <ul>
           {doc.references.map((r) => (
@@ -156,8 +153,9 @@ export function EditorialWorkspace({ admin }: { admin: boolean }) {
       <h2 id="editorial-workspace">Editorial operations</h2>
       <p>
         Create private records, preview Markdown, submit for independent review and publish only after
-        approval. No media file is uploaded by this editor. Mathematical expressions and diagram
-        descriptions may be entered as accessible text or code blocks.
+        approval. No media file is uploaded by this editor. Use fenced ej-equation blocks for simple
+        equations and ej-flow blocks for ordered architecture steps (one per line). Unsupported syntax
+        remains escaped code.
       </p>
       <label>
         Find editorial records

@@ -1,9 +1,7 @@
-import { headers } from "next/headers";
-import { configuredOrigin, editorialAvailable } from "@/lib/appwrite/server";
-import { appwriteEditorial } from "@/lib/appwrite/editorial-store";
-import { publicEditorial, contentKinds } from "@/lib/editorial-workflow";
-import Markdown from "react-markdown";
-import remarkGfm from "remark-gfm";
+import { readEditorial } from "@/lib/appwrite/editorial-reader";
+import { contentKinds } from "@/lib/editorial-workflow";
+import { readingSections, searchReading } from "@/lib/editorial-distribution";
+import { ReadingCards } from "@/components/EditorialDistribution";
 import styles from "../intellectual.module.css";
 
 export const dynamic = "force-dynamic";
@@ -11,28 +9,14 @@ export const metadata = { title: "Editorial reading library", robots: { index: f
 export default async function EditorialLibrary({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; kind?: string }>;
+  searchParams: Promise<{ q?: string; kind?: string; section?: string }>;
 }) {
-  const origin = configuredOrigin();
-  const localHost = origin && (await headers()).get("host") === new URL(origin).host;
-  const records =
-    localHost && editorialAvailable()
-      ? await appwriteEditorial()
-          .list()
-          .then((r) => publicEditorial(r))
-          .catch(() => null)
-      : null;
+  const records = await readEditorial();
   const params = await searchParams;
   const query = typeof params.q === "string" ? params.q.trim().slice(0, 120) : "";
   const kind = typeof params.kind === "string" ? params.kind : "";
-  const visible = records?.filter(
-    (r) =>
-      (!kind || r.kind === kind) &&
-      [r.slug, r.title, r.summary, r.author, ...r.topics, ...r.scripture]
-        .join(" ")
-        .toLowerCase()
-        .includes(query.toLowerCase()),
-  );
+  const section = typeof params.section === "string" ? params.section : "";
+  const visible = records && searchReading(records, { q: query, kind, section });
   return (
     <main className={styles.page}>
       <h1>Editorial reading library</h1>
@@ -40,7 +24,7 @@ export default async function EditorialLibrary({
         <form method="get" className="workspace-form">
           <label>
             Search approved records
-            <input name="q" type="search" defaultValue={query} />
+            <input name="q" type="search" defaultValue={query} maxLength={120} />
           </label>
           <label>
             Content type
@@ -51,52 +35,24 @@ export default async function EditorialLibrary({
               ))}
             </select>
           </label>
+          <label>
+            Knowledge area
+            <select name="section" defaultValue={section}>
+              <option value="">All areas</option>
+              {Object.keys(readingSections).map((s) => (
+                <option key={s}>{s}</option>
+              ))}
+            </select>
+          </label>
           <button type="submit">Search</button>
         </form>
       )}
       {records === null ? (
         <p>The independently reviewed editorial reading service is not available.</p>
-      ) : visible?.length === 0 ? (
+      ) : !visible?.length ? (
         <p>No matching published editorial records.</p>
       ) : (
-        visible?.map((r) => (
-          <article key={r.slug} id={r.slug} className="workspace-preview">
-            <p>
-              {r.kind} · {r.classification}
-            </p>
-            <h2>{r.title}</h2>
-            <p>
-              {r.author} · {r.publishAt.slice(0, 10)}
-            </p>
-            <p>{r.summary}</p>
-            <Markdown skipHtml remarkPlugins={[remarkGfm]} disallowedElements={["img"]}>
-              {r.body}
-            </Markdown>
-            {r.scripture.length > 0 && <p>Scripture references: {r.scripture.join("; ")}</p>}
-            {r.references.length > 0 && (
-              <ul>
-                {r.references.map((x) => (
-                  <li key={x.url + x.title}>
-                    <a href={x.url}>{x.title}</a>
-                  </li>
-                ))}
-              </ul>
-            )}
-            {r.related.filter((s) => records.some((item) => item.slug === s)).length > 0 && (
-              <ul>
-                {r.related
-                  .filter((s) => records.some((item) => item.slug === s))
-                  .map((s) => (
-                    <li key={s}>
-                      <a href={`/editorial-library?q=${encodeURIComponent(s)}#${s}`}>
-                        {records.find((item) => item.slug === s)?.title}
-                      </a>
-                    </li>
-                  ))}
-              </ul>
-            )}
-          </article>
-        ))
+        <ReadingCards records={visible} />
       )}
     </main>
   );

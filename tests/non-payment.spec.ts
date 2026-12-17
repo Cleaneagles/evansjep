@@ -101,6 +101,12 @@ test("new private APIs are fail-closed and technical assessment works", async ({
   expect((await request.get("/api/member/editorial")).status()).toBe(503);
   expect(
     (
+      await request.post("/api/member/data-export", { data: { action: "export", consent: true } })
+    ).status(),
+  ).toBe(503);
+  expect((await request.get("/editorial-library/unapproved-record")).status()).toBe(404);
+  expect(
+    (
       await request.post("/api/member/editorial", {
         data: { action: "publish", slug: "synthetic", revision: 1 },
       })

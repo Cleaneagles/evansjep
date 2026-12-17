@@ -1,0 +1,21 @@
+import { NextResponse } from "next/server";
+import { buildMemberExport, exportConsent, type MemberExportSources } from "@/lib/member-data-export";
+import { WorkspaceError } from "@/lib/workspace";
+export const dynamic = "force-dynamic";
+const reply=(value:unknown,status=200)=>NextResponse.json(value,{status,headers:{"Cache-Control":"private, no-store"}});
+export async function POST(request: Request) {
+  const owner=request.headers.get("x-ej-fixture-actor");
+  if (owner!=="member-a" && owner!=="member-b") return reply({error:"Verified membership required."},403);
+  if (!exportConsent.safeParse(await request.json().catch(()=>null)).success) return reply({error:"Explicit export consent required."},400);
+  const time="2020-01-01T00:00:00.000Z";
+  const sources:MemberExportSources={
+    identity:{owner,name:"Synthetic "+owner,email:owner+"@example.invalid",verified:true},
+    profile:{owner,displayName:"Synthetic "+owner,bio:"Private fixture "+owner},
+    library:{owner,version:null,items:[],preferences:{textSize:"standard",readingMode:"system"},closureRequestedAt:null,unavailableCount:0},
+    forum:[],inquiries:[{id:"inquiry-"+owner,owner,pathway:"research",title:"Synthetic inquiry",body:"Private inquiry "+owner,status:"closed"}],
+    messages:[{id:"message-"+owner,owner,inquiryId:"inquiry-"+owner,direction:"reviewer",body:"Private reply "+owner,at:time}],
+    grants:[],
+  };
+  try {return reply(buildMemberExport({id:owner,verified:true,labels:[]},sources));}
+  catch(e) {return e instanceof WorkspaceError?reply({error:e.message},e.status):reply({error:"Fixture failure."},503);}
+}

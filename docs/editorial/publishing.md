@@ -31,3 +31,5 @@ The two synthetic fixtures in `tests/fixtures` exist only to validate rendering 
 ## Isolated editorial operations
 
 EJ-PLATFORM-002 introduces a private, acceptance-only unified Markdown workflow with structured metadata, author attribution, revision history, independent administrator approval and a published-only reading surface. The Git publication and book registers remain authoritative for the existing indexed production routes; no private manuscript is committed. See the [operations and infrastructure contract](../engineering/platform-002.md) for the proposed schema, approval and release limitations. No unapproved founder content is published by this package.
+
+EJ-PLATFORM-003 adds an isolated reading projection on Insights, Books, Engineering Library, The Divine Architecture and the My Word archive. These cards and their dedicated reading details display only latest published, approved, time-eligible records; not included in public Git registries, sitemap, feeds or protected downloads. The shared preview/reader supports bounded fenced `ej-flow` and `ej-equation` formats; see [format details and release gates](../engineering/platform-003.md).

@@ -1,8 +1,10 @@
+import { EditorialDistribution } from "@/components/EditorialDistribution";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ReadingIndex } from "./reading-index";
 import styles from "./platform.module.css";
 
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "The Divine Architecture | Evans Jep",
   description: "From the Creator of All Things to the Development of Human Potential.",
@@ -35,6 +37,7 @@ export default function DivineArchitecture() {
         <Link href="/divine-architecture/laboratory">Development laboratory</Link>
       </section>
       <ReadingIndex />
+      <EditorialDistribution section="scripture" />
     </main>
   );
 }

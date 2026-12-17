@@ -65,6 +65,18 @@ try {
       "Invalid account request.",
     ],
     ["/api/member/auth", post({ action: "logout" }), 200, "Signed out."],
+    [
+      "/api/member/data-export",
+      post({ action: "export", consent: true }),
+      503,
+      "Account data export unavailable.",
+    ],
+    [
+      "/api/member/data-export",
+      post({ action: "export", consent: true }, "http://external.invalid"),
+      403,
+      "Request denied.",
+    ],
   ];
   for (const [path, options, status, expected] of cases) {
     const result = await fetch(origin + path, options);

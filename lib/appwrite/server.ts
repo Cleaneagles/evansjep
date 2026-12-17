@@ -96,6 +96,15 @@ export function libraryClient() {
   if (!key) throw Error("Library key unavailable");
   return new TablesDB(baseClient().setKey(key));
 }
+export function memberExportAvailable() {
+  return Boolean(
+    process.env.EJ_MEMBER_EXPORT_REVIEW === "true" &&
+      libraryAvailable() &&
+      workspaceAvailable() &&
+      process.env.APPWRITE_PROFILE_KEY &&
+      process.env.APPWRITE_CONTENT_READ_KEY,
+  );
+}
 export function profileClient() {
   const key = process.env.APPWRITE_PROFILE_KEY;
   if (!key) throw new Error("Profile review not configured");

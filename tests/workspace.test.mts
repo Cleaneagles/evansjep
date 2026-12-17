@@ -37,7 +37,9 @@ function fixture(): WorkspaceStore {
     async get<K extends RecordKind>(kind: K, id: string) {
       return map(kind).get(id) ?? null;
     },
-    async insert<K extends RecordKind>(kind: K, record: Row<K>) {
+    async insert<K extends RecordKind>(kind: K, record: Row<K>, guards: readonly ForumRecord[] = []) {
+      if (guards.some((g) => collections.forum.get(g.id) !== g))
+        throw new WorkspaceError(409, "Parent changed");
       map(kind).set(record.id, record);
     },
     async update<K extends RecordKind>(
@@ -46,7 +48,10 @@ function fixture(): WorkspaceStore {
       record: Partial<Row<K>>,
       expected: Row<K>,
       audit: WorkspaceAudit,
+      guards: readonly ForumRecord[] = [],
     ) {
+      if (guards.some((g) => collections.forum.get(g.id) !== g))
+        throw new WorkspaceError(409, "Parent changed");
       const old = map(kind).get(id);
       if (old !== expected) throw new WorkspaceError(409, "changed");
       if (old) {
@@ -125,6 +130,24 @@ test("moderation, nested replies, rate gates and invalid/unauthorized operations
   assert.equal((await forumView(s, b, "engineering")).replies.length, 2);
   await executeWorkspace(s, mod, { action: "moderate", id: reply.id, decision: "hidden" }, now);
   assert.equal((await forumView(s, a, "engineering")).replies.length, 0);
+  await assert.rejects(
+    executeWorkspace(
+      s,
+      b,
+      { action: "reply", threadId: t.id, parentId: nested.id, body: "Synthetic unreachable response." },
+      now + 30000,
+    ),
+    reject(404),
+  );
+  await assert.rejects(
+    executeWorkspace(
+      s,
+      b,
+      { action: "report", threadId: t.id, targetId: nested.id, body: "Report on hidden ancestor." },
+      now + 60000,
+    ),
+    reject(404),
+  );
   await executeWorkspace(s, mod, { action: "moderate", id: report.id, decision: "resolved" }, now);
   await assert.rejects(reviewQueue(s, a), reject(403));
 });
@@ -258,4 +281,25 @@ test("inquiry correspondence is owner/admin only and lifecycle locks closed reco
     reject(409),
   );
   assert.ok((await workspaceAudit(s, admin)).some((e) => e.operation === "correspond"));
+});
+
+test("concurrent moderator decisions reject stale expected row and create only one audit entry", async () => {
+  const s = fixture();
+  const t = await executeWorkspace(
+    s,
+    a,
+    {
+      action: "thread",
+      topic: "engineering",
+      title: "Synthetic race",
+      body: "Synthetic moderation target.",
+    },
+    now,
+  );
+  const concurrent = await Promise.allSettled([
+    executeWorkspace(s, mod, { action: "moderate", id: t.id, decision: "published" }, now),
+    executeWorkspace(s, admin, { action: "moderate", id: t.id, decision: "rejected" }, now),
+  ]);
+  assert.equal(concurrent.filter((x) => x.status === "fulfilled").length, 1);
+  assert.equal((await workspaceAudit(s, admin)).filter((x) => x.resourceId === t.id).length, 1);
 });

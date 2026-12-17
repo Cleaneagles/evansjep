@@ -54,6 +54,20 @@ export function appwriteWorkspace(): WorkspaceStore {
     }
     throw new WorkspaceError(503, "Workspace exceeds isolated review capacity.");
   }
+  // Touch the exact authoritative ancestor snapshots inside the same transaction.
+  // A concurrent moderation operation then conflicts rather than approving against stale ancestry.
+  async function guardForum(guards: readonly ForumRecord[], transactionId: string) {
+    for (const guard of guards) {
+      const args = { databaseId, tableId: tables.forum, rowId: guard.id, transactionId };
+      // Reassert the existing server-only ACL without writing a stale content/status value.
+      // Read after staging as well: a hide between the earlier domain read and staging
+      // must not be overwritten by a stale status touch.
+      await sdk.updateRow({ ...args, permissions: [] });
+      const current = project("forum", await sdk.getRow(args));
+      if (Object.entries(guard).some(([key, value]) => current[key as keyof ForumRecord] !== value))
+        throw new WorkspaceError(409, "Parent discussion changed; refresh.");
+    }
+  }
   return {
     newId: () => ID.unique(),
     async list<K extends RecordKind>(kind: K, filters: Filters) {
@@ -71,9 +85,27 @@ export function appwriteWorkspace(): WorkspaceStore {
         throw error;
       }
     },
-    async insert<K extends RecordKind>(kind: K, record: Row<K>) {
+    async insert<K extends RecordKind>(kind: K, record: Row<K>, guards: readonly ForumRecord[] = []) {
       const { id, ...data } = record;
-      await sdk.createRow({ databaseId, tableId: tables[kind], rowId: id, data, permissions: [] });
+      const args = { databaseId, tableId: tables[kind], rowId: id, data, permissions: [] };
+      if (!guards.length) {
+        await sdk.createRow(args);
+        return;
+      }
+      const transaction = await sdk.createTransaction({ ttl: 30 });
+      const transactionId = transaction.$id;
+      let committed = false;
+      try {
+        await guardForum(guards, transactionId);
+        await sdk.createRow({ ...args, transactionId });
+        await sdk.updateTransaction({ transactionId, commit: true });
+        committed = true;
+      } catch (e) {
+        if (code(e) === 409) throw new WorkspaceError(409, "Parent discussion changed; refresh.");
+        throw e;
+      } finally {
+        if (!committed) await sdk.updateTransaction({ transactionId, rollback: true }).catch(() => {});
+      }
     },
     async update<K extends RecordKind>(
       kind: K,
@@ -81,17 +113,20 @@ export function appwriteWorkspace(): WorkspaceStore {
       data: Partial<Row<K>>,
       expected: Row<K>,
       audit: WorkspaceAudit,
+      guards: readonly ForumRecord[] = [],
     ) {
       const transaction = await sdk.createTransaction({ ttl: 30 }),
         transactionId = transaction.$id;
       let committed = false;
       try {
         const args = { databaseId, tableId: tables[kind], rowId: id, transactionId };
+        await sdk.updateRow({ ...args, permissions: [] });
         const current = project(kind, await sdk.getRow(args));
         if (
           Object.entries(expected).some(([key, value]) => current[key as keyof typeof current] !== value)
         )
           throw new WorkspaceError(409, "Record changed; refresh.");
+        await guardForum(guards, transactionId);
         await sdk.updateRow({ ...args, data, permissions: [] });
         const { id: auditId, ...auditData } = audit;
         await sdk.createRow({
@@ -134,13 +169,14 @@ export function appwriteWorkspace(): WorkspaceStore {
       let committed = false;
       try {
         const args = { databaseId, tableId: tables.inquiry, rowId: expected.id, transactionId };
+        // Stage a permissions-only touch to conflict with concurrent lifecycle decisions;
+        // never write the prior status back while preparing correspondence.
+        await sdk.updateRow({ ...args, permissions: [] });
         const current = project("inquiry", await sdk.getRow(args));
         if (
           Object.entries(expected).some(([key, value]) => current[key as keyof typeof current] !== value)
         )
           throw new WorkspaceError(409, "Inquiry changed; refresh.");
-        // Touch inquiry in the transaction to conflict with concurrent lifecycle decisions.
-        await sdk.updateRow({ ...args, data: { status: current.status }, permissions: [] });
         const { id, ...data } = record;
         await sdk.createRow({
           databaseId,

@@ -21,6 +21,7 @@ const platformGates = [
   "Independent editorial and moderation controls",
   "Private inquiry correspondence and audit",
   "Complimentary grant issue and revocation",
+  "Owner data export and direct isolation",
 ];
 const names = [
   "Preflight",
@@ -288,6 +289,7 @@ async function run() {
       ...(platform
         ? {
             EJ_LIBRARY_REVIEW: "true",
+            EJ_MEMBER_EXPORT_REVIEW: "true",
             EJ_EDITORIAL_REVIEW: "true",
             EJ_WORKSPACE_REVIEW: "true",
             EJ_COMPLIMENTARY_REVIEW: "true",
@@ -333,6 +335,7 @@ async function run() {
   await stage("Unverified member denial", async () => {
     await request(profile, 403, rowA, a);
     await request(download(bookId), 403, undefined, b);
+    if (platform) await request("/api/member/data-export", 403, { action: "export", consent: true }, b);
     await request(profile, 403);
   });
   await stage("Password policy", async () => {
@@ -617,6 +620,8 @@ async function run() {
           };
         const draft = await send(editorial, 201, { action: "create", slug, document }, a);
         check(draft.record.status === "draft");
+        await request(`/editorial-library/${slug}`, 404);
+        check(!(await (await request("/thinking", 200)).text()).includes(slug));
         await send(editorial, 201, { action: "submit", slug, revision: 1 }, a);
         await request(
           editorial,
@@ -631,7 +636,15 @@ async function run() {
           b,
         );
         await send(editorial, 201, { action: "publish", slug, revision: 3 }, b);
+        check(
+          (await (await request(`/editorial-library/${slug}`, 200)).text()).includes(
+            "Harmless synthetic acceptance text.",
+          ),
+        );
+        check((await (await request("/thinking", 200)).text()).includes(slug));
         await send(editorial, 201, { action: "archive", slug, revision: 4 }, b);
+        await request(`/editorial-library/${slug}`, 404);
+        check(!(await (await request("/thinking", 200)).text()).includes(slug));
         const history = await read(editorial + "?slug=" + slug, b);
         check(history.history.length === 5);
         const thread = await send(
@@ -649,6 +662,31 @@ async function run() {
         await send(workspace, 201, { action: "moderate", id: thread.id, decision: "published" }, b);
         const view = await read(workspace + "?view=forum&category=engineering", b);
         check(view.threads.some((r) => r.id === thread.id));
+        const parent = await send(
+          workspace,
+          201,
+          { action: "reply", threadId: thread.id, body: "Synthetic parent reply." },
+          a,
+        );
+        await send(workspace, 201, { action: "moderate", id: parent.id, decision: "published" }, b);
+        const child = await send(
+          workspace,
+          201,
+          { action: "reply", threadId: thread.id, parentId: parent.id, body: "Synthetic nested reply." },
+          b,
+        );
+        await send(workspace, 201, { action: "moderate", id: parent.id, decision: "hidden" }, b);
+        await request(
+          workspace,
+          404,
+          {
+            action: "reply",
+            threadId: thread.id,
+            parentId: child.id,
+            body: "Unreachable synthetic reply.",
+          },
+          a,
+        );
         await send(workspace, 201, { action: "moderate", id: thread.id, decision: "hidden" }, b);
         check(
           !(await read(workspace + "?view=forum&category=engineering", a)).threads.some(
@@ -718,6 +756,32 @@ async function run() {
         await send(complimentary, 200, { action: "revoke", memberId: idA, publicationId: newBook }, b);
         await request(download(newBook), 404, undefined, a);
       });
+      await stage("Owner data export and direct isolation", async () => {
+        const path = "/api/member/data-export";
+        const consent = { action: "export", consent: true };
+        await request(path, 403, consent);
+        await request(path, 400, { ...consent, owner: idB }, a);
+        await request(path, 400, { ...consent, consent: false }, a);
+        const exportedA = await send(path, 200, consent, a);
+        const exportedBAt = Date.now();
+        const exportedB = await send(path, 200, consent, b);
+        check(exportedA.account.id === idA && exportedB.account.id === idB);
+        check(
+          exportedA.profile.displayName === rowA.displayName &&
+            exportedB.profile.displayName === rowB.displayName,
+        );
+        check(exportedA.inquiries.some((x) => x.title === "Synthetic acceptance inquiry"));
+        check(exportedA.correspondence.some((x) => x.body === "Synthetic reviewer message."));
+        check(
+          exportedA.publicationAccess.some((x) => x.publicationId === bookId && x.status === "revoked"),
+        );
+        check(!exportedB.inquiries.some((x) => x.title === "Synthetic acceptance inquiry"));
+        check(!exportedB.correspondence.some((x) => x.body === "Synthetic reviewer message."));
+        check(!exportedB.publicationAccess.some((x) => x.publicationId === bookId));
+        check(!JSON.stringify(exportedA).includes(idB) && !JSON.stringify(exportedA).includes(fileId));
+        if (Math.floor(exportedBAt / 60000) === Math.floor((Date.now() + 2000) / 60000))
+          await request(path, 429, consent, b);
+      });
     } finally {
       for (const userId of cleanup) {
         try {
@@ -733,6 +797,7 @@ async function run() {
     await request(auth, 200, { action: "logout" }, b);
     await request(auth, 401, undefined, b);
     await request(download(bookId), 403, undefined, b);
+    if (platform) await request("/api/member/data-export", 403, { action: "export", consent: true }, b);
     await request(profile, 403, undefined, "invalid-test-session");
     b = await login(emailB, passB);
   });

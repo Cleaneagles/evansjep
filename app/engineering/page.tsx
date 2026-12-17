@@ -1,6 +1,8 @@
+import { EditorialDistribution } from "@/components/EditorialDistribution";
 import Link from "next/link";
 import { LearningIndex } from "./learning-index";
 import styles from "../intellectual.module.css";
+export const dynamic = "force-dynamic";
 export const metadata = { title: "Engineering Library", robots: { index: false, follow: false } };
 export default function EngineeringLibrary() {
   return (
@@ -12,6 +14,7 @@ export default function EngineeringLibrary() {
         reports.
       </p>
       <LearningIndex />
+      <EditorialDistribution section="engineering" />
       <Link href="/my-library">My learning progress</Link>
     </main>
   );

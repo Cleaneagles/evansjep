@@ -53,3 +53,7 @@ The Engineering Library and Divine Architecture reading framework provide search
 ## Editorial and knowledge operations (EJ-PLATFORM-002)
 
 The isolated review candidate adds authoring and independent approval with immutable revisions, a published-only reading surface, consented account collection import/export and erasure, saved discussions and participation, inquiry correspondence, transactional decision audit and structured curricula. Public Git content remains unchanged. The new cloud-dependent capabilities are off by default until live acceptance passes. See [EJ-PLATFORM-002 architecture and acceptance](docs/engineering/platform-002.md); the publishing test now includes disposable synthetic editorial and library browser workflows.
+
+## Isolated distribution and data lifecycle (EJ-PLATFORM-003)
+
+Five knowledge landing pages now integrate the approved-only acceptance reading projection, with slug detail, category and full-text filtering, bounded MathML/ordered flow notation, and private manuscript/discovery separation. The consent-gated owner account data export includes additional app-owned profile, forum, inquiry and entitlement records without secrets or protected files. Full account deletion and hosted activation remain disabled. See [platform-003 engineering contract](docs/engineering/platform-003.md).
