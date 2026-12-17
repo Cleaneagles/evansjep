@@ -12,7 +12,8 @@ Markdown supports GFM lists, tables, code blocks and links. Rendering drops raw 
 
 | Route | Result | Reason |
 | --- | --- | --- |
-| `/about-founder` | Historical page, excluded from navigation and indexing | Review legacy biography, institutional claims and photography before consolidating into `/about` |
+| `/about-founder` | Permanent redirect to `/about` | Approved Builder biography supersedes legacy institutional claims; original source retained in Git history |
+| `/now` | Permanent redirect to `/focus` | Current areas of inquiry and development |
 | `/ecosystem` | Historical page, excluded from navigation and indexing | `/ventures` becomes available with approved, verified records |
 | `/execution` | Historical page, excluded from navigation and indexing | `/work` requires attributable contributions and evidence |
 | `/philosophy` | Permanent redirect to `/principles` | Principles incorporates the three source principles |
