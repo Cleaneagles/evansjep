@@ -1,6 +1,6 @@
 # Evans Jep
 
-**Thinking in systems. Building for what comes next.**
+**Builder. Creating lasting value and advancing God’s purpose.**
 
 This repository supports Evans Jep’s independent intellectual platform. It provides an editorial site and a Git-based publishing system for thinking, research, work, ventures and journal entries. Evans Jep’s individual identity, PECTRAN and independently operated ventures retain separate identities.
 
@@ -11,7 +11,7 @@ The foundation includes the homepage, About, Thinking, Principles, Contact, Priv
 Requires Node.js 24 and npm. The npm lockfile is authoritative.
 
 ```sh
-git clone https://github.com/evansjep/evansjep.git
+git clone https://github.com/Cleaneagles/evansjep.git
 cd evansjep
 npm ci
 npm run dev
