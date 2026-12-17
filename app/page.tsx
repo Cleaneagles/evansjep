@@ -6,7 +6,7 @@ import { lessons } from "@/lib/engineering-lessons";
 import { identity } from "@/lib/identity";
 import { pageMetadata } from "@/lib/metadata";
 
-const mission = "Creating lasting value and advancing God’s purpose.";
+const mission = identity.mission;
 const featuredLessons = lessons.filter((lesson) => ["architecture", "distributed"].includes(lesson.id));
 const annualWord = annualWords[0];
 
@@ -42,6 +42,7 @@ export default function Home() {
         />
         <div className="home-portrait-copy">
           <h1 id="founder-name">{identity.name}</h1>
+          <p>{identity.positioning}</p>
           <p>{mission}</p>
           <div className="home-actions">
             <Link className="home-button" href="/pectran">
