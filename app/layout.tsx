@@ -43,7 +43,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <footer className="editorial-footer expanded-footer">
               <div>
                 <BrandLockup />
-                <p>Creating lasting value and advancing God’s purpose.</p>
+                <p>{identity.positioning} {identity.mission}</p>
+                <p>{identity.signature}</p>
+                <p>{identity.foundation} {identity.doxology}</p>
               </div>
               <nav aria-label="Discover">
                 <strong>Discover</strong>
