@@ -3,9 +3,11 @@ import "@fontsource-variable/source-serif-4/wght.css";
 import "@fontsource-variable/source-serif-4/wght-italic.css";
 import "./globals.css";
 import "./editorial.css";
+import "./home.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/Container";
+import { BrandLockup } from "@/components/BrandLockup";
 import { Navbar } from "@/components/Navbar";
 import { canIndex, identity } from "@/lib/identity";
 
@@ -40,9 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
             <footer className="editorial-footer expanded-footer">
               <div>
-                <Link href="/" className="wordmark">
-                  Evans Jep
-                </Link>
+                <BrandLockup />
                 <p>Creating lasting value and advancing God’s purpose.</p>
               </div>
               <nav aria-label="Discover">

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
+import { BrandLockup } from "./BrandLockup";
 
 export function Navbar({ links }: { links: { href: string; label: string }[] }) {
   const pathname = usePathname();
@@ -26,9 +27,7 @@ export function Navbar({ links }: { links: { href: string; label: string }[] }) 
 
   return (
     <header className="masthead">
-      <Link href="/" className="wordmark">
-        Evans Jep
-      </Link>
+      <BrandLockup />
       <nav className="desktop-nav" aria-label="Primary">
         {navigation()}
       </nav>
@@ -42,7 +41,28 @@ export function Navbar({ links }: { links: { href: string; label: string }[] }) 
           }
         }}
       >
-        <summary ref={trigger} aria-label="Toggle navigation"><svg className="menu-open-icon" aria-hidden="true" width="26" height="24" viewBox="0 0 26 24" fill="none"><path d="M2 7h22M2 17h22" stroke="currentColor" strokeWidth="1.5"/></svg><svg className="menu-close-icon" aria-hidden="true" width="26" height="24" viewBox="0 0 26 24" fill="none"><path d="m5 4 16 16M21 4 5 20" stroke="currentColor" strokeWidth="1.5"/></svg></summary>
+        <summary ref={trigger} aria-label="Toggle navigation">
+          <svg
+            className="menu-open-icon"
+            aria-hidden="true"
+            width="26"
+            height="24"
+            viewBox="0 0 26 24"
+            fill="none"
+          >
+            <path d="M2 7h22M2 17h22" stroke="currentColor" strokeWidth="1.5" />
+          </svg>
+          <svg
+            className="menu-close-icon"
+            aria-hidden="true"
+            width="26"
+            height="24"
+            viewBox="0 0 26 24"
+            fill="none"
+          >
+            <path d="m5 4 16 16M21 4 5 20" stroke="currentColor" strokeWidth="1.5" />
+          </svg>
+        </summary>
         <nav aria-label="Primary">{navigation()}</nav>
       </details>
     </header>

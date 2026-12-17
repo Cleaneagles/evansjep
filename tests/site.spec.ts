@@ -50,8 +50,12 @@ test("discovery documents and social imagery return the expected format", async 
 
 test("home and editorial pages render and their internal links resolve", async ({ page, request }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Thinking in systems.");
-  await page.getByRole("link", { name: "Explore Thinking" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Evans Jep" })).toBeVisible();
+  await expect(
+    page.getByText("Creating lasting value and advancing God’s purpose.").first(),
+  ).toBeVisible();
+  await expect(page.getByRole("img", { name: /Evans Jep seated/ })).toBeVisible();
+  await page.getByRole("link", { name: "Explore Insights" }).click();
   await expect(page).toHaveURL(/\/thinking$/u);
   const links = new Set<string>();
   for (const route of publicRoutes) {
@@ -63,6 +67,39 @@ test("home and editorial pages render and their internal links resolve", async (
     }
   }
   for (const link of links) expect((await request.get(link)).ok(), link).toBeTruthy();
+});
+
+test("photographic homepage connects to real editorial and institutional destinations", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/");
+  const portrait = page.getByRole("img", { name: /Evans Jep seated/ });
+  await expect(portrait).toHaveAttribute("src", "/photos/evans-jep-hero-enhanced.webp");
+  expect(
+    await portrait.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0),
+  ).toBe(true);
+  await expect(page.getByRole("link", { name: "Evans Jep home" })).toHaveCount(2);
+  const logo = await request.get("/brand/evans-jep-lockup.svg");
+  expect(logo.ok()).toBeTruthy();
+  expect(logo.headers()["content-type"]).toContain("image/svg+xml");
+  const hero = await request.get("/photos/evans-jep-hero-enhanced.webp");
+  expect(hero.headers()["content-type"]).toContain("image/webp");
+  await expect(page.getByRole("link", { name: "Explore PECTRAN" })).toHaveAttribute("href", "/pectran");
+  await expect(page.getByRole("link", { name: /Boundaries and dependency direction/ })).toHaveAttribute(
+    "href",
+    "/engineering/architecture",
+  );
+  await page.getByRole("link", { name: /Retries, duplicates and partial failure/ }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Retries, duplicates and partial failure",
+  );
+  await expect(page.locator(".home-experience")).toHaveCount(0);
+  await page.goto("/");
+  await expect(page.getByText("Rooted in Christ.", { exact: true })).toBeVisible();
+  await page.getByRole("link", { name: "Read the declaration" }).click();
+  await expect(page).toHaveURL(/\/my-word\/2027$/u);
+  await expect(page.getByText("A trophy of His victory.", { exact: true })).toBeVisible();
 });
 
 test("layouts fit the supported widths and mobile navigation is keyboard operable", async ({ page }) => {
