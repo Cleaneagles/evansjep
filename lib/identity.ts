@@ -1,8 +1,12 @@
 export const identity = {
   name: "Evans Jep",
-  positioning: "Thinking in systems. Building for what comes next.",
-  description: "Exploring ideas, architecting systems and building enterprises for an evolving world.",
-  principle: "Discipline is Freedom.",
+  positioning: "Builder.",
+  mission: "Creating lasting value and advancing God’s purpose.",
+  signature: "Faith. Knowledge. Purpose. Creation.",
+  foundation: "Rooted in Christ.",
+  doxology: "SOLI DEO GLORIA.",
+  description: "Builder. Creating lasting value and advancing God’s purpose.",
+  principle: "Made in His image, we should create.",
   url: "https://evansjep.vercel.app",
 } as const;
 
