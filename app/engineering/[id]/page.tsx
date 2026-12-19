@@ -6,6 +6,7 @@ import { SaveResource } from "../../../components/LocalLibrary";
 import { curriculum } from "../../../lib/learning-curriculum";
 import { Assessment } from "./assessment";
 import { Lab } from "./lab";
+import { SystemsLab } from "./systems-lab";
 import styles from "../../intellectual.module.css";
 type Props = { params: Promise<{ id: string }> };
 export const dynamicParams = false;
@@ -61,6 +62,9 @@ export default async function LessonPage({ params }: Props) {
         <p>{l.example}</p>
       </section>
       {l.lab && <Lab kind={l.lab} />}
+      {l.id === "architecture" && <SystemsLab kind="cache" />}
+      {l.id === "distributed" && <SystemsLab kind="reliability" />}
+      {l.id === "database" && <SystemsLab kind="transaction" />}
       {plan?.diagram && (
         <section>
           <h2>Architecture flow</h2>
