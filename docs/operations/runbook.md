@@ -1,8 +1,10 @@
 # Operations and controlled release
 
-The canonical source repository is `evansjep/evansjep`. At the baseline, main was `e66d8616fae4cb448515b240071b1180ca535158`. The Vercel project now links to that repository. Existing production predates the current source linkage. Use the actual production deployment record when reviewing changes or preparing recovery.
+The canonical source repository is `Cleaneagles/evansjep`. At the baseline, main was `e66d8616fae4cb448515b240071b1180ca535158`. The Vercel review deployment uses this repository. Existing production predates the current source linkage. Use the actual production deployment record when reviewing changes or preparing recovery.
 
 The branch-specific Vercel configuration disables automatic Git deployment for `foundation/evans-jep-identity`. The deployed project reports Vercel Authentication enabled for all except custom domains. Non-production builds add noindex headers and block crawlers in robots.txt. GitHub remains a public disclosure surface.
+
+The review configuration explicitly selects the Next.js framework preset. This removes dependence on a project setting that was returned as null. Do not interpret a READY deployment or a completed build as a successful website smoke test: verify HTTP responses on the exact candidate hostname, including `/`, `/media`, `/ventures`, and `/now`, before any release. On 19 December 2026 the prior preview `dpl_APpub4MYpyZdUjkW57Riy8R7R8Hj` was READY with a successful Next.js build, but its root fetch returned a Vercel 404. The framework override is a preventive configuration change; a new healthy preview is required to confirm it resolves the issue.
 
 ## Contact
 

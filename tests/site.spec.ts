@@ -4,6 +4,7 @@ import { expect, test } from "@playwright/test";
 const publicRoutes = [
   "/",
   "/about",
+  "/media",
   "/thinking",
   "/principles",
   "/contact",
@@ -28,6 +29,23 @@ test("public and historical routes resolve with the correct disclosure policy", 
   const redirect = await request.get("/philosophy", { maxRedirects: 0 });
   expect(redirect.status()).toBe(308);
   expect(redirect.headers().location).toBe("/principles");
+  for (const [legacy, current] of [
+    ["/about-founder", "/about"],
+    ["/now", "/focus"],
+  ]) {
+    const response = await request.get(legacy, { maxRedirects: 0 });
+    expect(response.status(), legacy).toBe(308);
+    expect(response.headers().location).toBe(current);
+  }
+  const ventures = await request.get("/ventures");
+  expect(ventures.status()).toBe(200);
+  const venturesHtml = await ventures.text();
+  expect(venturesHtml).toContain('name="robots" content="noindex, nofollow"');
+  expect(venturesHtml).toContain("No approved independent enterprise records");
+  const mediaHtml = await (await request.get("/media")).text();
+  expect(mediaHtml).toContain("Editorial enquiries");
+  expect(mediaHtml).toContain("Builder.");
+  expect(mediaHtml).not.toContain("CEO of Pectrium");
   expect((await request.get("/unavailable-section")).status()).toBe(404);
   expect((await request.get("/thinking/unavailable-record")).status()).toBe(404);
 });
@@ -41,6 +59,7 @@ test("discovery documents and social imagery return the expected format", async 
   for (const route of publicRoutes)
     expect(sitemap).toContain(`<loc>https://evansjep.vercel.app${route}</loc>`);
   expect(sitemap).not.toContain("god-architect");
+  expect(sitemap).not.toContain("/ventures</loc>");
   const rss = await request.get("/feed.xml");
   expect(rss.headers()["content-type"]).toContain("application/rss+xml");
   expect(await rss.text()).toContain("<rss");
@@ -105,7 +124,7 @@ test("photographic homepage connects to real editorial and institutional destina
 test("layouts fit the supported widths and mobile navigation is keyboard operable", async ({ page }) => {
   for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const path of ["/", "/thinking", "/contact"]) {
+    for (const path of ["/", "/thinking", "/contact", "/media", "/ventures"]) {
       await page.goto(path);
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
@@ -133,7 +152,7 @@ test("layouts fit the supported widths and mobile navigation is keyboard operabl
 });
 
 test("representative public pages have no axe findings", async ({ page }) => {
-  for (const path of ["/", "/about", "/thinking", "/contact", "/principles"]) {
+  for (const path of ["/", "/about", "/thinking", "/contact", "/principles", "/media", "/ventures"]) {
     await page.goto(path);
     const result = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])

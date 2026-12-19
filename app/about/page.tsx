@@ -10,12 +10,17 @@ export default function About() {
     <Editorial title={identity.name} intro={identity.description}>
       <section className="reading reading-section">
         <h2>{identity.positioning}</h2>
-        <p>{identity.principle} {identity.foundation}</p>
         <p>
-          This platform brings together intellectual inquiry, engineering, research, technology development and enterprise creation as expressions of purposeful building.
+          {identity.principle} {identity.foundation}
         </p>
         <p>
-          <Link href="/thinking">Explore Insights</Link> · <Link href="/principles">Read the principles</Link>
+          This platform brings together intellectual inquiry, engineering, research, technology
+          development and enterprise creation as expressions of purposeful building.
+        </p>
+        <p>
+          <Link href="/thinking">Explore Insights</Link> ·{" "}
+          <Link href="/principles">Read the principles</Link> ·{" "}
+          <Link href="/media">Biography &amp; Media</Link>
         </p>
       </section>
     </Editorial>

@@ -43,13 +43,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <footer className="editorial-footer expanded-footer">
               <div>
                 <BrandLockup />
-                <p>{identity.positioning} {identity.mission}</p>
+                <p>
+                  {identity.positioning} {identity.mission}
+                </p>
                 <p>{identity.signature}</p>
-                <p>{identity.foundation} {identity.doxology}</p>
+                <p>
+                  {identity.foundation} {identity.doxology}
+                </p>
               </div>
               <nav aria-label="Discover">
                 <strong>Discover</strong>
                 <Link href="/about">Biography</Link>
+                <Link href="/media">Biography &amp; Media</Link>
                 <Link href="/thinking">Insights</Link>
                 <Link href="/focus">Focus</Link>
                 <Link href="/principles">Principles</Link>
