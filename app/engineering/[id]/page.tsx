@@ -5,6 +5,7 @@ import { findLesson, lessons } from "../../../lib/engineering-lessons";
 import { SaveResource } from "../../../components/LocalLibrary";
 import { curriculum } from "../../../lib/learning-curriculum";
 import { Assessment } from "./assessment";
+import { AgentLab, EvaluationLab } from "./agent-lab";
 import { Lab } from "./lab";
 import { SystemsLab } from "./systems-lab";
 import { QuorumLab, TrafficLab } from "./traffic-lab";
@@ -68,6 +69,8 @@ export default async function LessonPage({ params }: Props) {
       {l.id === "database" && <SystemsLab kind="transaction" />}
       {l.id === "cloud" && <TrafficLab />}
       {l.id === "distributed" && <QuorumLab />}
+      {l.id === "agents" && <AgentLab />}
+      {l.id === "ai" && <EvaluationLab />}
       {plan?.diagram && (
         <section>
           <h2>Architecture flow</h2>
