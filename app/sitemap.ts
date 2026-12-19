@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { lessons } from "@/lib/engineering-lessons";
 import { identity } from "@/lib/identity";
 import { publicationPath, publications } from "@/lib/publications";
 
@@ -10,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "/media",
       "/thinking",
       "/engineering",
+      ...lessons.map(({ id }) => `/engineering/${id}`),
       "/focus",
       "/my-word",
       "/my-word/2027",
