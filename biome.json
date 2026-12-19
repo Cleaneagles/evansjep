@@ -1,0 +1,22 @@
+{
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": {
+    "includes": [
+      "app/**",
+      "components/**",
+      "lib/**",
+      "tests/**",
+      "scripts/**",
+      "*.ts",
+      "*.js",
+      "*.json",
+      "!package-lock.json",
+      "!next-env.d.ts",
+      "!app/globals.css"
+    ]
+  },
+  "formatter": { "indentStyle": "space", "lineWidth": 105 },
+  "css": { "formatter": { "enabled": true } },
+  "assist": { "enabled": false },
+  "linter": { "enabled": true }
+}

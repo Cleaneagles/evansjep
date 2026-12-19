@@ -1,0 +1,313 @@
+/* Founder-approved A/C direction; scope the dark photographic environment to the homepage. */
+.brand-lockup-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.brand-lockup-image {
+  width: 8.5rem;
+  height: auto;
+}
+
+.page-shell:has(.home-experience) {
+  background: var(--ink);
+  color: var(--paper);
+  --home-rule: #383e3b;
+  --home-muted: #c2c7c4;
+}
+
+.page-shell:has(.home-experience) .brand-lockup-image {
+  filter: invert(1);
+}
+
+.page-shell:has(.home-experience) .masthead,
+.page-shell:has(.home-experience) .editorial-footer,
+.page-shell:has(.home-experience) .footer-bottom {
+  border-color: var(--home-rule);
+}
+
+.page-shell:has(.home-experience) .mobile-nav nav {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--home-rule);
+}
+
+.page-shell:has(.home-experience) :focus-visible {
+  outline-color: var(--paper);
+}
+
+.home-experience h1,
+.home-experience h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.home-experience p {
+  color: var(--home-muted);
+}
+
+.home-portrait {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(32rem, 44vw, 39rem);
+  display: flex;
+  align-items: flex-end;
+  background: #1c1c1c;
+}
+
+.home-portrait-image {
+  object-fit: cover;
+  object-position: 50% 32%;
+  z-index: -2;
+}
+
+.home-portrait::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background:
+    linear-gradient(0deg, #0b0d0cf7 0%, #0b0d0cbd 24%, #0b0d0c28 60%, transparent 83%),
+    linear-gradient(90deg, #0b0d0c8c, transparent 72%);
+}
+
+.home-portrait-copy {
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  max-width: 39rem;
+}
+
+.home-portrait-copy h1 {
+  font-size: clamp(3rem, 5.7vw, 5.25rem);
+  color: #fff;
+}
+
+.home-portrait-copy p {
+  margin-top: 0.85rem;
+  max-width: 29ch;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 2.15vw, 1.8rem);
+  line-height: 1.3;
+  color: #fff;
+  text-shadow: 0 1px 5px #000;
+}
+
+.home-actions {
+  margin-top: 1.45rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem 1.5rem;
+  flex-wrap: wrap;
+}
+
+.home-link,
+.home-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+
+.home-link:hover {
+  text-decoration: underline;
+}
+
+.home-button {
+  color: var(--ink);
+  background: var(--paper);
+  padding: 0.7rem 1.2rem;
+  font-weight: 600;
+}
+
+.home-button:hover {
+  background: var(--stone);
+}
+
+.home-arrow {
+  display: inline-block;
+  width: 0.48rem;
+  height: 0.48rem;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  flex: none;
+}
+
+.home-principle-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 1.65rem 0;
+  flex-wrap: wrap;
+}
+
+.home-principle-strip h2 {
+  font-size: clamp(1.55rem, 3vw, 2.35rem);
+}
+
+.home-knowledge {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(1.5rem, 5vw, 4.2rem);
+  padding: clamp(1.75rem, 4vw, 3.4rem);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.home-section-intro h2,
+.home-spiritual h2 {
+  font-size: clamp(2rem, 3.6vw, 3.2rem);
+  max-width: 15ch;
+}
+
+.home-section-intro p,
+.home-spiritual p {
+  margin-top: 1rem;
+  max-width: 40ch;
+}
+
+.home-knowledge p {
+  color: var(--graphite);
+}
+
+.home-section-intro .home-link {
+  color: var(--forest);
+  margin-top: 1rem;
+}
+
+.page-shell:has(.home-experience) .home-knowledge :focus-visible {
+  outline-color: var(--forest);
+}
+
+.home-reading-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.home-reading-list a {
+  display: flex;
+  min-height: 70px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  line-height: 1.3;
+}
+
+.home-reading-list a:hover {
+  color: var(--forest);
+  text-decoration: underline;
+}
+
+.home-reading-list small {
+  display: block;
+  margin-bottom: 0.3rem;
+  font: 500 0.72rem / 1.4 var(--sans);
+  color: var(--graphite);
+}
+
+.home-spiritual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.75rem, 5vw, 4rem);
+  padding: clamp(2rem, 5vw, 4rem) 0;
+  border-bottom: 1px solid var(--home-rule);
+}
+
+.home-spiritual .home-link,
+.home-participate .home-link {
+  margin-top: 1rem;
+}
+
+.home-declaration {
+  padding-left: clamp(1.75rem, 5vw, 4rem);
+  border-left: 1px solid var(--home-rule);
+}
+
+.home-declaration h2 {
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  font-family: var(--sans);
+  letter-spacing: -0.025em;
+}
+
+.home-declaration blockquote {
+  margin: 1.2rem 0 0;
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 2.3vw, 2rem);
+  letter-spacing: -0.03em;
+  line-height: 1.35;
+}
+
+.home-declaration blockquote span {
+  display: block;
+}
+
+.home-participate {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2rem);
+  padding-block: clamp(2rem, 4vw, 3rem);
+}
+
+.home-participate article + article {
+  border-left: 1px solid var(--home-rule);
+  padding-left: clamp(1.25rem, 3vw, 2rem);
+}
+
+.home-participate h2 {
+  font-size: clamp(1.25rem, 2.3vw, 1.75rem);
+}
+
+.home-participate p {
+  margin-top: 0.6rem;
+}
+
+@media (max-width: 50rem) {
+  .brand-lockup-image {
+    width: 7.7rem;
+  }
+  .home-portrait {
+    min-height: clamp(35rem, 128vw, 41rem);
+  }
+  .home-portrait-image {
+    object-position: 60% 26%;
+  }
+  .home-portrait::after {
+    background: linear-gradient(0deg, #0b0d0c 0%, #0b0d0cbf 27%, #0b0d0c13 68%, transparent 85%);
+  }
+  .home-portrait-copy {
+    padding-inline: clamp(1.1rem, 5vw, 2rem);
+  }
+  .home-knowledge,
+  .home-spiritual {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-declaration {
+    padding: 1.7rem 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--home-rule);
+  }
+  .home-participate {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-participate article + article {
+    border-left: 0;
+    padding: 1.4rem 0 0;
+    border-top: 1px solid var(--home-rule);
+  }
+}
+
+.page-shell:has(.home-experience) .expanded-footer p {
+  color: var(--home-muted);
+}

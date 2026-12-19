@@ -1,0 +1,3 @@
+import Link from "next/link";
+export const metadata = {title:"Pectran",robots:{index:false,follow:false}};
+export default function Pectran(){return <main className="editorial"><h1>Pectran</h1><p>Architecting what comes next.</p><p>Research, architecture, engineering and enterprise creation.</p><p>The institutional website link is awaiting verification.</p><Link className="text-link" href="/collaboration">Explore collaboration</Link></main>}

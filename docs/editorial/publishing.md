@@ -1,0 +1,38 @@
+# Editorial publishing
+
+The public register is `content/publications.json`. Keep unpublished material in a private editorial workspace. Approval covers authorship, attribution, consent, accuracy, rights and disclosure. An approval field helps the build filter records and has no effect on GitHub visibility.
+
+1. Obtain founder approval and review the potential exposure of the body, references and assets.
+2. Follow the shape in `lib/publication-schema.ts`. Use the fixtures only as structural examples.
+3. Enter the approved date and a stable slug. Use stable section IDs for heading links.
+4. Provide only public references and use related records already marked approved.
+5. Run the build and browser checks. Review the static pages, metadata, sitemap and feed before requesting release.
+
+Markdown supports GFM lists, tables, code blocks and links. Rendering drops raw HTML and embedded images. Render reviewed diagrams or equations as accessible assets only after the platform adopts the relevant content format. Site search filters titles, descriptions and topics inside a collection. At the current content volume, full-text indexing and an editorial CMS are deferred.
+
+| Route | Result | Reason |
+| --- | --- | --- |
+| `/about-founder` | Permanent redirect to `/about` | Approved Builder biography supersedes legacy institutional claims; original source retained in Git history |
+| `/now` | Permanent redirect to `/focus` | Current areas of inquiry and development |
+| `/media` | Biography and editorial enquiries | Reuses the approved Builder identity; correspondence follows the current Contact availability |
+| `/ventures` | Stable enterprise archive | Explicit noindex empty state until approved independent enterprise records exist; no legacy ownership or role claims |
+| `/ecosystem` | Historical page, excluded from navigation and indexing | `/ventures` becomes available with approved, verified records |
+| `/execution` | Historical page, excluded from navigation and indexing | `/work` requires attributable contributions and evidence |
+| `/philosophy` | Permanent redirect to `/principles` | Principles incorporates the three source principles |
+| `/writing` | Historical page, excluded from navigation and indexing | `/thinking` currently uses a topic index, with legacy map preserved for editorial review |
+| `/god-architect` | Historical page retained, excluded from discovery | Pending founder review |
+| `/contact` | Same URL, form requires availability gate | Founder approval and operational verification precede enablement |
+
+About and the homepage use the positioning supplied in the mandate. The approved-only register is intentionally empty pending ratification of founder-attributed material. Biography, public relationships, photography and correspondence require founder decisions.
+
+## Books and digital editions
+
+The separate books register lives in `content/books.json`. It is empty until actual works have explicit editorial approval. The validated schema accepts approved publication timestamps, real author and optional approved biography/cover, topics, table of contents, sample paragraphs, related published works and approved PDF/EPUB editions. Do not put an unpublished manuscript or a draft private file in Git. Only intentionally free, approved assets may live under `public/free-books/`; covers under `public/covers/` must be authorized. Protected editions must remain in Appwrite with server-controlled entitlements, not public paths. No price, checkout, subscriptions or payment processing is exposed. Complimentary grants are acceptance-only and require verified administrative authority.
+
+The two synthetic fixtures in `tests/fixtures` exist only to validate rendering and free download behavior in a temporary build. They are not Evans Jep publications.
+
+## Isolated editorial operations
+
+EJ-PLATFORM-002 introduces a private, acceptance-only unified Markdown workflow with structured metadata, author attribution, revision history, independent administrator approval and a published-only reading surface. The Git publication and book registers remain authoritative for the existing indexed production routes; no private manuscript is committed. See the [operations and infrastructure contract](../engineering/platform-002.md) for the proposed schema, approval and release limitations. No unapproved founder content is published by this package.
+
+EJ-PLATFORM-003 adds an isolated reading projection on Insights, Books, Engineering Library, The Divine Architecture and the My Word archive. These cards and their dedicated reading details display only latest published, approved, time-eligible records; not included in public Git registries, sitemap, feeds or protected downloads. The shared preview/reader supports bounded fenced `ej-flow` and `ej-equation` formats; see [format details and release gates](../engineering/platform-003.md).

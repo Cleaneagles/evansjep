@@ -2,48 +2,69 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { siteConfig } from "@/lib/site-config";
+import { useRef } from "react";
+import { BrandLockup } from "./BrandLockup";
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/philosophy", label: "Philosophy" },
-  { href: "/ecosystem", label: "Ecosystem" },
-  { href: "/about-founder", label: "About" },
-  { href: "/execution", label: "Execution" },
-  { href: "/writing", label: "Writing" },
-  { href: "/contact", label: "Contact" },
-  { href: "/god-architect", label: "God Architect" },
-];
+export function Navbar({ links }: { links: { href: string; label: string }[] }) {
+  const pathname = usePathname();
+  const menu = useRef<HTMLDetailsElement>(null);
+  const trigger = useRef<HTMLElement>(null);
 
-export function Navbar() {
-  const pathname = usePathname() || "/";
+  function navigation() {
+    return links.map(({ href, label }) => (
+      <Link
+        key={href}
+        href={href}
+        aria-current={pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined}
+        onClick={() => {
+          if (menu.current) menu.current.open = false;
+        }}
+      >
+        {label}
+      </Link>
+    ));
+  }
 
   return (
-    <nav className="site-nav">
-      <Link href="/" className="site-nav__brand">
-        {siteConfig.name}
-      </Link>
-
-      <div className="site-nav__links">
-        {navLinks.map((link) => {
-          const isActive =
-            link.href === "/"
-              ? pathname === "/"
-              : pathname.startsWith(link.href);
-
-          return (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`site-nav__link ${
-                isActive ? "site-nav__link--active" : ""
-              }`}
-            >
-              {link.label}
-            </Link>
-          );
-        })}
-      </div>
-    </nav>
+    <header className="masthead">
+      <BrandLockup />
+      <nav className="desktop-nav" aria-label="Primary">
+        {navigation()}
+      </nav>
+      <details
+        className="mobile-nav"
+        ref={menu}
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && menu.current?.open) {
+            menu.current.open = false;
+            trigger.current?.focus();
+          }
+        }}
+      >
+        <summary ref={trigger} aria-label="Toggle navigation">
+          <svg
+            className="menu-open-icon"
+            aria-hidden="true"
+            width="26"
+            height="24"
+            viewBox="0 0 26 24"
+            fill="none"
+          >
+            <path d="M2 7h22M2 17h22" stroke="currentColor" strokeWidth="1.5" />
+          </svg>
+          <svg
+            className="menu-close-icon"
+            aria-hidden="true"
+            width="26"
+            height="24"
+            viewBox="0 0 26 24"
+            fill="none"
+          >
+            <path d="m5 4 16 16M21 4 5 20" stroke="currentColor" strokeWidth="1.5" />
+          </svg>
+        </summary>
+        <nav aria-label="Primary">{navigation()}</nav>
+      </details>
+    </header>
   );
 }

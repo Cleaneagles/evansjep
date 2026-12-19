@@ -1,3 +1,6 @@
+
+export const metadata = { title: "Writing", robots: { index: false, follow: false } };
+
 export default function Writing() {
   const writingTopics = [
     {

@@ -1,5 +1,8 @@
 import { siteConfig } from "@/lib/site-config";
 
+export const metadata = { title: "Ecosystem", robots: { index: false, follow: false } };
+
+
 const flowSteps = ["Identity", "Philosophy", "Ecosystem", "Execution", "Infrastructure"];
 
 export default function Ecosystem() {
@@ -14,7 +17,7 @@ export default function Ecosystem() {
           </p>
         </div>
 
-        <div className="flow-rail" aria-label="Core system flow">
+        <div className="flow-rail">
           {flowSteps.map((step, index) => (
             <div key={step} className="flow-step">
               <span className="flow-index">0{index + 1}</span>
