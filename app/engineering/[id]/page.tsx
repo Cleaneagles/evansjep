@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { pageMetadata } from "@/lib/metadata";
 import { notFound } from "next/navigation";
 import { findLesson, lessons } from "../../../lib/engineering-lessons";
 import { SaveResource } from "../../../components/LocalLibrary";
@@ -12,10 +13,9 @@ export function generateStaticParams() {
   return lessons.map(({ id }) => ({ id }));
 }
 export async function generateMetadata({ params }: Props) {
-  return {
-    title: findLesson((await params).id)?.title ?? "Lesson not found",
-    robots: { index: false, follow: false },
-  };
+  const lesson = findLesson((await params).id);
+  if (!lesson) notFound();
+  return pageMetadata(lesson.title, lesson.principle, `/engineering/${lesson.id}`);
 }
 export default async function LessonPage({ params }: Props) {
   const l = findLesson((await params).id);
@@ -90,6 +90,17 @@ export default async function LessonPage({ params }: Props) {
         <a href={l.reference.url}>{l.reference.title}</a>
       </section>
       <Assessment id={l.id} />
+      <section>
+        <h2>Continue learning</h2>
+        <ul>
+          {lessons.filter((next) => curriculum[next.id]?.prerequisites.includes(l.id)).map((next) => (
+            <li key={next.id}>
+              <Link href={`/engineering/${next.id}`}>{next.title}</Link>
+            </li>
+          ))}
+        </ul>
+        <Link href="/engineering">Explore all learning pathways</Link>
+      </section>
       <Link href="/my-library">Review learning progress</Link>
     </main>
   );
