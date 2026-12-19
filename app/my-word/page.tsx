@@ -1,9 +1,10 @@
+import { pageMetadata } from "@/lib/metadata";
 import { EditorialDistribution } from "@/components/EditorialDistribution";
 import Link from "next/link";
 import { annualWords } from "../../lib/annual-word";
 import styles from "./word.module.css";
 export const dynamic = "force-dynamic";
-export const metadata = { title: "My Word — Annual reflections" };
+export const metadata = pageMetadata("My Word — Annual reflections", "Annual Christ-centred spiritual reflections and declarations.", "/my-word");
 export default function Archive() {
   return (
     <main className={styles.page}>
