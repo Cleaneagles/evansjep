@@ -1,9 +1,10 @@
+import { pageMetadata } from "@/lib/metadata";
 import { EditorialDistribution } from "@/components/EditorialDistribution";
 import Link from "next/link";
 import { LearningIndex } from "./learning-index";
 import styles from "../intellectual.module.css";
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Engineering Library", robots: { index: false, follow: false } };
+export const metadata = pageMetadata("Engineering Library", "Technical lessons, practical exercises and systems engineering learning pathways.", "/engineering");
 export default function EngineeringLibrary() {
   return (
     <main className={styles.page}>
