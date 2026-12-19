@@ -1,5 +1,6 @@
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
-export const metadata = { title: "Focus", robots: { index: false, follow: false } };
+export const metadata = pageMetadata("Focus", "Areas of inquiry and development across engineering, knowledge and purposeful creation.", "/focus");
 export default function Focus() {
   return (
     <main className="editorial">
