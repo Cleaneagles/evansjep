@@ -42,7 +42,7 @@ export default function Home() {
         />
         <div className="home-portrait-copy">
           <h1 id="founder-name">{identity.name}</h1>
-          <p>{identity.positioning}</p>
+          <p className="home-builder">{identity.positioning}</p>
           <p>{mission}</p>
           <div className="home-actions">
             <Link className="home-button" href="/pectran">
@@ -94,6 +94,19 @@ export default function Home() {
               <Arrow />
             </Link>
           </li>
+        </ul>
+      </section>
+
+      <section className="home-discovery" aria-label="Explore the platform">
+        <div>
+          <h2>Knowledge into creation.</h2>
+          <p>Read, learn, investigate and exchange ideas.</p>
+        </div>
+        <ul className="home-reading-list">
+          <li><Link href="/books"><span><small>Publishing</small>Books &amp; Publications</span><Arrow /></Link></li>
+          <li><Link href="/engineering/agents"><span><small>Applied intelligence</small>Agentic Systems Laboratory</span><Arrow /></Link></li>
+          <li><Link href="/my-library"><span><small>Personal learning</small>My Library</span><Arrow /></Link></li>
+          <li><Link href="/community"><span><small>Intellectual exchange</small>The Forum</span><Arrow /></Link></li>
         </ul>
       </section>
 
