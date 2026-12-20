@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 const links = [
   { href: "/about", label: "About" },
-  { href: "/pectran", label: "Pectran" },
+  { href: "/pectran", label: "PECTRAN" },
   { href: "/thinking", label: "Insights" },
   { href: "/focus", label: "Focus" },
   { href: "/contact", label: "Contact" },
@@ -52,7 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <nav aria-label="Discover">
                 <strong>Discover</strong>
                 <Link href="/about">Biography</Link>
-                <Link href="/pectran">Pectran</Link>
+                <Link href="/pectran">PECTRAN</Link>
                 <Link href="/media">Biography &amp; Media</Link>
                 <Link href="/thinking">Insights</Link>
                 <Link href="/focus">Focus</Link>
@@ -66,7 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/research">Research</Link>
                 <Link href="/books">Books &amp; Publications</Link>
                 
-                <Link href="/divine-architecture">The Divine Architecture</Link>
+                
               </nav>
               <nav aria-label="Engage">
                 <strong>Engage</strong>
@@ -76,15 +76,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/contact">Contact</Link>
 
               </nav>
-              <nav aria-label="Personal">
-                <strong>Personal</strong>
+              <nav aria-label="Personal and spiritual development">
+                <strong>Personal &amp; spiritual</strong>
+                <Link href="/divine-architecture">The Divine Architecture</Link>
                 <Link href="/my-library">My Library</Link>
                 <Link href="/my-word/2027">My Word — 2027</Link>
                 <Link href="/account">Account</Link>
               </nav>
               <div className="footer-bottom">
                 <AppearanceControl />
-                <small>© {new Date().getFullYear()} Evans Jep · Soli Deo Gloria.</small>
+                <small>© {new Date().getFullYear()} Evans Jep</small>
                 <nav aria-label="Website information">
                   <Link href="/privacy">Privacy</Link>
                   <Link href="/accessibility">Accessibility</Link>
