@@ -1,3 +1,4 @@
+import { EnvironmentHero } from "@/components/EnvironmentHero";
 import { workspaceAvailable, libraryAvailable, memberExportAvailable } from "@/lib/appwrite/server";
 import { ParticipationHistory } from "@/components/MemberWorkspace";
 import { MemberDataExport } from "@/components/MemberDataExport";
@@ -11,8 +12,7 @@ export const metadata = { title: "My Library", robots: { index: false, follow: f
 export default function Library() {
   return (
     <main className={styles.page}>
-      <h1>My Library</h1>
-      <p>A personal knowledge and learning workspace.</p>
+      <EnvironmentHero title="Knowledge in continuous development." intro="My Library — a personal knowledge and learning workspace." image={process.env.NEXT_PUBLIC_UNDERSTANDING_IMAGE_URL} />
       <LibraryWorkspace />
       {libraryAvailable() && <AccountLibrary />}
       {memberExportAvailable() && <MemberDataExport />}
