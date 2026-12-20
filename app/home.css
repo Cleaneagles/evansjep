@@ -661,3 +661,13 @@
 @media (max-width: 50rem) {
   .home-experience > .home-chapter { min-height: 0; padding: 3rem 1.5rem; background-image: linear-gradient(#101816e8, #101816e8), var(--chapter-image); }
 }
+
+/* V5 mobile-first photographic composition. */
+@media (max-width: 50rem) {
+  .home-experience .builder-hero { align-items: center; padding-top: 5rem; }
+  .home-experience .builder-hero .home-portrait-copy { padding: 1.5rem 1.5rem 4.5rem; }
+  .editorial .environment-hero, .environment-hero { align-items: center; min-height: 72svh; padding-block: 5.5rem 2.5rem; }
+  .environment-hero .environment-copy { width: 100%; }
+}
+.home-experience .home-actions .home-button { min-height: 50px; }
+.home-experience .home-actions .home-link { min-height: 48px; }
