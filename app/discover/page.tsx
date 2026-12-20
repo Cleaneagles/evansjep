@@ -42,7 +42,7 @@ export default async function Discover({ searchParams }: { searchParams: Promise
   const results = publicRecords.filter(r => (selected === "all" || r.source === selected) && terms.every(t => `${r.title} ${r.description} ${r.category}`.toLowerCase().includes(t)));
   return (
     <Editorial title="Discover" intro="Explore public knowledge across engineering, research, publishing and Scripture.">
-      <form key={`${query}:${selected}`} action="/discover" method="get">
+      <form className="knowledge-search" key={`${query}:${selected}`} action="/discover" method="get">
         <label htmlFor="knowledge-query">Search knowledge</label>
         <input id="knowledge-query" name="q" defaultValue={query} maxLength={160} type="search" />
         <label htmlFor="knowledge-source">Resource type</label>
@@ -54,7 +54,7 @@ export default async function Discover({ searchParams }: { searchParams: Promise
       </form>
       <p>Public learning materials and approved publication metadata only. Scripture references and study prompts are not approved theological interpretations.</p>
       <p role="status">{results.length} resources found.</p>
-      <ul className="editorial-list">
+      <ul className="editorial-list knowledge-results">
         {results.map(r => <li key={`${r.href}:${r.title}:${r.description}`}><h2><Link href={r.href}>{r.title}</Link></h2><p>{r.description}</p><small>{r.category}</small></li>)}
       </ul>
       {!results.length && <p>Try a broader term, such as architecture or intelligence, or select another resource type.</p>}
