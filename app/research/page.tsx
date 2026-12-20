@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Editorial } from "@/components/Editorial";
+import { PublicationArchive } from "@/components/PublicationArchive";
+import { publications } from "@/lib/publications";
 import { lessons } from "@/lib/engineering-lessons";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -15,8 +17,16 @@ export default function Research() {
       title: "Beyond what is known.",
       image: process.env.NEXT_PUBLIC_UNDERSTANDING_IMAGE_URL,
     }}>
-      <section className="reading">
-        <h2>Areas of inquiry</h2>
+      <section className="reading" aria-labelledby="research-publications">
+        <h2 id="research-publications">Research publications</h2>
+        {publications.some((record) => record.collection === "research") ? (
+          <PublicationArchive collection="research" />
+        ) : (
+          <p>No approved research publications have been released yet.</p>
+        )}
+      </section>
+      <section className="reading" aria-labelledby="research-inquiries">
+        <h2 id="research-inquiries">Areas of inquiry</h2>
         <p>Explore questions through reproducible instructional experiments. These resources are not claims of completed original research.</p>
         <ul className="editorial-list">
           {lessons.filter((lesson) => domains.includes(lesson.id)).map((lesson) => (
