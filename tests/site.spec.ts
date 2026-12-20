@@ -191,6 +191,23 @@ test("contact refuses unavailable, malformed and oversized requests without pers
   ).toBe(403);
 });
 
+test("public knowledge discovery is reachable from home, mobile navigation and My Library", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("link", { name: "Explore all knowledge" }).click();
+  await expect(page).toHaveURL(/\/discover$/u);
+  await page.getByLabel("Toggle navigation").click();
+  const mobile = page.getByRole("navigation", { name: "Mobile navigation" });
+  await mobile.getByRole("link", { name: "My Library" }).click();
+  await expect(page).toHaveURL(/\/my-library$/u);
+  await page.getByRole("link", { name: "Discover public knowledge" }).click();
+  await expect(page).toHaveURL(/\/discover$/u);
+  await page.getByLabel("Toggle navigation").click();
+  await mobile.getByRole("link", { name: "Search knowledge" }).click();
+  await expect(page.locator("details.mobile-nav")).not.toHaveAttribute("open", "");
+  await expect(page).toHaveURL(/\/discover$/u);
+});
+
 test("knowledge discovery filters real resources and handles empty results", async ({ page }) => {
   await page.goto("/discover");
   await expect(page.getByRole("heading", { level: 1, name: "Discover" })).toBeVisible();
