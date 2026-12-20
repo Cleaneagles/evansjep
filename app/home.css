@@ -469,3 +469,43 @@
   .builder-cinematic { background-position: 65% center; }
   .builder-hero::after { background: linear-gradient(0deg, #101110f5, #101110b8 55%, #10111030); }
 }
+
+/* Shared cinematic navigation, with native disclosure and keyboard support. */
+.mobile-nav nav.cinematic-menu {
+  width: min(92vw, 32rem);
+  max-height: 75vh;
+  max-height: 75dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(1rem, 4vw, 2rem);
+}
+.cinematic-menu-primary, .cinematic-menu-secondary {
+  display: grid;
+  gap: 0;
+}
+.cinematic-menu-primary a {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 6vw, 2.3rem);
+  line-height: 1.2;
+  padding-block: 0.65rem;
+}
+.cinematic-menu-secondary {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem 0.8rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid currentColor;
+}
+.cinematic-menu-secondary a {
+  font-size: 0.85rem;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+.cinematic-menu-signature { font-size: 0.75rem; margin-top: 1rem; }
+.builder-hero .home-portrait-copy h1 { font-size: clamp(3.5rem, 10vw, 8rem); }
+.home-button { border-radius: 999px; padding-inline: 1.5rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-nav[open] .cinematic-menu { animation: builder-enter 240ms ease-out both; }
+  .mobile-nav[open] .cinematic-menu-primary { animation: builder-enter 320ms ease-out both; }
+  .mobile-nav[open] .cinematic-menu-secondary { animation: builder-enter 420ms ease-out both; }
+}
