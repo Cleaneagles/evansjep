@@ -143,3 +143,24 @@ test("private collection consent, owner isolation, progress, export and erasure 
     await b.close();
   }
 });
+
+
+test("cinematic media respects reduced motion and removes failed media controls", async ({ page }) => {
+  await page.setExtraHTTPHeaders({ "x-ej-fixture-actor": "cinematic" });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  let requested = false;
+  await page.route("**/synthetic-unavailable-motion.mp4", async (route) => {
+    requested = true;
+    await route.fulfill({ status: 404, contentType: "text/plain", body: "Synthetic unavailable media" });
+  });
+  await page.goto("/fixture-review");
+  await expect(page.getByRole("heading", { name: "Synthetic motion failure fixture" })).toBeVisible();
+  await expect(page.locator(".builder-cinematic video")).toHaveCount(0);
+  await expect(page.locator(".cinematic-toggle")).toHaveCount(0);
+  expect(requested).toBe(false);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect.poll(() => requested).toBe(true);
+  await expect(page.locator(".builder-cinematic video")).toHaveCount(0);
+  await expect(page.locator(".cinematic-toggle")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Synthetic motion failure fixture" })).toBeVisible();
+});
