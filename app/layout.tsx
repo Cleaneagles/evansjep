@@ -60,6 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </nav>
               <nav aria-label="Knowledge">
                 <strong>Knowledge</strong>
+                <Link href="/discover">Search knowledge</Link>
                 <Link href="/engineering">Engineering Library</Link>
                 <Link href="/research">Research</Link>
                 <Link href="/books">Books &amp; Publications</Link>
