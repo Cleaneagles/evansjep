@@ -1,3 +1,4 @@
+import { signatureMedia } from "@/lib/signature-media";
 import { CinematicBackground } from "@/components/CinematicBackground";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -31,7 +32,7 @@ export default function Home() {
         }}
       />
       <section className="home-portrait builder-hero" aria-labelledby="founder-name">
-        <CinematicBackground source={process.env.NEXT_PUBLIC_HOME_VIDEO_URL} poster={process.env.NEXT_PUBLIC_HOME_POSTER_URL} />
+        <CinematicBackground source={signatureMedia("purpose-loop.mp4", process.env.NEXT_PUBLIC_HOME_VIDEO_URL)} poster={signatureMedia("purpose.webp", process.env.NEXT_PUBLIC_HOME_POSTER_URL)} />
         <div className="home-portrait-copy">
           <h1 id="founder-name">Where thought becomes reality.</h1>
           <p>Advancing knowledge. Engineering possibilities. Creating lasting value.</p>
