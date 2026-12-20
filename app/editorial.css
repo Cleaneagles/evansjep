@@ -553,7 +553,7 @@ pre.workspace-preview {
 
 /* Adaptive editorial surfaces; photographic environments retain their own palette. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-appearance="light"]) {
     color-scheme: dark;
     --paper: #0c0e0d;
     --ink: #f4f6f3;
@@ -567,5 +567,23 @@ pre.workspace-preview {
     --text-tertiary: #b3bcb6;
     --text-muted: #b3bcb6;
   }
-  .brand-lockup-image { filter: invert(1); }
+  :root:not([data-appearance="light"]) .brand-lockup-image { filter: invert(1); }
 }
+
+:root[data-appearance="dark"] {
+  color-scheme: dark;
+  --paper: #0c0e0d;
+  --ink: #f4f6f3;
+  --stone: #1c211e;
+  --graphite: #b3bcb6;
+  --olive: #b3bcb6;
+  --forest: #8ac6a7;
+  --rule: #303832;
+  --text-primary: #f4f6f3;
+  --text-secondary: #b3bcb6;
+  --text-tertiary: #b3bcb6;
+  --text-muted: #b3bcb6;
+}
+:root[data-appearance="dark"] .brand-lockup-image { filter: invert(1); }
+.appearance-control { display: inline-flex; align-items: center; gap: .65rem; font-size: .875rem; }
+.appearance-control select { min-height: 44px; padding: .5rem .75rem; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: .5rem; }
