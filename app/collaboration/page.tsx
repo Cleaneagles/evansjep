@@ -1,11 +1,53 @@
 import { EnvironmentHero } from "@/components/EnvironmentHero";
 import Link from "next/link";
 import { pathways } from "../../lib/collaboration";
+import { workspaceAvailable } from "@/lib/appwrite/server";
 import styles from "../intellectual.module.css";
-export const metadata={title:"Ideas & Collaboration",robots:{index:false,follow:false}};
-export default function CollaborationPage(){
- return <main className={styles.page}><EnvironmentHero title="Creating together." intro="Explore opportunities for intellectual exchange and purposeful creation." image={process.env.NEXT_PUBLIC_UNDERSTANDING_IMAGE_URL} />
- <ul className={styles.directory}>{pathways.map(p=><li key={p.id}><h2><Link href={`/collaboration/${p.id}`}>{p.title}</Link></h2><p>{p.description}</p><p>{p.destination}</p></li>)}</ul>
- <p>Do not send confidential information or trade secrets. An inquiry does not establish a partnership or confidentiality agreement.</p>
- <Link href="/contact">Professional correspondence</Link></main>;
+
+export const metadata = {
+  title: "Ideas & Collaboration",
+  robots: { index: false, follow: false },
+};
+export const dynamic = "force-dynamic";
+
+export default function CollaborationPage() {
+  const available = workspaceAvailable();
+  return (
+    <main className={styles.page}>
+      <EnvironmentHero
+        title="Creating together."
+        intro="Explore opportunities for intellectual exchange and purposeful creation."
+        image={process.env.NEXT_PUBLIC_UNDERSTANDING_IMAGE_URL}
+      />
+      <section aria-labelledby="collaboration-pathways">
+        <h2 id="collaboration-pathways">Choose a collaboration pathway</h2>
+        <ul className={styles.directory}>
+          {pathways.map((pathway) => (
+            <li key={pathway.id}>
+              <h3><Link href={`/collaboration/${pathway.id}`}>{pathway.title}</Link></h3>
+              <p>{pathway.description}</p>
+              <p>Suggested destination: {pathway.destination}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section aria-labelledby="collaboration-boundaries">
+        <h2 id="collaboration-boundaries">Before making an inquiry</h2>
+        <p>
+          Evans Jep and PECTRAN are distinct identities. Suggested destinations are not automatic
+          forwarding or commitments to institutional participation.
+        </p>
+        <p>
+          Do not send confidential information or trade secrets. An inquiry does not establish a
+          partnership or confidentiality agreement.
+        </p>
+        <p>
+          {available
+            ? "Isolated member inquiry review is configured. Sign-in and review requirements apply."
+            : "Member inquiry storage remains disabled pending isolated acceptance."}
+        </p>
+        <Link href="/contact">Professional correspondence</Link>
+      </section>
+    </main>
+  );
 }
