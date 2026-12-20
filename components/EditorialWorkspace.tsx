@@ -61,6 +61,7 @@ export function EditorialWorkspace({ admin }: { admin: boolean }) {
   const [message, setMessage] = useState("");
   const [filter, setFilter] = useState("");
   const [preview, setPreview] = useState(false);
+  const [dirty, setDirty] = useState(false);
   useEffect(() => {
     let alive = true;
     fetch(endpoint, { cache: "no-store" })
@@ -83,6 +84,7 @@ export function EditorialWorkspace({ admin }: { admin: boolean }) {
   }, []);
   function select(r: EditorialRevision | null) {
     setSelected(r);
+    setDirty(false);
     setSlug(r?.slug ?? "");
     setDoc(r?.document ?? blank);
     setRefs(r?.document.references.map((x) => x.title + " | " + x.url).join("\n") ?? "");
@@ -188,6 +190,7 @@ export function EditorialWorkspace({ admin }: { admin: boolean }) {
       )}
       <form
         className="workspace-form"
+        onChange={() => setDirty(true)}
         onSubmit={(e) => {
           e.preventDefault();
           void action(
@@ -318,9 +321,12 @@ export function EditorialWorkspace({ admin }: { admin: boolean }) {
       {selected && (
         <div className="workspace-form">
           {selected.status === "draft" && (
-            <button type="button" disabled={busy} onClick={() => transition("submit")}>
-              Submit saved revision for review
-            </button>
+            <>
+              {dirty && <p role="status">Save your draft changes before submitting for review.</p>}
+              <button type="button" disabled={busy || dirty} onClick={() => transition("submit")}>
+                Submit saved revision for review
+              </button>
+            </>
           )}
           {admin && selected.status === "review" && (
             <>
