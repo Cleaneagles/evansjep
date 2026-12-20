@@ -1,3 +1,4 @@
+import { signatureMedia } from "@/lib/signature-media";
 import { EnvironmentHero } from "@/components/EnvironmentHero";
 import { EditorialDistribution } from "@/components/EditorialDistribution";
 import type { Metadata } from "next";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 export default function DivineArchitecture() {
   return (
     <main className={styles.platform}>
-      <EnvironmentHero label="Contemplation" position="center" title="Created in His image." intro="Exploring Scripture, spiritual formation and the responsibility to create." image={process.env.NEXT_PUBLIC_CONTEMPLATION_IMAGE_URL} />
+      <EnvironmentHero label="Contemplation" position="center" title="Created in His image." intro="Exploring Scripture, spiritual formation and the responsibility to create." image={signatureMedia("contemplation.webp", process.env.NEXT_PUBLIC_CONTEMPLATION_IMAGE_URL)} />
       <header className={styles.hero}>
         <h2>The Divine Architecture</h2>
         <p>From the Creator of All Things to the Development of Human Potential.</p>
