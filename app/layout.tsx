@@ -43,17 +43,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <footer className="editorial-footer expanded-footer cinematic-footer">
               <div>
                 <BrandLockup />
-                <p>
-                  {identity.positioning} {identity.mission}
-                </p>
-                <p>{identity.signature}</p>
-                <p>
-                  {identity.foundation} {identity.doxology}
-                </p>
               </div>
               <nav aria-label="Discover">
                 <strong>Discover</strong>
                 <Link href="/about">Biography</Link>
+                <Link href="/pectran">Pectran</Link>
                 <Link href="/media">Biography &amp; Media</Link>
                 <Link href="/thinking">Insights</Link>
                 <Link href="/focus">Focus</Link>
@@ -81,12 +75,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/my-word/2027">My Word — 2027</Link>
                 <Link href="/account">Account</Link>
               </nav>
-              <div className="footer-institution">
-                <Link href="/pectran">PECTRAN <span aria-hidden="true">↗</span></Link>
-                <p>Architecting what comes next.</p>
-              </div>
               <div className="footer-bottom">
-                <small>© {new Date().getFullYear()} Evans Jep</small>
+                <small>© {new Date().getFullYear()} Evans Jep · Soli Deo Gloria.</small>
                 <nav aria-label="Website information">
                   <Link href="/privacy">Privacy</Link>
                   <Link href="/accessibility">Accessibility</Link>
