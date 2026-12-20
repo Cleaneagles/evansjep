@@ -6,6 +6,7 @@ const publicRoutes = [
   "/about",
   "/media",
   "/thinking",
+  "/research",
   "/principles",
   "/contact",
   "/privacy",
@@ -213,4 +214,15 @@ test("public discovery includes Scripture taxonomy without private reflections",
   await expect(page.getByText("Scripture references and study prompts are not approved theological interpretations.", { exact: false })).toBeVisible();
   await page.goto("/discover?q=no-such-private-reflection-451");
   await expect(page.getByRole("status")).toHaveText("0 resources found.");
+});
+
+test("research distinguishes approved publications from instructional inquiries", async ({ page }) => {
+  await page.goto("/research");
+  const archive = page.getByRole("region", { name: "Research publications" });
+  await expect(archive).toBeVisible();
+  const inquiries = page.getByRole("region", { name: "Areas of inquiry" });
+  await expect(inquiries).toBeVisible();
+  await expect(inquiries.getByText("These resources are not claims of completed original research.", { exact: false })).toBeVisible();
+  await expect(inquiries.getByRole("link", { name: "Systems architecture", exact: true })).toHaveAttribute("href", "/engineering/architecture");
+  await expect(inquiries.getByRole("link", { name: "Explore collaboration" })).toHaveAttribute("href", "/collaboration");
 });
