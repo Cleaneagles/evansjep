@@ -448,3 +448,24 @@
   .builder-hero::after { background: linear-gradient(90deg, #101110e8, #10111060); }
   .builder-orbit { width: 100%; right: -35%; }
 }
+
+.builder-cinematic {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: #343638 url("/visuals/builder-architecture.svg") center right / cover no-repeat;
+}
+.builder-hero::after {
+  background: linear-gradient(90deg, #101110f5 0%, #101110c9 38%, #10111026 100%), linear-gradient(0deg, #101110b0, transparent 60%);
+}
+@keyframes cinematic-arrival {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .builder-cinematic { animation: cinematic-arrival 1800ms ease-out both; }
+}
+@media (max-width: 50rem) {
+  .builder-cinematic { background-position: 65% center; }
+  .builder-hero::after { background: linear-gradient(0deg, #101110f5, #101110b8 55%, #10111030); }
+}
