@@ -10,37 +10,54 @@ export const metadata = pageMetadata("Discover", "Search public learning resourc
 
 export const dynamic = "force-dynamic";
 
-const records = [
-  ...lessons.map(l => ({ title: l.title, description: l.principle, category: l.domain, href: `/engineering/${l.id}` })),
-  ...publications.map(p => ({ title: p.title, description: p.description, category: p.topics.join(" "), href: publicationPath(p) })),
-  { title: "The Divine Architecture", description: "Scripture reading, human development and stewardship.", category: "Faith", href: "/divine-architecture" },
-  { title: "Research", description: "Questions and reproducible instructional experiments.", category: "Research", href: "/research" },
-  { title: "Books & Publications", description: "Approved editions and reading material.", category: "Publishing", href: "/books" },
+const sources = [
+  { value: "all", label: "All resources" },
+  { value: "engineering", label: "Engineering" },
+  { value: "publications", label: "Publications" },
+  { value: "scripture", label: "Scripture" },
+  { value: "research", label: "Research" },
+] as const;
+
+type Source = Exclude<(typeof sources)[number]["value"], "all">;
+type Resource = { title: string; description: string; category: string; href: string; source: Source };
+
+const records: Resource[] = [
+  ...lessons.map(l => ({ title: l.title, description: l.principle, category: l.domain, source: "engineering", href: `/engineering/${l.id}` })),
+  ...publications.map(p => ({ title: p.title, description: p.description, category: p.topics.join(" "), source: p.collection === "research" ? "research" : "publications", href: publicationPath(p) })),
+  { title: "The Divine Architecture", description: "Scripture reading, human development and stewardship.", category: "Faith", source: "scripture", href: "/divine-architecture" },
+  { title: "Research", description: "Questions and reproducible instructional experiments.", category: "Research", source: "research", href: "/research" },
+  { title: "Books & Publications", description: "Approved editions and reading material.", category: "Publishing", source: "publications", href: "/books" },
 ];
 
-export default async function Discover({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
-  const { q } = await searchParams;
+export default async function Discover({ searchParams }: { searchParams: Promise<{ q?: string | string[]; source?: string | string[] }> }) {
+  const { q, source } = await searchParams;
+  const selected = sources.find(option => option.value === source)?.value ?? "all";
   const query = typeof q === "string" ? q.trim().slice(0, 160) : "";
   const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
-  const publicRecords = [
+  const publicRecords: Resource[] = [
     ...records,
-    ...books().map(b => ({ title: b.title, description: b.description, category: ["Publication", ...b.topics].join(" "), href: `/books/${b.slug}` })),
-    ...readingRecords.map(r => ({ title: r.title, description: `${r.reference} — ${r.kind === "Study topic" ? "Study prompt awaiting editorial review" : "Scripture reading reference"}`, category: `Scripture ${r.kind}`, href: r.href })),
+    ...books().map(b => ({ title: b.title, description: b.description, category: ["Publication", ...b.topics].join(" "), source: "publications", href: `/books/${b.slug}` })),
+    ...readingRecords.map(r => ({ title: r.title, description: `${r.reference} — ${r.kind === "Study topic" ? "Study prompt awaiting editorial review" : "Scripture reading reference"}`, category: `Scripture ${r.kind}`, source: "scripture", href: r.href })),
   ];
-  const results = publicRecords.filter(r => terms.every(t => `${r.title} ${r.description} ${r.category}`.toLowerCase().includes(t)));
+  const results = publicRecords.filter(r => (selected === "all" || r.source === selected) && terms.every(t => `${r.title} ${r.description} ${r.category}`.toLowerCase().includes(t)));
   return (
     <Editorial title="Discover" intro="Explore public knowledge across engineering, research, publishing and Scripture.">
       <form action="/discover" method="get">
         <label htmlFor="knowledge-query">Search knowledge</label>
         <input id="knowledge-query" name="q" defaultValue={query} maxLength={160} type="search" />
+        <label htmlFor="knowledge-source">Resource type</label>
+        <select id="knowledge-source" name="source" defaultValue={selected}>
+          {sources.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+        </select>
         <button type="submit">Search</button>
+        <Link href="/discover">Clear search</Link>
       </form>
       <p>Public learning materials and approved publication metadata only. Scripture references and study prompts are not approved theological interpretations.</p>
       <p role="status">{results.length} resources found.</p>
       <ul className="editorial-list">
         {results.map(r => <li key={`${r.href}:${r.title}:${r.description}`}><h2><Link href={r.href}>{r.title}</Link></h2><p>{r.description}</p><small>{r.category}</small></li>)}
       </ul>
-      {!results.length && <p>Try a broader term, such as architecture or intelligence.</p>}
+      {!results.length && <p>Try a broader term, such as architecture or intelligence, or select another resource type.</p>}
     </Editorial>
   );
 }
