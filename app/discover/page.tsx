@@ -22,8 +22,8 @@ type Source = Exclude<(typeof sources)[number]["value"], "all">;
 type Resource = { title: string; description: string; category: string; href: string; source: Source };
 
 const records: Resource[] = [
-  ...lessons.map(l => ({ title: l.title, description: l.principle, category: l.domain, source: "engineering", href: `/engineering/${l.id}` })),
-  ...publications.map(p => ({ title: p.title, description: p.description, category: p.topics.join(" "), source: p.collection === "research" ? "research" : "publications", href: publicationPath(p) })),
+  ...lessons.map<Resource>(l => ({ title: l.title, description: l.principle, category: l.domain, source: "engineering", href: `/engineering/${l.id}` })),
+  ...publications.map<Resource>(p => ({ title: p.title, description: p.description, category: p.topics.join(" "), source: p.collection === "research" ? "research" : "publications", href: publicationPath(p) })),
   { title: "The Divine Architecture", description: "Scripture reading, human development and stewardship.", category: "Faith", source: "scripture", href: "/divine-architecture" },
   { title: "Research", description: "Questions and reproducible instructional experiments.", category: "Research", source: "research", href: "/research" },
   { title: "Books & Publications", description: "Approved editions and reading material.", category: "Publishing", source: "publications", href: "/books" },
@@ -36,13 +36,13 @@ export default async function Discover({ searchParams }: { searchParams: Promise
   const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
   const publicRecords: Resource[] = [
     ...records,
-    ...books().map(b => ({ title: b.title, description: b.description, category: ["Publication", ...b.topics].join(" "), source: "publications", href: `/books/${b.slug}` })),
-    ...readingRecords.map(r => ({ title: r.title, description: `${r.reference} — ${r.kind === "Study topic" ? "Study prompt awaiting editorial review" : "Scripture reading reference"}`, category: `Scripture ${r.kind}`, source: "scripture", href: r.href })),
+    ...books().map<Resource>(b => ({ title: b.title, description: b.description, category: ["Publication", ...b.topics].join(" "), source: "publications", href: `/books/${b.slug}` })),
+    ...readingRecords.map<Resource>(r => ({ title: r.title, description: `${r.reference} — ${r.kind === "Study topic" ? "Study prompt awaiting editorial review" : "Scripture reading reference"}`, category: `Scripture ${r.kind}`, source: "scripture", href: r.href })),
   ];
   const results = publicRecords.filter(r => (selected === "all" || r.source === selected) && terms.every(t => `${r.title} ${r.description} ${r.category}`.toLowerCase().includes(t)));
   return (
     <Editorial title="Discover" intro="Explore public knowledge across engineering, research, publishing and Scripture.">
-      <form action="/discover" method="get">
+      <form key={`${query}:${selected}`} action="/discover" method="get">
         <label htmlFor="knowledge-query">Search knowledge</label>
         <input id="knowledge-query" name="q" defaultValue={query} maxLength={160} type="search" />
         <label htmlFor="knowledge-source">Resource type</label>
