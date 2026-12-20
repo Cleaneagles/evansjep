@@ -350,3 +350,101 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Typographic Builder experience. Decorative geometry never carries content. */
+.builder-hero {
+  min-height: clamp(29rem, 65vw, 45rem);
+  align-items: center;
+  background: #101110;
+}
+.builder-hero::after {
+  background: linear-gradient(90deg, #101110 0%, #101110c9 45%, transparent 100%);
+}
+.builder-hero .home-portrait-copy {
+  max-width: 100%;
+  position: relative;
+  z-index: 1;
+}
+.builder-hero .home-portrait-copy h1 {
+  font-family: var(--sans);
+  font-size: clamp(3.5rem, 12vw, 9rem);
+  font-weight: 500;
+  letter-spacing: -0.075em;
+  line-height: 1;
+}
+.builder-hero .home-builder {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  margin-bottom: 1.2rem;
+}
+.builder-hero .builder-signature {
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  color: #c4cbc9;
+  text-shadow: none;
+}
+.builder-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: linear-gradient(#ffffff0d 1px, transparent 1px), linear-gradient(90deg, #ffffff0d 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+.builder-orbit {
+  position: absolute;
+  width: min(70%, 42rem);
+  aspect-ratio: 1;
+  right: -8%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: -2;
+}
+.builder-orbit span {
+  position: absolute;
+  inset: 8%;
+  border: 1px solid #878b8d;
+  transform: rotate(35deg);
+}
+.builder-orbit span:nth-child(2) {
+  inset: 18%;
+  transform: rotate(60deg);
+  border-color: #e5e4e2;
+}
+.builder-orbit span:nth-child(3) {
+  inset: 28%;
+  transform: rotate(85deg);
+  border-color: #687c71;
+}
+@keyframes builder-enter {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes builder-geometry {
+  from { opacity: 0; transform: translateY(-50%) rotate(-12deg) scale(0.94); }
+  to { opacity: 1; transform: translateY(-50%) rotate(0) scale(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .builder-hero .home-portrait-copy > * {
+    animation: builder-enter 650ms both;
+  }
+  .builder-hero .home-portrait-copy > :nth-child(2) { animation-delay: 100ms; }
+  .builder-hero .home-portrait-copy > :nth-child(3) { animation-delay: 180ms; }
+  .builder-hero .home-portrait-copy > :nth-child(4) { animation-delay: 240ms; }
+  .builder-hero .home-portrait-copy > :nth-child(5) { animation-delay: 300ms; }
+  .builder-orbit { animation: builder-geometry 1200ms both; }
+  .home-reading-list .home-arrow, .home-actions .home-arrow { transition: transform 180ms ease; }
+  .home-reading-list a:hover .home-arrow, .home-actions a:hover .home-arrow { transform: translateX(4px) rotate(45deg); }
+  @supports (animation-timeline: view()) {
+    .home-knowledge, .home-discovery, .home-spiritual, .home-participate {
+      animation: builder-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 25%;
+    }
+    .home-experience section:focus-within { animation: none; }
+  }
+}
+@media (max-width: 50rem) {
+  .builder-hero { min-height: 32rem; }
+  .builder-hero::after { background: linear-gradient(90deg, #101110e8, #10111060); }
+  .builder-orbit { width: 100%; right: -35%; }
+}
