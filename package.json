@@ -7,7 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "biome lint --error-on-warnings",
+    "lint": "biome lint --error-on-warnings --max-diagnostics=none",
     "format": "biome format --write",
     "typecheck": "tsc --noEmit",
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test lib/contact.test.js tests/*.test.mts",
