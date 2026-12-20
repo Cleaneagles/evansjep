@@ -572,3 +572,15 @@
 .builder-hero .home-portrait-copy p { font-family: var(--sans); font-weight: 400; }
 .home-experience h2, .editorial h1, .editorial h2 { font-weight: 400; }
 .cinematic-menu-primary a, .editorial-footer, .home-actions { font-family: var(--sans); }
+
+.environment-hero { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end; width: 100vw; margin-inline: calc(50% - 50vw); min-height: 100vh; min-height: 100svh; padding: 6rem clamp(1.25rem, 6vw, 6rem) clamp(2rem, 6vw, 6rem); background: #101110; color: #fff; }
+.environment-image { position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: center; }
+.environment-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, #101110ed, #10111055 70%), linear-gradient(90deg, #10111099, transparent); }
+.environment-copy { max-width: 55rem; }
+.environment-hero .environment-copy h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.75rem, 7vw, 6rem); line-height: 1.05; color: #fff; }
+.environment-hero .environment-copy p { font-family: var(--sans); color: #fff; max-width: 42ch; margin-top: 1rem; }
+.page-shell:has(.environment-hero) .masthead { position: absolute; inset-inline: 0; top: 0; z-index: 20; padding-inline: clamp(1rem, 5vw, 5rem); color: #fff; background: transparent; border: 0; }
+.page-shell:has(.environment-hero) .brand-lockup-image { filter: invert(1); }
+.page-shell:has(.environment-hero) .mobile-nav nav { background: var(--ink); color: var(--paper); }
+.page-shell:has(.environment-hero) main { padding-top: 0; }
+@media (prefers-reduced-motion: no-preference) { .environment-image { animation: cinematic-arrival 1800ms ease-out both; } .environment-copy { animation: builder-enter 650ms ease-out both; } }
