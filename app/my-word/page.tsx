@@ -1,3 +1,4 @@
+import { signatureMedia } from "@/lib/signature-media";
 import { EnvironmentHero } from "@/components/EnvironmentHero";
 import { pageMetadata } from "@/lib/metadata";
 import { EditorialDistribution } from "@/components/EditorialDistribution";
@@ -9,7 +10,7 @@ export const metadata = pageMetadata("My Word — Annual reflections", "Annual C
 export default function Archive() {
   return (
     <main className={styles.page}>
-      <EnvironmentHero label="My Word" position="center" title="A life that reveals Christ." intro="Established in purpose. Fruitful in works." image={process.env.NEXT_PUBLIC_CONTEMPLATION_IMAGE_URL} />
+      <EnvironmentHero label="My Word" position="center" title="A life that reveals Christ." intro="Established in purpose. Fruitful in works." image={signatureMedia("contemplation.webp", process.env.NEXT_PUBLIC_CONTEMPLATION_IMAGE_URL)} />
       <section className={styles.reading}>
         <h2>My Word</h2>
         <p>Annual spiritual reflections by Evans Jep.</p>
