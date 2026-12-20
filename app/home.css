@@ -338,7 +338,6 @@
 
 .builder-hero .home-portrait-copy p { font-family: var(--sans); font-weight: 400; }
 
-.environment-hero .environment-copy > p:not(.home-builder):not(.builder-signature) { font-family: var(--sans); color: #fff; max-width: 42ch; margin-top: 1rem; }
 
 .page-shell:has(.home-experience) .expanded-footer p {
   color: var(--home-muted);
@@ -604,7 +603,6 @@
 .knowledge-results small { display: block; margin-top: .6rem; color: var(--olive); }
 
 .environment-label { display: block; font-family: var(--sans); font-size: .875rem; letter-spacing: .025em; margin-bottom: 1.25rem; color: #e5e4e2; }
-.environment-hero .environment-copy p { color: #f8f8f5; font-family: var(--sans); font-size: clamp(1rem, 1.8vw, 1.35rem); line-height: 1.6; max-width: 44ch; margin-top: 1.25rem; }
 .environment-hero .environment-copy h1 { max-width: 18ch; overflow-wrap: break-word; }
 .environment-hero + * { margin-top: clamp(2rem, 5vw, 4rem); }
 @media (max-width: 50rem) { .environment-hero { padding-inline: 1.5rem; padding-bottom: 2.5rem; } .environment-hero .environment-copy h1 { font-size: clamp(2.75rem, 9vw, 4.25rem); } }
@@ -612,6 +610,8 @@
 .biography-experience { display: grid; gap: clamp(2rem, 6vw, 5rem); }
 .biography-conviction, .biography-closing { padding: clamp(2rem, 7vw, 6rem); }
 .biography-conviction { background: #123d32; color: #fff; }
-.biography-experience .biography-conviction h2, .biography-experience .biography-conviction p:not(.home-builder):not(.builder-signature), .biography-experience .biography-conviction a { color: #fff; }
 .biography-closing { background: #f4f5f4; color: #101110; }
-.biography-closing h2 { color: #101110; font-family: var(--serif); font-weight: 400; font-size: clamp(2.5rem, 6vw, 5rem); max-width: 20ch; margin: 0; }
+.biography-experience .biography-closing h2 { color: #101110; font-family: var(--serif); font-weight: 400; font-size: clamp(2.5rem, 6vw, 5rem); max-width: 20ch; margin: 0; }
+
+.environment-hero .environment-copy > p:not(.home-builder):not(.builder-signature) { color: #f8f8f5; font-family: var(--sans); font-size: clamp(1rem, 1.8vw, 1.35rem); line-height: 1.6; max-width: 44ch; margin-top: 1.25rem; }
+.biography-experience .biography-conviction h2, .biography-experience .biography-conviction p:not(.home-builder):not(.builder-signature), .biography-experience .biography-conviction a { color: #fff; }
