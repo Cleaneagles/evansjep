@@ -36,7 +36,7 @@ export default function Home() {
           <p>Advancing knowledge. Engineering possibilities. Creating lasting value.</p>
           <p className="builder-signature">Rooted in Christ. Driven by purpose.</p>
           <div className="home-actions">
-            <Link className="home-button" href="#home-knowledge-title">
+            <Link className="home-button" href="#current-work">
               Discover my work <Arrow />
             </Link>
             <Link className="home-link" href="/about">
@@ -51,6 +51,19 @@ export default function Home() {
         <Link href="/principles" className="home-link">
           Read the principles <Arrow />
         </Link>
+      </section>
+
+      <section className="home-knowledge" id="current-work" aria-labelledby="current-work-title">
+        <div className="home-section-intro">
+          <h2 id="current-work-title">What I’m building.</h2>
+          <p>Explore current areas of inquiry, engineering and purposeful creation.</p>
+          <Link href="/focus" className="home-link">Current focus <Arrow /></Link>
+        </div>
+        <ul className="home-reading-list">
+          <li><Link href="/engineering/agents"><span><small>Learning laboratory</small>Applied intelligence</span><Arrow /></Link></li>
+          <li><Link href="/engineering/architecture"><span><small>Technical education</small>Systems architecture</span><Arrow /></Link></li>
+          <li><Link href="/pectran"><span><small>Institutional direction</small>Enterprise development</span><Arrow /></Link></li>
+        </ul>
       </section>
 
       <section className="home-knowledge" aria-labelledby="home-knowledge-title">
@@ -103,10 +116,10 @@ export default function Home() {
 
       <section className="home-spiritual" aria-label="Faith and human development">
         <article>
-          <h2>The Divine Architecture</h2>
+          <h2>Created with purpose.</h2>
           <p>Scripture, human dignity, stewardship and spiritual formation.</p>
           <Link href="/divine-architecture" className="home-link">
-            Explore the knowledge library <Arrow />
+            The Divine Architecture <Arrow />
           </Link>
         </article>
         <article className="home-declaration">
@@ -138,7 +151,7 @@ export default function Home() {
           </Link>
         </article>
         <article>
-          <h2>Ideas &amp; collaboration</h2>
+          <h2>Possibilities worth building.</h2>
           <p>Research, engineering and purposeful creation.</p>
           <Link href="/collaboration" className="home-link">
             Discuss an idea <Arrow />
