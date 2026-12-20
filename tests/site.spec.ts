@@ -126,7 +126,7 @@ test("cinematic homepage and biography connect to real editorial and institution
   );
   await expect(page.locator(".home-experience")).toHaveCount(0);
   await page.goto("/");
-  await expect(page.getByText("Rooted in Christ.", { exact: true })).toBeVisible();
+  await expect(page.locator(".builder-hero").getByText("Rooted in Christ.", { exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Read the declaration" }).click();
   await expect(page).toHaveURL(/\/my-word\/2027$/u);
   await expect(page.getByText("A trophy of His victory.", { exact: true })).toBeVisible();
