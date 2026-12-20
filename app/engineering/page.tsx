@@ -1,3 +1,4 @@
+import { signatureMedia } from "@/lib/signature-media";
 import { EnvironmentHero } from "@/components/EnvironmentHero";
 import { pageMetadata } from "@/lib/metadata";
 import { EditorialDistribution } from "@/components/EditorialDistribution";
@@ -9,7 +10,7 @@ export const metadata = pageMetadata("Engineering Library", "Technical lessons, 
 export default function EngineeringLibrary() {
   return (
     <main className={styles.page}>
-      <EnvironmentHero label="Creation" position="right" title="From principles to possibility." intro="Understanding systems and transforming knowledge into capability." image={process.env.NEXT_PUBLIC_CREATION_IMAGE_URL} />
+      <EnvironmentHero label="Creation" position="right" title="From principles to possibility." intro="Understanding systems and transforming knowledge into capability." image={signatureMedia("creation.webp", process.env.NEXT_PUBLIC_CREATION_IMAGE_URL)} />
       <h2>Engineering Library</h2>
       <p>
         Practice technical reasoning through principles, worked examples and exercises. These learning
