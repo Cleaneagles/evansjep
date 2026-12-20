@@ -10,8 +10,8 @@ export const metadata = pageMetadata("Engineering Library", "Technical lessons, 
 export default function EngineeringLibrary() {
   return (
     <main className={styles.page}>
-      <EnvironmentHero label="Creation" position="right" title="From principles to possibility." intro="Understanding systems and transforming knowledge into capability." image={signatureMedia("creation.webp", process.env.NEXT_PUBLIC_CREATION_IMAGE_URL)} />
-      <h2>Engineering Library</h2>
+      <EnvironmentHero label="Creation" position="right" title="From principles to possibility." intro="Understanding systems and transforming knowledge into capability." image={signatureMedia("creation.webp", process.env.NEXT_PUBLIC_CREATION_IMAGE_URL)}><a className="environment-action" href="#engineering-lessons">Explore lessons</a></EnvironmentHero>
+      <h2 id="engineering-lessons" tabIndex={-1}>Engineering Library</h2>
       <p>
         Practice technical reasoning through principles, worked examples and exercises. These learning
         materials are instructional examples, not founder-attributed publications or verified project
