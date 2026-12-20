@@ -1,3 +1,4 @@
+import { CinematicBackground } from "@/components/CinematicBackground";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { annualWords } from "@/lib/annual-word";
@@ -30,7 +31,7 @@ export default function Home() {
         }}
       />
       <section className="home-portrait builder-hero" aria-labelledby="founder-name">
-        <div className="builder-cinematic" aria-hidden="true" />
+        <CinematicBackground source={process.env.NEXT_PUBLIC_HOME_VIDEO_URL} poster={process.env.NEXT_PUBLIC_HOME_POSTER_URL} />
         <div className="home-portrait-copy">
           <h1 id="founder-name">Where thought becomes reality.</h1>
           <p>Advancing knowledge. Engineering possibilities. Creating lasting value.</p>
