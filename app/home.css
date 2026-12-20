@@ -509,3 +509,17 @@
   .mobile-nav[open] .cinematic-menu-primary { animation: builder-enter 320ms ease-out both; }
   .mobile-nav[open] .cinematic-menu-secondary { animation: builder-enter 420ms ease-out both; }
 }
+
+.cinematic-footer .footer-institution {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--home-rule, var(--rule));
+  padding-block: 1.5rem;
+}
+.cinematic-footer .footer-institution a {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.3rem;
+  letter-spacing: 0.08em;
+}
+.cinematic-footer .footer-institution p { margin-top: 0.5rem; }
