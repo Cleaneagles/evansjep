@@ -1,3 +1,4 @@
+import { EnvironmentHero } from "@/components/EnvironmentHero";
 import { EditorialDistribution } from "@/components/EditorialDistribution";
 import { books } from "../../lib/books";
 import { Catalogue } from "./catalogue";
@@ -25,8 +26,8 @@ export default function BooksPage() {
   }));
   return (
     <main className={styles.page}>
-      <h1>Books &amp; Publications</h1>
-      <p>Explore approved publications and freely available reading material.</p>
+      <EnvironmentHero title="Knowledge that endures." intro="Explore approved publications and freely available reading material." image={process.env.NEXT_PUBLIC_UNDERSTANDING_IMAGE_URL} />
+      <h2>Books &amp; Publications</h2>
       <Catalogue records={records} />
       <EditorialDistribution section="books" />
     </main>
