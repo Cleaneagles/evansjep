@@ -1,3 +1,4 @@
+import { signatureMedia } from "@/lib/signature-media";
 import Link from "next/link";
 import { findPathway } from "@/lib/collaboration";
 import { ContactForm } from "@/components/ContactForm";
@@ -19,7 +20,7 @@ export default async function Contact({searchParams}: {searchParams: Promise<{to
   return (
     <Editorial
       title="Contact"
-      environment={{ title: "Begin a conversation.", image: process.env.NEXT_PUBLIC_UNDERSTANDING_IMAGE_URL }}
+      environment={{ title: "Begin a conversation.", image: signatureMedia("purpose-secondary.webp", process.env.NEXT_PUBLIC_UNDERSTANDING_IMAGE_URL) }}
       intro={
         available
           ? "Professional correspondence and inquiries."
