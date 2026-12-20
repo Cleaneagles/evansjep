@@ -67,6 +67,7 @@ export function Navbar({ links }: { links: { href: string; label: string }[] }) 
         <nav aria-label="Mobile navigation" className="cinematic-menu">
           <div className="cinematic-menu-primary">{navigation()}</div>
           <div className="compact-menu-tools">
+            <Link href="/discover" aria-label="Search knowledge" onClick={() => { if (menu.current) menu.current.open = false; }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></Link>
             <Link href="/my-library" aria-label="My Library" onClick={() => { if (menu.current) menu.current.open = false; }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 4h5v16H4zM11 4h5v16h-5zM18 5l3 14"/></svg></Link>
             <Link href="/account" aria-label="Account" onClick={() => { if (menu.current) menu.current.open = false; }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></Link>
           </div>
