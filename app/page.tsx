@@ -34,12 +34,12 @@ export default function Home() {
       <section className="home-portrait builder-hero" aria-labelledby="founder-name">
         <CinematicBackground source={signatureMedia("purpose-loop.mp4", process.env.NEXT_PUBLIC_HOME_VIDEO_URL)} poster={signatureMedia("purpose.webp", process.env.NEXT_PUBLIC_HOME_POSTER_URL)} />
         <div className="home-portrait-copy">
-          <h1 id="founder-name">Where thought becomes reality.</h1>
-          <p>Advancing knowledge. Engineering possibilities. Creating lasting value.</p>
-          <p className="builder-signature">Rooted in Christ. Driven by purpose.</p>
+          <h1 id="founder-name">Entrusted with purpose.</h1>
+          <p>Pursuing understanding, cultivating possibilities and creating lasting value.</p>
+          <p className="builder-signature">Rooted in Christ.</p>
           <div className="home-actions">
             <Link className="home-button" href="#current-work">
-              Discover my work <Arrow />
+              Explore my work <Arrow />
             </Link>
             <Link className="home-link" href="/about">
               Biography <Arrow />
@@ -55,7 +55,7 @@ export default function Home() {
         </Link>
       </section>
 
-      <section className="home-knowledge" id="current-work" aria-labelledby="current-work-title">
+      <section className="home-knowledge home-chapter chapter-focus" id="current-work" aria-labelledby="current-work-title">
         <div className="home-section-intro">
           <h2 id="current-work-title">What I’m building.</h2>
           <p>Explore current areas of inquiry, engineering and purposeful creation.</p>
@@ -68,7 +68,7 @@ export default function Home() {
         </ul>
       </section>
 
-      <section className="home-knowledge" aria-labelledby="home-knowledge-title">
+      <section className="home-knowledge home-chapter chapter-creation" aria-labelledby="home-knowledge-title">
         <div className="home-section-intro">
           <h2 id="home-knowledge-title">The intelligence behind creation.</h2>
           <p>
@@ -103,7 +103,7 @@ export default function Home() {
         </ul>
       </section>
 
-      <section className="home-discovery" aria-label="Explore the platform">
+      <section className="home-discovery home-chapter chapter-understanding" aria-label="Explore the platform">
         <div>
           <h2>Knowledge beyond the moment.</h2>
           <p>Read, learn, investigate and exchange ideas.</p>
@@ -117,7 +117,7 @@ export default function Home() {
         </ul>
       </section>
 
-      <section className="home-spiritual" aria-label="Faith and human development">
+      <section className="home-spiritual home-chapter chapter-contemplation" aria-label="Faith and human development">
         <article>
           <h2>Created with purpose.</h2>
           <p>Scripture, human dignity, stewardship and spiritual formation.</p>
@@ -138,7 +138,7 @@ export default function Home() {
         </article>
       </section>
 
-      <section className="home-participate" aria-label="Institution and collaboration">
+      <section className="home-participate home-chapter chapter-enterprise" aria-label="Institution and collaboration">
         <article>
           <h2>PECTRAN</h2>
           <p>Architecting what comes next.</p>
