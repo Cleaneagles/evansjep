@@ -587,3 +587,6 @@
 .page-shell:has(.environment-hero) .mobile-nav nav { background: var(--ink); color: var(--paper); }
 .page-shell:has(.environment-hero) main { padding-top: 0; }
 @media (prefers-reduced-motion: no-preference) { .environment-image { animation: cinematic-arrival 1800ms ease-out both; } .environment-copy { animation: builder-enter 650ms ease-out both; } }
+
+.environment-hero.environment-no-media { min-height: 24rem; min-height: min(32rem, 65svh); }
+.environment-hero + section, .environment-hero + h2 { margin-top: clamp(2rem, 5vw, 4rem); }
