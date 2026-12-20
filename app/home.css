@@ -523,3 +523,14 @@
   letter-spacing: 0.08em;
 }
 .cinematic-footer .footer-institution p { margin-top: 0.5rem; }
+
+.mobile-nav nav.cinematic-menu { width: min(90vw, 23rem); padding: 1.25rem; border-radius: 1rem; }
+.cinematic-menu-primary a { font-family: var(--sans); font-size: 1.1rem; font-weight: 400; padding: 0.9rem 0; display: flex; justify-content: space-between; align-items: center; }
+.cinematic-menu-primary a::after { content: "↗"; font-size: .85rem; opacity: .65; }
+.compact-menu-tools { display: flex; gap: 1rem; padding-top: .8rem; }
+.compact-menu-tools a { min-width: 44px; min-height: 44px; display: grid; place-items: center; }
+.builder-hero { min-height: min(48rem, 85svh); align-items: flex-end; isolation: isolate; overflow: hidden; }
+.builder-hero .home-portrait-copy { padding-bottom: clamp(1rem, 4vw, 3rem); }
+.builder-hero .home-portrait-copy h1 { font-size: clamp(3.5rem, 9vw, 7.5rem); }
+.builder-hero .home-portrait-copy > p:not(.home-builder):not(.builder-signature) { max-width: 28ch; }
+@media (max-width: 50rem) { .builder-hero { min-height: 36rem; min-height: max(32rem, 76svh); } }
