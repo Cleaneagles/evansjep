@@ -1,3 +1,4 @@
+import { researchInquiries } from "@/lib/research-inquiries";
 import Link from "next/link";
 import { books } from "@/lib/books";
 import { readingRecords } from "@/lib/divine-architecture/reading";
@@ -36,6 +37,13 @@ export default async function Discover({ searchParams }: { searchParams: Promise
   const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
   const publicRecords: Resource[] = [
     ...records,
+    ...(selected === "research" ? researchInquiries : []).map<Resource>((lesson) => ({
+      title: lesson.domain,
+      description: `Instructional inquiry — ${lesson.exercise}`,
+      category: "Research exercises",
+      source: "research",
+      href: `/engineering/${lesson.id}`,
+    })),
     ...books().map<Resource>(b => ({ title: b.title, description: b.description, category: ["Publication", ...b.topics].join(" "), source: "publications", href: `/books/${b.slug}` })),
     ...readingRecords.map<Resource>(r => ({ title: r.title, description: `${r.reference} — ${r.kind === "Study topic" ? "Study prompt awaiting editorial review" : "Scripture reading reference"}`, category: `Scripture ${r.kind}`, source: "scripture", href: r.href })),
   ];

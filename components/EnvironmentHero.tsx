@@ -10,7 +10,7 @@ export function EnvironmentHero({ title, intro, image, children, label, position
 }) {
   return (
     <header className={image ? "environment-hero" : "environment-hero environment-no-media"}>
-      {image && <div className="environment-image" style={{ backgroundImage: `url("${image}")`, backgroundPosition: position === "left" ? "25% center" : position === "right" ? "75% center" : "center" }} aria-hidden="true" />}
+      {image && <div className="environment-image" style={{ backgroundImage: `url("${image}")`, backgroundPositionX: position === "left" ? "25%" : position === "right" ? "75%" : "center" }} aria-hidden="true" />}
       <div className="environment-copy">
         {label && <span className="environment-label">{label}</span>}
         <h1>{title}</h1>

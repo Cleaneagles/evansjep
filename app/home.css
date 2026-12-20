@@ -536,8 +536,14 @@
   letter-spacing: 0.08em;
 }
 
-.mobile-nav nav.cinematic-menu { width: min(90vw, 23rem); padding: 1.25rem; border-radius: 1rem; }
-.cinematic-menu-primary a::after { content: "↗"; font-size: .85rem; opacity: .65; }
+.mobile-nav nav.cinematic-menu { left: auto; width: min(90vw, 23rem); padding: 1.25rem; border-radius: 1rem; }
+.cinematic-menu-primary a::after { content: "";
+  width: .55rem;
+  height: .55rem;
+  background: linear-gradient(135deg, transparent 43%, currentColor 43% 57%, transparent 57%);
+  border-top: 1.5px solid;
+  border-right: 1.5px solid;
+  opacity: .8; }
 .compact-menu-tools { display: flex; gap: 1rem; padding-top: .8rem; }
 .builder-hero { min-height: min(48rem, 85svh); align-items: flex-end; isolation: isolate; overflow: hidden; }
 .builder-hero .home-portrait-copy { padding-bottom: clamp(1rem, 4vw, 3rem); }
@@ -569,7 +575,7 @@
 
 .builder-cinematic .cinematic-poster, .builder-cinematic .cinematic-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .cinematic-toggle { position: absolute; z-index: 3; right: 1.25rem; bottom: 1rem; color: white; background: #101110; border: 1px solid #ffffff80; border-radius: 999px; padding: .65rem 1rem; min-height: 44px; }
-.builder-hero:has(.cinematic-toggle) .home-portrait-copy { padding-bottom: max(5rem, 6vw); }
+.builder-hero .home-portrait-copy { padding-bottom: max(5rem, 6vw); }
 @media (max-width: 50rem) { .builder-cinematic .cinematic-video, .builder-cinematic .cinematic-poster { object-position: 65% center; } }
 
 /* Approved editorial typography; preserve the existing material palette. */
@@ -582,7 +588,7 @@
 .environment-copy { max-width: 55rem; }
 .environment-hero .environment-copy h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.75rem, 7vw, 6rem); line-height: 1.05; color: #fff; }
 .page-shell:has(.environment-hero) .masthead { position: absolute; inset-inline: 0; top: 0; z-index: 20; padding-inline: clamp(1rem, 5vw, 5rem); color: #fff; background: transparent; border: 0; }
-.page-shell:has(.environment-hero) .brand-lockup-image { filter: invert(1); }
+.page-shell:has(.environment-hero) .masthead .brand-lockup-image { filter: invert(1); }
 .page-shell:has(.environment-hero) .mobile-nav nav { background: var(--ink); color: var(--paper); }
 .page-shell:has(.environment-hero) main { padding-top: 0; }
 @media (prefers-reduced-motion: no-preference) { .environment-image { animation: cinematic-arrival 1800ms ease-out both; } .environment-copy { animation: builder-enter 650ms ease-out both; } }
@@ -615,3 +621,14 @@
 
 .environment-hero .environment-copy > p:not(.home-builder):not(.builder-signature) { color: #f8f8f5; font-family: var(--sans); font-size: clamp(1rem, 1.8vw, 1.35rem); line-height: 1.6; max-width: 44ch; margin-top: 1.25rem; }
 .biography-experience .biography-conviction h2, .biography-experience .biography-conviction p:not(.home-builder):not(.builder-signature), .biography-experience .biography-conviction a { color: #fff; }
+
+/* Maintain contrast over the lightest frames without obscuring the subject. */
+.page-shell:has(.environment-hero, .home-experience) .masthead {
+  background: linear-gradient(#090b0bd9, #090b0ba6);
+}
+.page-shell:has(.environment-hero, .home-experience) .masthead :focus-visible {
+  outline-color: white;
+}
+.editorial:has(.biography-experience) .environment-image {
+  background-position-y: 28%;
+}

@@ -1,0 +1,95 @@
+import { expect, test } from "@playwright/test";
+
+const backgrounds = {
+  "/about": "/photos/evans-jep-hero-enhanced.webp",
+  "/focus": "/media/focus.webp",
+  "/thinking": "/media/understanding.webp",
+  "/research": "/media/understanding.webp",
+  "/community": "/media/understanding.webp",
+  "/engineering": "/media/creation.webp",
+  "/pectran": "/media/enterprise.webp",
+  "/collaboration": "/media/enterprise.webp",
+  "/contact": "/media/purpose-secondary.webp",
+  "/books": "/media/library.webp",
+  "/my-library": "/media/library.webp",
+  "/my-word": "/media/contemplation.webp",
+  "/divine-architecture": "/media/contemplation.webp",
+};
+
+for (const width of [375, 1440]) {
+  test(`signature backgrounds, headlines and typography at ${width}px`, async ({ page }) => {
+    test.setTimeout(60000);
+    await page.setViewportSize({ width, height: 812 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const [route, src] of Object.entries(backgrounds)) {
+      await page.goto(route);
+      const layer = page.locator(".environment-image");
+      await expect(layer, route).toHaveCSS("background-image", `url("${new URL(src, page.url())}")`);
+      await page.evaluate(async (path) => {
+        const photo = new Image();
+        photo.src = path;
+        await Promise.all([photo.decode(), document.fonts.ready]);
+      }, src);
+      const heading = page.locator(".environment-copy h1");
+      await expect(heading).toBeInViewport({ ratio: 1 });
+      await expect(heading).toHaveCSS("font-family", /Instrument Serif/);
+      await expect(page.locator("body")).toHaveCSS("font-family", /Manrope/);
+      expect(await layer.boundingBox(), route).toMatchObject({ x: 0, y: 0, width, height: 812 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), route).toBe(width);
+    }
+  });
+}
+
+test("the homepage plays the supplied loop and respects motion preferences", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator(".cinematic-poster")).toHaveAttribute("src", "/media/purpose.webp");
+  await expect(page.locator("video")).toHaveCount(0);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const film = page.locator(".cinematic-video");
+  await expect(film).toHaveAttribute("src", "/media/purpose-loop.mp4");
+  await expect(film).toHaveJSProperty("videoWidth", 1280);
+  await expect(film).toHaveJSProperty("duration", 48);
+  await expect(film).toHaveJSProperty("loop", true);
+  await expect(film).toHaveJSProperty("muted", true);
+  await expect(film).toHaveCSS("object-fit", "cover");
+  await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0);
+  await page.getByRole("button", { name: "Pause background" }).click();
+  await expect(film).toHaveJSProperty("paused", true);
+  await page.getByRole("button", { name: "Play background" }).click();
+  await expect(film).toHaveJSProperty("paused", false);
+  await expect.poll(() => film.boundingBox()).toEqual({ x: 0, y: 0, width: 390, height: 844 });
+});
+
+test("Biography closes with only the mission before the site footer", async ({ page }) => {
+  await page.goto("/about");
+  const closing = page.locator(".biography-closing:last-child");
+  await expect(closing).toHaveText("Creating lasting value and advancing God’s purpose.");
+  await expect(closing.locator("> *")).toHaveCount(1);
+  await expect(page.locator("footer .brand-lockup-image")).toHaveCSS("filter", "none");
+  for (const name of ["Discover", "Knowledge", "Engage", "Personal", "Website information"]) {
+    await expect(page.locator("footer").getByRole("navigation", { name })).toBeVisible();
+  }
+});
+
+test("research searches include instructional inquiries", async ({ page }) => {
+  await page.goto("/discover?source=research&q=systems+architecture");
+  await expect(page.getByRole("link", { name: "Systems architecture", exact: true })).toHaveAttribute(
+    "href",
+    "/engineering/architecture",
+  );
+  await expect(page.locator(".knowledge-results")).toContainText("Instructional inquiry");
+});
+
+test("the additional impeller photograph decodes", async ({ page }) => {
+  await page.goto("/research");
+  expect(
+    await page.evaluate(async () => {
+      const photo = new Image();
+      photo.src = "/media/impeller.webp";
+      await photo.decode();
+      return photo.naturalWidth;
+    }),
+  ).toBeGreaterThan(0);
+});

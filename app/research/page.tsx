@@ -3,14 +3,13 @@ import Link from "next/link";
 import { Editorial } from "@/components/Editorial";
 import { PublicationArchive } from "@/components/PublicationArchive";
 import { publications } from "@/lib/publications";
-import { lessons } from "@/lib/engineering-lessons";
+import { researchInquiries } from "@/lib/research-inquiries";
 import { pageMetadata } from "@/lib/metadata";
 
 const description = "Exploring questions that lead to deeper understanding.";
 
 export const metadata = pageMetadata("Research", description, "/research");
 
-const domains = ["ai", "agents", "architecture", "distributed"];
 
 export default function Research() {
   return (
@@ -30,7 +29,7 @@ export default function Research() {
         <h2 id="research-inquiries">Areas of inquiry</h2>
         <p>Explore questions through reproducible instructional experiments. These resources are not claims of completed original research.</p>
         <ul className="editorial-list">
-          {lessons.filter((lesson) => domains.includes(lesson.id)).map((lesson) => (
+          {researchInquiries.map((lesson) => (
             <li key={lesson.id}>
               <h3><Link href={`/engineering/${lesson.id}`}>{lesson.domain}</Link></h3>
               <p>{lesson.principle}</p>
