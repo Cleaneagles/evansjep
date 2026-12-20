@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AtlasMap } from "./atlas-map";
 import { Editorial } from "@/components/Editorial";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -15,6 +16,8 @@ export default function Atlas() {
     <Editorial title="Intelligence Atlas" intro="Discover relationships between knowledge, understanding and purposeful practice.">
       <p>These thematic pathways are navigation guides, not claims of original research or approved theological interpretations.</p>
       <Link className="text-link" href="/discover">Search public knowledge</Link>
+      <AtlasMap pathways={pathways} />
+      <h2>All pathways</h2>
       <ul className="editorial-list">
         {pathways.map((pathway) => (
           <li key={pathway.title}>
