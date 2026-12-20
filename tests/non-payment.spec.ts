@@ -65,8 +65,18 @@ test("unverified community, inquiry and administration fail closed", async ({ pa
     "href",
     "/collaboration",
   );
-  await page.goto("/collaboration/research");
+  await page.goto("/collaboration");
+  const boundaries = page.getByRole("region", { name: "Before making an inquiry" });
+  await expect(boundaries.getByText(/Evans Jep and PECTRAN are distinct identities/)).toBeVisible();
+  await expect(boundaries.getByText(/Member inquiry storage remains disabled/)).toBeVisible();
+  await expect(boundaries.getByText(/Isolated member inquiry review is configured/)).toHaveCount(0);
+  await page.getByRole("link", { name: "Research collaboration" }).click();
+  await expect(page).toHaveURL(/\/collaboration\/research$/u);
   await expect(page.getByText(/Member inquiry storage remains disabled/)).toBeVisible();
+  await page.getByRole("link", { name: "Continue to correspondence" }).click();
+  await expect(page).toHaveURL(/\/contact\?topic=research$/u);
+  await expect(page.getByRole("heading", { name: "Research collaboration" })).toBeVisible();
+  await expect(page.getByText(/Do not submit confidential information or trade secrets/)).toBeVisible();
   await page.goto("/administration");
   await expect(page.getByText(/Administrative review is disabled/)).toBeVisible();
   expect((await request.get("/api/member/workspace?view=review")).status()).toBe(503);
