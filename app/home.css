@@ -565,3 +565,10 @@
 .cinematic-toggle { position: absolute; z-index: 3; right: 1.25rem; bottom: 1rem; color: white; background: #101110; border: 1px solid #ffffff80; border-radius: 999px; padding: .65rem 1rem; min-height: 44px; }
 .builder-hero:has(.cinematic-toggle) .home-portrait-copy { padding-bottom: max(5rem, 6vw); }
 @media (max-width: 50rem) { .builder-cinematic .cinematic-video, .builder-cinematic .cinematic-poster { object-position: 65% center; } }
+
+/* Approved editorial typography; preserve the existing material palette. */
+:root { --serif: var(--font-instrument, "Source Serif 4 Variable"), Georgia, serif; --sans: var(--font-manrope, "Inter Variable"), system-ui, sans-serif; }
+.builder-hero .home-portrait-copy h1 { font-family: var(--serif); font-weight: 400; letter-spacing: -.035em; max-width: 15ch; }
+.builder-hero .home-portrait-copy p { font-family: var(--sans); font-weight: 400; }
+.home-experience h2, .editorial h1, .editorial h2 { font-weight: 400; }
+.cinematic-menu-primary a, .editorial-footer, .home-actions { font-family: var(--sans); }
