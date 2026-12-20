@@ -50,6 +50,7 @@ export default async function Discover({ searchParams }: { searchParams: Promise
   const results = publicRecords.filter(r => (selected === "all" || r.source === selected) && terms.every(t => `${r.title} ${r.description} ${r.category}`.toLowerCase().includes(t)));
   return (
     <Editorial title="Discover" intro="Explore public knowledge across engineering, research, publishing and Scripture.">
+      <Link className="text-link" href="/atlas">Explore the Intelligence Atlas</Link>
       <form className="knowledge-search" key={`${query}:${selected}`} action="/discover" method="get">
         <label htmlFor="knowledge-query">Search knowledge</label>
         <input id="knowledge-query" name="q" defaultValue={query} maxLength={160} type="search" />
