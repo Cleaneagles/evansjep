@@ -11,7 +11,10 @@ export function CinematicBackground({ source, poster }: { source?: string; poste
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setEnabled(!preference.matches);
+    const sync = () => {
+      setEnabled(!preference.matches);
+      if (preference.matches) setPlaying(false);
+    };
     sync();
     preference.addEventListener("change", sync);
     return () => preference.removeEventListener("change", sync);
@@ -22,12 +25,10 @@ export function CinematicBackground({ source, poster }: { source?: string; poste
       <div className="builder-cinematic" aria-hidden="true" inert>
         {poster && <Image className="cinematic-poster" src={poster} alt="" fill sizes="100vw" unoptimized priority />}
         {source && enabled && !failed && (
-          <video ref={video} className="cinematic-video" autoPlay muted loop playsInline
+          <video ref={video} src={source} className="cinematic-video" autoPlay muted loop playsInline
             preload="auto" poster={poster} tabIndex={-1}
             onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
-            onError={() => { setFailed(true); setPlaying(false); }}>
-            <source src={source} type="video/mp4" />
-          </video>
+            onError={() => { setFailed(true); setPlaying(false); }} />
         )}
       </div>
       {source && enabled && !failed && (
