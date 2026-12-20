@@ -593,3 +593,12 @@
   .environment-hero.environment-no-media { min-height: min(32rem, 65svh); }
 }
 .environment-hero + section, .environment-hero + h2 { margin-top: clamp(2rem, 5vw, 4rem); }
+
+.knowledge-search { display: grid; gap: .75rem; max-width: 48rem; margin-block: 2rem; }
+.knowledge-search label { font-weight: 600; font-size: .9rem; }
+.knowledge-search input, .knowledge-search select { width: 100%; min-width: 0; min-height: 48px; padding: .75rem 1rem; border: 1px solid var(--rule); border-radius: .5rem; background: var(--paper); color: var(--ink); }
+.knowledge-search button { justify-self: start; min-height: 44px; padding: .7rem 1.5rem; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--paper); cursor: pointer; }
+.knowledge-search a { justify-self: start; min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; }
+.knowledge-results li { padding-block: 1.5rem; }
+.knowledge-results h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+.knowledge-results small { display: block; margin-top: .6rem; color: var(--olive); }
