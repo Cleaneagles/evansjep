@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 export function CinematicBackground({ source, poster }: { source?: string; poster?: string }) {
@@ -18,11 +19,11 @@ export function CinematicBackground({ source, poster }: { source?: string; poste
 
   return (
     <>
-      <div className="builder-cinematic" aria-hidden="true">
-        {poster && <img className="cinematic-poster" src={poster} alt="" />}
+      <div className="builder-cinematic" aria-hidden="true" inert>
+        {poster && <Image className="cinematic-poster" src={poster} alt="" fill sizes="100vw" unoptimized priority />}
         {source && enabled && !failed && (
           <video ref={video} className="cinematic-video" autoPlay muted loop playsInline
-            preload="auto" poster={poster} aria-hidden="true"
+            preload="auto" poster={poster} tabIndex={-1}
             onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
             onError={() => { setFailed(true); setPlaying(false); }}>
             <source src={source} type="video/mp4" />
