@@ -1,28 +1,42 @@
-import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
-export const metadata = pageMetadata("Focus", "Areas of inquiry and development across engineering, knowledge and purposeful creation.", "/focus");
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata(
+  "Focus",
+  "Areas of inquiry and development across engineering, knowledge and purposeful creation.",
+  "/focus",
+);
+
+const areas = [
+  { title: "Applied intelligence", description: "Explore agent authorization, execution policy and evaluation through interactive learning.", href: "/engineering/agents", action: "Explore the agentic systems laboratory" },
+  { title: "Systems architecture", description: "Study system boundaries, dependencies and engineering trade-offs.", href: "/engineering/architecture", action: "Study systems architecture" },
+  { title: "Enterprise development", description: "Discover the institutional direction of PECTRAN.", href: "/pectran", action: "Explore PECTRAN" },
+  { title: "Intellectual exploration", description: "Examine ideas, first principles and the responsibilities of building.", href: "/thinking", action: "Read Insights" },
+  { title: "Faith and human development", description: "Explore Scripture, stewardship and the responsibility to cultivate entrusted capacities.", href: "/divine-architecture", action: "Explore The Divine Architecture" },
+];
+
 export default function Focus() {
   return (
     <main className="editorial">
-      <h1>Focus</h1>
-      <p>Areas of inquiry and development.</p>
+      <h1>What I’m building.</h1>
+      <p>Areas of inquiry and development. These learning resources and institutional directions are not claims of completed research or commercial projects.</p>
       <ul className="editorial-list">
-        <li>
-          <Link href="/my-word/2027">My Word — 2027</Link>
-        </li>
-        <li>
-          <Link href="/engineering">Engineering and technology</Link>
-        </li>
-        <li>
-          <Link href="/divine-architecture">The Divine Architecture</Link>
-        </li>
-        <li>
-          <Link href="/thinking">Intellectual exploration</Link>
-        </li>
-        <li>
-          <Link href="/collaboration">Ideas and collaboration</Link>
-        </li>
+        {areas.map((area) => (
+          <li key={area.href}>
+            <h2>{area.title}</h2>
+            <p>{area.description}</p>
+            <Link href={area.href}>{area.action}</Link>
+          </li>
+        ))}
       </ul>
+      <section>
+        <h2>Purpose and participation</h2>
+        <p>Explore the annual spiritual declaration or discuss a meaningful idea.</p>
+        <ul className="editorial-list">
+          <li><Link href="/my-word/2027">My Word — 2027</Link></li>
+          <li><Link href="/collaboration">Ideas and collaboration</Link></li>
+        </ul>
+      </section>
     </main>
   );
 }
