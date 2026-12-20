@@ -1,11 +1,11 @@
 :root {
-  --ink: #0b0d0c;
-  --paper: #f8f8f5;
-  --stone: #e5e4e2;
-  --graphite: #343638;
+  --ink: #111412;
+  --paper: #f8f9f7;
+  --stone: #eff1ef;
+  --graphite: #505953;
   --olive: #565b5e;
   --forest: #254c3d;
-  --rule: #c7c9c8;
+  --rule: #d9deda;
   --serif: "Source Serif 4 Variable", Georgia, serif;
   --sans: "Inter Variable", system-ui, sans-serif;
   --reading: 43rem;
@@ -549,4 +549,23 @@ pre.workspace-preview {
 .equation-transcript {
   overflow-wrap: anywhere;
   font-family: monospace;
+}
+
+/* Adaptive editorial surfaces; photographic environments retain their own palette. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #0c0e0d;
+    --ink: #f4f6f3;
+    --stone: #1c211e;
+    --graphite: #b3bcb6;
+    --olive: #b3bcb6;
+    --forest: #8ac6a7;
+    --rule: #303832;
+    --text-primary: #f4f6f3;
+    --text-secondary: #b3bcb6;
+    --text-tertiary: #b3bcb6;
+    --text-muted: #b3bcb6;
+  }
+  .brand-lockup-image { filter: invert(1); }
 }
