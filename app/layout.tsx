@@ -5,6 +5,10 @@ import "./globals.css";
 import "./editorial.css";
 import "./home.css";
 import type { Metadata } from "next";
+import { Instrument_Serif, Manrope } from "next/font/google";
+
+const instrument = Instrument_Serif({ subsets: ["latin"], weight: "400", display: "swap", variable: "--font-instrument" });
+const manrope = Manrope({ subsets: ["latin"], display: "swap", variable: "--font-manrope" });
 import Link from "next/link";
 import { Container } from "@/components/Container";
 import { BrandLockup } from "@/components/BrandLockup";
@@ -29,7 +33,7 @@ const links = [
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${instrument.variable} ${manrope.variable}`}>
       <body>
         <a className="skip-link" href="#main-content">
           Skip to content
