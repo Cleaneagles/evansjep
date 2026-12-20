@@ -32,13 +32,12 @@ export default function Home() {
       <section className="home-portrait builder-hero" aria-labelledby="founder-name">
         <div className="builder-cinematic" aria-hidden="true" />
         <div className="home-portrait-copy">
-          <p className="home-builder">{identity.name}</p>
-          <h1 id="founder-name">{identity.positioning}</h1>
-          <p>{mission}</p>
-          <p className="builder-signature">{identity.signature}</p>
+          <h1 id="founder-name">Where thought becomes reality.</h1>
+          <p>Advancing knowledge. Engineering possibilities. Creating lasting value.</p>
+          <p className="builder-signature">Rooted in Christ. Driven by purpose.</p>
           <div className="home-actions">
-            <Link className="home-button" href="/pectran">
-              Explore PECTRAN <Arrow />
+            <Link className="home-button" href="#home-knowledge-title">
+              Discover my work <Arrow />
             </Link>
             <Link className="home-link" href="/about">
               Biography <Arrow />
@@ -56,7 +55,7 @@ export default function Home() {
 
       <section className="home-knowledge" aria-labelledby="home-knowledge-title">
         <div className="home-section-intro">
-          <h2 id="home-knowledge-title">Understand how systems work.</h2>
+          <h2 id="home-knowledge-title">The intelligence behind creation.</h2>
           <p>
             Explore technical lessons, practical exercises and the reasoning behind engineering
             decisions.
@@ -91,7 +90,7 @@ export default function Home() {
 
       <section className="home-discovery" aria-label="Explore the platform">
         <div>
-          <h2>Knowledge into creation.</h2>
+          <h2>Knowledge beyond the moment.</h2>
           <p>Read, learn, investigate and exchange ideas.</p>
         </div>
         <ul className="home-reading-list">
