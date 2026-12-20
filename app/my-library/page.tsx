@@ -12,7 +12,7 @@ export const metadata = { title: "My Library", robots: { index: false, follow: f
 export default function Library() {
   return (
     <main className={styles.page}>
-      <EnvironmentHero title="Knowledge in continuous development." intro="My Library — a personal knowledge and learning workspace." image={process.env.NEXT_PUBLIC_UNDERSTANDING_IMAGE_URL} />
+      <EnvironmentHero label="My Library" position="center" title="Knowledge in continuous development." intro="My Library — a personal knowledge and learning workspace." image={process.env.NEXT_PUBLIC_UNDERSTANDING_IMAGE_URL} />
       <LibraryWorkspace />
       {libraryAvailable() && <AccountLibrary />}
       {memberExportAvailable() && <MemberDataExport />}
