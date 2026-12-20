@@ -31,15 +31,23 @@ test("editorial creation, markdown preview, independent approval, projection and
     expect(
       (await (await editor.request.get("/api/member/editorial?view=public")).json()).records,
     ).toEqual([]);
-    await page.getByRole("button", { name: "Submit saved revision for review" }).click();
-    await expect(page.getByText("Revision 2 saved — review.")).toBeVisible();
+    const submit = page.getByRole("button", { name: "Submit saved revision for review" });
+    await expect(submit).toBeEnabled();
+    await page.getByLabel("Markdown body").fill("**Unsaved synthetic edit**");
+    await expect(submit).toBeDisabled();
+    await expect(page.getByText("Save your draft changes before submitting for review.")).toBeVisible();
+    await page.getByRole("button", { name: "Save new draft revision" }).click();
+    await expect(page.getByText("Revision 2 saved — draft.")).toBeVisible();
+    await expect(submit).toBeEnabled();
+    await submit.click();
+    await expect(page.getByText("Revision 3 saved — review.")).toBeVisible();
     expect(
       (
         await editor.request.post("/api/member/editorial", {
           data: {
             action: "approve",
             slug: "synthetic-browser-review",
-            revision: 2,
+            revision: 3,
             reviewed: true,
             evidence: "fixture",
           },
@@ -52,13 +60,14 @@ test("editorial creation, markdown preview, independent approval, projection and
     await review.getByLabel("Approval evidence reference").fill("Synthetic review reference");
     await review.getByRole("checkbox", { name: /I independently reviewed/ }).check();
     await review.getByRole("button", { name: "Approve revision" }).click();
-    await expect(review.getByText("Revision 3 saved — approved.")).toBeVisible();
+    await expect(review.getByText("Revision 4 saved — approved.")).toBeVisible();
     await review.getByRole("button", { name: "Publish approved revision" }).click();
-    await expect(review.getByText("Revision 4 saved — published.")).toBeVisible();
+    await expect(review.getByText("Revision 5 saved — published.")).toBeVisible();
     const visible = (await (await editor.request.get("/api/member/editorial?view=public")).json())
       .records;
     expect(visible).toHaveLength(1);
     expect(visible[0].title).toBe("Synthetic browser review");
+    expect(visible[0].body).toBe("**Unsaved synthetic edit**");
     expect(visible[0].approvalRef).toBeUndefined();
     await review.getByRole("button", { name: "Load revision and decision history" }).click();
     await expect(review.getByText("Revision 1: create")).toBeVisible();
@@ -68,7 +77,7 @@ test("editorial creation, markdown preview, independent approval, projection and
       .analyze();
     expect(axe.violations).toEqual([]);
     await review.getByRole("button", { name: "Archive and withdraw" }).click();
-    await expect(review.getByText("Revision 5 saved — archived.")).toBeVisible();
+    await expect(review.getByText("Revision 6 saved — archived.")).toBeVisible();
     expect(
       (await (await editor.request.get("/api/member/editorial?view=public")).json()).records,
     ).toEqual([]);
