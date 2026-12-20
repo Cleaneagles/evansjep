@@ -1,3 +1,4 @@
+import { signatureMedia } from "@/lib/signature-media";
 import { EditorialDistribution } from "@/components/EditorialDistribution";
 import Link from "next/link";
 import { Editorial } from "@/components/Editorial";
@@ -29,7 +30,7 @@ const topics = [
 
 export default function Thinking() {
   return (
-    <Editorial title="Insights" intro={description} environment={{ title: "The pursuit of understanding.", image: process.env.NEXT_PUBLIC_UNDERSTANDING_IMAGE_URL }}>
+    <Editorial title="Insights" intro={description} environment={{ title: "The pursuit of understanding.", image: signatureMedia("understanding.webp", process.env.NEXT_PUBLIC_UNDERSTANDING_IMAGE_URL) }}>
       <EditorialDistribution section="insights" />
       <section aria-labelledby="knowledge-library">
         <h2 id="knowledge-library">Explore the knowledge library</h2>
