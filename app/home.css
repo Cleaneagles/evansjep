@@ -671,7 +671,7 @@
 @media (max-width: 50rem) {
   .home-experience .builder-hero { align-items: center; padding-top: 5rem; }
   .home-experience .builder-hero .home-portrait-copy { padding: 1.5rem 1.5rem 4.5rem; }
-  .editorial .environment-hero, .environment-hero { align-items: center; min-height: 72svh; padding-block: 5.5rem 2.5rem; }
+  .environment-hero, .editorial .environment-hero { align-items: center; min-height: 72svh; padding-block: 5.5rem 2.5rem; }
   .environment-hero .environment-copy { width: 100%; }
 }
 .home-experience .home-actions .home-button { min-height: 50px; }
@@ -680,8 +680,8 @@
 /* V5: preserve the original vector lockup and refine its optical scale. */
 .masthead .brand-lockup-link { flex: none; }
 .masthead .desktop-nav { align-items: center; }
-.home-actions .home-button { padding-inline: 1.5rem; }
-.home-actions .home-link { padding-inline: .75rem; }
+.home-experience .home-actions .home-button { padding-inline: 1.5rem; }
+.home-experience .home-actions .home-link { padding-inline: .75rem; }
 @media (max-width: 50rem) {
   .masthead .brand-lockup-link { min-height: 48px; }
   .masthead .mobile-nav summary { min-width: 48px; min-height: 48px; }
@@ -694,7 +694,7 @@
 /* V5 compact footer and bounded native mobile disclosure. */
 .cinematic-footer.expanded-footer { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2rem); padding-block: 2rem; }
 .cinematic-footer.expanded-footer > div:first-child { grid-column: 1 / -1; }
-.cinematic-footer.expanded-footer nav { min-width: 0; overflow-wrap: anywhere; }
+.cinematic-footer.expanded-footer > nav[aria-label] { min-width: 0; overflow-wrap: anywhere; }
 .cinematic-footer.expanded-footer .footer-bottom { gap: .75rem 1.5rem; }
 @media (max-width: 50rem) {
   .cinematic-footer.expanded-footer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
