@@ -36,7 +36,7 @@ for (const width of [375, 1440]) {
       await expect(page.locator("body")).toHaveCSS("font-family", /Manrope/);
       const bounds = await layer.boundingBox();
       expect(bounds, route).toMatchObject({ x: 0, y: 0, width });
-      expect(bounds!.height, route).toBeGreaterThanOrEqual(width === 375 ? 812 * 0.72 - 1 : 812);
+      expect(bounds?.height, route).toBeGreaterThanOrEqual(width === 375 ? 812 * 0.72 - 1 : 812);
       expect(await page.evaluate(() => document.documentElement.scrollWidth), route).toBe(width);
     }
   });
