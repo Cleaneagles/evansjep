@@ -7,7 +7,7 @@ export const metadata = pageMetadata("About", identity.description, "/about");
 
 export default function About() {
   return (
-    <Editorial title={identity.name} intro={identity.description} environment={{ title: "A life devoted to purpose.", image: process.env.NEXT_PUBLIC_BIOGRAPHY_IMAGE_URL }}>
+    <Editorial title={identity.name} intro={identity.description} environment={{ title: "A life devoted to purpose.", image: process.env.NEXT_PUBLIC_BIOGRAPHY_IMAGE_URL || "/photos/evans-jep-hero-enhanced.webp" }}>
       <section className="reading reading-section">
         <h2>{identity.positioning}</h2>
         <p>
