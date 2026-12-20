@@ -21,6 +21,8 @@
   filter: invert(1);
 }
 
+.editorial-footer { font-family: var(--sans); }
+
 .page-shell:has(.home-experience) .masthead,
 .page-shell:has(.home-experience) .editorial-footer,
 .page-shell:has(.home-experience) .footer-bottom {
@@ -44,6 +46,8 @@
   letter-spacing: -0.045em;
   line-height: 1.08;
 }
+
+.home-experience h2, .editorial h1, .editorial h2 { font-weight: 400; }
 
 .home-experience p {
   color: var(--home-muted);
@@ -96,6 +100,7 @@
 }
 
 .home-actions {
+  font-family: var(--sans);
   margin-top: 1.45rem;
   display: flex;
   align-items: center;
@@ -120,7 +125,8 @@
 .home-button {
   color: var(--ink);
   background: var(--paper);
-  padding: 0.7rem 1.2rem;
+  padding: 0.7rem 1.5rem;
+  border-radius: 999px;
   font-weight: 600;
 }
 
@@ -205,6 +211,14 @@
   line-height: 1.3;
 }
 
+.cinematic-menu-primary a { font-family: var(--sans); font-size: 1.1rem; line-height: 1.2; font-weight: 400; padding: 0.9rem 0; display: flex; justify-content: space-between; align-items: center; }
+.cinematic-menu-secondary a {
+  font-size: 0.85rem;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+.compact-menu-tools a { min-width: 44px; min-height: 44px; display: grid; place-items: center; }
+
 .home-reading-list a:hover {
   color: var(--forest);
   text-decoration: underline;
@@ -247,6 +261,13 @@
   font-size: clamp(1.35rem, 2.3vw, 2rem);
   letter-spacing: -0.03em;
   line-height: 1.35;
+}
+
+.builder-orbit span {
+  position: absolute;
+  inset: 8%;
+  border: 1px solid #878b8d;
+  transform: rotate(35deg);
 }
 
 .home-declaration blockquote span {
@@ -308,9 +329,25 @@
   }
 }
 
+.home-discovery p {
+  margin-top: 0.8rem;
+  color: #343638;
+}
+
+.cinematic-footer .footer-institution p { margin-top: 0.5rem; }
+
+.builder-hero .home-portrait-copy p { font-family: var(--sans); font-weight: 400; }
+
+.environment-hero .environment-copy p { font-family: var(--sans); color: #fff; max-width: 42ch; margin-top: 1rem; }
+
 .page-shell:has(.home-experience) .expanded-footer p {
   color: var(--home-muted);
 }
+
+.builder-hero .home-portrait-copy > p:not(.builder-signature) {
+  max-width: 40ch; font-size: clamp(1.15rem, 2vw, 1.65rem);
+}
+.builder-hero .home-portrait-copy > p:not(.home-builder):not(.builder-signature) { max-width: 28ch; }
 
 /* Elemental Architecture: quiet editorial hierarchy and platinum discovery surface. */
 .home-portrait-copy .home-builder {
@@ -336,10 +373,6 @@
   max-width: 18ch;
 }
 
-.home-discovery p {
-  margin-top: 0.8rem;
-  color: #343638;
-}
 
 .page-shell:has(.home-experience) .home-discovery :focus-visible {
   outline-color: #254c3d;
@@ -398,12 +431,6 @@
   top: 50%;
   transform: translateY(-50%);
   z-index: -2;
-}
-.builder-orbit span {
-  position: absolute;
-  inset: 8%;
-  border: 1px solid #878b8d;
-  transform: rotate(35deg);
 }
 .builder-orbit span:nth-child(2) {
   inset: 18%;
@@ -473,7 +500,6 @@
 /* Shared cinematic navigation, with native disclosure and keyboard support. */
 .mobile-nav nav.cinematic-menu {
   width: min(92vw, 32rem);
-  max-height: 75vh;
   max-height: 75dvh;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -483,12 +509,6 @@
   display: grid;
   gap: 0;
 }
-.cinematic-menu-primary a {
-  font-family: var(--serif);
-  font-size: clamp(1.6rem, 6vw, 2.3rem);
-  line-height: 1.2;
-  padding-block: 0.65rem;
-}
 .cinematic-menu-secondary {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.35rem 0.8rem;
@@ -496,14 +516,8 @@
   padding-top: 1rem;
   border-top: 1px solid currentColor;
 }
-.cinematic-menu-secondary a {
-  font-size: 0.85rem;
-  min-height: 44px;
-  overflow-wrap: anywhere;
-}
 .cinematic-menu-signature { font-size: 0.75rem; margin-top: 1rem; }
 .builder-hero .home-portrait-copy h1 { font-size: clamp(3.5rem, 10vw, 8rem); }
-.home-button { border-radius: 999px; padding-inline: 1.5rem; }
 @media (prefers-reduced-motion: no-preference) {
   .mobile-nav[open] .cinematic-menu { animation: builder-enter 240ms ease-out both; }
   .mobile-nav[open] .cinematic-menu-primary { animation: builder-enter 320ms ease-out both; }
@@ -522,18 +536,14 @@
   font-size: 1.3rem;
   letter-spacing: 0.08em;
 }
-.cinematic-footer .footer-institution p { margin-top: 0.5rem; }
 
 .mobile-nav nav.cinematic-menu { width: min(90vw, 23rem); padding: 1.25rem; border-radius: 1rem; }
-.cinematic-menu-primary a { font-family: var(--sans); font-size: 1.1rem; font-weight: 400; padding: 0.9rem 0; display: flex; justify-content: space-between; align-items: center; }
 .cinematic-menu-primary a::after { content: "↗"; font-size: .85rem; opacity: .65; }
 .compact-menu-tools { display: flex; gap: 1rem; padding-top: .8rem; }
-.compact-menu-tools a { min-width: 44px; min-height: 44px; display: grid; place-items: center; }
 .builder-hero { min-height: min(48rem, 85svh); align-items: flex-end; isolation: isolate; overflow: hidden; }
 .builder-hero .home-portrait-copy { padding-bottom: clamp(1rem, 4vw, 3rem); }
 .builder-hero .home-portrait-copy h1 { font-size: clamp(3.5rem, 9vw, 7.5rem); }
-.builder-hero .home-portrait-copy > p:not(.home-builder):not(.builder-signature) { max-width: 28ch; }
-@media (max-width: 50rem) { .builder-hero { min-height: 36rem; min-height: max(32rem, 76svh); } }
+@media (max-width: 50rem) { .builder-hero { min-height: max(32rem, 76svh); } }
 
 /* Immersive opening: header overlays the same full-bleed hero. */
 .page-shell:has(.home-experience) .masthead {
@@ -543,7 +553,7 @@
 }
 .builder-hero {
   width: 100vw; margin-inline: calc(50% - 50vw);
-  min-height: 100vh; min-height: 100svh;
+  min-height: 100svh;
   padding-top: 6rem; align-items: flex-end;
 }
 .builder-hero .home-portrait-copy {
@@ -553,9 +563,6 @@
 .builder-hero .home-portrait-copy h1 {
   max-width: 14ch; font-size: clamp(2.9rem, 7vw, 7rem);
   letter-spacing: -.055em; line-height: 1.04;
-}
-.builder-hero .home-portrait-copy > p:not(.builder-signature) {
-  max-width: 40ch; font-size: clamp(1.15rem, 2vw, 1.65rem);
 }
 @media (max-width: 50rem) {
   .builder-hero .home-portrait-copy h1 { font-size: clamp(2.65rem, 10vw, 4.5rem); }
@@ -569,16 +576,12 @@
 /* Approved editorial typography; preserve the existing material palette. */
 :root { --serif: var(--font-instrument, "Source Serif 4 Variable"), Georgia, serif; --sans: var(--font-manrope, "Inter Variable"), system-ui, sans-serif; }
 .builder-hero .home-portrait-copy h1 { font-family: var(--serif); font-weight: 400; letter-spacing: -.035em; max-width: 15ch; }
-.builder-hero .home-portrait-copy p { font-family: var(--sans); font-weight: 400; }
-.home-experience h2, .editorial h1, .editorial h2 { font-weight: 400; }
-.cinematic-menu-primary a, .editorial-footer, .home-actions { font-family: var(--sans); }
 
-.environment-hero { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end; width: 100vw; margin-inline: calc(50% - 50vw); min-height: 100vh; min-height: 100svh; padding: 6rem clamp(1.25rem, 6vw, 6rem) clamp(2rem, 6vw, 6rem); background: #101110; color: #fff; }
+.environment-hero { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end; width: 100vw; margin-inline: calc(50% - 50vw); min-height: 100svh; padding: 6rem clamp(1.25rem, 6vw, 6rem) clamp(2rem, 6vw, 6rem); background: #101110; color: #fff; }
 .environment-image { position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: center; }
 .environment-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, #101110ed, #10111055 70%), linear-gradient(90deg, #10111099, transparent); }
 .environment-copy { max-width: 55rem; }
 .environment-hero .environment-copy h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.75rem, 7vw, 6rem); line-height: 1.05; color: #fff; }
-.environment-hero .environment-copy p { font-family: var(--sans); color: #fff; max-width: 42ch; margin-top: 1rem; }
 .page-shell:has(.environment-hero) .masthead { position: absolute; inset-inline: 0; top: 0; z-index: 20; padding-inline: clamp(1rem, 5vw, 5rem); color: #fff; background: transparent; border: 0; }
 .page-shell:has(.environment-hero) .brand-lockup-image { filter: invert(1); }
 .page-shell:has(.environment-hero) .mobile-nav nav { background: var(--ink); color: var(--paper); }
