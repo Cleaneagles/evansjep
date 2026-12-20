@@ -226,3 +226,21 @@ test("research distinguishes approved publications from instructional inquiries"
   await expect(inquiries.getByRole("link", { name: "Systems architecture", exact: true })).toHaveAttribute("href", "/engineering/architecture");
   await expect(inquiries.getByRole("link", { name: "Explore collaboration" })).toHaveAttribute("href", "/collaboration");
 });
+
+test("knowledge discovery filters public source types and resets safely", async ({ page }) => {
+  await page.goto("/discover?q=bezalel");
+  await expect(page.getByRole("link", { name: "Bezalel", exact: true })).toBeVisible();
+  await page.getByLabel("Resource type").selectOption("engineering");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await expect(page.getByRole("status")).toHaveText("0 resources found.");
+  await page.getByLabel("Resource type").selectOption("scripture");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await expect(page.getByRole("link", { name: "Bezalel", exact: true })).toBeVisible();
+  await page.getByRole("link", { name: "Clear search", exact: true }).click();
+  await expect(page).toHaveURL(/\/discover$/u);
+  await expect(page.getByLabel("Resource type")).toHaveValue("all");
+  await expect(page.getByRole("searchbox", { name: "Search knowledge" })).toHaveValue("");
+  await page.goto("/discover?q=bezalel&source=unknown");
+  await expect(page.getByLabel("Resource type")).toHaveValue("all");
+  await expect(page.getByRole("link", { name: "Bezalel", exact: true })).toBeVisible();
+});
