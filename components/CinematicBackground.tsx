@@ -11,13 +11,19 @@ export function CinematicBackground({ source, poster }: { source?: string; poste
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const connection = (navigator as Navigator & { connection?: EventTarget & { saveData?: boolean } }).connection;
     const sync = () => {
-      setEnabled(!preference.matches);
-      if (preference.matches) setPlaying(false);
+      const allow = !preference.matches && !connection?.saveData;
+      setEnabled(allow);
+      if (!allow) setPlaying(false);
     };
     sync();
     preference.addEventListener("change", sync);
-    return () => preference.removeEventListener("change", sync);
+    connection?.addEventListener("change", sync);
+    return () => {
+      preference.removeEventListener("change", sync);
+      connection?.removeEventListener("change", sync);
+    };
   }, []);
 
   return (
@@ -26,7 +32,7 @@ export function CinematicBackground({ source, poster }: { source?: string; poste
         {poster && <Image className="cinematic-poster" src={poster} alt="" fill sizes="100vw" unoptimized priority />}
         {source && enabled && !failed && (
           <video ref={video} src={source} className="cinematic-video" autoPlay muted loop playsInline
-            preload="auto" poster={poster} tabIndex={-1}
+            preload="metadata" poster={poster} tabIndex={-1}
             onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
             onError={() => { setFailed(true); setPlaying(false); }} />
         )}
