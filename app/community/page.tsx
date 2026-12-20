@@ -1,3 +1,4 @@
+import { signatureMedia } from "@/lib/signature-media";
 import { EnvironmentHero } from "@/components/EnvironmentHero";
 import { workspaceAvailable } from "@/lib/appwrite/server";
 import Link from "next/link";
@@ -14,7 +15,7 @@ export default function Community() {
       <EnvironmentHero
         title="Understanding through exchange."
         intro="The Forum — a community for people who think, learn, create and build."
-        image={process.env.NEXT_PUBLIC_UNDERSTANDING_IMAGE_URL}
+        image={signatureMedia("understanding.webp", process.env.NEXT_PUBLIC_UNDERSTANDING_IMAGE_URL)}
       />
       <section aria-labelledby="participation">
         <h2 id="participation">Participation</h2>
