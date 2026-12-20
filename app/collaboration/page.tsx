@@ -1,3 +1,4 @@
+import { signatureMedia } from "@/lib/signature-media";
 import { EnvironmentHero } from "@/components/EnvironmentHero";
 import Link from "next/link";
 import { pathways } from "../../lib/collaboration";
@@ -17,7 +18,7 @@ export default function CollaborationPage() {
       <EnvironmentHero
         title="Creating together."
         intro="Explore opportunities for intellectual exchange and purposeful creation."
-        image={process.env.NEXT_PUBLIC_UNDERSTANDING_IMAGE_URL}
+        image={signatureMedia("enterprise.webp", process.env.NEXT_PUBLIC_UNDERSTANDING_IMAGE_URL)}
       />
       <section aria-labelledby="collaboration-pathways">
         <h2 id="collaboration-pathways">Choose a collaboration pathway</h2>
