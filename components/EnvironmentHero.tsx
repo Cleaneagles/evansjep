@@ -7,7 +7,7 @@ export function EnvironmentHero({ title, intro, image, children }: {
   children?: ReactNode;
 }) {
   return (
-    <header className="environment-hero">
+    <header className={image ? "environment-hero" : "environment-hero environment-no-media"}>
       {image && <div className="environment-image" style={{ backgroundImage: `url("${image}")` }} aria-hidden="true" />}
       <div className="environment-copy">
         <h1>{title}</h1>
