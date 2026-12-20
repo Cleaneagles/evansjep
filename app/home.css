@@ -602,3 +602,9 @@
 .knowledge-results li { padding-block: 1.5rem; }
 .knowledge-results h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
 .knowledge-results small { display: block; margin-top: .6rem; color: var(--olive); }
+
+.environment-label { display: block; font-family: var(--sans); font-size: .875rem; letter-spacing: .025em; margin-bottom: 1.25rem; color: #e5e4e2; }
+.environment-hero .environment-copy p { color: #f8f8f5; font-family: var(--sans); font-size: clamp(1rem, 1.8vw, 1.35rem); line-height: 1.6; max-width: 44ch; margin-top: 1.25rem; }
+.environment-hero .environment-copy h1 { max-width: 18ch; overflow-wrap: break-word; }
+.environment-hero + * { margin-top: clamp(2rem, 5vw, 4rem); }
+@media (max-width: 50rem) { .environment-hero { padding-inline: 1.5rem; padding-bottom: 2.5rem; } .environment-hero .environment-copy h1 { font-size: clamp(2.75rem, 9vw, 4.25rem); } }
