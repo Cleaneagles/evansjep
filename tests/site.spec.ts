@@ -201,3 +201,16 @@ test("knowledge discovery filters real resources and handles empty results", asy
   await expect(page.getByRole("status")).toHaveText("0 resources found.");
   await expect(page.getByText("Try a broader term", { exact: false })).toBeVisible();
 });
+
+
+test("public discovery includes Scripture taxonomy without private reflections", async ({ page }) => {
+  await page.goto("/discover?q=bezalel");
+  await expect(page.getByRole("link", { name: "Bezalel", exact: true })).toHaveAttribute(
+    "href",
+    "/divine-architecture/subjects/bezalel",
+  );
+  await expect(page.getByText("Exodus 31 — Scripture reading reference", { exact: true })).toBeVisible();
+  await expect(page.getByText("Scripture references and study prompts are not approved theological interpretations.", { exact: false })).toBeVisible();
+  await page.goto("/discover?q=no-such-private-reflection-451");
+  await expect(page.getByRole("status")).toHaveText("0 resources found.");
+});
