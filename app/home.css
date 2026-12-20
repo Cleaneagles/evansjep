@@ -690,3 +690,13 @@
 
 .environment-action { display: inline-flex; align-items: center; min-height: 50px; padding: .75rem 1.5rem; margin-top: 1.5rem; border-radius: 999px; background: #f8f9f7; color: #111412; font: 600 .9375rem var(--sans); }
 .environment-action:hover { background: #e5e9e5; }
+
+/* V5 compact footer and bounded native mobile disclosure. */
+.cinematic-footer.expanded-footer { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2rem); padding-block: 2rem; }
+.cinematic-footer.expanded-footer > div:first-child { grid-column: 1 / -1; }
+.cinematic-footer.expanded-footer nav { min-width: 0; overflow-wrap: anywhere; }
+.cinematic-footer.expanded-footer .footer-bottom { gap: .75rem 1.5rem; }
+@media (max-width: 50rem) {
+  .cinematic-footer.expanded-footer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mobile-nav nav.cinematic-menu { width: min(23rem, calc(100vw - 2rem)); max-height: 70dvh; }
+}
