@@ -1,3 +1,4 @@
+import { signatureMedia } from "@/lib/signature-media";
 import Link from "next/link";
 import { Editorial } from "@/components/Editorial";
 import { PublicationArchive } from "@/components/PublicationArchive";
@@ -15,7 +16,7 @@ export default function Research() {
   return (
     <Editorial title="Research" intro={description} environment={{
       title: "Beyond what is known.",
-      image: process.env.NEXT_PUBLIC_UNDERSTANDING_IMAGE_URL,
+      image: signatureMedia("understanding.webp", process.env.NEXT_PUBLIC_UNDERSTANDING_IMAGE_URL),
     }}>
       <section className="reading" aria-labelledby="research-publications">
         <h2 id="research-publications">Research publications</h2>
