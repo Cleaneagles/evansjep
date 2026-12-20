@@ -7,4 +7,14 @@
 .directory li {padding:1.25rem; background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow-wrap:anywhere;}
 .page a {color:var(--ink); text-decoration:underline; text-underline-offset:.25em;}
 .page a:focus-visible {outline:2px solid currentColor; outline-offset:4px;}
-@media(prefers-color-scheme:dark){.page{--canvas:#0b0d0c;--ink:#f8f8f5;--muted:#b8bcb9;--surface:#1c1c1c;--line:#565b5e;}}
+
+
+.page { background: transparent; padding-inline: 0; gap: clamp(1.5rem,4vw,3rem); }
+.page > h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem,6vw,4.5rem); }
+.page h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.65rem,3vw,2.2rem); }
+.page p { font-family: var(--sans); }
+.page button { font: inherit; min-height: 44px; padding: .65rem 1.1rem; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--canvas); cursor: pointer; justify-self: start; }
+.page button:disabled { opacity: .55; cursor: not-allowed; }
+.page button:focus-visible { outline: 2px solid var(--forest); outline-offset: 4px; }
+.page pre { max-width: 100%; overflow-x: auto; }
+.page > :global(.environment-hero) h1 { color: white; }
