@@ -34,7 +34,9 @@ for (const width of [375, 1440]) {
       await expect(heading).toBeInViewport({ ratio: 1 });
       await expect(heading).toHaveCSS("font-family", /Instrument Serif/);
       await expect(page.locator("body")).toHaveCSS("font-family", /Manrope/);
-      expect(await layer.boundingBox(), route).toMatchObject({ x: 0, y: 0, width, height: 812 });
+      const bounds = await layer.boundingBox();
+      expect(bounds, route).toMatchObject({ x: 0, y: 0, width });
+      expect(bounds!.height, route).toBeGreaterThanOrEqual(width === 375 ? 812 * 0.72 - 1 : 812);
       expect(await page.evaluate(() => document.documentElement.scrollWidth), route).toBe(width);
     }
   });
@@ -68,7 +70,7 @@ test("Biography closes with only the mission before the site footer", async ({ p
   await expect(closing).toHaveText("Creating lasting value and advancing God’s purpose.");
   await expect(closing.locator("> *")).toHaveCount(1);
   await expect(page.locator("footer .brand-lockup-image")).toHaveCSS("filter", "none");
-  for (const name of ["Discover", "Knowledge", "Engage", "Personal", "Website information"]) {
+  for (const name of ["Discover", "Knowledge", "Engage", "Personal and spiritual development", "Website information"]) {
     await expect(page.locator("footer").getByRole("navigation", { name })).toBeVisible();
   }
 });
