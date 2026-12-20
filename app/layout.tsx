@@ -12,6 +12,7 @@ const manrope = Manrope({ subsets: ["latin"], display: "swap", variable: "--font
 import Link from "next/link";
 import { Container } from "@/components/Container";
 import { BrandLockup } from "@/components/BrandLockup";
+import { AppearanceControl } from "@/components/AppearanceControl";
 import { Navbar } from "@/components/Navbar";
 import { canIndex, identity } from "@/lib/identity";
 
@@ -82,6 +83,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/account">Account</Link>
               </nav>
               <div className="footer-bottom">
+                <AppearanceControl />
                 <small>© {new Date().getFullYear()} Evans Jep · Soli Deo Gloria.</small>
                 <nav aria-label="Website information">
                   <Link href="/privacy">Privacy</Link>
