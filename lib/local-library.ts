@@ -20,12 +20,12 @@ export function parseLibrary(raw: string | null): SavedResource[] {
           !v ||
           typeof v !== "object" ||
           typeof v.id !== "string" ||
-          !/^[a-z0-9:._-]{1,120}$/.test(v.id) ||
+          !/^[a-z0-9:._-]{1,121}$/.test(v.id) ||
           ids.has(v.id) ||
           typeof v.title !== "string" ||
           v.title.length > 180 ||
           typeof v.href !== "string" ||
-          !/^\/(books|engineering|thinking|divine-architecture|community)(\/[a-z0-9-]+)*$/.test(
+          !/^\/(books|engineering|thinking|research|journal|work|ventures|divine-architecture|community)(\/[a-z0-9-]+)*$/.test(
             v.href,
           ) ||
           !kinds.includes(v.kind) ||

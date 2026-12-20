@@ -30,3 +30,19 @@ test("local collection supports save, progress, remove and rejects unsafe resour
   );
   assert.deepEqual(parseLibrary("invalid"), []);
 });
+
+test("all publication collections support local and account bookmarks with stable distinct IDs", async () => {
+  const { publicationBookmark } = await import("../lib/publication-schema.ts");
+  const { libraryItem } = await import("../lib/member-library.ts");
+  const collections = ["thinking", "journal", "work", "ventures", "research"] as const;
+  const items = collections.map((collection) => ({
+    ...publicationBookmark({ collection, slug: "a".repeat(100), title: "a".repeat(178) + "🎓 extra" }),
+    progress: 50,
+  }));
+  assert.deepEqual(parseLibrary(JSON.stringify(items)), items);
+  for (const item of items) {
+    assert.equal(item.title, "a".repeat(178) + "…");
+    const now = new Date().toISOString();
+    libraryItem.parse({ ...item, savedAt: now, updatedAt: now });
+  }
+});

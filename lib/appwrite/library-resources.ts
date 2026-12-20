@@ -1,7 +1,7 @@
 import "server-only";
 import { lessons } from "../engineering-lessons";
 import { readingRecords } from "../divine-architecture/reading";
-import { publications } from "../publications";
+import { publicationBookmark, publications } from "../publications";
 import { books } from "../books";
 import type { Resource } from "../member-library";
 import { appwriteWorkspace } from "./workspace-store";
@@ -29,14 +29,7 @@ export function resourceResolver(_actor: Actor) {
       href: "/books/" + b.slug,
       kind: "publication" as const,
     })),
-    ...publications
-      .filter((p) => p.collection === "thinking")
-      .map((p) => ({
-        id: "publication:thinking:" + p.slug,
-        title: p.title,
-        href: "/thinking/" + p.slug,
-        kind: "publication" as const,
-      })),
+    ...publications.map(publicationBookmark),
   ];
   return async (id: string): Promise<Resource | null> => {
     const base = records.find((r) => r.id === id);

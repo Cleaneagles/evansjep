@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { type Actor, WorkspaceError } from "./workspace.ts";
-const id = z.string().regex(/^[a-zA-Z0-9:._-]{1,120}$/);
+const id = z.string().regex(/^[a-zA-Z0-9:._-]{1,121}$/);
 const token = z.string().uuid().nullable();
 const progress = z.number().int().min(0).max(100);
 const itemInput = z.object({ id, progress }).strict();
@@ -14,7 +14,7 @@ export const libraryItem = z
     href: z
       .string()
       .regex(
-        /^\/(books|engineering|thinking|divine-architecture|community)(\/[a-zA-Z0-9-]+)*(#[a-zA-Z0-9._-]+)?$/,
+        /^\/(books|engineering|thinking|research|journal|work|ventures|divine-architecture|community)(\/[a-zA-Z0-9-]+)*(#[a-zA-Z0-9._-]+)?$/,
       ),
     kind: z.enum(["publication", "engineering", "scripture", "discussion"]),
     progress,

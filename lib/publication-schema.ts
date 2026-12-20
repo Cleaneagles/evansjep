@@ -80,6 +80,18 @@ export function publicationPath(record: Pick<Publication, "collection" | "slug">
   return `/${record.collection}/${record.slug}`;
 }
 
+export function publicationBookmark(record: Pick<Publication, "collection" | "slug" | "title">) {
+  return {
+    id: `publication:${record.collection}:${record.slug}`,
+    title:
+      record.title.length > 180
+        ? `${record.title.slice(0, 179).replace(/[\uD800-\uDBFF]$/, "")}…`
+        : record.title,
+    href: publicationPath(record),
+    kind: "publication" as const,
+  };
+}
+
 export function publicPublications(input: unknown): Publication[] {
   const all = z.array(publication).parse(input);
   const paths = new Set<string>();

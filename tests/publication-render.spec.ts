@@ -32,3 +32,14 @@ test("approved fixture publishes while the draft is absent from routes and disco
   expect(sitemap).toContain("/research/fixture-research");
   expect(sitemap).not.toContain("fixture-draft");
 });
+
+test("approved research can be bookmarked and reopened from the device library", async ({ page }) => {
+  await page.goto("/research/fixture-research");
+  await page.getByRole("button", { name: "Save to My Library" }).click();
+  await expect(page.getByRole("button", { name: "Remove from My Library" })).toBeVisible();
+  await page.goto("/my-library");
+  await page.getByRole("link", { name: "Synthetic research" }).click();
+  await expect(page).toHaveURL(/\/research\/fixture-research$/);
+  await page.getByRole("button", { name: "Remove from My Library" }).click();
+  await expect(page.getByRole("button", { name: "Save to My Library" })).toBeVisible();
+});

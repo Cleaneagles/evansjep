@@ -1,3 +1,4 @@
+import { readPages } from "@/lib/appwrite/pages";
 import { APPWRITE } from "@/lib/appwrite/config";
 import { gate, reply } from "@/lib/appwrite/http";
 import { currentMember, dataClient, Query } from "@/lib/appwrite/server";
@@ -12,38 +13,48 @@ export async function GET(request: Request) {
   try {
     const { tables } = dataClient(),
       databaseId = APPWRITE.databaseId;
-    const grants = await tables.listRows({
-      databaseId,
-      tableId: APPWRITE.tables.purchaseEntitlements,
-      ttl: 0,
-      queries: [Query.equal("user_id", user.$id), Query.equal("status", "active"), Query.limit(100)],
-    });
+    const grants = await readPages((page) =>
+      tables.listRows({
+        databaseId,
+        tableId: APPWRITE.tables.purchaseEntitlements,
+        ttl: 0,
+        queries: [Query.equal("user_id", user.$id), Query.equal("status", "active"), ...page],
+      }),
+    );
     const ids = [
       ...new Set(
-        grants.rows
+        grants
           .filter((r) => r.user_id === user.$id && r.status === "active" && validId(r.publication_id))
           .map((r) => r.publication_id as string),
       ),
     ];
     if (!ids.length) return reply({ publications: [] });
-    const result = await tables.listRows({
-      databaseId,
-      tableId: APPWRITE.tables.publications,
-      ttl: 0,
-      queries: [
-        Query.equal("$id", ids),
-        Query.equal("status", "approved"),
-        Query.equal("format", ["pdf", "epub"]),
-        Query.limit(100),
-      ],
-    });
-    return reply({
-      publications: result.rows
-        .filter(
-          (r) => ids.includes(r.$id) && r.status === "approved" && ["pdf", "epub"].includes(r.format),
-        )
-        .map((r) => ({ id: r.$id, title: r.title, format: r.format })),
-    });
+    const publications = [];
+    // Keep each ID filter below the provider query length limit.
+    for (let start = 0; start < ids.length; start += 50) {
+      const batch = ids.slice(start, start + 50);
+      const result = await tables.listRows({
+        databaseId,
+        tableId: APPWRITE.tables.publications,
+        ttl: 0,
+        queries: [
+          Query.equal("$id", batch),
+          Query.equal("status", "approved"),
+          Query.equal("format", ["pdf", "epub"]),
+          Query.limit(batch.length),
+        ],
+      });
+      for (const row of result.rows) {
+        if (
+          batch.includes(row.$id) &&
+          row.status === "approved" &&
+          ["pdf", "epub"].includes(row.format)
+        ) {
+          publications.push({ id: row.$id, title: row.title, format: row.format });
+        }
+      }
+    }
+    return reply({ publications });
   } catch {
     return reply({ error: "Member library unavailable." }, 503);
   }

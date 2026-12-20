@@ -1,3 +1,4 @@
+import { readPages } from "@/lib/appwrite/pages";
 import "server-only";
 import { createHash } from "node:crypto";
 import { WorkspaceError } from "../workspace";
@@ -39,20 +40,9 @@ export function appwriteWorkspace(): WorkspaceStore {
     return { id: row.$id, ...Object.fromEntries(keys.map((k) => [k, row[k]])) } as Row<K>;
   };
   async function completeRows(tableId: string, queries: string[]) {
-    const all = [];
-    let cursor: string | undefined;
-    for (let page = 0; page < 10; page++) {
-      const result = await sdk.listRows({
-        databaseId,
-        tableId,
-        ttl: 0,
-        queries: [...queries, Query.limit(100), ...(cursor ? [Query.cursorAfter(cursor)] : [])],
-      });
-      all.push(...result.rows);
-      if (result.rows.length < 100) return all;
-      cursor = result.rows.at(-1)?.$id;
-    }
-    throw new WorkspaceError(503, "Workspace exceeds isolated review capacity.");
+    return readPages((page) =>
+      sdk.listRows({ databaseId, tableId, ttl: 0, queries: [...queries, ...page] }),
+    );
   }
   // Touch the exact authoritative ancestor snapshots inside the same transaction.
   // A concurrent moderation operation then conflicts rather than approving against stale ancestry.
@@ -205,13 +195,8 @@ export function appwriteWorkspace(): WorkspaceStore {
       }
     },
     async audit() {
-      const r = await sdk.listRows({
-        databaseId,
-        tableId: "workspace_audit",
-        ttl: 0,
-        queries: [Query.orderDesc("$createdAt"), Query.limit(100)],
-      });
-      return r.rows.map(
+      const rows = await completeRows("workspace_audit", [Query.orderDesc("$createdAt")]);
+      return rows.map(
         (x) =>
           ({
             id: x.$id,

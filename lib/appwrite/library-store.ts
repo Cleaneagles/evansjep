@@ -1,3 +1,4 @@
+import { readPages } from "@/lib/appwrite/pages";
 import "server-only";
 import { randomUUID } from "node:crypto";
 import { libraryClient, Query } from "./server";
@@ -60,16 +61,18 @@ export function appwriteLibrary(): LibraryStore {
 
 export async function closureRequests() {
   const sdk = libraryClient();
-  const r = await sdk.listRows({
-    databaseId,
-    tableId,
-    ttl: 0,
-    queries: [
-      Query.notEqual("closure_at", ""),
-      Query.select(["owner", "closure_at"]),
-      Query.orderDesc("closure_at"),
-      Query.limit(100),
-    ],
-  });
-  return r.rows.map((x) => ({ owner: x.owner, requestedAt: x.closure_at }));
+  const rows = await readPages((page) =>
+    sdk.listRows({
+      databaseId,
+      tableId,
+      ttl: 0,
+      queries: [
+        Query.notEqual("closure_at", ""),
+        Query.select(["$id", "owner", "closure_at"]),
+        Query.orderDesc("closure_at"),
+        ...page,
+      ],
+    }),
+  );
+  return rows.map((x) => ({ owner: x.owner, requestedAt: x.closure_at }));
 }

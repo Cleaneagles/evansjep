@@ -7,7 +7,13 @@ import { JsonLd } from "./JsonLd";
 import { Editorial } from "./Editorial";
 import { identity } from "@/lib/identity";
 import { pageMetadata } from "@/lib/metadata";
-import { collectionNames, publicationPath, publications, readingMinutes } from "@/lib/publications";
+import {
+  collectionNames,
+  publicationBookmark,
+  publicationPath,
+  publications,
+  readingMinutes,
+} from "@/lib/publications";
 
 function getPublication(collection: string, slug: string) {
   const entry = publications.find((record) => record.collection === collection && record.slug === slug);
@@ -66,17 +72,7 @@ export function PublicationPage({ collection, slug }: { collection: string; slug
           </p>
         )}
         <p className="publication-meta">{entry.topics.join(" · ")}</p>
-        {entry.collection === "thinking" && (
-          <SaveResource
-            resource={{
-              id: `publication:thinking:${entry.slug}`,
-              title: entry.title,
-              href: publicationPath(entry),
-              kind: "publication",
-              progress: 0,
-            }}
-          />
-        )}
+        <SaveResource resource={{ ...publicationBookmark(entry), progress: 0 }} />
         {entry.collection === "research" && (
           <p>
             <strong>{entry.researchStatus}</strong> · {entry.question}
