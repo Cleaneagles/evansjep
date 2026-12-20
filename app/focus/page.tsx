@@ -19,7 +19,7 @@ const areas = [
 export default function Focus() {
   return (
     <main className="editorial">
-      <EnvironmentHero title="In pursuit of what can be." intro="Current areas of inquiry, development and creation." image={process.env.NEXT_PUBLIC_UNDERSTANDING_IMAGE_URL} />
+      <EnvironmentHero label="Focus" position="center" title="In pursuit of what can be." intro="Current areas of inquiry, development and creation." image={process.env.NEXT_PUBLIC_UNDERSTANDING_IMAGE_URL} />
       <h2>What I’m building.</h2>
       <p>Areas of inquiry and development. These learning resources and institutional directions are not claims of completed research or commercial projects.</p>
       <ul className="editorial-list">
