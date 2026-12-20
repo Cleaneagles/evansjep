@@ -11,6 +11,11 @@
 }
 
 .page-shell:has(.home-experience) {
+  --ink: #0c0e0d;
+  --paper: #f8f9f7;
+  --stone: #eff1ef;
+  --forest: #245b45;
+  --graphite: #505953;
   background: var(--ink);
   color: var(--paper);
   --home-rule: #383e3b;
@@ -589,7 +594,7 @@
 .environment-hero .environment-copy h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.75rem, 7vw, 6rem); line-height: 1.05; color: #fff; }
 .page-shell:has(.environment-hero) .masthead { position: absolute; inset-inline: 0; top: 0; z-index: 20; padding-inline: clamp(1rem, 5vw, 5rem); color: #fff; background: transparent; border: 0; }
 .page-shell:has(.environment-hero) .masthead .brand-lockup-image { filter: invert(1); }
-.page-shell:has(.environment-hero) .mobile-nav nav { background: var(--ink); color: var(--paper); }
+.page-shell:has(.environment-hero) .mobile-nav nav { background: #0c0e0d; color: #f8f9f7; }
 .page-shell:has(.environment-hero) main { padding-top: 0; }
 @media (prefers-reduced-motion: no-preference) { .environment-image { animation: cinematic-arrival 1800ms ease-out both; } .environment-copy { animation: builder-enter 650ms ease-out both; } }
 
