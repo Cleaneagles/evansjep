@@ -1,4 +1,5 @@
 export const LOCAL_LIBRARY_KEY = "ej.library.v1";
+export const LOCAL_LIBRARY_LIMIT = 250;
 export type SavedResource = {
   id: string;
   title: string;
@@ -36,7 +37,7 @@ export function parseLibrary(raw: string | null): SavedResource[] {
         ids.add(v.id);
         return true;
       })
-      .slice(0, 250)
+      .slice(0, LOCAL_LIBRARY_LIMIT)
       .map(({ id, title, href, kind, progress }) => ({ id, title, href, kind, progress }));
   } catch {
     return [];

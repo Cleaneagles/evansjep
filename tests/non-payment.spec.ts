@@ -150,3 +150,34 @@ test("new private APIs are fail-closed and technical assessment works", async ({
   await page.getByRole("radio", { name: "Reject the conflicting replay" }).check();
   await expect(page.getByText(/Correct. An idempotency identifier/)).toBeVisible();
 });
+
+test("a full device library refuses additional bookmarks without evicting existing resources", async ({
+  page,
+}) => {
+  await page.goto("/engineering");
+  await page.evaluate(() => {
+    const items = Array.from({ length: 250 }, (_, i) => ({
+      id: `engineering:fixture-${i}`,
+      title: `Synthetic resource ${i}`,
+      href: "/engineering",
+      kind: "engineering",
+      progress: 0,
+    }));
+    localStorage.setItem("ej.library.v1", JSON.stringify(items));
+  });
+  await page.reload();
+  await page.getByLabel("Search technical lessons").fill("capacity");
+  await page.getByRole("link", { name: "Design for capacity and failure" }).click();
+  await page.getByRole("button", { name: "Save to My Library" }).click();
+  await expect(page.getByText("Your local library is full. Remove a resource before saving another.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Save to My Library" })).toHaveAttribute(
+    "aria-pressed",
+    "false",
+  );
+  const ids = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("ej.library.v1") ?? "[]").map(
+      (item: { id: string }) => item.id,
+    ),
+  );
+  expect(ids).toEqual(Array.from({ length: 250 }, (_, i) => `engineering:fixture-${i}`));
+});

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import {
   LOCAL_LIBRARY_KEY,
+  LOCAL_LIBRARY_LIMIT,
   parseLibrary,
   type SavedResource,
   toggleResource,
@@ -46,13 +47,19 @@ export function SaveResource({ resource }: { resource: SavedResource }) {
       <button
         type="button"
         aria-pressed={saved}
-        onClick={() =>
+        onClick={() => {
+          const current = parseLibrary(getSnapshot());
+          if (
+            current.length >= LOCAL_LIBRARY_LIMIT &&
+            !current.some((item) => item.id === resource.id)
+          ) {
+            setError("Your local library is full. Remove a resource before saving another.");
+            return;
+          }
           setError(
-            save(toggleResource(parseLibrary(getSnapshot()), resource))
-              ? ""
-              : "Storage unavailable or full.",
-          )
-        }
+            save(toggleResource(current, resource)) ? "" : "Storage unavailable or full.",
+          );
+        }}
       >
         {saved ? "Remove from My Library" : "Save to My Library"}
       </button>
@@ -85,6 +92,7 @@ export function LibraryWorkspace() {
         Bookmarks and progress are stored on this browser only. They are not account records and can be
         seen by anyone using this browser profile. Do not save confidential material here.
       </p>
+      <p>{items.length} of {LOCAL_LIBRARY_LIMIT} local resources saved.</p>
       <label>
         Resource type
         <select value={filter} onChange={(e) => setFilter(e.target.value)}>
