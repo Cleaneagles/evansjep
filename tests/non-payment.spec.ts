@@ -51,8 +51,20 @@ test("Divine Architecture search, subject route, private lab and approved declar
   expect((await cardDownload).suggestedFilename()).toBe("my-word-2027.png");
 });
 test("unverified community, inquiry and administration fail closed", async ({ page, request }) => {
-  await page.goto("/community/engineering");
+  await page.goto("/community");
+  const participation = page.getByRole("region", { name: "Participation" });
+  await expect(participation.getByText(/Community participation is not yet open/)).toBeVisible();
+  await expect(participation.getByText(/Isolated member review is configured/)).toHaveCount(0);
+  await page.getByRole("link", { name: "Engineering & Technology" }).click();
+  await expect(page).toHaveURL(/\/community\/engineering$/u);
   await expect(page.getByText(/Participation is not yet open/)).toBeVisible();
+  await page.getByRole("link", { name: "All discussion areas and guidelines" }).click();
+  await expect(page).toHaveURL(/\/community$/u);
+  await expect(page.getByRole("region", { name: "Community guidelines" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Explore professional collaboration" })).toHaveAttribute(
+    "href",
+    "/collaboration",
+  );
   await page.goto("/collaboration/research");
   await expect(page.getByText(/Member inquiry storage remains disabled/)).toBeVisible();
   await page.goto("/administration");
