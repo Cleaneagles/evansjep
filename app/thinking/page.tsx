@@ -34,6 +34,7 @@ export default function Thinking() {
       <section aria-labelledby="knowledge-library">
         <h2 id="knowledge-library">Explore the knowledge library</h2>
         <ul className="editorial-list">
+          <li><h3><Link href="/research">Research</Link></h3><p>Questions, methods and reproducible experiments.</p></li>
           <li>
             <h3>
               <Link href="/engineering">Engineering Library</Link>
