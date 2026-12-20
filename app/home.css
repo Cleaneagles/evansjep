@@ -6,7 +6,7 @@
 }
 
 .brand-lockup-image {
-  width: 8.5rem;
+  width: 9rem;
   height: auto;
 }
 
@@ -136,7 +136,7 @@
 }
 
 .home-button:hover {
-  background: var(--stone);
+  background: #e5e9e5;
 }
 
 .home-arrow {
@@ -301,7 +301,7 @@
 
 @media (max-width: 50rem) {
   .brand-lockup-image {
-    width: 7.7rem;
+    width: 8.25rem;
   }
   .home-portrait {
     min-height: clamp(35rem, 128vw, 41rem);
@@ -676,3 +676,14 @@
 }
 .home-experience .home-actions .home-button { min-height: 50px; }
 .home-experience .home-actions .home-link { min-height: 48px; }
+
+/* V5: preserve the original vector lockup and refine its optical scale. */
+.masthead .brand-lockup-link { flex: none; }
+.masthead .desktop-nav { align-items: center; }
+.home-actions .home-button { padding-inline: 1.5rem; }
+.home-actions .home-link { padding-inline: .75rem; }
+@media (max-width: 50rem) {
+  .masthead .brand-lockup-link { min-height: 48px; }
+  .masthead .mobile-nav summary { min-width: 48px; min-height: 48px; }
+  .home-actions { gap: .5rem 1rem; }
+}
