@@ -20,6 +20,10 @@ export default function Library() {
         <h2>Explore and learn</h2>
         <ul className={styles.directory}>
           <li>
+            <h3><Link href="/discover">Discover public knowledge</Link></h3>
+            <p>Find engineering lessons, approved publications and Scripture reading references.</p>
+          </li>
+          <li>
             <h3>
               <Link href="/books">Books and publications</Link>
             </h3>
