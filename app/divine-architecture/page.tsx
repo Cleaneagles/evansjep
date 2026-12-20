@@ -1,3 +1,4 @@
+import { EnvironmentHero } from "@/components/EnvironmentHero";
 import { EditorialDistribution } from "@/components/EditorialDistribution";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -14,8 +15,9 @@ export const metadata: Metadata = {
 export default function DivineArchitecture() {
   return (
     <main className={styles.platform}>
+      <EnvironmentHero title="Created in His image." intro="Exploring Scripture, spiritual formation and the responsibility to create." image={process.env.NEXT_PUBLIC_CONTEMPLATION_IMAGE_URL} />
       <header className={styles.hero}>
-        <h1>The Divine Architecture</h1>
+        <h2>The Divine Architecture</h2>
         <p>From the Creator of All Things to the Development of Human Potential.</p>
         <p>Created in His Image. Entrusted with Purpose. Called to Build.</p>
       </header>
