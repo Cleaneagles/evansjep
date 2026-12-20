@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { annualWords } from "@/lib/annual-word";
@@ -30,20 +29,14 @@ export default function Home() {
           url: identity.url,
         }}
       />
-      <section className="home-portrait" aria-labelledby="founder-name">
-        <Image
-          src="/photos/evans-jep-hero-enhanced.webp"
-          alt="Evans Jep seated in white traditional attire and a red cap, reflected in a mirror."
-          fill
-          priority
-          unoptimized
-          sizes="(max-width: 800px) 100vw, 1152px"
-          className="home-portrait-image"
-        />
+      <section className="home-portrait builder-hero" aria-labelledby="founder-name">
+        <div className="builder-grid" aria-hidden="true" />
+        <div className="builder-orbit" aria-hidden="true"><span /><span /><span /></div>
         <div className="home-portrait-copy">
-          <h1 id="founder-name">{identity.name}</h1>
-          <p className="home-builder">{identity.positioning}</p>
+          <p className="home-builder">{identity.name}</p>
+          <h1 id="founder-name">{identity.positioning}</h1>
           <p>{mission}</p>
+          <p className="builder-signature">{identity.signature}</p>
           <div className="home-actions">
             <Link className="home-button" href="/pectran">
               Explore PECTRAN <Arrow />
