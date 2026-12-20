@@ -479,7 +479,7 @@
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: #343638 url("/visuals/builder-architecture.svg") center right / cover no-repeat;
+  background: #101110;
 }
 .builder-hero::after {
   background: linear-gradient(90deg, #101110f5 0%, #101110c9 38%, #10111026 100%), linear-gradient(0deg, #101110b0, transparent 60%);
@@ -631,4 +631,33 @@
 }
 .editorial:has(.biography-experience) .environment-image {
   background-position-y: 28%;
+}
+
+/* Continuous editorial chapters: approved photography, never a blank white panel. */
+.home-experience > .home-chapter {
+  width: 100%;
+  min-height: clamp(24rem, 48vw, 40rem);
+  padding: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+  background-color: #142521;
+  background-image: linear-gradient(90deg, #101816f5, #101816d9 55%, #101816a8), var(--chapter-image);
+  background-position: center;
+  background-size: cover;
+  color: #f8f8f5;
+  --rule: #ffffff55;
+  --home-rule: #ffffff55;
+  --graphite: #e5e4e2;
+  --forest: #f8f8f5;
+  --home-muted: #e5e4e2;
+}
+.chapter-focus { --chapter-image: url("/media/focus.webp"); }
+.chapter-creation { --chapter-image: url("/media/creation.webp"); }
+.chapter-understanding { --chapter-image: url("/media/understanding.webp"); }
+.chapter-contemplation { --chapter-image: url("/media/contemplation.webp"); }
+.chapter-enterprise { --chapter-image: url("/media/enterprise.webp"); }
+.home-experience > .home-chapter :is(h2, p, a, small) { color: inherit; }
+.page-shell:has(.home-experience) .home-chapter :focus-visible { outline-color: #fff; }
+.home-experience > .home-principle-strip { padding: clamp(2rem, 5vw, 4rem); background: #172d26; }
+@media (max-width: 50rem) {
+  .home-experience > .home-chapter { min-height: 0; padding: 3rem 1.5rem; background-image: linear-gradient(#101816e8, #101816e8), var(--chapter-image); }
 }
