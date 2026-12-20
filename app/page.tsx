@@ -30,8 +30,7 @@ export default function Home() {
         }}
       />
       <section className="home-portrait builder-hero" aria-labelledby="founder-name">
-        <div className="builder-grid" aria-hidden="true" />
-        <div className="builder-orbit" aria-hidden="true"><span /><span /><span /></div>
+        <div className="builder-cinematic" aria-hidden="true" />
         <div className="home-portrait-copy">
           <p className="home-builder">{identity.name}</p>
           <h1 id="founder-name">{identity.positioning}</h1>
