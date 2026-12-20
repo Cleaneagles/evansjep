@@ -687,3 +687,6 @@
   .masthead .mobile-nav summary { min-width: 48px; min-height: 48px; }
   .home-actions { gap: .5rem 1rem; }
 }
+
+.environment-action { display: inline-flex; align-items: center; min-height: 50px; padding: .75rem 1.5rem; margin-top: 1.5rem; border-radius: 999px; background: #f8f9f7; color: #111412; font: 600 .9375rem var(--sans); }
+.environment-action:hover { background: #e5e9e5; }
