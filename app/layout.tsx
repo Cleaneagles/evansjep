@@ -40,7 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div id="main-content" tabIndex={-1}>
               {children}
             </div>
-            <footer className="editorial-footer expanded-footer">
+            <footer className="editorial-footer expanded-footer cinematic-footer">
               <div>
                 <BrandLockup />
                 <p>
@@ -58,23 +58,33 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/thinking">Insights</Link>
                 <Link href="/focus">Focus</Link>
                 <Link href="/principles">Principles</Link>
-                <Link href="/my-word/2027">My Word — 2027</Link>
+                
               </nav>
               <nav aria-label="Knowledge">
                 <strong>Knowledge</strong>
                 <Link href="/engineering">Engineering Library</Link>
                 <Link href="/books">Books &amp; Publications</Link>
-                <Link href="/my-library">My Library</Link>
+                
                 <Link href="/divine-architecture">The Divine Architecture</Link>
               </nav>
               <nav aria-label="Engage">
                 <strong>Engage</strong>
-                <Link href="/pectran">Pectran</Link>
+                
                 <Link href="/collaboration">Ideas &amp; Collaboration</Link>
-                <Link href="/community">Community</Link>
+                <Link href="/community">The Forum</Link>
                 <Link href="/contact">Contact</Link>
+
+              </nav>
+              <nav aria-label="Personal">
+                <strong>Personal</strong>
+                <Link href="/my-library">My Library</Link>
+                <Link href="/my-word/2027">My Word — 2027</Link>
                 <Link href="/account">Account</Link>
               </nav>
+              <div className="footer-institution">
+                <Link href="/pectran">PECTRAN <span aria-hidden="true">↗</span></Link>
+                <p>Architecting what comes next.</p>
+              </div>
               <div className="footer-bottom">
                 <small>© {new Date().getFullYear()} Evans Jep</small>
                 <nav aria-label="Website information">
