@@ -106,6 +106,7 @@ export default function Home() {
         <div>
           <h2>Knowledge beyond the moment.</h2>
           <p>Read, learn, investigate and exchange ideas.</p>
+          <Link href="/discover" className="home-link">Explore all knowledge <Arrow /></Link>
         </div>
         <ul className="home-reading-list">
           <li><Link href="/books"><span><small>Publishing</small>Books &amp; Publications</span><Arrow /></Link></li>
