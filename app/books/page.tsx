@@ -27,7 +27,7 @@ export default function BooksPage() {
   }));
   return (
     <main className={styles.page}>
-      <EnvironmentHero label="Publications" position="left" title="Knowledge that endures." intro="Explore approved publications and freely available reading material." image={signatureMedia("understanding.webp", process.env.NEXT_PUBLIC_UNDERSTANDING_IMAGE_URL)} />
+      <EnvironmentHero label="Publications" position="left" title="Knowledge that endures." intro="Explore approved publications and freely available reading material." image={signatureMedia("library.webp", process.env.NEXT_PUBLIC_LIBRARY_IMAGE_URL)} />
       <h2>Books &amp; Publications</h2>
       <Catalogue records={records} />
       <EditorialDistribution section="books" />
