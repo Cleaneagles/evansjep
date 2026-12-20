@@ -25,6 +25,16 @@ export function Navbar({ links }: { links: { href: string; label: string }[] }) 
     ));
   }
 
+  const secondary = [
+    { href: "/engineering", label: "Engineering Library" },
+    { href: "/books", label: "Books & Publications" },
+    { href: "/divine-architecture", label: "The Divine Architecture" },
+    { href: "/my-word/2027", label: "My Word — 2027" },
+    { href: "/community", label: "The Forum" },
+    { href: "/my-library", label: "My Library" },
+    { href: "/collaboration", label: "Ideas & Collaboration" },
+  ];
+
   return (
     <header className="masthead">
       <BrandLockup />
@@ -63,7 +73,15 @@ export function Navbar({ links }: { links: { href: string; label: string }[] }) 
             <path d="m5 4 16 16M21 4 5 20" stroke="currentColor" strokeWidth="1.5" />
           </svg>
         </summary>
-        <nav aria-label="Primary">{navigation()}</nav>
+        <nav aria-label="Mobile navigation" className="cinematic-menu">
+          <div className="cinematic-menu-primary">{navigation()}</div>
+          <div className="cinematic-menu-secondary">
+            {secondary.map(({ href, label }) => (
+              <Link key={href} href={href} onClick={() => { if (menu.current) menu.current.open = false; }} aria-current={pathname === href ? "page" : undefined}>{label}</Link>
+            ))}
+          </div>
+          <p className="cinematic-menu-signature">Faith. Knowledge. Purpose. Creation.</p>
+        </nav>
       </details>
     </header>
   );
