@@ -25,15 +25,6 @@ export function Navbar({ links }: { links: { href: string; label: string }[] }) 
     ));
   }
 
-  const secondary = [
-    { href: "/engineering", label: "Engineering Library" },
-    { href: "/books", label: "Books & Publications" },
-    { href: "/divine-architecture", label: "The Divine Architecture" },
-    { href: "/my-word/2027", label: "My Word — 2027" },
-    { href: "/community", label: "The Forum" },
-    { href: "/my-library", label: "My Library" },
-    { href: "/collaboration", label: "Ideas & Collaboration" },
-  ];
 
   return (
     <header className="masthead">
@@ -75,12 +66,10 @@ export function Navbar({ links }: { links: { href: string; label: string }[] }) 
         </summary>
         <nav aria-label="Mobile navigation" className="cinematic-menu">
           <div className="cinematic-menu-primary">{navigation()}</div>
-          <div className="cinematic-menu-secondary">
-            {secondary.map(({ href, label }) => (
-              <Link key={href} href={href} onClick={() => { if (menu.current) menu.current.open = false; }} aria-current={pathname === href ? "page" : undefined}>{label}</Link>
-            ))}
+          <div className="compact-menu-tools">
+            <Link href="/my-library" aria-label="My Library" onClick={() => { if (menu.current) menu.current.open = false; }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 4h5v16H4zM11 4h5v16h-5zM18 5l3 14"/></svg></Link>
+            <Link href="/account" aria-label="Account" onClick={() => { if (menu.current) menu.current.open = false; }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></Link>
           </div>
-          <p className="cinematic-menu-signature">Faith. Knowledge. Purpose. Creation.</p>
         </nav>
       </details>
     </header>
