@@ -70,9 +70,9 @@ test("discovery documents and social imagery return the expected format", async 
 
 test("home and editorial pages render and their internal links resolve", async ({ page, request }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1, name: "Where thought becomes reality." })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Entrusted with purpose." })).toBeVisible();
   await expect(
-    page.getByText("Advancing knowledge. Engineering possibilities. Creating lasting value.", { exact: true }),
+    page.getByText("Pursuing understanding, cultivating possibilities and creating lasting value.", { exact: true }),
   ).toBeVisible();
   await expect(page.locator(".builder-cinematic")).toBeVisible();
   await page.getByRole("link", { name: "Explore Insights" }).click();
@@ -126,7 +126,7 @@ test("cinematic homepage and biography connect to real editorial and institution
   );
   await expect(page.locator(".home-experience")).toHaveCount(0);
   await page.goto("/");
-  await expect(page.getByText("Rooted in Christ. Driven by purpose.", { exact: true })).toBeVisible();
+  await expect(page.getByText("Rooted in Christ.", { exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Read the declaration" }).click();
   await expect(page).toHaveURL(/\/my-word\/2027$/u);
   await expect(page.getByText("A trophy of His victory.", { exact: true })).toBeVisible();
