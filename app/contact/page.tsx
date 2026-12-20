@@ -19,6 +19,7 @@ export default async function Contact({searchParams}: {searchParams: Promise<{to
   return (
     <Editorial
       title="Contact"
+      environment={{ title: "Begin a conversation.", image: process.env.NEXT_PUBLIC_UNDERSTANDING_IMAGE_URL }}
       intro={
         available
           ? "Professional correspondence and inquiries."
