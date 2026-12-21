@@ -1,0 +1,12 @@
+import { CinematicBackground } from "@/components/CinematicBackground";
+import { EditorialWorkspace } from "@/components/EditorialWorkspace";
+import { MemberDataExport } from "@/components/MemberDataExport";
+import { AccountLibrary } from "@/components/AccountLibrary";
+import { headers } from "next/headers";
+import styles from "../intellectual.module.css";
+export const dynamic="force-dynamic";
+export default async function FixtureReview(){
+  const actor=(await headers()).get("x-ej-fixture-actor");
+  if (actor==="cinematic") return <main className="home-experience"><section className="home-portrait builder-hero"><CinematicBackground source="/synthetic-unavailable-motion.mp4" /><h1>Synthetic motion failure fixture</h1></section></main>;
+  return <main className={styles.page}><h1>Synthetic review fixture</h1>{actor==="editor"||actor==="admin"?<EditorialWorkspace admin={actor==="admin"}/>:<><AccountLibrary/><MemberDataExport/></>}</main>;
+}

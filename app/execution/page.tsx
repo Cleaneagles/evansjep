@@ -1,3 +1,6 @@
+
+export const metadata = { title: "Execution", robots: { index: false, follow: false } };
+
 export default function Execution() {
   const initiatives = [
     {

@@ -1,0 +1,33 @@
+import type { MetadataRoute } from "next";
+import { lessons } from "@/lib/engineering-lessons";
+import { identity } from "@/lib/identity";
+import { publicationPath, publications } from "@/lib/publications";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const sections = [
+    ...new Set([
+      "/",
+      "/about",
+      "/media",
+      "/thinking",
+      "/research",
+      "/engineering",
+      ...lessons.map(({ id }) => `/engineering/${id}`),
+      "/focus",
+      "/my-word",
+      "/my-word/2027",
+      "/principles",
+      "/contact",
+      "/privacy",
+      "/accessibility",
+      ...publications.map(({ collection }) => `/${collection}`),
+    ]),
+  ];
+  return [
+    ...sections.map((path) => ({ url: new URL(path, identity.url).href })),
+    ...publications.map((entry) => ({
+      url: new URL(publicationPath(entry), identity.url).href,
+      lastModified: entry.revised ?? entry.firstPublished,
+    })),
+  ];
+}

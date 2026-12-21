@@ -1,0 +1,2 @@
+# Digital publication fixtures are binary documents.
+tests/fixtures/free-books/*.pdf binary

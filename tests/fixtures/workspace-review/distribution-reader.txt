@@ -1,0 +1,23 @@
+import { readingSnapshot } from "@/lib/editorial-distribution";
+import type { EditorialRevision } from "@/lib/editorial-workflow";
+// Disposable, synthetic provider substitute. Never shipped in application code.
+const time = "2020-01-01T00:00:00.000Z";
+const fixture = (slug: string, kind: EditorialRevision["document"]["kind"]): EditorialRevision => ({
+  slug, revision: 4, status: "published", owner: "editor", lastEditor: "editor", actor: "admin",
+  operation: "publish", at: time, approvalRef: "synthetic review (not public)", publishAt: time,
+  document: { kind, title: "Synthetic "+slug+" reading", summary: "Harmless synthetic reading fixture.",
+    author: "Fixture editorial team", attribution: "editorial",
+    body: "**Review fixture only**.\n\n\`\`\`ej-flow\nReceive request\nValidate record\nRespond\n\`\`\`\n\n\`\`\`ej-equation\nx^2 + 3 = y\n\`\`\`\n\n[Rejected link](javascript:alert(1))\n\n![Rejected image](https://example.invalid/image.png)\n\n<script>never-render</script>",
+    references: [], topics: ["test"], scripture: ["Genesis 1:1"], related: ["approved-book","private-draft","future-scheduled"], classification: "instructional" },
+});
+export async function readEditorial() {
+  return readingSnapshot([
+    fixture("approved-article", "technical-article"), fixture("approved-book", "book"),
+    fixture("approved-study", "biblical-study"), fixture("approved-annual", "annual-declaration"),
+    fixture("approved-essay", "essay"),
+    {...fixture("private-draft", "technical-article"), status:"draft"},
+    {...fixture("future-scheduled", "essay"), publishAt:"2090-01-01T00:00:00.000Z"},
+    fixture("withdrawn-record","essay"),
+    {...fixture("withdrawn-record","essay"), revision:5,status:"archived"},
+  ]);
+}

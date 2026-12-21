@@ -1,117 +1,165 @@
+import { signatureMedia } from "@/lib/signature-media";
+import { CinematicBackground } from "@/components/CinematicBackground";
 import Link from "next/link";
-import { siteConfig } from "@/lib/site-config";
+import { JsonLd } from "@/components/JsonLd";
+import { annualWords } from "@/lib/annual-word";
+import { lessons } from "@/lib/engineering-lessons";
+import { identity } from "@/lib/identity";
+import { pageMetadata } from "@/lib/metadata";
 
-const infrastructureLayers = [
-  "Data layer (Supabase / PostgreSQL)",
-  "Authentication systems",
-  "Commerce rails",
-  "Creator infrastructure APIs",
-];
+const mission = identity.mission;
+const featuredLessons = lessons.filter((lesson) => ["architecture", "distributed"].includes(lesson.id));
+const annualWord = annualWords[0];
 
-const routes = [
-  { href: "/about-founder", label: "About Founder" },
-  { href: "/ecosystem", label: "Ecosystem" },
-  { href: "/execution", label: "Execution" },
-  { href: "/philosophy", label: "Philosophy" },
-  { href: "/writing", label: "Writing" },
-  { href: "/contact", label: "Contact" },
-  { href: "/god-architect", label: "God Architect" },
-];
+export const metadata = {
+  ...pageMetadata(identity.name, mission, "/"),
+  title: { absolute: identity.name },
+};
+
+function Arrow() {
+  return <span className="home-arrow" aria-hidden="true" />;
+}
 
 export default function Home() {
   return (
-    <main className="main-content">
-      <section className="hero-panel">
-        <div className="hero-copy-block">
-          <p className="section-label">Founder Execution Platform</p>
-          <h1 className="hero-title">{siteConfig.identity.name}</h1>
-          <p className="hero-subtitle">{siteConfig.identity.mission}</p>
-          <p className="hero-role">{siteConfig.identity.role}</p>
-        </div>
-
-        <div className="hero-status-block">
-          <div className="status-pill">Mission aligned</div>
-          <div className="status-pill">System health nominal</div>
-          <div className="status-pill">Execution loop live</div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="section-header">
-          <p className="section-label">System Overview</p>
-          <h2 className="section-title">
-            A founder operating system for building durable companies and infrastructure layers.
-          </h2>
-          <p className="section-copy">
-            The work is intentionally structured around identity, execution, and long-term stewardship.
-          </p>
-        </div>
-
-        <div className="system-node-grid" aria-label="Core system nodes">
-          {siteConfig.ecosystem.map((company) => (
-            <article key={company.name} className="system-node">
-              <p className="node-label">{company.name}</p>
-              <h3 className="node-title">{company.type}</h3>
-              <p className="node-copy">{company.description}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="section section-grid-2">
-        <article className="panel">
-          <p className="section-label">Architecture Principles</p>
-          <ul className="principle-list">
-            {siteConfig.principles.map((principle) => (
-              <li key={principle}>{principle}</li>
-            ))}
-          </ul>
-        </article>
-
-        <article className="panel panel--highlight">
-          <p className="section-label">Execution Layer</p>
-          <div className="status-list">
-            {siteConfig.ecosystem.map((company) => (
-              <div key={company.name} className="status-item">
-                <span className="status-dot" />
-                <div>
-                  <p className="status-label">{company.name}</p>
-                  <p className="status-value">{company.status}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </article>
-      </section>
-
-      <section className="section">
-        <div className="section-header">
-          <p className="section-label">Infrastructure Outlook</p>
-          <h2 className="section-title">The operating stack that supports the platform over time.</h2>
-        </div>
-
-        <div className="stack-grid">
-          {infrastructureLayers.map((layer) => (
-            <div key={layer} className="stack-item">
-              <p>{layer}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="section-header">
-          <p className="section-label">Navigation</p>
-          <h2 className="section-title">Core operating layers in the founder system.</h2>
-        </div>
-
-        <div className="nav-grid">
-          {routes.map((route) => (
-            <Link key={route.href} href={route.href} className="nav-card">
-              <span>{route.label}</span>
+    <main className="home-experience">
+      <JsonLd
+        value={{
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: identity.name,
+          url: identity.url,
+        }}
+      />
+      <section className="home-portrait builder-hero" aria-labelledby="founder-name">
+        <CinematicBackground source={signatureMedia("purpose-loop.mp4", process.env.NEXT_PUBLIC_HOME_VIDEO_URL)} poster={signatureMedia("purpose.webp", process.env.NEXT_PUBLIC_HOME_POSTER_URL)} />
+        <div className="home-portrait-copy">
+          <h1 id="founder-name">Entrusted with purpose.</h1>
+          <p>Pursuing understanding, cultivating possibilities and creating lasting value.</p>
+          <p className="builder-signature">Rooted in Christ.</p>
+          <div className="home-actions">
+            <Link className="home-button" href="#current-work">
+              Explore my work <Arrow />
             </Link>
-          ))}
+            <Link className="home-link" href="/about">
+              Biography <Arrow />
+            </Link>
+          </div>
         </div>
+      </section>
+
+      <section className="home-principle-strip" aria-labelledby="home-principle">
+        <h2 id="home-principle">{identity.principle}</h2>
+        <Link href="/principles" className="home-link">
+          Read the principles <Arrow />
+        </Link>
+      </section>
+
+      <section className="home-knowledge home-chapter chapter-focus" id="current-work" aria-labelledby="current-work-title">
+        <div className="home-section-intro">
+          <h2 id="current-work-title">What I’m building.</h2>
+          <p>Explore current areas of inquiry, engineering and purposeful creation.</p>
+          <Link href="/focus" className="home-link">Current focus <Arrow /></Link>
+        </div>
+        <ul className="home-reading-list">
+          <li><Link href="/engineering/agents"><span><small>Learning laboratory</small>Applied intelligence</span><Arrow /></Link></li>
+          <li><Link href="/engineering/architecture"><span><small>Technical education</small>Systems architecture</span><Arrow /></Link></li>
+          <li><Link href="/pectran"><span><small>Institutional direction</small>Enterprise development</span><Arrow /></Link></li>
+        </ul>
+      </section>
+
+      <section className="home-knowledge home-chapter chapter-creation" aria-labelledby="home-knowledge-title">
+        <div className="home-section-intro">
+          <h2 id="home-knowledge-title">The intelligence behind creation.</h2>
+          <p>
+            Explore technical lessons, practical exercises and the reasoning behind engineering
+            decisions.
+          </p>
+          <Link href="/engineering" className="home-link">
+            Engineering Library <Arrow />
+          </Link>
+        </div>
+        <ul className="home-reading-list">
+          {featuredLessons.map((lesson) => (
+            <li key={lesson.id}>
+              <Link href={`/engineering/${lesson.id}`}>
+                <span>
+                  <small>{lesson.domain} · Lesson</small>
+                  {lesson.title}
+                </span>
+                <Arrow />
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link href="/thinking">
+              <span>
+                <small>Intellectual exploration</small>
+                Explore Insights
+              </span>
+              <Arrow />
+            </Link>
+          </li>
+        </ul>
+      </section>
+
+      <section className="home-discovery home-chapter chapter-understanding" aria-label="Explore the platform">
+        <div>
+          <h2>Knowledge beyond the moment.</h2>
+          <p>Read, learn, investigate and exchange ideas.</p>
+          <Link href="/discover" className="home-link">Explore all knowledge <Arrow /></Link>
+        </div>
+        <ul className="home-reading-list">
+          <li><Link href="/books"><span><small>Publishing</small>Books &amp; Publications</span><Arrow /></Link></li>
+          <li><Link href="/engineering/agents"><span><small>Applied intelligence</small>Agentic Systems Laboratory</span><Arrow /></Link></li>
+          <li><Link href="/my-library"><span><small>Personal learning</small>My Library</span><Arrow /></Link></li>
+          <li><Link href="/community"><span><small>Intellectual exchange</small>The Forum</span><Arrow /></Link></li>
+        </ul>
+      </section>
+
+      <section className="home-spiritual home-chapter chapter-contemplation" aria-label="Faith and human development">
+        <article>
+          <h2>Created with purpose.</h2>
+          <p>Scripture, human dignity, stewardship and spiritual formation.</p>
+          <Link href="/divine-architecture" className="home-link">
+            The Divine Architecture <Arrow />
+          </Link>
+        </article>
+        <article className="home-declaration">
+          <h2>My Word — {annualWord.year}</h2>
+          <blockquote>
+            {annualWord.declaration.slice(0, 3).map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+          </blockquote>
+          <Link href={`/my-word/${annualWord.year}`} className="home-link">
+            Read the declaration <Arrow />
+          </Link>
+        </article>
+      </section>
+
+      <section className="home-participate home-chapter chapter-enterprise" aria-label="Institution and collaboration">
+        <article>
+          <h2>PECTRAN</h2>
+          <p>Architecting what comes next.</p>
+          <Link href="/pectran" className="home-link">
+            Institutional introduction <Arrow />
+          </Link>
+        </article>
+        <article>
+          <h2>Current focus</h2>
+          <p>Areas of inquiry and development.</p>
+          <Link href="/focus" className="home-link">
+            Explore focus <Arrow />
+          </Link>
+        </article>
+        <article>
+          <h2>Possibilities worth building.</h2>
+          <p>Research, engineering and purposeful creation.</p>
+          <Link href="/collaboration" className="home-link">
+            Discuss an idea <Arrow />
+          </Link>
+        </article>
       </section>
     </main>
   );

@@ -1,94 +1,59 @@
-# Evans Jep Founder Execution Platform
+# Evans Jep
 
-Evans Jep is a founder operating system for building durable institutions across commerce, technology, identity, and cross-border infrastructure. The platform is designed as a structured environment for long-term execution rather than a static personal website.
+**Builder. Creating lasting value and advancing God’s purpose.**
 
-## Core identity
+This repository supports Evans Jep’s independent intellectual platform. It provides an editorial site and a Git-based publishing system for thinking, research, work, ventures and journal entries. Evans Jep’s individual identity, PECTRAN and independently operated ventures retain separate identities.
 
-Founder • Builder • Steward
+The foundation includes the homepage, About, Thinking, Principles, Contact, Privacy and Accessibility. The public publication register is empty pending approval. Archives and detail routes become available as approved records are entered. Historical routes are documented in the [publishing guide](docs/editorial/publishing.md).
 
-The operating model is grounded in three commitments:
+## Develop and verify
 
-- Long-term value creation over short-term signal
-- Systems over standalone products
-- Stewardship over ego-driven visibility
+Requires Node.js 24 and npm. The npm lockfile is authoritative.
 
-## System philosophy
+```sh
+git clone https://github.com/Cleaneagles/evansjep.git
+cd evansjep
+npm ci
+npm run dev
+```
 
-The platform is built to express a living execution architecture. Each layer is intended to reinforce the next: identity informs philosophy, philosophy shapes ecosystem design, ecosystem design drives execution, and execution informs infrastructure planning.
+The site builds without credentials. Copy `.env.example` to `.env.local` only when using an approved test contact environment. Keep contact disabled for ordinary development.
 
-## Architecture overview
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run format` | Format supported source files with Biome |
+| `npm run lint` | Run Biome lint and accessibility rules |
+| `npm run typecheck` | Run TypeScript |
+| `npm test` | Run contact and publishing unit checks |
+| `npm run build` | Validate public records and compile the application |
+| `npm start` | Serve the local production build |
+| `npx --no-install playwright install chromium` | Install a local browser for testing |
+| `npm run test:e2e` | Run browser, metadata, link, contact and axe checks against the built app |
+| `npm run test:publishing` | Build and verify approved and draft fixture behavior in an isolated temporary application |
+| `npm run verify` | Run lint, types, unit tests, build, browser checks and dependency audit |
+| `npm run test:appwrite-live` | Fail-closed local preflight; see [isolated acceptance](docs/engineering/appwrite-acceptance.md) for explicitly authorized live tests |
 
-The system is organized into five operating layers:
+Set `CHROMIUM_EXECUTABLE_PATH` to use local Chromium. See the [operations runbook](docs/operations/runbook.md) for preview and release boundaries.
 
-1. Identity Layer
-   - Founder identity
-   - Mission
-   - Operating principles
+## Architecture
 
-2. Philosophy Layer
-   - Long-term thinking
-   - Stewardship framework
-   - Decision architecture
+- `app/` contains Next.js App Router pages, metadata routes and the contact endpoint.
+- `components/` holds editorial layout, navigation and publication rendering. The design system extends the existing CSS base with paper, forest and stone tokens, variable fonts and responsive reading widths.
+- `content/publications.json` is the approved public register.
+- `lib/` contains schemas, metadata and server-only contact access.
+- `tests/` contains synthetic fixtures and browser verification.
 
-3. Ecosystem Layer
-   - Clesla
-   - Teclaxon
-   - Orviansla
+Read the [publishing guide](docs/editorial/publishing.md), [technology register](docs/engineering/technology-register.md), [security policy](SECURITY.md) and [contribution guide](CONTRIBUTING.md) before submitting changes.
 
-4. Execution Layer
-   - Active builds
-   - Development status
-   - Operating cadence
+## Non-payment platform review
 
-5. Infrastructure Layer
-   - Data systems
-   - Authentication layer
-   - Commerce rails
-   - Creator systems
+The Engineering Library and Divine Architecture reading framework provide searchable learning routes and device-local bookmarks; My Library provides progress, export and clearing. The 2027 declaration includes SVG/PNG export; private spiritual notes remain in page memory. Books use an approved-only empty-by-default catalogue. Forum, collaboration, moderation, member library and complimentary grants have acceptance-only server contracts and are disabled pending live project authorization. See [workspace security](docs/engineering/non-payment-workspace.md). No payments or production deployment authorized.
 
-## Active ecosystem
+## Editorial and knowledge operations (EJ-PLATFORM-002)
 
-### Clesla
-Commerce and operations infrastructure for execution-focused systems.
+The isolated review candidate adds authoring and independent approval with immutable revisions, a published-only reading surface, consented account collection import/export and erasure, saved discussions and participation, inquiry correspondence, transactional decision audit and structured curricula. Public Git content remains unchanged. The new cloud-dependent capabilities are off by default until live acceptance passes. See [EJ-PLATFORM-002 architecture and acceptance](docs/engineering/platform-002.md); the publishing test now includes disposable synthetic editorial and library browser workflows.
 
-### Teclaxon
-Cross-border infrastructure for trust, movement, and regional coordination.
+## Isolated distribution and data lifecycle (EJ-PLATFORM-003)
 
-### Orviansla
-Identity and reputation infrastructure for founders, creators, and institutions.
-
-## Execution model
-
-Execution is treated as a continuous operating loop:
-
-- Define the governing principle
-- Structure the system around it
-- Maintain clear operating cadence
-- Preserve continuity through disciplined iteration
-
-## Infrastructure layer
-
-The platform is prepared for future expansion into durable digital infrastructure, including data persistence, identity services, commerce workflows, and creator-focused systems.
-
-## Tech stack
-
-- Next.js 15 (App Router)
-- React 19
-- TypeScript
-- CSS-based system styling
-- Node.js
-- Vercel deployment
-
-## Deployment
-
-- Repository: GitHub
-- Hosting: Vercel
-- Domain: evansjep.com
-
-## Connect
-
-- Website: https://evansjep.com
-- GitHub: https://github.com/RealEvansJep
-- X: https://x.com/RealEvansJep
-- LinkedIn: https://linkedin.com/in/realevansjep
-
+Five knowledge landing pages now integrate the approved-only acceptance reading projection, with slug detail, category and full-text filtering, bounded MathML/ordered flow notation, and private manuscript/discovery separation. The consent-gated owner account data export includes additional app-owned profile, forum, inquiry and entitlement records without secrets or protected files. Full account deletion and hosted activation remain disabled. See [platform-003 engineering contract](docs/engineering/platform-003.md).

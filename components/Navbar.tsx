@@ -2,48 +2,89 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { siteConfig } from "@/lib/site-config";
+import { useEffect, useRef } from "react";
+import { BrandLockup } from "./BrandLockup";
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/philosophy", label: "Philosophy" },
-  { href: "/ecosystem", label: "Ecosystem" },
-  { href: "/about-founder", label: "About" },
-  { href: "/execution", label: "Execution" },
-  { href: "/writing", label: "Writing" },
-  { href: "/contact", label: "Contact" },
-  { href: "/god-architect", label: "God Architect" },
-];
+export function Navbar({ links }: { links: { href: string; label: string }[] }) {
+  const pathname = usePathname();
+  const menu = useRef<HTMLDetailsElement>(null);
+  const trigger = useRef<HTMLElement>(null);
 
-export function Navbar() {
-  const pathname = usePathname() || "/";
+  useEffect(() => {
+    function shortcut(event: KeyboardEvent) {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k" && !event.altKey && !event.shiftKey) {
+        event.preventDefault();
+        window.location.assign("/discover");
+      }
+    }
+    window.addEventListener("keydown", shortcut);
+    return () => window.removeEventListener("keydown", shortcut);
+  }, []);
+
+  function navigation() {
+    return links.map(({ href, label }) => (
+      <Link
+        key={href}
+        href={href}
+        aria-current={pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined}
+        onClick={() => {
+          if (menu.current) menu.current.open = false;
+        }}
+      >
+        {label}
+      </Link>
+    ));
+  }
+
 
   return (
-    <nav className="site-nav">
-      <Link href="/" className="site-nav__brand">
-        {siteConfig.name}
-      </Link>
-
-      <div className="site-nav__links">
-        {navLinks.map((link) => {
-          const isActive =
-            link.href === "/"
-              ? pathname === "/"
-              : pathname.startsWith(link.href);
-
-          return (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`site-nav__link ${
-                isActive ? "site-nav__link--active" : ""
-              }`}
-            >
-              {link.label}
-            </Link>
-          );
-        })}
-      </div>
-    </nav>
+    <header className="masthead">
+      <BrandLockup />
+      <nav className="desktop-nav" aria-label="Primary">
+        {navigation()}
+        <Link href="/discover" aria-label="Search knowledge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></Link>
+      </nav>
+      <details
+        className="mobile-nav"
+        ref={menu}
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && menu.current?.open) {
+            menu.current.open = false;
+            trigger.current?.focus();
+          }
+        }}
+      >
+        <summary ref={trigger} aria-label="Toggle navigation">
+          <svg
+            className="menu-open-icon"
+            aria-hidden="true"
+            width="26"
+            height="24"
+            viewBox="0 0 26 24"
+            fill="none"
+          >
+            <path d="M2 7h22M2 17h22" stroke="currentColor" strokeWidth="1.5" />
+          </svg>
+          <svg
+            className="menu-close-icon"
+            aria-hidden="true"
+            width="26"
+            height="24"
+            viewBox="0 0 26 24"
+            fill="none"
+          >
+            <path d="m5 4 16 16M21 4 5 20" stroke="currentColor" strokeWidth="1.5" />
+          </svg>
+        </summary>
+        <nav aria-label="Mobile navigation" className="cinematic-menu">
+          <div className="cinematic-menu-primary">{navigation()}</div>
+          <div className="compact-menu-tools">
+            <Link href="/discover" aria-label="Search knowledge" onClick={() => { if (menu.current) menu.current.open = false; }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></Link>
+            <Link href="/my-library" aria-label="My Library" onClick={() => { if (menu.current) menu.current.open = false; }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 4h5v16H4zM11 4h5v16h-5zM18 5l3 14"/></svg></Link>
+            <Link href="/account" aria-label="Account" onClick={() => { if (menu.current) menu.current.open = false; }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></Link>
+          </div>
+        </nav>
+      </details>
+    </header>
   );
 }

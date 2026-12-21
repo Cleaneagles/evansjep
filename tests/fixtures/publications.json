@@ -1,0 +1,55 @@
+[
+  {
+    "collection": "thinking",
+    "slug": "fixture-essay",
+    "title": "Synthetic archive & essay",
+    "description": "A test record for HTML and feeds.",
+    "author": "Synthetic fixture",
+    "firstPublished": "2025-01-01",
+    "revised": "2025-02-01",
+    "topics": ["Systems"],
+    "approval": { "status": "approved", "date": "2025-01-01" },
+    "sections": [
+      {
+        "id": "opening",
+        "heading": "Opening",
+        "markdown": "These are **synthetic** fixture words. [Unsafe fixture link](javascript:void(0)).\n\n<script>throw new Error('fixture-only')</script>"
+      },
+      {
+        "id": "results",
+        "heading": "Results",
+        "markdown": "| Column | Value |\n| --- | --- |\n| Synthetic | 1 |"
+      }
+    ],
+    "references": [{ "label": "Public example", "url": "https://example.org/" }],
+    "related": [{ "collection": "research", "slug": "fixture-research" }]
+  },
+  {
+    "collection": "research",
+    "slug": "fixture-research",
+    "title": "Synthetic research",
+    "description": "A second synthetic record.",
+    "author": "Synthetic fixture",
+    "firstPublished": "2025-02-02",
+    "topics": ["Research"],
+    "approval": { "status": "approved", "date": "2025-02-02" },
+    "question": "Does the fixture publish?",
+    "researchStatus": "experimental",
+    "sections": [{ "id": "scope", "heading": "Scope", "markdown": "A public test fixture." }],
+    "references": [],
+    "related": []
+  },
+  {
+    "collection": "journal",
+    "slug": "fixture-draft",
+    "title": "Synthetic draft marker",
+    "description": "Synthetic draft data.",
+    "author": "Synthetic fixture",
+    "firstPublished": "2025-01-01",
+    "topics": ["Testing"],
+    "approval": { "status": "draft" },
+    "sections": [{ "id": "draft", "heading": "Draft", "markdown": "Synthetic draft test text." }],
+    "references": [],
+    "related": []
+  }
+]

@@ -1,0 +1,16 @@
+import { NextResponse } from "next/server";
+import { mutateEditorial, editorialList, editorialHistory, publicEditorial, type EditorialStore, type EditorialRevision } from "@/lib/editorial-workflow";
+import { WorkspaceError } from "@/lib/workspace";
+const rows:EditorialRevision[]=[];
+const store:EditorialStore={
+ async latest(slug){return rows.filter(r=>r.slug===slug).sort((a,b)=>b.revision-a.revision)[0]??null;},
+ async list(){const m=new Map<string,EditorialRevision>();for(const r of rows)m.set(r.slug,r);return [...m.values()];},
+ async history(slug){return rows.filter(r=>r.slug===slug);},
+ async append(r){if(rows.some(x=>x.slug===r.slug&&x.revision===r.revision))return false;rows.push(structuredClone(r));return true;}
+};
+export const dynamic="force-dynamic";
+function actor(request:Request){const value=request.headers.get("x-ej-fixture-actor");return {id:value??"guest",verified:value==="editor"||value==="admin"||value==="member-a",labels:value==="editor"?["ej-editor"]:value==="admin"?["ej-admin"]:[]};}
+const reply=(value:unknown,status=200)=>NextResponse.json(value,{status,headers:{"Cache-Control":"no-store"}});
+const failure=(e:unknown)=>e instanceof WorkspaceError?reply({error:e.message},e.status):reply({error:"Fixture failure"},503);
+export async function GET(request:Request){try{const query=new URL(request.url).searchParams;if(query.get("view")==="public")return reply({records:publicEditorial(await store.list())});const slug=query.get("slug");return reply(slug?{history:await editorialHistory(store,actor(request),slug)}:{records:await editorialList(store,actor(request))});}catch(e){return failure(e);}}
+export async function POST(request:Request){try{return reply({record:await mutateEditorial(store,actor(request),await request.json())},201);}catch(e){return failure(e);}}

@@ -1,0 +1,18 @@
+import "server-only";
+
+// Public assets are served by the CDN, outside the server function filesystem.
+type SignatureAsset =
+  | "purpose-loop.mp4"
+  | "purpose.webp"
+  | "purpose-secondary.webp"
+  | "focus.webp"
+  | "contemplation.webp"
+  | "creation.webp"
+  | "enterprise.webp"
+  | "impeller.webp"
+  | "library.webp"
+  | "understanding.webp";
+
+export function signatureMedia(name: SignatureAsset, override?: string): string {
+  return override || `/media/${name}`;
+}

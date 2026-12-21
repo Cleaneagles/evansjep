@@ -1,0 +1,53 @@
+.atlas {
+  display: grid;
+  gap: 1.5rem;
+  margin-block: 2rem;
+}
+.map {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  max-width: 36rem;
+  margin-inline: auto;
+  background: var(--stone);
+  color: var(--forest);
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+}
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.core, .node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  border-radius: 1rem;
+  padding: .5rem;
+}
+.core {
+  top: 50%;
+  left: 50%;
+  background: var(--forest);
+  color: var(--paper);
+  font-family: var(--serif);
+}
+.node {
+  width: 30%;
+  min-height: 48px;
+  border: 1px solid var(--forest);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: clamp(.75rem, 2.5vw, .95rem);
+  cursor: pointer;
+}
+.node[data-node="0"] { top: 15%; left: 50%; }
+.node[data-node="1"] { top: 85%; left: 18%; }
+.node[data-node="2"] { top: 85%; left: 82%; }
+.node[aria-pressed="true"] { background: var(--forest); color: var(--paper); }
+.detail { min-width: 0; padding: 1rem; border: 1px solid var(--rule); border-radius: 1rem; }
+@media (min-width: 64rem) {
+  .atlas { grid-template-columns: 1fr 1fr; align-items: start; }
+}

@@ -1,0 +1,24 @@
+import { EnvironmentHero } from "@/components/EnvironmentHero";
+import type { ReactNode } from "react";
+
+export function Editorial({
+  title,
+  intro,
+  children,
+  environment,
+}: {
+  title: string;
+  intro?: string;
+  children?: ReactNode;
+  environment?: { title: string; image?: string; action?: { href: string; label: string } };
+}) {
+  return (
+    <main className="editorial">
+      {environment ? <EnvironmentHero title={environment.title} intro={intro} image={environment.image}>{environment.action && <a className="environment-action" href={environment.action.href}>{environment.action.label}</a>}</EnvironmentHero> : <header className="editorial-header">
+        <h1>{title}</h1>
+        {intro && <p>{intro}</p>}
+      </header>}
+      {children}
+    </main>
+  );
+}

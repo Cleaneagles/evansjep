@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "synthetic-book",
+    "title": "Synthetic publication fixture",
+    "description": "Not a real publication.",
+    "author": "Test author",
+    "topics": ["engineering"],
+    "status": "published",
+    "approvedAt": "2026-01-01T00:00:00Z",
+    "publishedAt": "2026-01-02T00:00:00Z",
+    "contents": [{ "id": "intro", "title": "Introduction" }],
+    "samples": [
+      {
+        "id": "sample",
+        "title": "Synthetic sample",
+        "paragraphs": ["Only used in an isolated automated test."]
+      }
+    ],
+    "editions": [
+      {
+        "id": "free-pdf",
+        "format": "pdf",
+        "label": "Synthetic PDF",
+        "status": "approved",
+        "access": "free",
+        "file": "/free-books/synthetic.pdf"
+      },
+      {
+        "id": "draft-epub",
+        "format": "epub",
+        "label": "Draft edition fixture",
+        "status": "draft",
+        "access": "restricted"
+      }
+    ],
+    "related": []
+  },
+  {
+    "slug": "draft-book",
+    "title": "Draft synthetic book",
+    "description": "Do not display.",
+    "author": "Test author",
+    "topics": [],
+    "status": "draft",
+    "contents": [],
+    "samples": [],
+    "editions": [],
+    "related": []
+  }
+]
