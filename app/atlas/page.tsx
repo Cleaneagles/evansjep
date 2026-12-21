@@ -17,6 +17,7 @@ export default function Atlas() {
       <p>These thematic pathways are navigation guides, not claims of original research or approved theological interpretations.</p>
       <Link className="text-link" href="/discover">Search public knowledge</Link>
       <AtlasMap pathways={pathways} />
+      <p><Link className="text-link" href="/journeys">Explore structured learning journeys</Link></p>
       <h2>All pathways</h2>
       <ul className="editorial-list">
         {pathways.map((pathway) => (
