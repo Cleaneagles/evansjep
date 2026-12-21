@@ -1,63 +1,79 @@
-name: Signature media acceptance
+name: Signature media acceptance and installation
 on:
   push:
     branches: [review/signature-media]
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: signature-media-review
+  cancel-in-progress: false
 jobs:
   verify:
     if: github.ref == 'refs/heads/review/signature-media'
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    outputs:
+      install: ${{ steps.prepare.outputs.install }}
     env:
       NEXT_TELEMETRY_DISABLED: "1"
       CHROMIUM_EXECUTABLE_PATH: /usr/bin/google-chrome
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f
         with:
           node-version: "24"
           cache: npm
-      - name: Extract approved archive into temporary workspace
+      - name: Prepare the four authorized media assets
+        id: prepare
         run: |
-          python3 - <<'PY'
-          import pathlib, zipfile, os
-          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "evans-assets"
-          root.mkdir(exist_ok=False)
-          expected = {
-              "public/photos/founder-silhouette.webp": 50056,
-              "public/photos/about-standing.webp": 240196,
-              "public/photos/about-seated.webp": 102300,
-              "public/photos/global-outlook.webp": 189946,
-              "public/media/purpose-loop-v4.mp4": 4393053,
-          }
-          with zipfile.ZipFile("evans-jep-install-assets.zip") as z:
-              for name, size in expected.items():
-                  matches = [i for i in z.infolist() if i.filename == name]
-                  if len(matches) != 1 or matches[0].file_size != size:
-                      raise ValueError(name)
-                  target = root / name
-                  target.parent.mkdir(parents=True, exist_ok=True)
-                  with z.open(matches[0]) as src:
-                      data = src.read(size + 1)
-                  if len(data) != size:
-                      raise ValueError(name)
-                  target.write_bytes(data)
-          PY
-          node scripts/verify-signature-assets.mjs "$RUNNER_TEMP/evans-assets"
-      - name: Install authorized assets in disposable checkout
-        run: |
-          for path in public/photos/founder-silhouette.webp public/photos/about-standing.webp public/photos/about-seated.webp public/media/purpose-loop-v4.mp4; do
-            mkdir -p "$(dirname "$path")"
-            test ! -e "$path" || cmp "$RUNNER_TEMP/evans-assets/$path" "$path"
-            cp "$RUNNER_TEMP/evans-assets/$path" "$path"
-          done
+          set -euo pipefail
           test ! -e public/photos/global-outlook.webp
-          echo "Global Outlook remains withheld; existing page wiring unchanged."
+          test ! -e evans-jep-install-assets.zip
+          if test -e public/media/purpose-loop-v4.mp4; then
+            echo "install=false" >> "$GITHUB_OUTPUT"
+          else
+            git show 8fda0af177764edc665cd307cdfdc7f429e5bae9:evans-jep-install-assets.zip > "$RUNNER_TEMP/evans-assets.zip"
+            python3 scripts/prepare-signature-install.py "$RUNNER_TEMP/evans-assets.zip"
+            rm "$RUNNER_TEMP/evans-assets.zip"
+            echo "install=true" >> "$GITHUB_OUTPUT"
+          fi
       - run: npm ci
       - run: npx --no-install playwright install --with-deps chromium
       - run: npm run verify
       - run: npm run test:publishing
+  install:
+    if: needs.verify.outputs.install == 'true' && github.ref == 'refs/heads/review/signature-media'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f
+        with:
+          node-version: "24"
+      - name: Reproduce exact accepted candidate and advance review branch only
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/review/signature-media
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git show 8fda0af177764edc665cd307cdfdc7f429e5bae9:evans-jep-install-assets.zip > "$RUNNER_TEMP/evans-assets.zip"
+          python3 scripts/prepare-signature-install.py "$RUNNER_TEMP/evans-assets.zip"
+          rm "$RUNNER_TEMP/evans-assets.zip"
+          test ! -e public/photos/global-outlook.webp
+          test ! -e evans-jep-install-assets.zip
+          git diff --exit-code -- public/media/purpose-loop.mp4
+          git add -- public/photos/founder-silhouette.webp public/photos/about-standing.webp public/photos/about-seated.webp public/media/purpose-loop-v4.mp4 app/page.tsx app/about/page.tsx app/home.css lib/signature-media.ts tests/signature.spec.ts
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Install verified signature media on review branch"
+          git push origin HEAD:refs/heads/review/signature-media
