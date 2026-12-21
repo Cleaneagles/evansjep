@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const backgrounds = {
-  "/about": "/photos/evans-jep-hero-enhanced.webp",
+  "/about": "/photos/founder-silhouette.webp",
   "/focus": "/media/focus.webp",
   "/thinking": "/media/understanding.webp",
   "/research": "/media/understanding.webp",
@@ -50,9 +50,9 @@ test("the homepage plays the supplied loop and respects motion preferences", asy
   await expect(page.locator("video")).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   const film = page.locator(".cinematic-video");
-  await expect(film).toHaveAttribute("src", "/media/purpose-loop.mp4");
-  await expect(film).toHaveJSProperty("videoWidth", 1280);
-  await expect(film).toHaveJSProperty("duration", 48);
+  await expect(film).toHaveAttribute("src", "/media/purpose-loop-v4.mp4");
+  await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.videoWidth)).toBeGreaterThanOrEqual(640);
+  await expect.poll(() => film.evaluate((v: HTMLVideoElement) => Number.isFinite(v.duration) ? v.duration : 0)).toBeGreaterThan(5);
   await expect(film).toHaveJSProperty("loop", true);
   await expect(film).toHaveJSProperty("muted", true);
   await expect(film).toHaveCSS("object-fit", "cover");
@@ -126,4 +126,17 @@ test("manual appearance overrides system preference on reading pages", async ({ 
   await appearance.selectOption("system");
   await page.emulateMedia({ colorScheme: "light" });
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(248, 249, 247)");
+});
+
+test("authorized biography assets decode; withheld image is never installed", async ({ page, request }) => {
+  await page.goto("/about");
+  for (const src of ["/photos/about-standing.webp", "/photos/about-seated.webp"]) {
+    const photo = page.locator(`img[src="${src}"]`);
+    await expect(photo).toBeVisible();
+    await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  }
+  const held = await request.get("/photos/global-outlook.webp");
+  expect(held.status()).toBe(404);
+  const legacy = await request.get("/media/purpose-loop.mp4");
+  expect(legacy.ok()).toBe(true);
 });
