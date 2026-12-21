@@ -1,0 +1,63 @@
+name: Signature media acceptance
+on:
+  push:
+    branches: [review/signature-media]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/review/signature-media'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      CHROMIUM_EXECUTABLE_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f
+        with:
+          node-version: "24"
+          cache: npm
+      - name: Extract approved archive into temporary workspace
+        run: |
+          python3 - <<'PY'
+          import pathlib, zipfile, os
+          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "evans-assets"
+          root.mkdir(exist_ok=False)
+          expected = {
+              "public/photos/founder-silhouette.webp": 50056,
+              "public/photos/about-standing.webp": 240196,
+              "public/photos/about-seated.webp": 102300,
+              "public/photos/global-outlook.webp": 189946,
+              "public/media/purpose-loop-v4.mp4": 4393053,
+          }
+          with zipfile.ZipFile("evans-jep-install-assets.zip") as z:
+              for name, size in expected.items():
+                  matches = [i for i in z.infolist() if i.filename == name]
+                  if len(matches) != 1 or matches[0].file_size != size:
+                      raise ValueError(name)
+                  target = root / name
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  with z.open(matches[0]) as src:
+                      data = src.read(size + 1)
+                  if len(data) != size:
+                      raise ValueError(name)
+                  target.write_bytes(data)
+          PY
+          node scripts/verify-signature-assets.mjs "$RUNNER_TEMP/evans-assets"
+      - name: Install authorized assets in disposable checkout
+        run: |
+          for path in public/photos/founder-silhouette.webp public/photos/about-standing.webp public/photos/about-seated.webp public/media/purpose-loop-v4.mp4; do
+            mkdir -p "$(dirname "$path")"
+            test ! -e "$path" || cmp "$RUNNER_TEMP/evans-assets/$path" "$path"
+            cp "$RUNNER_TEMP/evans-assets/$path" "$path"
+          done
+          test ! -e public/photos/global-outlook.webp
+          echo "Global Outlook remains withheld; existing page wiring unchanged."
+      - run: npm ci
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: npm run verify
+      - run: npm run test:publishing
