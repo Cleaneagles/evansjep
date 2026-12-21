@@ -29,7 +29,7 @@ export function AppearanceControl() {
   return (
     <label className="appearance-control">
       <span>Appearance</span>
-      <select value={value} onChange={(event) => {
+      <select aria-label="Appearance" value={value} onChange={(event) => {
         const next = event.target.value as Appearance;
         try { localStorage.setItem(key, next); } catch { return; }
         apply(next);
