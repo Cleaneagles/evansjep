@@ -7,7 +7,8 @@ export const metadata = pageMetadata("Founder's Office", "Strategic direction, e
 
 const areas = [
   { title: "Strategic direction", description: "Explore current areas of inquiry and development, with an emphasis on long-term value.", href: "/focus", action: "Current focus" },
-  { title: "Enterprise ecosystem", description: "Explore the independent institutional direction of PECTRAN.", href: "/pectran", action: "Institutional introduction" },
+  { title: "Enterprise ecosystem", description: "Explore the independent institutional direction of PECTRAN.", href: "/enterprise", action: "Explore enterprise ecosystem" },
+  { title: "Impact & Legacy", description: "Long-term aspirations and documented contributions.", href: "/impact", action: "Explore impact and legacy" },
   { title: "Leadership philosophy", description: "Explore the personal principles that inform decisions and responsibility.", href: "/principles", action: "Read the principles" },
   { title: "Research and intellectual life", description: "Explore public knowledge, instructional research inquiries and approved publications.", href: "/archive", action: "Knowledge archive" },
   { title: "Partnerships and collaboration", description: "Explore opportunities for professional exchange and shared inquiry.", href: "/collaboration", action: "Explore collaboration" },
