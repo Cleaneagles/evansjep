@@ -54,6 +54,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <strong>Discover</strong>
                 <Link href="/about">Biography</Link>
                 <Link href="/founder">Founder&apos;s Office</Link>
+                <Link href="/enterprise">Enterprise ecosystem</Link>
+                <Link href="/impact">Impact &amp; Legacy</Link>
                 <Link href="/pectran">PECTRAN</Link>
                 <Link href="/media">Biography &amp; Media</Link>
                 <Link href="/thinking">Insights</Link>
@@ -64,6 +66,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <nav aria-label="Knowledge">
                 <strong>Knowledge</strong>
                 <Link href="/discover">Search knowledge</Link>
+                <Link href="/atlas">Intelligence Atlas</Link>
+                <Link href="/archive">Knowledge Archive</Link>
+                <Link href="/journeys">Learning Journeys</Link>
                 <Link href="/engineering">Engineering Library</Link>
                 <Link href="/research">Research</Link>
                 <Link href="/books">Books &amp; Publications</Link>
