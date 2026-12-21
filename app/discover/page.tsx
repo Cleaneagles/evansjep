@@ -17,12 +17,23 @@ const sources = [
   { value: "publications", label: "Publications" },
   { value: "scripture", label: "Scripture" },
   { value: "research", label: "Research" },
+  { value: "platform", label: "Platform destinations" },
 ] as const;
 
 type Source = Exclude<(typeof sources)[number]["value"], "all">;
 type Resource = { title: string; description: string; category: string; href: string; source: Source };
 
 const records: Resource[] = [
+  ...[
+    ["About", "Personal identity and life journey", "/about"],
+    ["Intelligence Atlas", "Connected knowledge pathways", "/atlas"],
+    ["Faith & Convictions", "Personal biblical foundations and declarations", "/faith"],
+    ["PECTRAN", "Independent enterprise introduction", "/pectran"],
+    ["My Library", "Personal learning workspace", "/my-library"],
+    ["The Forum", "Intellectual exchange", "/community"],
+    ["Current focus", "Areas of inquiry and development", "/focus"],
+    ["Collaboration", "Professional engagement", "/collaboration"],
+  ].map<Resource>(([title, description, href]) => ({ title, description, href, category: "Platform destination", source: "platform" })),
   ...lessons.map<Resource>(l => ({ title: l.title, description: l.principle, category: l.domain, source: "engineering", href: `/engineering/${l.id}` })),
   ...publications.map<Resource>(p => ({ title: p.title, description: p.description, category: p.topics.join(" "), source: p.collection === "research" ? "research" : "publications", href: publicationPath(p) })),
   { title: "The Divine Architecture", description: "Scripture reading, human development and stewardship.", category: "Faith", source: "scripture", href: "/divine-architecture" },
