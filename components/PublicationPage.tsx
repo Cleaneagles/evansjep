@@ -6,6 +6,7 @@ import { SaveResource } from "./LocalLibrary";
 import { JsonLd } from "./JsonLd";
 import { Editorial } from "./Editorial";
 import { ReadingControls } from "./ReadingControls";
+import { PublicationListening } from "./PublicationListening";
 import { identity } from "@/lib/identity";
 import { pageMetadata } from "@/lib/metadata";
 import {
@@ -102,8 +103,9 @@ export function PublicationPage({ collection, slug }: { collection: string; slug
             </ol>
           </nav>
         )}
+        <PublicationListening key={publicationPath(entry)} />
         {entry.sections.map(({ id, heading, markdown }) => (
-          <section key={id} className="reading-section">
+          <section key={id} className="reading-section" data-listening-section>
             <h2 id={`publication-${id}`}>{heading}</h2>
             <Markdown
               skipHtml
