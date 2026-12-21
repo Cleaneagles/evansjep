@@ -64,6 +64,22 @@ test("the homepage plays the supplied loop and respects motion preferences", asy
   await expect.poll(() => film.boundingBox()).toEqual({ x: 0, y: 0, width: 390, height: 844 });
 });
 
+test("mobile cinematic playback wraps and stops when reduced motion is enabled", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const film = page.locator(".cinematic-video");
+  await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0);
+  await expect(film).toHaveJSProperty("playsInline", true);
+  await film.evaluate((v: HTMLVideoElement) => { v.currentTime = v.duration - 0.5; });
+  await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.currentTime), { timeout: 10000 }).toBeLessThan(3);
+  await expect(film).toHaveJSProperty("paused", false);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(film).toHaveCount(0);
+  await expect(page.locator(".cinematic-poster")).toBeVisible();
+  await expect(page.locator(".cinematic-toggle")).toHaveCount(0);
+});
+
 test("Biography closes with only the mission before the site footer", async ({ page }) => {
   await page.goto("/about");
   const closing = page.locator(".biography-closing:last-child");
