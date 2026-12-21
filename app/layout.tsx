@@ -53,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <nav aria-label="Discover">
                 <strong>Discover</strong>
                 <Link href="/about">Biography</Link>
+                <Link href="/founder">Founder&apos;s Office</Link>
                 <Link href="/pectran">PECTRAN</Link>
                 <Link href="/media">Biography &amp; Media</Link>
                 <Link href="/thinking">Insights</Link>
