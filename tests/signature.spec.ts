@@ -57,9 +57,9 @@ test("the homepage plays the supplied loop and respects motion preferences", asy
   await expect(film).toHaveJSProperty("muted", true);
   await expect(film).toHaveCSS("object-fit", "cover");
   await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0);
-  await page.getByRole("button", { name: "Pause background" }).click();
+  await page.getByRole("button", { name: "Pause background motion", exact: true }).click();
   await expect(film).toHaveJSProperty("paused", true);
-  await page.getByRole("button", { name: "Play background" }).click();
+  await page.getByRole("button", { name: "Play background motion", exact: true }).click();
   await expect(film).toHaveJSProperty("paused", false);
   await expect.poll(() => film.boundingBox()).toEqual({ x: 0, y: 0, width: 390, height: 844 });
 });
