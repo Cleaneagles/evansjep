@@ -95,3 +95,19 @@ test("the additional impeller photograph decodes", async ({ page }) => {
     }),
   ).toBeGreaterThan(0);
 });
+
+test("manual appearance overrides system preference on reading pages", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/discover");
+  const appearance = page.getByLabel("Appearance", { exact: true });
+  await appearance.selectOption("light");
+  await expect(page.locator("html")).toHaveAttribute("data-appearance", "light");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(248, 249, 247)");
+  await page.reload();
+  await expect(appearance).toHaveValue("light");
+  await appearance.selectOption("dark");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(12, 14, 13)");
+  await appearance.selectOption("system");
+  await page.emulateMedia({ colorScheme: "light" });
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(248, 249, 247)");
+});
