@@ -25,11 +25,12 @@ export function PublicationListening() {
     stop();
     const parts = text.match(/[^.!?]+[.!?]*|[.!?]+/g) ?? [text];
     let index = 0;
+    const localVoice = voice;
     function next() {
       const part = parts[index++];
       if (!part) { current.current = null; setStatus("Finished"); return; }
       const utterance = new SpeechSynthesisUtterance(part);
-      utterance.voice = voice;
+      utterance.voice = localVoice;
       utterance.rate = rate;
       current.current = utterance;
       utterance.onend = () => { if (current.current === utterance) next(); };
