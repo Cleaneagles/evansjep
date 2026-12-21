@@ -19,13 +19,13 @@ export default function About() {
       <div className="biography-experience">
         <section className="reading reading-section">
           <h2>To understand. To create. To contribute.</h2>
-          <p>This platform brings together intellectual inquiry, engineering, research, technology development and enterprise creation as expressions of purposeful work.</p>
+          <p>This is my personal platform: a space for my interests, convictions, experiences and evolving perspectives, as well as my intellectual and professional pursuits.</p>
           <Link href="/media">Biography &amp; Media</Link>
         </section>
         <section className="biography-conviction">
-          <h2>Made in His image, we should create.</h2>
+          <h2>Faith and personal convictions.</h2>
           <p>{identity.foundation}</p>
-          <Link href="/principles">Read the principles</Link>
+          <Link href="/faith">Explore Faith &amp; Convictions</Link>
         </section>
         <section className="reading reading-section">
           <h2>Intellectual and professional pursuits</h2>
@@ -36,10 +36,12 @@ export default function About() {
         <section className="reading reading-section">
           <h2>Purpose expressed through institutions.</h2>
           <p>PECTRAN is an independent institutional expression of research, architecture, engineering and enterprise creation.</p>
-          <Link href="/pectran">Discover PECTRAN</Link>
+          <Link href="/founder">Explore the Founder&apos;s Office</Link>
+          <p><Link href="/pectran">Discover PECTRAN</Link></p>
         </section>
         <section className="reading reading-section">
           <h2>A life in continuous formation.</h2>
+          <p>Personal interests and perspectives have a place here independently of enterprise activities. Explore the existing public collections as this record develops.</p>
           <ul className="editorial-list">
             <li><Link href="/my-word/2027">My Word — 2027</Link></li>
             <li><Link href="/divine-architecture">The Divine Architecture</Link></li>
