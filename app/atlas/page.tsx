@@ -18,6 +18,7 @@ export default function Atlas() {
       <Link className="text-link" href="/discover">Search public knowledge</Link>
       <AtlasMap pathways={pathways} />
       <p><Link className="text-link" href="/journeys">Explore structured learning journeys</Link></p>
+      <p><Link className="text-link" href="/archive">Explore the Living Knowledge Archive</Link></p>
       <h2>All pathways</h2>
       <ul className="editorial-list">
         {pathways.map((pathway) => (
