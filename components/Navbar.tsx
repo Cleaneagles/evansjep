@@ -2,13 +2,24 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { BrandLockup } from "./BrandLockup";
 
 export function Navbar({ links }: { links: { href: string; label: string }[] }) {
   const pathname = usePathname();
   const menu = useRef<HTMLDetailsElement>(null);
   const trigger = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    function shortcut(event: KeyboardEvent) {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k" && !event.altKey && !event.shiftKey) {
+        event.preventDefault();
+        window.location.assign("/discover");
+      }
+    }
+    window.addEventListener("keydown", shortcut);
+    return () => window.removeEventListener("keydown", shortcut);
+  }, []);
 
   function navigation() {
     return links.map(({ href, label }) => (
@@ -31,6 +42,7 @@ export function Navbar({ links }: { links: { href: string; label: string }[] }) 
       <BrandLockup />
       <nav className="desktop-nav" aria-label="Primary">
         {navigation()}
+        <Link href="/discover" aria-label="Search knowledge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></Link>
       </nav>
       <details
         className="mobile-nav"
