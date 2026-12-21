@@ -29,6 +29,7 @@ const links = [
   { href: "/pectran", label: "PECTRAN" },
   { href: "/thinking", label: "Insights" },
   { href: "/focus", label: "Focus" },
+  { href: "/faith", label: "Faith & Convictions" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -78,6 +79,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </nav>
               <nav aria-label="Personal and spiritual development">
                 <strong>Personal &amp; spiritual</strong>
+                <Link href="/faith">Faith &amp; Convictions</Link>
                 <Link href="/divine-architecture">The Divine Architecture</Link>
                 <Link href="/my-library">My Library</Link>
                 <Link href="/my-word/2027">My Word — 2027</Link>
