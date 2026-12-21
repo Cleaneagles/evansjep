@@ -16,7 +16,7 @@ const areas = [
 
 export default function FounderOffice() {
   return (
-    <Editorial title="Founder's Office" intro="Strategic direction, enterprise development and purposeful collaboration." environment={{ title: "Building for the long term.", image: signatureMedia("enterprise.webp", process.env.NEXT_PUBLIC_ENTERPRISE_IMAGE_URL), action: { href: "#founder-direction", label: "Explore the direction" } }}>
+    <Editorial title="Founder's Office" intro="Strategic direction, enterprise development and purposeful collaboration." environment={{ title: "Building for the long term.", image: signatureMedia("enterprise.webp", process.env.NEXT_PUBLIC_FOUNDER_IMAGE_URL || process.env.NEXT_PUBLIC_ENTERPRISE_IMAGE_URL), action: { href: "#founder-direction", label: "Explore the direction" } }}>
       <section className="reading reading-section" aria-labelledby="founder-direction">
         <h2 id="founder-direction" tabIndex={-1}>Direction and responsibility</h2>
         <p>The Founder's Office connects personal strategic interests with enterprise development and professional engagement. Independent institutions retain their own identity and governance.</p>
