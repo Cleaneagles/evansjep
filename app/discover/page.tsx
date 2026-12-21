@@ -26,6 +26,7 @@ type Resource = { title: string; description: string; category: string; href: st
 const records: Resource[] = [
   ...[
     ["About", "Personal identity and life journey", "/about"],
+    ["Founder’s Office", "Strategic direction and professional engagement", "/founder"],
     ["Intelligence Atlas", "Connected knowledge pathways", "/atlas"],
     ["Faith & Convictions", "Personal biblical foundations and declarations", "/faith"],
     ["PECTRAN", "Independent enterprise introduction", "/pectran"],
