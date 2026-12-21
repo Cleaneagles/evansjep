@@ -5,6 +5,7 @@ import remarkGfm from "remark-gfm";
 import { SaveResource } from "./LocalLibrary";
 import { JsonLd } from "./JsonLd";
 import { Editorial } from "./Editorial";
+import { ReadingControls } from "./ReadingControls";
 import { identity } from "@/lib/identity";
 import { pageMetadata } from "@/lib/metadata";
 import {
@@ -44,7 +45,7 @@ export function PublicationPage({ collection, slug }: { collection: string; slug
 
   return (
     <Editorial title={entry.title} intro={entry.description}>
-      <article className="reading">
+      <ReadingControls>
         <JsonLd
           value={{
             "@context": "https://schema.org",
@@ -145,7 +146,7 @@ export function PublicationPage({ collection, slug }: { collection: string; slug
             </ul>
           </section>
         )}
-      </article>
+      </ReadingControls>
     </Editorial>
   );
 }
