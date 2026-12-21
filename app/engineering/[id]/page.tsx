@@ -7,6 +7,7 @@ import { curriculum } from "../../../lib/learning-curriculum";
 import { Assessment } from "./assessment";
 import { AgentLab, EvaluationLab } from "./agent-lab";
 import { Lab } from "./lab";
+import { LatencyLab } from "./latency-lab";
 import { SystemsLab } from "./systems-lab";
 import { QuorumLab, TrafficLab } from "./traffic-lab";
 import styles from "../../intellectual.module.css";
@@ -65,6 +66,7 @@ export default async function LessonPage({ params }: Props) {
       </section>
       {l.lab && <Lab kind={l.lab} />}
       {l.id === "architecture" && <SystemsLab kind="cache" />}
+      {l.id === "architecture" && <LatencyLab />}
       {l.id === "distributed" && <SystemsLab kind="reliability" />}
       {l.id === "database" && <SystemsLab kind="transaction" />}
       {l.id === "cloud" && <TrafficLab />}
