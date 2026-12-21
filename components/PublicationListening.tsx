@@ -20,7 +20,7 @@ export function PublicationListening() {
     const synth = window.speechSynthesis;
     const voice = synth.getVoices().find(v => v.localService && v.lang.toLowerCase().startsWith("en"));
     if (!voice) { setStatus("No local English voice available on this device."); return; }
-    const text = Array.from(document.querySelectorAll<HTMLElement>("[data-listening-section]")).map(section => section.innerText).join("\n");
+    const text = Array.from(document.querySelectorAll<HTMLElement>("[data-listening-section]")).map(section => section.textContent ?? "").join("\n");
     if (!text.trim()) return;
     stop();
     const parts = text.match(/[^.!?]+[.!?]*|[.!?]+/g) ?? [text];
