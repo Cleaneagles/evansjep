@@ -38,12 +38,12 @@ export function CinematicBackground({ source, poster }: { source?: string; poste
         )}
       </div>
       {source && enabled && !failed && (
-        <button type="button" className="cinematic-toggle" onClick={() => {
+        <button type="button" className="cinematic-toggle cinematic-toggle-quiet" aria-label={playing ? "Pause background motion" : "Play background motion"} onClick={() => {
           const element = video.current;
           if (!element) return;
           if (element.paused) void element.play().catch(() => setPlaying(false));
           else element.pause();
-        }}>{playing ? "Pause background" : "Play background"}</button>
+        }}><span aria-hidden="true">{playing ? "Ⅱ" : "▷"}</span></button>
       )}
     </>
   );
