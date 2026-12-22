@@ -452,8 +452,8 @@
   border-color: #687c71;
 }
 @keyframes builder-enter {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { transform: translateY(10px); }
+  to { transform: translateY(0); }
 }
 @keyframes builder-geometry {
   from { opacity: 0; transform: translateY(-50%) rotate(-12deg) scale(0.94); }
@@ -470,14 +470,6 @@
   .builder-orbit { animation: builder-geometry 1200ms both; }
   .home-reading-list .home-arrow, .home-actions .home-arrow { transition: transform 180ms ease; }
   .home-reading-list a:hover .home-arrow, .home-actions a:hover .home-arrow { transform: translateX(4px) rotate(45deg); }
-  @supports (animation-timeline: view()) {
-    .home-knowledge, .home-discovery, .home-spiritual, .home-participate {
-      animation: builder-enter linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 25%;
-    }
-    .home-experience section:focus-within { animation: none; }
-  }
 }
 @media (max-width: 50rem) {
   .builder-hero { min-height: 32rem; }
@@ -729,13 +721,13 @@
 }
 .page-shell:has(.home-experience, .environment-hero) .masthead {
   color: #f8f9f7;
-  background: #101816;
+  background: #0c0e0d;
 }
 .page-shell:has(.home-experience, .environment-hero) .masthead :is(a, summary) {
   color: #f8f9f7;
 }
 .page-shell:has(.home-experience, .environment-hero) .masthead .mobile-nav nav {
-  background: #101816;
+  background: #0c0e0d;
   border-color: #7b8a82;
 }
 .masthead .desktop-nav { gap: .25rem clamp(.65rem, 1.3vw, 1.25rem); }

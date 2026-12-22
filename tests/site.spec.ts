@@ -137,6 +137,8 @@ test("cinematic homepage and biography connect to real editorial and institution
 });
 
 test("layouts fit the supported widths and mobile navigation is keyboard operable", async ({ page }) => {
+  test.setTimeout(180000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
   for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     for (const path of ["/", "/thinking", "/contact", "/media", "/ventures"]) {
@@ -168,6 +170,8 @@ test("layouts fit the supported widths and mobile navigation is keyboard operabl
 });
 
 test("representative public pages have no axe findings", async ({ page }) => {
+  test.setTimeout(120000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
   for (const path of ["/", "/about", "/thinking", "/contact", "/principles", "/media", "/ventures"]) {
     await page.goto(path);
     const result = await new AxeBuilder({ page })

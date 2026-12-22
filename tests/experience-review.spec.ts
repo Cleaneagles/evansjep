@@ -36,7 +36,7 @@ test("hero navigation is readable, and motion can be paused with a keyboard", as
   await page.setViewportSize({ width: 1363, height: 936 });
   await page.goto("/");
   const header = page.locator(".masthead");
-  await expect(header).toHaveCSS("background-color", "rgb(16, 24, 22)");
+  await expect(header).toHaveCSS("background-color", "rgb(12, 14, 13)");
   await expect(header.getByRole("link", { name: "About" })).toHaveCSS("color", "rgb(248, 249, 247)");
   const pause = page.getByRole("button", { name: "Pause background motion" });
   await pause.focus();
@@ -71,4 +71,39 @@ test("review journeys remain truthful and keyboard-accessible in both appearance
   await expect(page.getByText(/Community participation is not yet open/)).toBeVisible();
   await page.goto("/account");
   await expect(page.getByText("Member account services are not available yet.")).toBeVisible();
+});
+
+test("scroll rhythm is progressive and respects motion preference", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await expect(page.locator(".masthead")).toHaveCSS("background-color", "rgb(12, 14, 13)");
+  const target = page.locator(".chapter-enterprise article:last-child h2");
+  await expect(target).toHaveCSS("opacity", "1");
+  await expect(target).toHaveAttribute("data-ej-reveal", "pending");
+  await target.scrollIntoViewIfNeeded();
+  await expect(target).toHaveAttribute("data-ej-reveal", "entered");
+  await expect(target).toHaveCSS("opacity", "1");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(target).not.toHaveAttribute("data-ej-reveal", "entered");
+  await expect(target).toHaveCSS("animation-name", "none");
+  await page.goto("/books");
+  await expect(page.locator(".masthead")).toHaveCSS("background-color", "rgb(12, 14, 13)");
+  await expect(page.locator(".environment-hero")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Explore available knowledge" })).toBeVisible();
+});
+
+test("no JavaScript is needed to read the initial and below-fold content", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  try {
+    const page = await context.newPage();
+    await page.goto("/");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    const heading = page.locator(".chapter-enterprise article:last-child h2");
+    await heading.scrollIntoViewIfNeeded();
+    await expect(heading).toHaveCSS("opacity", "1");
+    await expect(heading).toBeInViewport();
+  } finally {
+    await context.close();
+  }
 });

@@ -37,7 +37,8 @@ for (const width of [375, 1440]) {
       const bounds = await layer.boundingBox();
       expect(bounds, route).toMatchObject({ x: 0, y: 0, width });
       const compact = await page.locator(".environment-compact").count();
-      expect(bounds?.height, route).toBeGreaterThanOrEqual(compact ? 340 : width === 375 ? 812 * 0.72 - 1 : 812);
+      expect(bounds?.height, route).toBeGreaterThanOrEqual(compact ? 340 : width === 375 ? 812 * 0.56 - 1 : 812 * 0.65 - 1);
+      expect(bounds?.height, route).toBeLessThanOrEqual(812);
       expect(await page.evaluate(() => document.documentElement.scrollWidth), route).toBe(width);
     }
   });

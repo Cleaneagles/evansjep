@@ -1,4 +1,4 @@
-.page { --canvas:var(--paper); --muted:var(--graphite); --surface:var(--stone); --line:var(--rule); background:var(--canvas); color:var(--ink); padding:clamp(1rem,4vw,3rem); display:grid; grid-template-columns:minmax(0,1fr); gap:1.5rem; }
+.page { --canvas:var(--paper); --muted:var(--graphite); --surface:var(--stone); --line:var(--rule); background:var(--canvas); color:var(--ink); padding:clamp(1.5rem,3vw,2.75rem); display:grid; grid-template-columns:minmax(0,1fr); gap:1.5rem; }
 .page h1 {font-size:clamp(1.875rem,4vw,2.75rem); line-height:1.15; font-weight:500; margin:0;}
 .page h2 {font-size:1.25rem; line-height:1.3; margin:0;}
 .page p {color:var(--muted); max-width:68ch; line-height:1.75;}
@@ -9,7 +9,7 @@
 .page a:focus-visible {outline:2px solid currentColor; outline-offset:4px;}
 
 
-.page { background: transparent; padding-inline: 0; gap: clamp(1.5rem,4vw,3rem); }
+.page { background: transparent; padding-inline: 0; gap: var(--ej-space-group, 1.5rem); }
 .page > h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem,6vw,4.5rem); }
 .page h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.65rem,3vw,2.2rem); }
 .page p { font-family: var(--sans); }
@@ -24,3 +24,9 @@
 .page :is(input, select, textarea) { min-width: 0; max-width: 100%; }
 .page :is(.directory a, button):focus-visible { outline: 2px solid var(--forest); outline-offset: 4px; }
 .page > :global(.environment-hero) a { color: #111412; }
+
+@media (max-width: 50rem) {
+  .page section { gap: .85rem; }
+  .directory { gap: .75rem; }
+  .directory li { padding: 1rem; border-radius: .55rem; }
+}
