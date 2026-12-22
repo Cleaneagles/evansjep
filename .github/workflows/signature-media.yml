@@ -41,6 +41,16 @@ jobs:
             rm "$RUNNER_TEMP/evans-assets.zip"
             echo "install=true" >> "$GITHUB_OUTPUT"
           fi
+      - name: Verify installed authorized media against pinned hashes
+        run: |
+          set -euo pipefail
+          sha256sum --check <<'HASHES'
+          ea973e987394906cbc7c4d6871d2d86377ba1258f0de0d76c80c23e7ee55c472  public/photos/founder-silhouette.webp
+          f9a107cf127d64e05486bcc1897a927b3b13d0c2543a56c99162e6cf96e262ee  public/photos/about-standing.webp
+          9ad1771b34f62c5af56614255ce812d47e87aec4e7a9e470249bfcdd81c3a5af  public/photos/about-seated.webp
+          0e21ccf0cc1143a1c24f81e486d75083cc7fedfff5ef1feb359d2bbd20555a48  public/media/purpose-loop-v4.mp4
+          HASHES
+          test ! -e public/photos/global-outlook.webp
       - run: npm ci
       - run: npx --no-install playwright install --with-deps chromium
       - run: npm run verify
