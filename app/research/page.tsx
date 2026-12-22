@@ -14,7 +14,7 @@ export const metadata = pageMetadata("Research", description, "/research");
 export default function Research() {
   return (
     <Editorial title="Research" intro={description} environment={{
-      title: "Beyond what is known.", action: { href: "#research-inquiries", label: "Explore areas of inquiry" },
+      compact: true, title: "Beyond what is known.", action: { href: "#research-inquiries", label: "Explore areas of inquiry" },
       image: signatureMedia("understanding.webp", process.env.NEXT_PUBLIC_UNDERSTANDING_IMAGE_URL),
     }}>
       <section className="reading" aria-labelledby="research-publications">

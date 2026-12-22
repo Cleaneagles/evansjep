@@ -43,6 +43,11 @@ export function Navbar({ links }: { links: { href: string; label: string }[] }) 
       <nav className="desktop-nav" aria-label="Primary">
         {navigation()}
         <Link href="/discover" aria-label="Search knowledge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></Link>
+        <div className="desktop-nav-tools">
+          <Link href="/my-library">Library</Link>
+          <Link href="/community">Forum</Link>
+          <Link href="/account">Account</Link>
+        </div>
       </nav>
       <details
         className="mobile-nav"
@@ -78,6 +83,10 @@ export function Navbar({ links }: { links: { href: string; label: string }[] }) 
         </summary>
         <nav aria-label="Mobile navigation" className="cinematic-menu">
           <div className="cinematic-menu-primary">{navigation()}</div>
+          <div className="cinematic-menu-secondary">
+            <Link href="/faith" onClick={() => { if (menu.current) menu.current.open = false; }}>Faith &amp; Convictions</Link>
+            <Link href="/community" onClick={() => { if (menu.current) menu.current.open = false; }}>The Forum</Link>
+          </div>
           <div className="compact-menu-tools">
             <Link href="/discover" aria-label="Search knowledge" onClick={() => { if (menu.current) menu.current.open = false; }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></Link>
             <Link href="/my-library" aria-label="My Library" onClick={() => { if (menu.current) menu.current.open = false; }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 4h5v16H4zM11 4h5v16h-5zM18 5l3 14"/></svg></Link>

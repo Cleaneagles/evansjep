@@ -12,9 +12,9 @@ export default function Community() {
   const reviewAvailable = workspaceAvailable();
   return (
     <main className={styles.page}>
-      <EnvironmentHero
+      <EnvironmentHero compact
         title="Understanding through exchange."
-        intro="The Forum — a community for people who think, learn, create and build."
+        intro="The Forum — discussion areas for people who think, learn, create and build."
         image={signatureMedia("understanding.webp", process.env.NEXT_PUBLIC_UNDERSTANDING_IMAGE_URL)}
       />
       <section aria-labelledby="participation">

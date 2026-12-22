@@ -29,7 +29,6 @@ const links = [
   { href: "/pectran", label: "PECTRAN" },
   { href: "/thinking", label: "Insights" },
   { href: "/focus", label: "Focus" },
-  { href: "/faith", label: "Faith & Convictions" },
   { href: "/contact", label: "Contact" },
 ];
 

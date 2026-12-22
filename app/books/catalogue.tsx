@@ -23,7 +23,7 @@ export function Catalogue({ records }: { records: Listing[] }) {
   return (
     <section aria-labelledby="catalogue">
       <h2 id="catalogue">Catalogue</h2>
-      <div className="workspace-form">
+      {records.length > 0 && <div className="workspace-form">
         <label>
           Search publications
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} />
@@ -36,7 +36,7 @@ export function Catalogue({ records }: { records: Listing[] }) {
             <option value="epub">EPUB</option>
           </select>
         </label>
-      </div>
+      </div>}
       <p role="status">{results.length} approved publications</p>
       {results.length ? (
         <ul className={styles.directory}>

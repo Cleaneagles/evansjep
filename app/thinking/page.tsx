@@ -30,7 +30,7 @@ const topics = [
 
 export default function Thinking() {
   return (
-    <Editorial title="Insights" intro={description} environment={{ title: "The pursuit of understanding.", action: { href: "#knowledge-library", label: "Explore knowledge" }, image: signatureMedia("understanding.webp", process.env.NEXT_PUBLIC_UNDERSTANDING_IMAGE_URL) }}>
+    <Editorial title="Insights" intro={description} environment={{ compact: true, title: "The pursuit of understanding.", action: { href: "#knowledge-library", label: "Explore knowledge" }, image: signatureMedia("understanding.webp", process.env.NEXT_PUBLIC_UNDERSTANDING_IMAGE_URL) }}>
       <EditorialDistribution section="insights" />
       <section aria-labelledby="knowledge-library">
         <h2 id="knowledge-library" tabIndex={-1}>Explore the knowledge library</h2>

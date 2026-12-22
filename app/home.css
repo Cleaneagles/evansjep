@@ -704,3 +704,93 @@
 /* Signature media: preserve supplied portrait proportions and keep the editorial reading flow. */
 .biography-portrait { position: relative; width: 100%; max-width: 520px; aspect-ratio: 3 / 4; margin: 1.75rem auto 0; overflow: hidden; background: #101110; }
 .biography-portrait img { object-fit: contain; }
+
+/* EJ-PLATFORM-004B — shared material and navigation contracts.
+   Use the shell's actual inline size, not scrollbar-inclusive vw. */
+.page-shell {
+  position: relative;
+  container-type: inline-size;
+  padding-inline: 0;
+}
+.page-shell > .container {
+  width: min(calc(100% - clamp(1rem, 5%, 5rem) - clamp(1rem, 5%, 5rem)), 72rem);
+  max-width: none;
+}
+.builder-hero, .environment-hero {
+  width: 100%;
+  margin-inline: 0;
+}
+@supports (width: 100cqw) {
+  .builder-hero, .environment-hero {
+    width: 100cqw;
+    margin-inline: calc(50% - 50cqw);
+  }
+}
+.page-shell:has(.home-experience, .environment-hero) .masthead {
+  color: #f8f9f7;
+  background: #101816;
+}
+.page-shell:has(.home-experience, .environment-hero) .masthead :is(a, summary) {
+  color: #f8f9f7;
+}
+.page-shell:has(.home-experience, .environment-hero) .masthead .mobile-nav nav {
+  background: #101816;
+  border-color: #7b8a82;
+}
+.masthead .desktop-nav { gap: .25rem clamp(.65rem, 1.3vw, 1.25rem); }
+.desktop-nav-tools {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  border-inline-start: 1px solid currentColor;
+  padding-inline-start: .85rem;
+}
+.masthead a[aria-current="page"] { text-decoration-thickness: 2px; text-underline-offset: .35em; }
+@media (max-width: 64rem) {
+  .masthead .desktop-nav { display: none; }
+  .masthead .mobile-nav { display: block; }
+  .masthead .mobile-nav nav {
+    position: absolute;
+    inset: 100% 0 auto auto;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    z-index: 2;
+    width: min(23rem, calc(100cqw - 2rem));
+  }
+}
+.skip-link { z-index: 100; color: var(--ink); }
+.page-shell:has(.home-experience) :focus-visible { outline-color: var(--forest); }
+.page-shell:has(.home-experience) :is(.builder-hero, .home-chapter, .home-principle-strip, .masthead) :focus-visible,
+.page-shell:has(.environment-hero) :is(.environment-hero, .masthead) :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px #101110;
+}
+.cinematic-toggle.cinematic-toggle-quiet { background: #101110; border-color: #fff; }
+.environment-hero .environment-copy .environment-action { color: #111412; }
+.environment-hero.environment-compact {
+  min-height: clamp(23rem, 54svh, 36rem);
+  padding-top: 6.5rem;
+  padding-bottom: clamp(1.5rem, 4vw, 3rem);
+}
+.environment-hero.environment-compact .environment-copy h1 {
+  font-size: clamp(2.4rem, 5.4vw, 4.5rem);
+}
+.environment-hero.environment-compact + * { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.home-experience > .home-chapter.chapter-creation { min-height: 0; }
+.home-experience > .home-chapter { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+.home-experience > .home-participate { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home-experience > .home-chapter > * { min-width: 0; }
+.home-reading-list a span { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 50rem) {
+  .home-experience > .home-chapter, .home-experience > .home-participate { grid-template-columns: minmax(0, 1fr); }
+  .environment-hero.environment-compact { min-height: 23rem; padding-block: 5.5rem 1.75rem; }
+}
+/* Keep editorial content visible throughout scrolling, including keyboard navigation. */
+.home-experience > .home-chapter { animation: none; }
+
+/* The compact environment remains a fixed dark photographic surface in either appearance. */
+.environment-hero .environment-copy { min-width: 0; }
+.environment-hero .environment-copy :is(h1, p) { overflow-wrap: anywhere; }
+.workspace-form label, .workspace-list label { min-width: 0; }
+.cinematic-footer a { overflow-wrap: anywhere; }

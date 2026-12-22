@@ -19,7 +19,14 @@ export default function AccountPage() {
   return (
     <main className={styles.page}>
       <h1>Member account</h1>
-      {configuredOrigin() ? <MemberReview /> : <p>Member account services are not available yet.</p>}
+      {configuredOrigin() ? <MemberReview /> : (
+        <section aria-labelledby="account-availability">
+          <h2 id="account-availability">Account availability</h2>
+          <p>Member account services are not available yet.</p>
+          <p>Public lessons and device-local learning tools remain available without an account.</p>
+          <Link href="/engineering">Explore the Engineering Library</Link>
+        </section>
+      )}
       <p>
         <Link href="/my-library">Return to My Library</Link>
         {(workspaceAvailable() || editorialAvailable() || libraryAvailable()) && (

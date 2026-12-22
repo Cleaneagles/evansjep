@@ -1,4 +1,4 @@
-.page { --canvas:#f8f8f5; --ink:#0b0d0c; --muted:#565b5e; --surface:#e5e4e2; --line:#c7c9c8; background:var(--canvas); color:var(--ink); padding:clamp(1rem,4vw,3rem); display:grid; gap:1.5rem; }
+.page { --canvas:var(--paper); --muted:var(--graphite); --surface:var(--stone); --line:var(--rule); background:var(--canvas); color:var(--ink); padding:clamp(1rem,4vw,3rem); display:grid; grid-template-columns:minmax(0,1fr); gap:1.5rem; }
 .page h1 {font-size:clamp(1.875rem,4vw,2.75rem); line-height:1.15; font-weight:500; margin:0;}
 .page h2 {font-size:1.25rem; line-height:1.3; margin:0;}
 .page p {color:var(--muted); max-width:68ch; line-height:1.75;}
@@ -18,3 +18,9 @@
 .page button:focus-visible { outline: 2px solid var(--forest); outline-offset: 4px; }
 .page pre { max-width: 100%; overflow-x: auto; }
 .page > :global(.environment-hero) h1 { color: white; }
+
+.page { min-width: 0; overflow-wrap: anywhere; }
+.page section, .page .directory li { min-width: 0; }
+.page :is(input, select, textarea) { min-width: 0; max-width: 100%; }
+.page :is(.directory a, button):focus-visible { outline: 2px solid var(--forest); outline-offset: 4px; }
+.page > :global(.environment-hero) a { color: #111412; }

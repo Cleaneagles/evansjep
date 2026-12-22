@@ -33,6 +33,10 @@ test("public and historical routes resolve with the correct disclosure policy", 
   for (const [legacy, current] of [
     ["/about-founder", "/about"],
     ["/now", "/focus"],
+    ["/ecosystem", "/enterprise"],
+    ["/execution", "/focus"],
+    ["/writing", "/thinking"],
+    ["/god-architect", "/divine-architecture"],
   ]) {
     const response = await request.get(legacy, { maxRedirects: 0 });
     expect(response.status(), legacy).toBe(308);

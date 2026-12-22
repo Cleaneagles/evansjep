@@ -21,7 +21,7 @@ export default function Archive() {
         <h2 id="archive-records">Approved publications</h2>
         <p>{publications.length} approved records. Drafts and private material are not included.</p>
         {publications.length === 0 && <p>No approved publication records have been released yet.</p>}
-        {Object.entries(collectionNames).map(([collection, label]) => {
+        {publications.length > 0 && Object.entries(collectionNames).map(([collection, label]) => {
           const entries = publications.filter(record => record.collection === collection);
           return (
             <section key={collection} className="reading-section">

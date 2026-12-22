@@ -55,19 +55,6 @@ export default function Home() {
         </Link>
       </section>
 
-      <section className="home-knowledge home-chapter chapter-focus" id="current-work" aria-labelledby="current-work-title">
-        <div className="home-section-intro">
-          <h2 id="current-work-title">What I’m building.</h2>
-          <p>Explore current areas of inquiry, engineering and purposeful creation.</p>
-          <Link href="/focus" className="home-link">Current focus <Arrow /></Link>
-        </div>
-        <ul className="home-reading-list">
-          <li><Link href="/engineering/agents"><span><small>Learning laboratory</small>Applied intelligence</span><Arrow /></Link></li>
-          <li><Link href="/engineering/architecture"><span><small>Technical education</small>Systems architecture</span><Arrow /></Link></li>
-          <li><Link href="/pectran"><span><small>Institutional direction</small>Enterprise development</span><Arrow /></Link></li>
-        </ul>
-      </section>
-
       <section className="home-knowledge home-chapter chapter-creation" aria-labelledby="home-knowledge-title">
         <div className="home-section-intro">
           <h2 id="home-knowledge-title">The intelligence behind creation.</h2>
@@ -100,6 +87,19 @@ export default function Home() {
               <Arrow />
             </Link>
           </li>
+        </ul>
+      </section>
+
+      <section className="home-knowledge home-chapter chapter-focus" id="current-work" aria-labelledby="current-work-title">
+        <div className="home-section-intro">
+          <h2 id="current-work-title">What I’m building.</h2>
+          <p>Explore current areas of inquiry, engineering and purposeful creation.</p>
+          <Link href="/focus" className="home-link">Current focus <Arrow /></Link>
+        </div>
+        <ul className="home-reading-list">
+          <li><Link href="/engineering/agents"><span><small>Learning laboratory</small>Applied intelligence</span><Arrow /></Link></li>
+          <li><Link href="/engineering/architecture"><span><small>Technical education</small>Systems architecture</span><Arrow /></Link></li>
+          <li><Link href="/pectran"><span><small>Institutional direction</small>Enterprise development</span><Arrow /></Link></li>
         </ul>
       </section>
 
