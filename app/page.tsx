@@ -32,7 +32,7 @@ export default function Home() {
         }}
       />
       <section className="home-portrait builder-hero" aria-labelledby="founder-name">
-        <CinematicBackground source={signatureMedia("purpose-loop.mp4", process.env.NEXT_PUBLIC_HOME_VIDEO_URL)} poster={signatureMedia("purpose.webp", process.env.NEXT_PUBLIC_HOME_POSTER_URL)} />
+        <CinematicBackground source={signatureMedia("purpose-loop-v4.mp4", process.env.NEXT_PUBLIC_HOME_VIDEO_URL)} poster={signatureMedia("purpose.webp", process.env.NEXT_PUBLIC_HOME_POSTER_URL)} />
         <div className="home-portrait-copy">
           <h1 id="founder-name">Entrusted with purpose.</h1>
           <p>Pursuing understanding, cultivating possibilities and creating lasting value.</p>
@@ -53,19 +53,6 @@ export default function Home() {
         <Link href="/principles" className="home-link">
           Read the principles <Arrow />
         </Link>
-      </section>
-
-      <section className="home-knowledge home-chapter chapter-focus" id="current-work" aria-labelledby="current-work-title">
-        <div className="home-section-intro">
-          <h2 id="current-work-title">What I’m building.</h2>
-          <p>Explore current areas of inquiry, engineering and purposeful creation.</p>
-          <Link href="/focus" className="home-link">Current focus <Arrow /></Link>
-        </div>
-        <ul className="home-reading-list">
-          <li><Link href="/engineering/agents"><span><small>Learning laboratory</small>Applied intelligence</span><Arrow /></Link></li>
-          <li><Link href="/engineering/architecture"><span><small>Technical education</small>Systems architecture</span><Arrow /></Link></li>
-          <li><Link href="/pectran"><span><small>Institutional direction</small>Enterprise development</span><Arrow /></Link></li>
-        </ul>
       </section>
 
       <section className="home-knowledge home-chapter chapter-creation" aria-labelledby="home-knowledge-title">
@@ -100,6 +87,19 @@ export default function Home() {
               <Arrow />
             </Link>
           </li>
+        </ul>
+      </section>
+
+      <section className="home-knowledge home-chapter chapter-focus" id="current-work" aria-labelledby="current-work-title">
+        <div className="home-section-intro">
+          <h2 id="current-work-title">What I’m building.</h2>
+          <p>Explore current areas of inquiry, engineering and purposeful creation.</p>
+          <Link href="/focus" className="home-link">Current focus <Arrow /></Link>
+        </div>
+        <ul className="home-reading-list">
+          <li><Link href="/engineering/agents"><span><small>Learning laboratory</small>Applied intelligence</span><Arrow /></Link></li>
+          <li><Link href="/engineering/architecture"><span><small>Technical education</small>Systems architecture</span><Arrow /></Link></li>
+          <li><Link href="/pectran"><span><small>Institutional direction</small>Enterprise development</span><Arrow /></Link></li>
         </ul>
       </section>
 

@@ -8,6 +8,7 @@ export function CinematicBackground({ source, poster }: { source?: string; poste
   const [enabled, setEnabled] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [pausedByVisitor, setPausedByVisitor] = useState(false);
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -31,7 +32,7 @@ export function CinematicBackground({ source, poster }: { source?: string; poste
       <div className="builder-cinematic" aria-hidden="true" inert>
         {poster && <Image className="cinematic-poster" src={poster} alt="" fill sizes="100vw" unoptimized priority />}
         {source && enabled && !failed && (
-          <video ref={video} src={source} className="cinematic-video" autoPlay muted loop playsInline
+          <video ref={video} src={source} className="cinematic-video" autoPlay={!pausedByVisitor} muted loop playsInline
             preload="metadata" poster={poster} tabIndex={-1}
             onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
             onError={() => { setFailed(true); setPlaying(false); }} />
@@ -41,8 +42,13 @@ export function CinematicBackground({ source, poster }: { source?: string; poste
         <button type="button" className="cinematic-toggle cinematic-toggle-quiet" aria-label={playing ? "Pause background motion" : "Play background motion"} onClick={() => {
           const element = video.current;
           if (!element) return;
-          if (element.paused) void element.play().catch(() => setPlaying(false));
-          else element.pause();
+          if (element.paused) {
+            setPausedByVisitor(false);
+            void element.play().catch(() => setPlaying(false));
+          } else {
+            setPausedByVisitor(true);
+            element.pause();
+          }
         }}><span aria-hidden="true">{playing ? "Ⅱ" : "▷"}</span></button>
       )}
     </>

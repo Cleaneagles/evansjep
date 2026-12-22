@@ -16,11 +16,11 @@ Markdown supports GFM lists, tables, code blocks and links. Rendering drops raw 
 | `/now` | Permanent redirect to `/focus` | Current areas of inquiry and development |
 | `/media` | Biography and editorial enquiries | Reuses the approved Builder identity; correspondence follows the current Contact availability |
 | `/ventures` | Stable enterprise archive | Explicit noindex empty state until approved independent enterprise records exist; no legacy ownership or role claims |
-| `/ecosystem` | Historical page, excluded from navigation and indexing | `/ventures` becomes available with approved, verified records |
-| `/execution` | Historical page, excluded from navigation and indexing | `/work` requires attributable contributions and evidence |
+| `/ecosystem` | Permanent redirect to `/enterprise` | Approved-only enterprise destination supersedes unsupported portfolio assertions |
+| `/execution` | Permanent redirect to `/focus` | Distinguishes areas of development from unverified operational status |
 | `/philosophy` | Permanent redirect to `/principles` | Principles incorporates the three source principles |
-| `/writing` | Historical page, excluded from navigation and indexing | `/thinking` currently uses a topic index, with legacy map preserved for editorial review |
-| `/god-architect` | Historical page retained, excluded from discovery | Pending founder review |
+| `/writing` | Permanent redirect to `/thinking` | Current approved-only writing and knowledge destination |
+| `/god-architect` | Permanent redirect to `/divine-architecture` | Current governed Scripture framework; legacy interpretations remain in history for review, not publication |
 | `/contact` | Same URL, form requires availability gate | Founder approval and operational verification precede enablement |
 
 About and the homepage use the positioning supplied in the mandate. The approved-only register is intentionally empty pending ratification of founder-attributed material. Biography, public relationships, photography and correspondence require founder decisions.

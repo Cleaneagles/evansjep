@@ -3,6 +3,7 @@ import "server-only";
 // Public assets are served by the CDN, outside the server function filesystem.
 type SignatureAsset =
   | "purpose-loop.mp4"
+  | "purpose-loop-v4.mp4"
   | "purpose.webp"
   | "purpose-secondary.webp"
   | "focus.webp"

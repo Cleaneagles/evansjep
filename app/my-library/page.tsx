@@ -13,7 +13,7 @@ export const metadata = { title: "My Library", robots: { index: false, follow: f
 export default function Library() {
   return (
     <main className={styles.page}>
-      <EnvironmentHero label="My Library" position="center" title="Knowledge in continuous development." intro="My Library — a personal knowledge and learning workspace." image={signatureMedia("library.webp", process.env.NEXT_PUBLIC_LIBRARY_IMAGE_URL)} />
+      <EnvironmentHero compact label="My Library" position="center" title="Knowledge in continuous development." intro="Your saved resources and learning progress on this device." image={signatureMedia("library.webp", process.env.NEXT_PUBLIC_LIBRARY_IMAGE_URL)} />
       <LibraryWorkspace />
       {libraryAvailable() && <AccountLibrary />}
       {memberExportAvailable() && <MemberDataExport />}

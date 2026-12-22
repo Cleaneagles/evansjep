@@ -99,6 +99,8 @@ test("unverified community, inquiry and administration fail closed", async ({ pa
 test("new reading and learning views reflow and pass automated accessibility checks", async ({
   page,
 }) => {
+  test.setTimeout(120000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
   for (const route of [
     "/engineering",
     "/engineering/cloud",

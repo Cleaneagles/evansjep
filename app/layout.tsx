@@ -4,6 +4,7 @@ import "@fontsource-variable/source-serif-4/wght-italic.css";
 import "./globals.css";
 import "./editorial.css";
 import "./home.css";
+import "./experience.css";
 import type { Metadata } from "next";
 import { Instrument_Serif, Manrope } from "next/font/google";
 
@@ -14,6 +15,7 @@ import { Container } from "@/components/Container";
 import { BrandLockup } from "@/components/BrandLockup";
 import { AppearanceControl } from "@/components/AppearanceControl";
 import { Navbar } from "@/components/Navbar";
+import { SiteMotion } from "@/components/SiteMotion";
 import { canIndex, identity } from "@/lib/identity";
 
 export const metadata: Metadata = {
@@ -29,7 +31,6 @@ const links = [
   { href: "/pectran", label: "PECTRAN" },
   { href: "/thinking", label: "Insights" },
   { href: "/focus", label: "Focus" },
-  { href: "/faith", label: "Faith & Convictions" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div id="main-content" tabIndex={-1}>
               {children}
             </div>
+            <SiteMotion />
             <footer className="editorial-footer expanded-footer cinematic-footer">
               <div>
                 <BrandLockup />

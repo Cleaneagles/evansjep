@@ -4,7 +4,9 @@
   "outputDirectory": ".next",
   "git": {
     "deploymentEnabled": {
-      "foundation/evans-jep-identity": false
+      "foundation/evans-jep-identity": false,
+      "review/signature-media": false,
+      "review/ej-platform-004ab": false
     }
   }
 }

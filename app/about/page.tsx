@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Editorial } from "@/components/Editorial";
 import { identity } from "@/lib/identity";
@@ -15,17 +16,19 @@ const pursuits = [
 
 export default function About() {
   return (
-    <Editorial title={identity.name} intro="Rooted in Christ, shaped by knowledge and committed to the responsibility of creation." environment={{ title: "A life devoted to purpose.", image: process.env.NEXT_PUBLIC_BIOGRAPHY_IMAGE_URL || "/photos/evans-jep-hero-enhanced.webp" }}>
+    <Editorial title={identity.name} intro="Rooted in Christ, shaped by knowledge and committed to the responsibility of creation." environment={{ title: "A life devoted to purpose.", image: process.env.NEXT_PUBLIC_BIOGRAPHY_IMAGE_URL || "/photos/founder-silhouette.webp" }}>
       <div className="biography-experience">
         <section className="reading reading-section">
           <h2>To understand. To create. To contribute.</h2>
           <p>This is my personal platform: a space for my interests, convictions, experiences and evolving perspectives, as well as my intellectual and professional pursuits.</p>
           <Link href="/media">Biography &amp; Media</Link>
+          <figure className="biography-portrait"><Image src="/photos/about-standing.webp" alt="Evans Jep standing" fill sizes="(max-width: 800px) 90vw, 520px" unoptimized /></figure>
         </section>
         <section className="biography-conviction">
           <h2>Faith and personal convictions.</h2>
           <p>{identity.foundation}</p>
           <Link href="/faith">Explore Faith &amp; Convictions</Link>
+          <figure className="biography-portrait"><Image src="/photos/about-seated.webp" alt="Evans Jep seated" fill sizes="(max-width: 800px) 90vw, 520px" unoptimized /></figure>
         </section>
         <section className="reading reading-section">
           <h2>Intellectual and professional pursuits</h2>

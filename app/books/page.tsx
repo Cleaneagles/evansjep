@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { signatureMedia } from "@/lib/signature-media";
 import { EnvironmentHero } from "@/components/EnvironmentHero";
 import { EditorialDistribution } from "@/components/EditorialDistribution";
@@ -27,10 +28,19 @@ export default function BooksPage() {
   }));
   return (
     <main className={styles.page}>
-      <EnvironmentHero label="Publications" position="left" title="Knowledge that endures." intro="Explore approved publications and freely available reading material." image={signatureMedia("library.webp", process.env.NEXT_PUBLIC_LIBRARY_IMAGE_URL)}><a className="environment-action" href="#publication-catalogue">Browse publications</a></EnvironmentHero>
-      <h2 id="publication-catalogue" tabIndex={-1}>Books &amp; Publications</h2>
+      <EnvironmentHero compact label="Books & Publications" position="left" title="Knowledge that endures." intro="A catalogue of approved books and available editions." image={signatureMedia("library.webp", process.env.NEXT_PUBLIC_LIBRARY_IMAGE_URL)} />
       <Catalogue records={records} />
       <EditorialDistribution section="books" />
+      {records.length === 0 && (
+        <section aria-labelledby="available-reading">
+          <h2 id="available-reading">Explore available knowledge</h2>
+          <ul className={styles.directory}>
+            <li><h3><Link href="/engineering">Engineering Library</Link></h3><p>Study existing technical lessons and exercises.</p></li>
+            <li><h3><Link href="/thinking">Insights</Link></h3><p>Explore the intellectual collections.</p></li>
+            <li><h3><Link href="/my-library">My Library</Link></h3><p>Organize learning resources on this device.</p></li>
+          </ul>
+        </section>
+      )}
     </main>
   );
 }

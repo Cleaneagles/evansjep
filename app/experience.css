@@ -1,0 +1,217 @@
+/* Elemental Architecture — rhythm, stable identity and progressive motion.
+   Motion never gates readability or changes document geometry. */
+:root {
+  --ej-space-section: clamp(2rem, 4.5vw, 4rem);
+  --ej-space-group: clamp(1rem, 2.5vw, 2rem);
+  --ej-masthead: #0c0e0d;
+  --ej-settle: cubic-bezier(.22, .8, .25, 1);
+}
+
+.page-shell .masthead {
+  min-height: 4.5rem;
+  background: var(--ej-masthead);
+  color: #f8f9f7;
+  border-bottom: 1px solid #303832;
+  position: relative;
+  z-index: 20;
+}
+@supports (width: 100cqw) {
+  .page-shell:not(:has(.home-experience, .environment-hero)) .masthead {
+    width: 100cqw;
+    margin-inline: calc(50% - 50cqw);
+    padding-inline: max(clamp(1rem, 5cqw, 5rem), calc((100cqw - 72rem) / 2));
+  }
+  .page-shell:has(.home-experience, .environment-hero) .masthead {
+    padding-inline: max(clamp(1rem, 5cqw, 5rem), calc((100cqw - 72rem) / 2));
+  }
+}
+.page-shell .masthead :is(a, summary) {
+  color: #f8f9f7;
+}
+.page-shell .masthead .brand-lockup-image {
+  filter: invert(1);
+}
+.page-shell .masthead :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px #0c0e0d;
+}
+.page-shell .masthead .mobile-nav nav {
+  background: var(--ej-masthead);
+  border-color: #7b8a82;
+  color: #f8f9f7;
+  border-radius: .65rem;
+  overscroll-behavior: contain;
+}
+.page-shell .masthead .desktop-nav-tools {
+  border-color: #6c7470;
+}
+.editorial {
+  padding-block: var(--ej-space-section);
+}
+.editorial-header {
+  margin-bottom: var(--ej-space-section);
+}
+.reading-section {
+  margin-top: var(--ej-space-group);
+}
+.editorial-list li {
+  padding-block: 1rem;
+}
+.knowledge-search {
+  margin-block: var(--ej-space-group);
+}
+.biography-experience {
+  gap: var(--ej-space-section);
+}
+.biography-conviction,
+.biography-closing {
+  padding: var(--ej-space-section);
+}
+
+.home-experience .home-section-intro p {
+  margin-top: .8rem;
+}
+
+/* Interior pages are editorial introductions, not additional full-screen openings. */
+.container .environment-hero {
+  min-height: clamp(26rem, 66svh, 40rem);
+  padding: 6rem max(clamp(1rem, 5cqw, 5rem), calc((100cqw - 72rem) / 2)) var(--ej-space-section);
+  align-items: flex-end;
+}
+.container .environment-hero.environment-compact,
+.container .environment-hero.environment-no-media {
+  min-height: clamp(22rem, 49svh, 32rem);
+}
+.environment-hero .environment-copy h1 {
+  font-size: clamp(2.6rem, 5.8vw, 5rem);
+  text-wrap: balance;
+}
+.environment-hero .environment-copy > p:not(.home-builder):not(.builder-signature) {
+  margin-top: .9rem;
+  line-height: 1.55;
+}
+.environment-label {
+  margin-bottom: .65rem;
+}
+.environment-hero + * {
+  margin-top: var(--ej-space-group);
+}
+.environment-hero.environment-compact + * {
+  margin-top: var(--ej-space-group);
+}
+
+/* Keep the cinematic home opening. Let each following chapter fit its content. */
+.home-experience > .home-chapter {
+  min-height: 0;
+  padding: var(--ej-space-section);
+  gap: var(--ej-space-group);
+}
+.home-experience > .home-participate {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.home-experience > .home-principle-strip {
+  padding: clamp(1.4rem, 3vw, 2.4rem) var(--ej-space-section);
+}
+.home-experience .home-reading-list a {
+  min-height: 64px;
+  padding-block: .75rem;
+}
+.home-experience .home-section-intro .home-link,
+.home-experience .home-spiritual .home-link,
+.home-experience .home-participate .home-link {
+  margin-top: .5rem;
+}
+.cinematic-footer.expanded-footer {
+  padding-block: var(--ej-space-section);
+  gap: var(--ej-space-group);
+}
+
+@media (max-width: 64rem) {
+  .page-shell .masthead .mobile-nav nav.cinematic-menu {
+    inset-inline-end: clamp(1rem, 5cqw, 5rem);
+    width: min(23rem, calc(100cqw - 2rem));
+    max-height: min(70dvh, 36rem);
+    padding: 1rem 1.25rem;
+  }
+}
+@media (max-width: 50rem) {
+  :root {
+    --ej-space-section: 1.75rem;
+    --ej-space-group: 1.15rem;
+  }
+  .page-shell .masthead {
+    min-height: 4rem;
+  }
+  .page-shell .masthead .brand-lockup-image {
+    width: 8.25rem;
+  }
+  .container .environment-hero {
+    min-height: clamp(23rem, 57svh, 33rem);
+    padding: 5.25rem clamp(1rem, 5cqw, 1.5rem) 1.75rem;
+  }
+  .container .environment-hero.environment-compact,
+  .container .environment-hero.environment-no-media {
+    min-height: clamp(21.5rem, 48svh, 27rem);
+  }
+  .environment-hero .environment-copy h1 {
+    font-size: clamp(2.5rem, 8.5vw, 3.6rem);
+  }
+  .home-experience .builder-hero .home-portrait-copy {
+    padding-inline: clamp(1rem, 5cqw, 1.5rem);
+  }
+  .home-experience > .home-chapter,
+  .home-experience > .home-participate {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1.75rem 1.25rem;
+  }
+  .home-experience .home-reading-list a {
+    min-height: 58px;
+    gap: .75rem;
+  }
+  .home-experience > .home-principle-strip {
+    padding: 1.25rem;
+    align-items: flex-start;
+  }
+  .home-experience .home-participate article + article,
+  .home-experience .home-declaration {
+    padding-top: 1rem;
+  }
+  .workspace-list li {
+    padding: .85rem;
+  }
+  .workspace-form,
+  .workspace-fields {
+    gap: .85rem;
+  }
+  .cinematic-footer.expanded-footer {
+    gap: 1.15rem .85rem;
+  }
+}
+
+@keyframes ej-scroll-settle {
+  from { transform: translateY(12px); }
+  to { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #main-content [data-ej-reveal="entered"] {
+    animation: ej-scroll-settle 560ms var(--ej-settle);
+  }
+  #main-content [data-ej-reveal="entered"]:focus-within,
+  #main-content [data-ej-reveal="entered"]:focus {
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .home-actions .home-button,
+  .environment-action,
+  .primary-link {
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #main-content [data-ej-reveal] {
+    animation: none;
+    transform: none;
+  }
+}
