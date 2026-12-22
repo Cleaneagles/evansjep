@@ -16,7 +16,10 @@ const targets = [
 /** Settle newly encountered content once; never hide unobserved content. */
 export function SiteMotion() {
   const pathname = usePathname();
+  return <ScrollSettle key={pathname} />;
+}
 
+function ScrollSettle() {
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let observer: IntersectionObserver | undefined;
@@ -68,7 +71,7 @@ export function SiteMotion() {
       reset();
       preference.removeEventListener("change", observe);
     };
-  }, [pathname]);
+  }, []);
 
   return null;
 }

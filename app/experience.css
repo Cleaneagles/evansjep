@@ -69,6 +69,10 @@
   padding: var(--ej-space-section);
 }
 
+.home-experience .home-section-intro p {
+  margin-top: .8rem;
+}
+
 /* Interior pages are editorial introductions, not additional full-screen openings. */
 .container .environment-hero {
   min-height: clamp(26rem, 66svh, 40rem);
@@ -112,9 +116,6 @@
 .home-experience .home-reading-list a {
   min-height: 64px;
   padding-block: .75rem;
-}
-.home-experience .home-section-intro p {
-  margin-top: .8rem;
 }
 .home-experience .home-section-intro .home-link,
 .home-experience .home-spiritual .home-link,

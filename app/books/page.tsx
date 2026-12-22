@@ -28,8 +28,7 @@ export default function BooksPage() {
   }));
   return (
     <main className={styles.page}>
-      <EnvironmentHero compact label="Publications" position="left" title="Knowledge that endures." intro="A catalogue of approved books and available editions." image={signatureMedia("library.webp", process.env.NEXT_PUBLIC_LIBRARY_IMAGE_URL)} />
-      <h2 id="publication-catalogue" tabIndex={-1}>Books &amp; Publications</h2>
+      <EnvironmentHero compact label="Books & Publications" position="left" title="Knowledge that endures." intro="A catalogue of approved books and available editions." image={signatureMedia("library.webp", process.env.NEXT_PUBLIC_LIBRARY_IMAGE_URL)} />
       <Catalogue records={records} />
       <EditorialDistribution section="books" />
       {records.length === 0 && (

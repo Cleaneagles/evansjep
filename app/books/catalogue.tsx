@@ -21,7 +21,7 @@ export function Catalogue({ records }: { records: Listing[] }) {
     [format, setFormat] = useState("");
   const results = catalogueSearch(records, q, format);
   return (
-    <section aria-labelledby="catalogue">
+    <section id="publication-catalogue" tabIndex={-1} aria-labelledby="catalogue">
       <h2 id="catalogue">Catalogue</h2>
       {records.length > 0 && <div className="workspace-form">
         <label>
@@ -37,7 +37,7 @@ export function Catalogue({ records }: { records: Listing[] }) {
           </select>
         </label>
       </div>}
-      <p role="status">{results.length} approved publications</p>
+      {records.length > 0 && <p role="status">{results.length} approved publications</p>}
       {results.length ? (
         <ul className={styles.directory}>
           {results.map((b) => (
