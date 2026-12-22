@@ -700,3 +700,7 @@
 .page-shell:has(.home-experience) .editorial-footer :focus-visible { outline-color: var(--forest); }
 
 .cinematic-toggle.cinematic-toggle-quiet { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; background: #10111080; font-size: 1rem; }
+
+/* Signature media: preserve supplied portrait proportions and keep the editorial reading flow. */
+.biography-portrait { position: relative; width: 100%; max-width: 520px; aspect-ratio: 3 / 4; margin: 1.75rem auto 0; overflow: hidden; background: #101110; }
+.biography-portrait img { object-fit: contain; }
