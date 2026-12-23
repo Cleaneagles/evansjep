@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 };
 
 const links = [
-  { href: "/about", label: "About" },
+  { href: "/about", label: "Founder" },
   { href: "/pectran", label: "PECTRAN" },
   { href: "/thinking", label: "Insights" },
   { href: "/focus", label: "Focus" },
@@ -52,46 +52,29 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <div>
                 <BrandLockup />
               </div>
-              <nav aria-label="Discover">
-                <strong>Discover</strong>
-                <Link href="/about">Biography</Link>
-                <Link href="/founder">Founder&apos;s Office</Link>
-                <Link href="/enterprise">Enterprise ecosystem</Link>
-                <Link href="/impact">Impact &amp; Legacy</Link>
+              <nav aria-label="Explore">
+                <strong>Explore</strong>
+                <Link href="/about">Founder &amp; Biography</Link>
                 <Link href="/pectran">PECTRAN</Link>
-                <Link href="/media">Biography &amp; Media</Link>
                 <Link href="/thinking">Insights</Link>
-                <Link href="/focus">Focus</Link>
-                <Link href="/principles">Principles</Link>
-                
-              </nav>
-              <nav aria-label="Knowledge">
-                <strong>Knowledge</strong>
-                <Link href="/discover">Search knowledge</Link>
-                <Link href="/atlas">Intelligence Atlas</Link>
-                <Link href="/archive">Knowledge Archive</Link>
-                <Link href="/journeys">Learning Journeys</Link>
-                <Link href="/engineering">Engineering Library</Link>
-                <Link href="/research">Research</Link>
                 <Link href="/books">Books &amp; Publications</Link>
-                
-                
+                <Link href="/engineering">Engineering Library</Link>
               </nav>
-              <nav aria-label="Engage">
-                <strong>Engage</strong>
-                
-                <Link href="/collaboration">Ideas &amp; Collaboration</Link>
-                <Link href="/community">The Forum</Link>
+              <nav aria-label="Founder and engagement">
+                <strong>Founder &amp; Connect</strong>
+                <Link href="/about#faith">Faith &amp; Convictions</Link>
+                <Link href="/about#office">Founder&apos;s Office</Link>
+                <Link href="/about#media">Media &amp; Press</Link>
+                <Link href="/collaboration">Collaboration</Link>
                 <Link href="/contact">Contact</Link>
-
               </nav>
-              <nav aria-label="Personal and spiritual development">
-                <strong>Personal &amp; spiritual</strong>
-                <Link href="/faith">Faith &amp; Convictions</Link>
+              <nav aria-label="Knowledge and community">
+                <strong>Knowledge &amp; Community</strong>
+                <Link href="/discover">Search</Link>
+                <Link href="/research">Research</Link>
                 <Link href="/divine-architecture">The Divine Architecture</Link>
+                <Link href="/community">Forum</Link>
                 <Link href="/my-library">My Library</Link>
-                <Link href="/my-word/2027">My Word — 2027</Link>
-                <Link href="/account">Account</Link>
               </nav>
               <div className="footer-bottom">
                 <AppearanceControl />
