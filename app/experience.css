@@ -215,3 +215,53 @@
     transform: none;
   }
 }
+
+
+/* EJ-FOUNDER-005B: readable section rail and restrained footer hierarchy. */
+.founder-section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem 1rem;
+  padding: 1rem 0 1.25rem;
+  border-bottom: 1px solid currentColor;
+  margin-bottom: clamp(1rem, 3vw, 2rem);
+}
+.founder-section-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: .45rem .7rem;
+  border-radius: .35rem;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .25em;
+}
+.founder-section-nav a:focus-visible,
+.cinematic-footer a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.biography-experience [id] { scroll-margin-top: 6rem; }
+.biography-experience .reading-section {
+  max-width: 74rem;
+}
+.biography-experience .reading-section h2 {
+  text-wrap: balance;
+}
+.cinematic-footer.expanded-footer nav {
+  min-width: 0;
+}
+.cinematic-footer.expanded-footer nav a {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 50rem) {
+  .founder-section-nav {
+    gap: .35rem .5rem;
+    padding-block: .75rem 1rem;
+  }
+  .founder-section-nav a {
+    min-height: 2.75rem;
+    padding: .45rem .55rem;
+  }
+  .biography-experience [id] { scroll-margin-top: 4.5rem; }
+}
