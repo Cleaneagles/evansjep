@@ -1,4 +1,4 @@
-import { founderPortraits, homePortraitScenes } from "@/lib/founder-media";
+import { founderPortraits } from "@/lib/founder-media";
 import { signatureMedia } from "@/lib/signature-media";
 import { CinematicBackground } from "@/components/CinematicBackground";
 import Link from "next/link";
@@ -43,7 +43,6 @@ export default function Home() {
       />
       <section className="home-portrait builder-hero" aria-labelledby="founder-name">
         <CinematicBackground
-          scenes={homePortraitScenes}
           source={signatureMedia("purpose-architecture-desktop.mp4", process.env.NEXT_PUBLIC_HOME_VIDEO_URL)}
           poster={signatureMedia("purpose-architecture-desktop.webp", process.env.NEXT_PUBLIC_HOME_POSTER_URL)}
           mobileSource={signatureMedia("purpose-architecture-mobile.mp4", process.env.NEXT_PUBLIC_HOME_MOBILE_VIDEO_URL || process.env.NEXT_PUBLIC_HOME_VIDEO_URL)}
