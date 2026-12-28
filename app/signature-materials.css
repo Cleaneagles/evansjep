@@ -2,7 +2,8 @@
    Architectural contrast, restrained metallic accents and the original mark. */
 :root {
   --signature-champagne: #d9c29a;
-  --signature-champagne-hover: #ead6b5;
+  --signature-action: #f5f6f5;
+  --signature-action-hover: #dce2e2;
   --signature-charcoal: #171b1c;
   --signature-ink: #25292c;
   --signature-limestone: #f1eee6;
@@ -49,9 +50,9 @@
   gap: .35rem;
   min-height: 44px;
   padding: .45rem .85rem;
-  border: 1px solid var(--signature-champagne);
+  border: 1px solid var(--signature-action);
   border-radius: 4px;
-  background: var(--signature-champagne);
+  background: var(--signature-action);
   color: var(--signature-charcoal);
   font-size: .8125rem;
   font-weight: 650;
@@ -59,7 +60,7 @@
   text-decoration: none;
 }
 .page-shell .masthead a.masthead-cta:hover {
-  background: var(--signature-champagne-hover);
+  background: var(--signature-action-hover);
 }
 .page-shell .masthead a.masthead-cta:focus-visible {
   outline: 2px solid #fff;
@@ -116,10 +117,10 @@
   color: var(--signature-charcoal);
 }
 .home-experience .home-actions .home-button {
-  background: #f4eee2;
+  background: var(--signature-action);
   color: var(--signature-charcoal);
 }
-.home-experience .home-actions .home-button:hover { background: var(--signature-champagne-hover); }
+.home-experience .home-actions .home-button:hover { background: var(--signature-action-hover); }
 .editorial .biography-experience .biography-conviction {
   display: grid;
   gap: 1rem;
