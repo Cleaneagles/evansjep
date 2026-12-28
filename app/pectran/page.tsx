@@ -6,7 +6,7 @@ export const metadata = { title: "Pectran", robots: { index: false, follow: fals
 export default function Pectran() {
   return <main className="editorial">
     <EnvironmentHero label="PECTRAN" position="right" title="Architecting what comes next." intro="PECTRAN — Research, architecture, engineering and enterprise creation." image={signatureMedia("enterprise.webp", process.env.NEXT_PUBLIC_ENTERPRISE_IMAGE_URL)} />
-    <div className="ej-pectran-architecture" aria-label="Architectural editorial studies">
+    <div className="ej-pectran-architecture">
       <figure><ArchitecturePicture asset="institution" /></figure>
       <figure><ArchitecturePicture asset="structure" /></figure>
     </div>
