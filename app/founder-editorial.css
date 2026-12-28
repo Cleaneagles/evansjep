@@ -169,5 +169,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .home-experience .builder-hero *,
-  .home-experience .biography-editorial * { scroll-behavior: auto; }
+  .editorial .biography-editorial * { scroll-behavior: auto; }
 }
