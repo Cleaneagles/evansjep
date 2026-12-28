@@ -22,6 +22,14 @@ The default branch uses Next.js 15, React 19, TypeScript, Node.js 24, Biome, uni
 
 Existing visual/media infrastructure includes `CinematicBackground`, `EnvironmentHero`, `MotionPreference`, `signatureMedia`, `founder-media`, and the existing media directory. Reuse and extend these only after reviewing their contracts and existing tests.
 
+## Source and media inventory findings
+
+- The current `main` already contains the founder section rail and footer consolidation represented by PR #12; its branch is stale relative to `main` and must not be merged.
+- `main` already has an architectural media collection in `public/media/`, including a desktop hero video/poster and the existing chapter images. These are the starting point for visual inventory, not proof that the 16 requested assets exist.
+- PR #20 adds three large PNG founder portrait files and references additional WebP founder photographs. Its own provenance note describes AI-assisted restoration. Keep these assets separate from the new architectural collection and require a founder-facing visual/provenance review before adopting them.
+- PR #20's `lib/site-config.ts` removes several old ecosystem claims and narrows the public institutional description. This is directionally aligned with the current project mandate, but verify the actual current institutional relationships and canonical links before porting.
+- The current main `app/layout.tsx` already uses Instrument Serif and Manrope and contains the consolidated footer/navigation. Do not replace this architecture wholesale.
+
 ## Existing founder work reconciliation
 
 ### PR #12 — EJ-FOUNDER-005
@@ -29,14 +37,14 @@ Existing visual/media infrastructure includes `CinematicBackground`, `Environmen
 - Open draft pull request.
 - Its head branch `review/ej-founder-consolidation-005` is 11 commits behind `main` and has zero commits ahead in the current compare result.
 - Its visible diff includes an earlier biography consolidation, but the branch is not a safe integration base.
-- Treat its biography structure and discussion as historical review context; do not merge the stale branch wholesale.
+- The founder section rail/footer changes visible in this PR are already present on `main`; treat the PR as historical review context and do not merge the stale branch wholesale.
 
 ### PR #20 — EJ-012A
 
 - Open draft pull request from `review/ej-012a-personal-heritage`.
 - Its head is 6 commits ahead of `main`, 0 behind.
 - Current compare reports 28 changed files, including biography content, founder-media references, cinematic hero behavior, motion preferences, homepage styling, and tests.
-- This is the current candidate for selective reconciliation. Review its full diff and asset provenance before cherry-picking or porting any changes.
+- This is the current candidate for selective reconciliation. Its source changes have not been merged into EJ-PLATFORM-005. Port only reviewed, needed changes after verifying founder content, asset provenance, current route contracts, and tests. Do not merge the branch wholesale.
 - Do not assume its Vercel preview is available or production-equivalent until independently tested.
 
 ## Approved visual system
@@ -74,6 +82,13 @@ Required viewport widths: 320, 375, 390, 430, 768, 1024, 1440, and 1920 pixels.
 Required checks: WCAG 2.2 AA-oriented accessibility, keyboard navigation, semantic landmarks, screen-reader labels, image loading/fallback, video autoplay and mobile behavior, reduced motion, data-saving behavior, Core Web Vitals, navigation integrity, metadata, TypeScript, build, and regressions.
 
 No check is considered passed until its command or browser result is recorded with date, environment, and outcome.
+
+## Reconciliation decision
+
+1. Do not merge PR #12; its relevant founder navigation/footer work is already on `main`.
+2. Do not merge PR #20 wholesale yet. Its media and biography changes require independent review, and the PR's own notes state that full build/browser verification has not passed.
+3. Reuse the existing main-branch architecture, typography, and editorial components. Selectively port only the changes that close a documented EJ-PLATFORM-005 requirement.
+4. Preserve the existing `public/media/` collection while mapping it against the 16 requested image roles. Do not claim that the collection satisfies the new asset list until every image is inspected and mapped.
 
 ## Current verified execution record
 
