@@ -27,9 +27,9 @@ test("homepage chapter photos have their own unobscured responsive area", async 
       expect(await knowledge.evaluate(element => getComputedStyle(element).gridTemplateColumns.split(" ").length)).toBe(2);
     }
     await page.getByLabel("Appearance", { exact: true }).selectOption("light");
-    await expect(page.locator(".chapter-creation")).toHaveCSS("background-color", "rgb(241, 242, 238)");
+    await expect(page.locator(".chapter-creation")).toHaveCSS("background-color", "rgb(244, 243, 239)");
     await page.getByLabel("Appearance", { exact: true }).selectOption("dark");
-    await expect(page.locator(".chapter-creation")).toHaveCSS("background-color", "rgb(32, 42, 37)");
+    await expect(page.locator(".chapter-creation")).toHaveCSS("background-color", "rgb(41, 52, 60)");
     await page.getByLabel("Appearance", { exact: true }).selectOption("system");
   }
 });
