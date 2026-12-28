@@ -13,7 +13,8 @@ test("public discovery supports paginated and shareable filtering", async ({ pag
   expect(await results.first().innerText()).not.toBe(first);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   await page.getByRole("navigation", { name: "Search results pages" }).getByRole("link", { name: "Previous" }).click();
-  await expect(results.first()).toHaveText(first);
+  await expect(page).toHaveURL(/source=scripture&sort=title$/);
+  await expect(results.first()).toHaveText(first, { useInnerText: true });
   await page.goto("/archive");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Living Knowledge Archive");
   await expect(page.getByText("No approved publication records have been released yet.")).toBeVisible();
