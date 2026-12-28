@@ -1,7 +1,8 @@
 import { signatureMedia } from "@/lib/signature-media";
 import { CinematicBackground } from "@/components/CinematicBackground";
 import Link from "next/link";
-import Image from "next/image";
+import { ArchitecturePicture } from "@/components/ArchitecturePicture";
+import type { ArchitectureKey } from "@/lib/architecture-collection";
 import { JsonLd } from "@/components/JsonLd";
 import { annualWords } from "@/lib/annual-word";
 import { lessons } from "@/lib/engineering-lessons";
@@ -21,12 +22,8 @@ function Arrow() {
   return <span className="home-arrow" aria-hidden="true" />;
 }
 
-function ChapterVisual({ source }: { source: string }) {
-  return (
-    <div className="chapter-visual" aria-hidden="true">
-      <Image src={source} alt="" fill sizes="(max-width: 800px) 90vw, 50vw" unoptimized />
-    </div>
-  );
+function ChapterVisual({ asset }: { asset: ArchitectureKey }) {
+  return <div className="chapter-visual" aria-hidden="true"><ArchitecturePicture asset={asset} /></div>;
 }
 
 export default function Home() {
@@ -69,8 +66,16 @@ export default function Home() {
         </Link>
       </section>
 
+      <section className="ej-home-light" aria-labelledby="ej-light-title">
+        <figure className="ej-feature-image"><ArchitecturePicture asset="light" /></figure>
+        <div className="ej-feature-copy"><span className="ej-eyebrow">Orientation</span><h2 id="ej-light-title">Understanding before creation.</h2><p>The pursuit of clarity, responsibility and lasting value informs the work presented across this platform.</p><Link className="home-link" href="/principles">The guiding principles <Arrow /></Link></div>
+      </section>
+      <section className="ej-founder-feature" aria-labelledby="ej-founder-title">
+        <div className="ej-feature-copy"><span className="ej-eyebrow">Founder</span><h2 id="ej-founder-title">A life devoted to purpose.</h2><p>Research, architecture, engineering and enterprise belong to a larger responsibility: creating with understanding and conviction.</p><Link className="home-link" href="/about">Discover the biography <Arrow /></Link></div>
+        <figure className="ej-feature-image"><ArchitecturePicture asset="geometry" /></figure>
+      </section>
       <section className="home-knowledge home-chapter chapter-creation" aria-labelledby="home-knowledge-title">
-        <ChapterVisual source={signatureMedia("creation.webp")} />
+        <ChapterVisual asset="precision" />
         <div className="home-section-intro">
           <h2 id="home-knowledge-title">The intelligence behind creation.</h2>
           <p>
@@ -106,7 +111,7 @@ export default function Home() {
       </section>
 
       <section className="home-knowledge home-chapter chapter-focus" id="current-work" aria-labelledby="current-work-title">
-        <ChapterVisual source={signatureMedia("focus.webp")} />
+        <ChapterVisual asset="perspective" />
         <div className="home-section-intro">
           <h2 id="current-work-title">What I’m building.</h2>
           <p>Explore current areas of inquiry, engineering and purposeful creation.</p>
@@ -120,7 +125,7 @@ export default function Home() {
       </section>
 
       <section className="home-discovery home-chapter chapter-understanding" aria-label="Explore the platform">
-        <ChapterVisual source={signatureMedia("understanding.webp")} />
+        <ChapterVisual asset="knowledge" />
         <div>
           <h2>Knowledge beyond the moment.</h2>
           <p>Read, learn, investigate and exchange ideas.</p>
@@ -135,7 +140,7 @@ export default function Home() {
       </section>
 
       <section className="home-spiritual home-chapter chapter-contemplation" aria-label="Faith and human development">
-        <ChapterVisual source={signatureMedia("contemplation.webp")} />
+        <ChapterVisual asset="contemplation" />
         <article>
           <h2>Created with purpose.</h2>
           <p>Scripture, human dignity, stewardship and spiritual formation.</p>
@@ -157,7 +162,7 @@ export default function Home() {
       </section>
 
       <section className="home-participate home-chapter chapter-enterprise" aria-label="Institution and collaboration">
-        <ChapterVisual source={signatureMedia("enterprise.webp")} />
+        <ChapterVisual asset="enterprise" />
         <article>
           <h2>PECTRAN</h2>
           <p>Architecting what comes next.</p>
@@ -179,6 +184,18 @@ export default function Home() {
             Discuss an idea <Arrow />
           </Link>
         </article>
+      </section>
+      <section className="ej-ventures-feature" aria-labelledby="ej-ventures-title">
+        <figure className="ej-feature-image"><ArchitecturePicture asset="systems" /></figure>
+        <div className="ej-feature-copy"><span className="ej-eyebrow">Research / Enterprise</span><h2 id="ej-ventures-title">Systems worth establishing.</h2><p>Investigating technologies and institutions that could make ideas useful, sustainable and accountable.</p><Link href="/research" className="home-link">Explore research <Arrow /></Link></div>
+      </section>
+      <section className="ej-horizon-feature" aria-labelledby="ej-horizon-title">
+        <div className="ej-feature-copy"><span className="ej-eyebrow">Long-term direction</span><h2 id="ej-horizon-title">Architecting beyond the present.</h2><p>Independent ventures and institutional work retain distinct identities, with progress described as verified rather than presumed.</p><Link href="/focus" className="home-link">Current work and direction <Arrow /></Link></div>
+        <figure className="ej-feature-image"><ArchitecturePicture asset="horizon" /></figure>
+      </section>
+      <section className="ej-collaboration-feature" aria-labelledby="ej-collaboration-title">
+        <figure className="ej-feature-image"><ArchitecturePicture asset="collaboration" /></figure>
+        <div className="ej-feature-copy"><span className="ej-eyebrow">An invitation</span><h2 id="ej-collaboration-title">Meaningful work begins with a conversation.</h2><p>For considered research, engineering and institution-building conversations.</p><Link href="/collaboration" className="home-link">Explore collaboration <Arrow /></Link></div>
       </section>
     </main>
   );

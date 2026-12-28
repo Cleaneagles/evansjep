@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArchitecturePicture } from "@/components/ArchitecturePicture";
 import { Editorial } from "@/components/Editorial";
 import { identity } from "@/lib/identity";
 import { pageMetadata } from "@/lib/metadata";
@@ -35,6 +36,7 @@ export default function About() {
           <a href="#office">Founder&apos;s Office</a>
           <a href="#media">Media &amp; press</a>
         </nav>
+        <figure className="ej-biography-still" aria-label="Architectural editorial image, separate from authentic founder photography"><ArchitecturePicture asset="monument" /></figure>
         <section id="biography" className="reading reading-section">
           <h2>To understand. To create. To contribute.</h2>
           <p><strong>{identity.positioning}</strong> {identity.mission}</p>
@@ -50,6 +52,7 @@ export default function About() {
           <Link href="/faith">Explore Faith &amp; Convictions</Link>
           <figure className="biography-portrait"><Image src="/photos/about-seated.webp" alt="Evans Jep seated" fill sizes="(max-width: 800px) 90vw, 520px" unoptimized /></figure>
         </section>
+        <figure className="ej-biography-still" aria-label="Editorial architectural study"><ArchitecturePicture asset="heritage" /></figure>
         <section id="method" className="reading reading-section">
           <h2>From understanding to operational reality.</h2>
           <p>My working method starts with purpose and ends with a system that can be understood, evaluated, maintained and improved.</p>
