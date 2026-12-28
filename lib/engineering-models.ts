@@ -28,3 +28,30 @@ export function boundedAdmission(arrivals: number, capacity: number, queueLimit:
   const queued = Math.min(arrivals - processed, queueLimit);
   return { processed, queued, rejected: arrivals - processed - queued };
 }
+
+
+// Integer basis points avoid rounding ambiguity in this teaching model.
+export function errorBudget(total: number, failures: number, targetBasisPoints: number) {
+  const allowed = Math.floor(total * (10000 - targetBasisPoints) / 10000);
+  return {
+    allowed,
+    remaining: allowed - failures,
+    successPercent: total === 0 ? null : (total - failures) / total * 100,
+    meets: total === 0 ? null : failures <= allowed,
+  };
+}
+
+export function retrievalMetrics(relevantTotal: number, truePositives: number, falsePositives: number) {
+  const retrieved = truePositives + falsePositives;
+  return {
+    precision: retrieved === 0 ? null : truePositives / retrieved,
+    recall: relevantTotal === 0 ? null : truePositives / relevantTotal,
+  };
+}
+
+export function releaseDecision(build: boolean, checks: boolean, authorized: boolean, promoted: boolean, healthy: boolean | null) {
+  if (!build || !checks || !authorized) return "Hold promotion";
+  if (!promoted) return "Eligible for authorized promotion";
+  if (healthy === null) return "Await live verification";
+  return healthy ? "Live verification passed" : "Recover and verify";
+}

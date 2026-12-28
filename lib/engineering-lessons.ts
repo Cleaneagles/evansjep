@@ -210,13 +210,91 @@ export const lessons: readonly Lesson[] = [
       "Unexecuted or blocked tests cannot become passing evidence, and authority for release is explicit.",
     reference: { title: "GOV.UK Service Manual", url: "https://www.gov.uk/service-manual" },
   },
+  {
+    id: "api-contracts",
+    domain: "API engineering",
+    title: "Design explicit API contracts",
+    principle: "A reliable API defines permitted methods, input validation, identity, authorization, state transitions and stable error semantics. Consumers should not need to infer whether an operation succeeded from a vague response.",
+    example: "A synthetic reservation endpoint accepts a seat identifier. A malformed request is rejected before processing; an authenticated member without permission is denied; an unavailable seat yields a conflict; a newly committed reservation returns a resource identifier. A correlation ID can connect the response to operational evidence without exposing private data.",
+    exercise: "Write a request and response table for creating and reading a reservation. Include a malformed request, missing identity, missing permission, a conflicting reservation and a repeated successful request.",
+    check: "Every case has an explicit expected status and side-effect rule. No validation or authorization failure can commit a reservation. The client cannot assign itself an owner or privileged role.",
+    reference: {
+      title: "MDN Web Docs",
+      url: "https://developer.mozilla.org/en-US/docs/Web"
+    }
+  },
+  {
+    id: "data-modeling",
+    domain: "Data architecture",
+    title: "Model a lifecycle with invariants",
+    principle: "A durable data model describes entities, relationships, legal state transitions and ownership. Constraints protect integrity even if multiple interfaces write to the same system; authorization is a separate responsibility.",
+    example: "A synthetic publication moves from draft to review, then approved or rejected. A reviewer cannot approve their own content under the model's independent-review rule. A revision creates a new record rather than silently replacing an approved edition.",
+    exercise: "Design publication, revision and review decision entities. Write the allowed transitions, uniqueness constraints and rejection tests for invalid approval and repeated decisions.",
+    check: "A revision has a stable identity and immutable reviewed content. An approval references one specific revision; unauthorized transitions fail without modifying the record.",
+    reference: {
+      title: "PostgreSQL documentation",
+      url: "https://www.postgresql.org/docs/"
+    }
+  },
+  {
+    id: "testing",
+    domain: "Engineering verification",
+    title: "Test the invariant, not the implementation",
+    principle: "Choose tests according to the risk and the boundary being verified. Pure logic tests check deterministic rules, integration tests check collaborations, and browser tests check visible user journeys. A green test cannot establish a property that it never exercised.",
+    example: "A synthetic library has an invariant that one member cannot read another member's private collection. A unit test checks the policy; an integration test checks repository scoping; a browser test checks denied access and expected recovery. None requires real private records.",
+    exercise: "Write a three-layer test plan for a save-and-resume workflow. Include invalid input, lost responses, duplicate requests and one cross-account denial case.",
+    check: "Tests state the invariant, preconditions and expected observations. They use synthetic records and include negative paths. A blocked environment is reported as untested.",
+    reference: {
+      title: "Open Source Guides",
+      url: "https://opensource.guide/"
+    }
+  },
+  {
+    id: "observability",
+    domain: "Reliability engineering",
+    title: "Measure service objectives and error budgets",
+    principle: "An observable service defines a meaningful request outcome, a measurement window and a target. An error budget expresses how many unsuccessful eligible requests the target permits; the measurement does not explain why failures occurred.",
+    example: "In a synthetic window containing 10,000 eligible requests, a 99.9% success objective permits ten unsuccessful requests. If twelve fail, the observed objective is missed. Logs and traces can then help locate the cause, while avoiding unnecessary sensitive payloads.",
+    exercise: "Use the error budget laboratory to compare five, ten and twelve failures at the same target. Explain what an aggregate success rate cannot reveal about latency or individual user experience.",
+    check: "The calculation compares failures to the budget for the same window and denominator. Zero traffic is treated as insufficient evidence rather than perfect availability.",
+    reference: {
+      title: "Google SRE books",
+      url: "https://sre.google/books/"
+    }
+  },
+  {
+    id: "release-engineering",
+    domain: "Deployment and operations",
+    title: "Promote a verified release",
+    principle: "A release binds an exact artifact to evidence and an authorized environment. Build success, integration checks, security review, authorization and production health are distinct gates. Preserve a recovery path before changing the live service.",
+    example: "A synthetic site build is ready, but a route returns an unexpected error. Promotion remains blocked. After the same artifact passes the agreed checks, an authorized release is followed by public route and runtime verification; a failed live check triggers recovery.",
+    exercise: "Use the release decision laboratory to toggle candidate checks and authorization. Write a release plan that identifies the artifact, smoke tests, stop conditions and rollback verification.",
+    check: "No missing gate becomes assumed success; production verification happens after authorized promotion. Recovery is tied to a known previous artifact.",
+    reference: {
+      title: "Google SRE books",
+      url: "https://sre.google/books/"
+    }
+  },
+  {
+    id: "retrieval",
+    domain: "Applied AI systems",
+    title: "Retrieve evidence before generating answers",
+    principle: "A retrieval-assisted system selects relevant source material before generation. Retrieval quality, answer correctness and permissions require separate evaluation. Retrieved content may be wrong or contain instructions; it cannot grant authority.",
+    example: "In a synthetic knowledge index, four records are relevant to a question. A search returns three relevant and two irrelevant records. Precision is three out of five; recall is three out of four. Even perfect retrieval cannot establish that a generated answer faithfully reflects those records.",
+    exercise: "Use the retrieval laboratory to compare fewer high-confidence results with a broader result set. Explain how access control, source provenance and answer-level review remain necessary.",
+    check: "Precision and recall use consistent relevance labels; absent results are handled explicitly. No private document is retrieved merely because it is relevant.",
+    reference: {
+      title: "Machine Learning Crash Course",
+      url: "https://developers.google.com/machine-learning/crash-course"
+    }
+  },
 ];
 export const pathways = [
-  { title: "Reliable systems", ids: ["software", "architecture", "database", "distributed", "cloud"] },
-  { title: "Responsible intelligence", ids: ["ai", "agents", "security", "identity"] },
+  { title: "Reliable systems", ids: ["software", "architecture", "api-contracts", "database", "data-modeling", "distributed", "cloud", "observability"] },
+  { title: "Responsible intelligence", ids: ["ai", "agents", "retrieval", "security", "identity"] },
   {
     title: "Engineering practice",
-    ids: ["product", "enterprise", "opensource", "research", "leadership"],
+    ids: ["product", "enterprise", "opensource", "research", "leadership", "testing", "release-engineering"],
   },
 ] as const;
 export const findLesson = (id: string) => lessons.find((item) => item.id === id);

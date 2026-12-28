@@ -17,6 +17,7 @@ export default function EngineeringLibrary() {
         materials are instructional examples, not founder-attributed publications or verified project
         reports.
       </p>
+      <p><Link href="/journeys">Explore structured learning journeys</Link></p>
       <LearningIndex />
       <EditorialDistribution section="engineering" />
       <Link href="/my-library">My learning progress</Link>

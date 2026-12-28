@@ -13,7 +13,7 @@ export function LearningIndex() {
     (l) =>
       (!level || curriculum[l.id]?.level === level) &&
       (!selected || selected.ids.some((id) => id === l.id)) &&
-      [l.domain, l.title, l.principle].join(" ").toLowerCase().includes(query.trim().toLowerCase()),
+      [l.domain, l.title, l.principle, l.exercise].join(" ").toLowerCase().includes(query.trim().toLowerCase()),
   );
   return (
     <section>
@@ -47,7 +47,7 @@ export function LearningIndex() {
         {match.map((l) => (
           <li key={l.id}>
             <p>
-              {l.domain} · {curriculum[l.id]?.level}
+              {l.domain} · {curriculum[l.id]?.level} · {curriculum[l.id]?.minutes} min
             </p>
             <h3>
               <Link href={"/engineering/" + l.id}>{l.title}</Link>

@@ -7,6 +7,7 @@ import { curriculum } from "../../../lib/learning-curriculum";
 import { Assessment } from "./assessment";
 import { AgentLab, EvaluationLab } from "./agent-lab";
 import { Lab } from "./lab";
+import { PracticeLab } from "./practice-lab";
 import { LatencyLab } from "./latency-lab";
 import { SystemsLab } from "./systems-lab";
 import { QuorumLab, TrafficLab } from "./traffic-lab";
@@ -73,6 +74,7 @@ export default async function LessonPage({ params }: Props) {
       {l.id === "distributed" && <QuorumLab />}
       {l.id === "agents" && <AgentLab />}
       {l.id === "ai" && <EvaluationLab />}
+      {(l.id === "observability" || l.id === "retrieval" || l.id === "release-engineering") && <PracticeLab kind={l.id} />}
       {plan?.diagram && (
         <section>
           <h2>Architecture flow</h2>

@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "/thinking",
       "/research",
       "/engineering",
+      "/journeys",
       ...lessons.map(({ id }) => `/engineering/${id}`),
       "/focus",
       "/my-word",

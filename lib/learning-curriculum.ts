@@ -161,4 +161,110 @@ export const curriculum: Readonly<Record<string, Curriculum>> = {
     correct: 2,
     explanation: "Evidence supports only the gates that actually executed.",
   },
+  "api-contracts": {
+    level: "Intermediate",
+    minutes: 45,
+    prerequisites: [
+      "software",
+      "identity"
+    ],
+    question: "A valid authenticated member lacks permission to reserve a restricted seat. What should the API do?",
+    options: [
+      "Commit and hide the result",
+      "Reject without committing a reservation",
+      "Trust the client role field"
+    ],
+    correct: 1,
+    explanation: "A verified identity does not automatically authorize a requested state change.",
+    diagram: "Request → Parse → Authenticate → Authorize → Check invariants → Commit\n                         Any failed gate → Reject without side effect",
+    code: "function reserve(input, permitted, available) {\n  if (!input) return 400;\n  if (!permitted) return 403;\n  return available ? 201 : 409;\n}\nconsole.assert(reserve('', true, true) === 400);\nconsole.assert(reserve('A1', false, true) === 403);\nconsole.assert(reserve('A1', true, false) === 409);\nconsole.assert(reserve('A1', true, true) === 201);"
+  },
+  "data-modeling": {
+    level: "Intermediate",
+    minutes: 50,
+    prerequisites: [
+      "database",
+      "identity"
+    ],
+    question: "What must an approval decision identify?",
+    options: [
+      "The exact revision reviewed",
+      "Only the publication title",
+      "Whatever version is newest later"
+    ],
+    correct: 0,
+    explanation: "A decision binds to an immutable reviewed version; a later revision needs its own review.",
+    diagram: "Publication → Revision → Review decision\n                    Draft → Review → Approved / Rejected",
+    code: "const allowed = { draft: ['review'], review: ['approved', 'rejected'], approved: [], rejected: [] };\nfunction transition(from, to, independent) {\n  return allowed[from].includes(to) && (to !== 'approved' || independent);\n}\nconsole.assert(transition('draft','review',false));\nconsole.assert(!transition('review','approved',false));\nconsole.assert(!transition('approved','draft',true));"
+  },
+  "testing": {
+    level: "Intermediate",
+    minutes: 45,
+    prerequisites: [
+      "software",
+      "research"
+    ],
+    question: "Which test result establishes whether a repository query enforces account scoping?",
+    options: [
+      "A screenshot of a hidden button",
+      "A unit test of unrelated math",
+      "An integration test with distinct synthetic accounts"
+    ],
+    correct: 2,
+    explanation: "The test must exercise the boundary and verify the outcome for the relevant distinct identities."
+  },
+  "observability": {
+    level: "Intermediate",
+    minutes: 45,
+    prerequisites: [
+      "cloud",
+      "research"
+    ],
+    question: "What is the allowed failure count for 10,000 eligible requests at 99.9% success?",
+    options: [
+      "100",
+      "10",
+      "1,000"
+    ],
+    correct: 1,
+    explanation: "The remaining 0.1% corresponds to ten requests; use the same window and denominator.",
+    code: "function budget(total, targetBasisPoints) {\n  return Math.floor(total * (10000 - targetBasisPoints) / 10000);\n}\nconsole.assert(budget(10000, 9990) === 10);\nconsole.assert(budget(10000, 9900) === 100);"
+  },
+  "release-engineering": {
+    level: "Advanced",
+    minutes: 50,
+    prerequisites: [
+      "testing",
+      "observability",
+      "security",
+      "leadership"
+    ],
+    question: "All candidate checks pass but production approval is absent. What is appropriate?",
+    options: [
+      "Hold promotion",
+      "Mark production verified",
+      "Promote because the build is ready"
+    ],
+    correct: 0,
+    explanation: "A build and permission to promote are distinct requirements.",
+    diagram: "Build → Candidate checks → Release authorization → Promote → Verify live\n                  Failure or missing authorization → Hold\n                                     Live failure → Recover and verify"
+  },
+  "retrieval": {
+    level: "Advanced",
+    minutes: 50,
+    prerequisites: [
+      "ai",
+      "security",
+      "data-modeling"
+    ],
+    question: "A search retrieves five records, three of which are relevant; four relevant records exist in total. What is recall?",
+    options: [
+      "60%",
+      "75%",
+      "100%"
+    ],
+    correct: 1,
+    explanation: "Recall is the fraction of all relevant records retrieved: 3/4. Precision is 3/5.",
+    diagram: "Question → Authorized retrieval → Ranked evidence → Generation → Answer verification"
+  },
 };
