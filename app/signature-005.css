@@ -31,7 +31,7 @@
 .ej-footer-signature { grid-column:1 / -1; min-height:13rem; position:relative; margin-top:1rem; overflow:hidden; display:flex; align-items:flex-end; padding:1.5rem; color:var(--ej-ivory); isolation:isolate; }
 .ej-footer-signature .ej-architecture-picture { position:absolute; inset:0; z-index:-2; }
 .ej-footer-signature::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#111519e8,transparent); }
-.ej-footer-signature p { color:var(--ej-ivory); font-family:var(--font-instrument),Georgia,serif; font-size:clamp(1.3rem,2vw,2rem); }
+.cinematic-footer .ej-footer-signature p { color:var(--ej-ivory); font-family:var(--font-instrument),Georgia,serif; font-size:clamp(1.3rem,2vw,2rem); }
 @media (max-width:64rem) { .page-shell .masthead .masthead-cta { margin-left:auto; } .page-shell .masthead .mobile-nav nav.cinematic-menu { position:fixed; inset:4.25rem 0 0; width:100vw; max-width:none; max-height:calc(100dvh - 4.25rem); border-radius:0; overflow-y:auto; padding:clamp(1.25rem,5vw,3rem); z-index:50; } }
 @media (max-width:50rem) { .home-experience .builder-hero { min-height:min(830px,94svh); } .home-experience .builder-hero .home-portrait-copy { padding-block:1rem 4rem; } .page-shell .masthead .masthead-cta { padding:.55rem .7rem; } .masthead-cta-label { display:none; } .masthead-cta-compact { display:inline; } }
 @media (max-width:23rem) { .page-shell .masthead .brand-lockup-image { width:7.1rem; } .page-shell .masthead .masthead-cta { padding:.35rem .55rem; font-size:.75rem; } .home-experience .builder-hero .home-portrait-copy h1 { font-size:2.85rem; } .cinematic-menu-knowledge { grid-template-columns:1fr; } }
@@ -43,9 +43,9 @@
 .ej-collaboration-feature { background:var(--ej-obsidian); color:var(--ej-ivory); }
 .ej-feature-image { margin:0; min-height:clamp(19rem,38vw,32rem); overflow:hidden; }
 .ej-feature-copy { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:clamp(2rem,5.2vw,5rem); gap:1.1rem; min-width:0; }
-.ej-feature-copy > p { max-width:42ch; font:400 clamp(1rem,1.6vw,1.2rem)/1.75 var(--font-manrope),sans-serif; color:inherit; opacity:.88; }
+.ej-home-light .ej-feature-copy > p, .ej-founder-feature .ej-feature-copy > p, .ej-ventures-feature .ej-feature-copy > p, .ej-horizon-feature .ej-feature-copy > p, .ej-collaboration-feature .ej-feature-copy > p { max-width:42ch; font:400 clamp(1rem,1.6vw,1.2rem)/1.75 var(--font-manrope),sans-serif; color:inherit; opacity:.88; }
 .ej-feature-copy > h2 { max-width:17ch; color:inherit; font-family:var(--font-instrument),Georgia,serif; font-size:clamp(2.5rem,4.7vw,5rem); font-weight:400; line-height:1.08; letter-spacing:-.035em; text-wrap:balance; }
-.ej-feature-copy .home-link { color:inherit; text-decoration:underline; text-underline-offset:.3em; }
+.ej-home-light .ej-feature-copy .home-link, .ej-founder-feature .ej-feature-copy .home-link, .ej-ventures-feature .ej-feature-copy .home-link, .ej-horizon-feature .ej-feature-copy .home-link, .ej-collaboration-feature .ej-feature-copy .home-link { color:inherit; text-decoration:underline; text-underline-offset:.3em; }
 .ej-eyebrow { color:var(--ej-steel); font:700 .72rem/1.4 var(--font-manrope),sans-serif; letter-spacing:.18em; text-transform:uppercase; }
 .ej-founder-feature .ej-eyebrow,.ej-ventures-feature .ej-eyebrow,.ej-collaboration-feature .ej-eyebrow { color:var(--ej-platinum); }
 .home-experience > .home-chapter .chapter-visual .ej-architecture-picture { position:absolute; inset:0; height:100%; width:100%; }
