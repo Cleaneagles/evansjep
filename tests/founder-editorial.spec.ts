@@ -29,7 +29,7 @@ test("white knowledge and publishing surfaces retain contrast in dark appearance
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/discover");
   await expect(page.locator(".knowledge-directory-search")).toHaveCSS("background-color", "rgb(255, 255, 255)");
-  await expect(page.getByLabel("Search knowledge", { exact: true })).toHaveCSS("color", "rgb(23, 27, 28)");
+  await expect(page.getByRole("searchbox", { name: "Search knowledge", exact: true })).toHaveCSS("color", "rgb(23, 27, 28)");
   await page.goto("/books");
   await expect(page.locator("#publication-catalogue")).toHaveCSS("background-color", "rgb(255, 255, 255)");
 });
