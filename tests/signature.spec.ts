@@ -48,12 +48,12 @@ test("the homepage plays the supplied loop and respects motion preferences", asy
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.locator(".cinematic-poster")).toHaveAttribute("src", "/media/purpose.webp");
+  await expect.poll(() => page.locator(".cinematic-poster").evaluate((image: HTMLImageElement) => new URL(image.currentSrc).pathname)).toBe("/media/purpose-architecture-mobile.webp");
   await expect(page.locator("video")).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   const film = page.locator(".cinematic-video");
-  await expect(film).toHaveAttribute("src", "/media/purpose-loop-v4.mp4");
-  await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.videoWidth)).toBeGreaterThanOrEqual(640);
+  await expect(film).toHaveAttribute("src", "/media/purpose-architecture-mobile.mp4");
+  await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.videoWidth)).toBe(1080);
   await expect.poll(() => film.evaluate((v: HTMLVideoElement) => Number.isFinite(v.duration) ? v.duration : 0)).toBeGreaterThan(5);
   await expect(film).toHaveJSProperty("loop", true);
   await expect(film).toHaveJSProperty("muted", true);
@@ -151,4 +151,18 @@ test("authorized biography assets decode; withheld image is never installed", as
   expect(held.status()).toBe(404);
   const legacy = await request.get("/media/purpose-loop.mp4");
   expect(legacy.ok()).toBe(true);
+});
+
+test("desktop cinematic film uses native UHD and the responsive poster", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const film = page.locator(".cinematic-video");
+  await expect(film).toHaveAttribute("src", "/media/purpose-architecture-desktop.mp4");
+  await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.videoWidth), { timeout: 15000 }).toBe(3840);
+  await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.videoHeight)).toBe(2160);
+  await expect.poll(() => page.locator(".cinematic-poster").evaluate((image: HTMLImageElement) => new URL(image.currentSrc).pathname)).toBe("/media/purpose-architecture-desktop.webp");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(film).toHaveAttribute("src", "/media/purpose-architecture-mobile.mp4");
+  await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.videoHeight)).toBe(1920);
 });

@@ -32,7 +32,12 @@ export default function Home() {
         }}
       />
       <section className="home-portrait builder-hero" aria-labelledby="founder-name">
-        <CinematicBackground source={signatureMedia("purpose-loop-v4.mp4", process.env.NEXT_PUBLIC_HOME_VIDEO_URL)} poster={signatureMedia("purpose.webp", process.env.NEXT_PUBLIC_HOME_POSTER_URL)} />
+        <CinematicBackground
+          source={signatureMedia("purpose-architecture-desktop.mp4", process.env.NEXT_PUBLIC_HOME_VIDEO_URL)}
+          poster={signatureMedia("purpose-architecture-desktop.webp", process.env.NEXT_PUBLIC_HOME_POSTER_URL)}
+          mobileSource={signatureMedia("purpose-architecture-mobile.mp4", process.env.NEXT_PUBLIC_HOME_MOBILE_VIDEO_URL || process.env.NEXT_PUBLIC_HOME_VIDEO_URL)}
+          mobilePoster={signatureMedia("purpose-architecture-mobile.webp", process.env.NEXT_PUBLIC_HOME_MOBILE_POSTER_URL || process.env.NEXT_PUBLIC_HOME_POSTER_URL)}
+        />
         <div className="home-portrait-copy">
           <h1 id="founder-name">Entrusted with purpose.</h1>
           <p>Pursuing understanding, cultivating possibilities and creating lasting value.</p>

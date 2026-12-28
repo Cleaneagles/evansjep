@@ -4,6 +4,10 @@ import "server-only";
 type SignatureAsset =
   | "purpose-loop.mp4"
   | "purpose-loop-v4.mp4"
+  | "purpose-architecture-desktop.mp4"
+  | "purpose-architecture-mobile.mp4"
+  | "purpose-architecture-desktop.webp"
+  | "purpose-architecture-mobile.webp"
   | "purpose.webp"
   | "purpose-secondary.webp"
   | "focus.webp"
