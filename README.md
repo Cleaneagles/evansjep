@@ -26,7 +26,8 @@ The site builds without credentials. Copy `.env.example` to `.env.local` only wh
 | `npm run lint` | Run Biome lint and accessibility rules |
 | `npm run typecheck` | Run TypeScript |
 | `npm test` | Run contact and publishing unit checks |
-| `npm run build` | Validate public records and compile the application |
+| `npm run verify:public-registers` | Reject ineligible records and editions in the real public JSON registers |
+| `npm run build` | Verify public disclosure eligibility and compile the application |
 | `npm start` | Serve the local production build |
 | `npx --no-install playwright install chromium` | Install a local browser for testing |
 | `npm run test:e2e` | Run browser, metadata, link, contact and axe checks against the built app |
