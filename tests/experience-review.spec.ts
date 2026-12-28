@@ -37,7 +37,7 @@ test("hero navigation is readable, and motion can be paused with a keyboard", as
   await page.goto("/");
   const header = page.locator(".masthead");
   await expect(header).toHaveCSS("background-color", "rgb(12, 14, 13)");
-  await expect(header.getByRole("link", { name: "About" })).toHaveCSS("color", "rgb(248, 249, 247)");
+  await expect(header.getByRole("link", { name: "Founder", exact: true })).toHaveCSS("color", "rgb(248, 249, 247)");
   const pause = page.getByRole("button", { name: "Pause background motion" });
   await pause.focus();
   await page.keyboard.press("Enter");
@@ -106,4 +106,15 @@ test("no JavaScript is needed to read the initial and below-fold content", async
   } finally {
     await context.close();
   }
+});
+
+
+test("the Founder hub presents the Builder identity and working method", async ({ page }) => {
+  await page.goto("/about");
+  await expect(page.getByText("Builder.", { exact: true })).toBeVisible();
+  const sections = page.getByRole("navigation", { name: "Founder page sections" });
+  await sections.getByRole("link", { name: "Operating model" }).click();
+  await expect(page).toHaveURL(/#method$/u);
+  await expect(page.locator("#method ol li")).toHaveCount(6);
+  await expect(page.locator("#office")).toContainText("PECTRAN");
 });

@@ -162,7 +162,7 @@ test("layouts fit the supported widths and mobile navigation is keyboard operabl
   await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(
-    page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "About" }),
+    page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "Founder", exact: true }),
   ).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(menu).toBeFocused();
