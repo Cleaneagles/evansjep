@@ -36,7 +36,7 @@ test("hero navigation is readable, and motion can be paused with a keyboard", as
   await page.setViewportSize({ width: 1363, height: 936 });
   await page.goto("/");
   const header = page.locator(".masthead");
-  await expect(header).toHaveCSS("background-color", "rgb(17, 21, 25)");
+  await expect(header).toHaveCSS("background-color", "rgb(12, 14, 13)");
   await expect(header.getByRole("link", { name: "Founder", exact: true })).toHaveCSS("color", "rgb(248, 249, 247)");
   await expect(page.locator(".cinematic-toggle")).toHaveCount(0);
   const motion = page.getByLabel("Background motion", { exact: true });
@@ -77,7 +77,7 @@ test("scroll rhythm is progressive and respects motion preference", async ({ pag
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  await expect(page.locator(".masthead")).toHaveCSS("background-color", "rgb(17, 21, 25)");
+  await expect(page.locator(".masthead")).toHaveCSS("background-color", "rgb(12, 14, 13)");
   const target = page.locator(".chapter-enterprise article:last-child h2");
   await expect(target).toHaveCSS("opacity", "1");
   await expect(target).toHaveAttribute("data-ej-reveal", "pending");
@@ -88,7 +88,7 @@ test("scroll rhythm is progressive and respects motion preference", async ({ pag
   await expect(target).not.toHaveAttribute("data-ej-reveal", "entered");
   await expect(target).toHaveCSS("animation-name", "none");
   await page.goto("/books");
-  await expect(page.locator(".masthead")).toHaveCSS("background-color", "rgb(17, 21, 25)");
+  await expect(page.locator(".masthead")).toHaveCSS("background-color", "rgb(12, 14, 13)");
   await expect(page.locator(".environment-hero")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Explore available knowledge" })).toBeVisible();
 });
