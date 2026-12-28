@@ -1,0 +1,127 @@
+/* Evans Jep — Signature Materials.
+   Architectural contrast, restrained metallic accents and the original mark. */
+:root {
+  --signature-champagne: #d9c29a;
+  --signature-champagne-hover: #ead6b5;
+  --signature-charcoal: #171b1c;
+  --signature-ink: #25292c;
+  --signature-limestone: #f1eee6;
+  --signature-petrol: #183940;
+  --signature-navy: #242e38;
+  --signature-knowledge: #dfd9cd;
+  --signature-contemplation: #f0e5d6;
+  --signature-reading-ink: #282924;
+  --signature-reading-muted: #4b4a42;
+  --signature-reading-rule: #b8afa0;
+}
+:root[data-appearance="dark"] {
+  --signature-limestone: #25292c;
+  --signature-knowledge: #393630;
+  --signature-contemplation: #342a29;
+  --signature-reading-ink: #f5f1e9;
+  --signature-reading-muted: #ded7ca;
+  --signature-reading-rule: #777065;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-appearance="light"]) {
+    --signature-limestone: #25292c;
+    --signature-knowledge: #393630;
+    --signature-contemplation: #342a29;
+    --signature-reading-ink: #f5f1e9;
+    --signature-reading-muted: #ded7ca;
+    --signature-reading-rule: #777065;
+  }
+}
+
+/* A small, genuine action, separated from navigation and the original artwork. */
+.page-shell .masthead {
+  gap: clamp(.45rem, 1.2vw, 1rem);
+  border-bottom-color: #5b5141;
+}
+.page-shell .masthead .brand-lockup-image {
+  width: clamp(7rem, 12vw, 9rem);
+}
+.page-shell .masthead a.masthead-cta {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  min-height: 44px;
+  padding: .45rem .85rem;
+  border: 1px solid var(--signature-champagne);
+  border-radius: 4px;
+  background: var(--signature-champagne);
+  color: var(--signature-charcoal);
+  font-size: .8125rem;
+  font-weight: 650;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.page-shell .masthead a.masthead-cta:hover {
+  background: var(--signature-champagne-hover);
+}
+.page-shell .masthead a.masthead-cta:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+@media (max-width: 64rem) {
+  .page-shell .masthead a.masthead-cta { margin-inline-start: auto; }
+  .page-shell .masthead .mobile-nav summary {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+@media (max-width: 23rem) {
+  .page-shell .masthead .brand-lockup-image { width: 7rem; }
+  .page-shell .masthead a.masthead-cta { padding-inline: .65rem; }
+}
+
+/* Different material families create hierarchy without replacing the imagery. */
+:root .home-experience > .home-chapter.chapter-creation {
+  background-color: var(--signature-limestone);
+  color: var(--signature-reading-ink);
+  --graphite: var(--signature-reading-muted);
+  --rule: var(--signature-reading-rule);
+  --forest: currentColor;
+}
+:root .home-experience > .home-chapter.chapter-focus {
+  background-color: var(--signature-petrol);
+  color: #f6f4ef;
+  --graphite: #d6e3e0;
+  --rule: #688383;
+}
+:root .home-experience > .home-chapter.chapter-understanding {
+  background-color: var(--signature-knowledge);
+  color: var(--signature-reading-ink);
+  --graphite: var(--signature-reading-muted);
+  --rule: var(--signature-reading-rule);
+  --forest: currentColor;
+}
+:root .home-experience > .home-chapter.chapter-contemplation {
+  background-color: var(--signature-contemplation);
+  color: var(--signature-reading-ink);
+  --graphite: var(--signature-reading-muted);
+  --rule: var(--signature-reading-rule);
+  --forest: currentColor;
+}
+:root .home-experience > .home-chapter.chapter-enterprise {
+  background-color: var(--signature-navy);
+  color: #f5f1e9;
+  --graphite: #d9dfe4;
+  --rule: #697580;
+}
+.home-experience > .home-principle-strip {
+  background: var(--signature-champagne);
+  color: var(--signature-charcoal);
+}
+.home-experience .home-actions .home-button {
+  background: #f4eee2;
+  color: var(--signature-charcoal);
+}
+.home-experience .home-actions .home-button:hover { background: var(--signature-champagne-hover); }
+.editorial .biography-experience .biography-conviction {
+  display: grid;
+  gap: 1rem;
+  background: var(--signature-petrol);
+}
