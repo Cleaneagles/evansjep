@@ -81,7 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/community">Forum</Link>
                 <Link href="/my-library">My Library</Link>
               </nav>
-              <div className="ej-footer-signature" aria-label="Architectural editorial signature"><ArchitecturePicture asset="signature" /><p>Understanding. Creation. Lasting value.</p></div>
+              <div className="ej-footer-signature"><ArchitecturePicture asset="signature" /><p>Understanding. Creation. Lasting value.</p></div>
               <div className="footer-bottom">
                 <div className="ej-display-tools" id="display-preferences"><AppearanceControl /><MotionPreferenceControl /></div>
                 <small>© {new Date().getFullYear()} Evans Jep</small>
