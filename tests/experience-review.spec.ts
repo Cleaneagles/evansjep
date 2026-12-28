@@ -32,21 +32,27 @@ for (const width of [320, 375, 390, 768, 1024, 1363]) {
   });
 }
 
-test("hero navigation is readable, and motion can be paused with a keyboard", async ({ page }) => {
+test("hero navigation is readable, and background motion can be disabled with a keyboard", async ({ page }) => {
   await page.setViewportSize({ width: 1363, height: 936 });
   await page.goto("/");
   const header = page.locator(".masthead");
   await expect(header).toHaveCSS("background-color", "rgb(12, 14, 13)");
   await expect(header.getByRole("link", { name: "Founder", exact: true })).toHaveCSS("color", "rgb(248, 249, 247)");
-  const pause = page.getByRole("button", { name: "Pause background motion" });
-  await pause.focus();
+  const preference = page.getByLabel("Background motion", { exact: true });
+  await preference.focus();
+  await page.keyboard.press("End");
   await page.keyboard.press("Enter");
-  await expect(page.locator(".cinematic-video")).toHaveJSProperty("paused", true);
+  await expect(preference).toHaveValue("off");
+  await expect(page.locator(".cinematic-video")).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator("video")).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await expect(page.locator(".cinematic-video")).toHaveJSProperty("paused", true);
-  await expect(page.getByRole("button", { name: "Play background motion" })).toBeVisible();
+  await expect(page.locator(".cinematic-video")).toHaveCount(0);
+  await page.reload();
+  await expect(preference).toHaveValue("off");
+  await expect(page.locator(".cinematic-toggle")).toHaveCount(0);
+  await preference.selectOption("system");
+  await expect(page.locator(".cinematic-video")).toBeVisible();
 });
 
 test("review journeys remain truthful and keyboard-accessible in both appearances", async ({ page }) => {

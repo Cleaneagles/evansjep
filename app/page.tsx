@@ -1,4 +1,4 @@
-import { homePortraitScenes } from "@/lib/founder-media";
+import { founderPortraits, homePortraitScenes } from "@/lib/founder-media";
 import { signatureMedia } from "@/lib/signature-media";
 import { CinematicBackground } from "@/components/CinematicBackground";
 import Link from "next/link";
@@ -69,6 +69,15 @@ export default function Home() {
         <Link href="/principles" className="home-link">
           Read the principles <Arrow />
         </Link>
+      </section>
+
+      <section className="home-founder-story" aria-labelledby="home-founder-title">
+        <figure className="home-founder-image"><Image src={founderPortraits.seated} alt="Evans Jep in white traditional attire, seated in reflection" fill sizes="(max-width: 50rem) 100vw, 42vw" /></figure>
+        <div className="home-founder-copy">
+          <h2 id="home-founder-title">A life entrusted with purpose.</h2>
+          <p>From Obollo-Afor, Enugu State, a journey shaped by family, responsibility, faith and the pursuit of understanding.</p>
+          <Link href="/about" className="home-link">Discover the journey <Arrow /></Link>
+        </div>
       </section>
 
       <section className="home-knowledge home-chapter chapter-creation" aria-labelledby="home-knowledge-title">

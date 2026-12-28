@@ -102,10 +102,10 @@ test("cinematic homepage and biography connect to real editorial and institution
   await page.locator(".home-actions").getByRole("link", { name: "Biography" }).click();
   await expect(page).toHaveURL(/\/about$/u);
   await expect(page.getByRole("heading", { level: 1, name: "A life entrusted with purpose." })).toBeVisible();
-  const portrait = page.locator(".environment-image");
+  const portrait = page.locator(".cinematic-poster");
   await expect(portrait).toBeVisible();
-  const background = await portrait.evaluate((element) => getComputedStyle(element).backgroundImage);
-  expect(background).not.toBe("none");
+  await expect.poll(() => portrait.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator(".cinematic-toggle")).toHaveCount(0);
   expect(await page.evaluate(async () => {
     const image = new Image();
     image.src = "/photos/evans-jep-hero-enhanced.webp";

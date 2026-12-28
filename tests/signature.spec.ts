@@ -1,7 +1,6 @@
 import { expect, test } from "@playwright/test";
 
 const backgrounds = {
-  "/about": "/photos/founder-silhouette.webp",
   "/focus": "/media/focus.webp",
   "/thinking": "/media/understanding.webp",
   "/research": "/media/understanding.webp",
@@ -59,10 +58,13 @@ test("the homepage plays the supplied loop and respects motion preferences", asy
   await expect(film).toHaveJSProperty("muted", true);
   await expect(film).toHaveCSS("object-fit", "cover");
   await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0);
-  await page.getByRole("button", { name: "Pause background motion", exact: true }).click();
-  await expect(film).toHaveJSProperty("paused", true);
-  await page.getByRole("button", { name: "Play background motion", exact: true }).click();
+  await expect(page.locator(".cinematic-toggle")).toHaveCount(0);
+  const motion = page.getByLabel("Background motion", { exact: true });
+  await motion.selectOption("off");
+  await expect(film).toHaveCount(0);
+  await motion.selectOption("system");
   await expect(film).toHaveJSProperty("paused", false);
+  await page.locator(".builder-hero").scrollIntoViewIfNeeded();
   await expect.poll(() => film.boundingBox()).toEqual({ x: 0, y: 0, width: 390, height: 844 });
 });
 

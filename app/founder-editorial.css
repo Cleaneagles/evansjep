@@ -1,0 +1,104 @@
+/* Full homepage and Founder editorial experience. */
+.home-experience > .home-principle-strip {
+  background: #e3e7e5;
+  color: #171b1c;
+}
+.home-experience > .home-principle-strip a { color: #171b1c; }
+.home-experience > .home-founder-story {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: stretch;
+  background: #171d1c;
+  color: #f5f6f5;
+  min-width: 0;
+}
+.home-founder-image { position: relative; min-height: 26rem; margin: 0; overflow: hidden; }
+.home-founder-image img { object-fit: cover; object-position: 56% 29%; }
+.home-founder-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(2rem, 5vw, 5rem); min-width: 0; }
+.home-founder-copy h2 { font-family: var(--serif); font-size: clamp(2.8rem, 4.8vw, 5rem); line-height: 1.04; font-weight: 400; max-width: 16ch; margin: 0; color: inherit; }
+.home-founder-copy p { color: #e0e5e2; font-size: clamp(1rem, 1.5vw, 1.25rem); line-height: 1.65; max-width: 34ch; }
+.home-founder-copy .home-link { margin-top: 1.5rem; color: #fff; }
+.home-founder-copy :focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.home-experience > .home-chapter { padding: clamp(2rem, 5vw, 5rem); gap: clamp(1.5rem, 3vw, 3rem); }
+.home-experience > .home-chapter > .chapter-visual { min-height: 22rem; }
+.home-experience > .chapter-enterprise > .chapter-visual { min-height: 0; aspect-ratio: 2.6 / 1; }
+.home-experience > .home-chapter h2 { text-wrap: balance; line-height: 1.08; }
+.home-experience > .home-chapter .home-reading-list a { gap: 1rem; }
+.home-experience > .home-chapter .home-reading-list small { font-family: var(--sans); font-size: .82rem; }
+.home-experience .builder-hero .home-portrait-copy { padding-bottom: clamp(2rem, 5vw, 4rem); }
+
+/* Expanded navigation: clear groups, scrollable content and fully usable utilities. */
+.page-shell .masthead .mobile-nav nav.cinematic-menu {
+  width: min(39rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 5.5rem);
+  padding: clamp(1rem, 3vw, 1.7rem);
+  border-radius: .5rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  box-shadow: 0 16px 48px #0007;
+}
+.page-shell .masthead .cinematic-menu-primary a {
+  min-height: 48px;
+  border-bottom: 1px solid #303832;
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 3.8vw, 2.1rem);
+}
+.cinematic-menu-knowledge {
+  margin-top: 1.35rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .25rem .85rem;
+}
+.cinematic-menu-knowledge strong { color: #d4dcd7; font-size: .8rem; font-weight: 600; grid-column: 1 / -1; }
+.page-shell .masthead .cinematic-menu-knowledge a,
+.page-shell .masthead .menu-display-preferences { display: flex; align-items: center; min-height: 44px; font-size: .85rem; line-height: 1.4; }
+.page-shell .masthead .menu-display-preferences { border-top: 1px solid #52605a; margin-top: .7rem; color: #e0e6e1; }
+.display-preferences { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; scroll-margin-top: 1rem; }
+.display-preferences label { max-width: 100%; flex-wrap: wrap; }
+
+/* Biography: readable prose and purposeful, separate image compositions. */
+.editorial .biography-editorial { margin-inline: auto; max-width: 74rem; gap: clamp(2rem, 5vw, 4.5rem); }
+.biography-editorial .founder-section-nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: .4rem 0;
+  margin: 0;
+}
+.biography-editorial .founder-section-nav a { border: 0; border-radius: 0; text-decoration: none; min-height: 48px; font-size: .9rem; }
+.biography-editorial .biography-introduction { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); align-items: start; gap: clamp(1.5rem, 4vw, 4rem); }
+.biography-editorial .biography-role { color: var(--forest); font-size: 1.05rem; font-weight: 600; }
+.biography-editorial .biography-introduction .biography-portrait { margin: 0; max-width: none; aspect-ratio: 3 / 4; }
+.biography-editorial .biography-journey {
+  border-inline-start: 1px solid var(--rule);
+  margin-top: 1.5rem;
+  padding-inline-start: clamp(1rem, 3vw, 2rem);
+}
+.biography-editorial .biography-journey section { max-width: 68ch; }
+.biography-editorial .biography-journey-portrait { max-width: 31rem; margin-top: 2rem; }
+.editorial .biography-editorial .biography-conviction { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); align-items: center; gap: clamp(1.5rem, 3vw, 3rem); background: #153b3c; }
+.biography-editorial .biography-conviction .biography-portrait { margin: 0; aspect-ratio: 4 / 5; max-width: none; }
+.biography-editorial .biography-conviction .biography-portrait img { object-fit: cover; object-position: 40% center; }
+.biography-editorial .biography-method ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 2rem; list-style-position: inside; padding: 0; }
+.biography-editorial .biography-method ol li { border-bottom: 1px solid var(--rule); }
+.biography-editorial .biography-office { border-top: 1px solid var(--rule); padding-top: 1.5rem; }
+.biography-editorial .biography-closing { background: #e7ebe9; }
+@media (max-width: 50rem) {
+  .home-experience > .home-founder-story { grid-template-columns: 1fr; }
+  .home-founder-image { min-height: 0; aspect-ratio: 5 / 4; }
+  .home-founder-copy { padding: 1.7rem 1.25rem 2rem; }
+  .home-founder-copy h2 { font-size: clamp(2.4rem, 9vw, 3.5rem); }
+  .home-experience > .home-chapter { padding: 1.6rem 1.25rem 2rem; gap: 1.2rem; }
+  .home-experience > .home-chapter > .chapter-visual { min-height: 0; }
+  .home-experience > .chapter-enterprise > .chapter-visual { aspect-ratio: 16 / 9; }
+  .home-experience .builder-hero .home-portrait-copy { padding-bottom: 2rem; }
+  .biography-editorial .founder-section-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .biography-editorial .biography-introduction,
+  .editorial .biography-editorial .biography-conviction,
+  .biography-editorial .biography-method ol { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 23rem) {
+  .cinematic-menu-knowledge { grid-template-columns: minmax(0, 1fr); }
+}

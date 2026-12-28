@@ -8,6 +8,7 @@ import "./experience.css";
 import "./mobile-cinematic.css";
 import "./knowledge.css";
 import "./signature-materials.css";
+import "./founder-editorial.css";
 import type { Metadata } from "next";
 import { Instrument_Serif, Manrope } from "next/font/google";
 
@@ -16,6 +17,7 @@ const manrope = Manrope({ subsets: ["latin"], display: "swap", variable: "--font
 import Link from "next/link";
 import { Container } from "@/components/Container";
 import { BrandLockup } from "@/components/BrandLockup";
+import { MotionPreferenceControl } from "@/components/MotionPreference";
 import { AppearanceControl } from "@/components/AppearanceControl";
 import { Navbar } from "@/components/Navbar";
 import { SiteMotion } from "@/components/SiteMotion";
@@ -80,7 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/my-library">My Library</Link>
               </nav>
               <div className="footer-bottom">
-                <AppearanceControl />
+                <div id="display-preferences" className="display-preferences"><AppearanceControl /><MotionPreferenceControl /></div>
                 <small>© {new Date().getFullYear()} Evans Jep</small>
                 <nav aria-label="Website information">
                   <Link href="/privacy">Privacy</Link>

@@ -19,6 +19,7 @@ export default function Accessibility() {
           Use the skip link at the top of any page to reach its main content. On small screens, open the
           primary navigation with the Menu button.
         </p>
+        <p>To stop background video and photographic transitions, choose Off under Background motion in <a href="#display-preferences">display preferences</a> at the bottom of any page. System follows your device motion and data-saving preferences.</p>
         <p>
           See <Link href="/contact">Contact</Link> for correspondence availability.
         </p>

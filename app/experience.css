@@ -422,7 +422,7 @@
 .cinematic-portrait-frame.cinematic-portrait-visible { opacity: 1; }
 .builder-cinematic .cinematic-portrait-frame img {
   object-fit: contain;
-  object-position: right center !important;
+  object-position: right center;
 }
 .builder-cinematic.cinematic-portrait-poster .cinematic-poster {
   object-fit: contain;
@@ -435,7 +435,7 @@
   .builder-cinematic .cinematic-portrait-frame img,
   .builder-cinematic.cinematic-portrait-poster .cinematic-poster {
     object-fit: cover;
-    object-position: center 28% !important;
+    object-position: center 28%;
   }
   .container .environment-cinematic { align-items: flex-end; min-height: 82svh; }
 }

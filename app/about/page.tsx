@@ -29,7 +29,7 @@ const pursuits = [
 export default function About() {
   return (
     <Editorial title={identity.name} intro="Rooted in Christ. Shaped by responsibility, learning and purposeful creation." environment={{ title: "A life entrusted with purpose.", cinematic: { source: signatureMedia("purpose-architecture-desktop.mp4"), mobileSource: signatureMedia("purpose-architecture-mobile.mp4"), poster: process.env.NEXT_PUBLIC_BIOGRAPHY_IMAGE_URL || founderPortraits.standing, portraitPoster: true, scenes: biographyPortraitScenes } }}>
-      <div className="biography-experience">
+      <div className="biography-experience biography-editorial">
         <nav aria-label="Founder page sections" className="founder-section-nav">
           <a href="#biography">Biography</a>
           <a href="#journey">The journey</a>
@@ -39,15 +39,18 @@ export default function About() {
           <a href="#office">Founder&apos;s Office</a>
           <a href="#media">Media &amp; press</a>
         </nav>
-        <section id="biography" className="reading reading-section">
+        <section id="biography" className="reading reading-section biography-introduction">
+          <div className="biography-intro-copy">
+          <p className="biography-role">{identity.positioning}</p>
           <h2>To understand. To create. To contribute.</h2>
-          <p><strong>{identity.positioning}</strong> {identity.mission}</p>
+          <p>{identity.mission}</p>
           <p>{biography.professional}</p>
           <p>{identity.signature}</p>
           <h3>Rooted in heritage. Directed by purpose.</h3>
           <dl className="heritage-meaning">
             {biography.heritage.map(item => <div key={item.letter}><dt>{item.letter} — {item.meaning}</dt><dd>{item.description}</dd></div>)}
           </dl>
+          </div>
           <figure className="biography-portrait"><Image src="/photos/about-standing.webp" alt="Evans Jep standing" fill sizes="(max-width: 800px) 90vw, 520px" unoptimized /></figure>
         </section>
         <section id="journey" className="reading reading-section">
@@ -55,16 +58,18 @@ export default function About() {
           <div className="biography-journey">
             {biography.chapters.map(chapter => <section key={chapter.id} id={chapter.id} aria-labelledby={`${chapter.id}-title`}><h3 id={`${chapter.id}-title`}>{chapter.title}</h3>{chapter.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</section>)}
           </div>
+          <figure className="biography-portrait biography-journey-portrait"><Image src="/photos/about-seated.webp" alt="Evans Jep seated" fill sizes="(max-width: 800px) 90vw, 520px" unoptimized /></figure>
         </section>
         <section id="faith" className="biography-conviction">
+          <div className="biography-faith-copy">
           <h2>Faith and personal convictions.</h2>
           <p>{identity.foundation}</p>
           {biography.faith.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
           <Link href="/faith">Explore Faith &amp; Convictions</Link>
+          </div>
           <figure className="biography-portrait"><Image src={founderPortraits.faith} alt="Evans Jep in brown traditional attire wearing a cross necklace" fill sizes="(max-width: 800px) 90vw, 520px" /></figure>
-          <figure className="biography-portrait"><Image src="/photos/about-seated.webp" alt="Evans Jep seated" fill sizes="(max-width: 800px) 90vw, 520px" unoptimized /></figure>
         </section>
-        <section id="method" className="reading reading-section">
+        <section id="method" className="reading reading-section biography-method">
           <h2>From understanding to operational reality.</h2>
           <p>My working method starts with purpose and ends with a system that can be understood, evaluated, maintained and improved.</p>
           <ol className="editorial-list">
@@ -79,7 +84,7 @@ export default function About() {
             {pursuits.map(([title, description, href]) => <li key={href}><h3><Link href={href}>{title}</Link></h3><p>{description}</p></li>)}
           </ul>
         </section>
-        <section id="office" className="reading reading-section">
+        <section id="office" className="reading reading-section biography-office">
           <h2>Purpose expressed through institutions.</h2>
           <p>My earlier explorations in digital systems evolved into the institutional direction of PECTRAN. PECTRAN is an independent institution in development, focused on research, architecture, engineering and enterprise.</p>
           <p>The Founder’s Office connects strategic direction, institutional stewardship and professional engagement.</p>
