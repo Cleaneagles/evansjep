@@ -88,8 +88,18 @@ test("Biography closes with only the mission before the site footer", async ({ p
   await expect(closing).toHaveText("Creating lasting value and advancing God’s purpose.");
   await expect(closing.locator("> *")).toHaveCount(1);
   await expect(page.locator("footer .brand-lockup-image")).toHaveCSS("filter", "none");
-  for (const name of ["Discover", "Knowledge", "Engage", "Personal and spiritual development", "Website information"]) {
-    await expect(page.locator("footer").getByRole("navigation", { name })).toBeVisible();
+  const footerGroups = [
+    { name: "Explore", links: [["Founder & Biography", "/about"], ["Books & Publications", "/books"]] },
+    { name: "Founder and engagement", links: [["Faith & Convictions", "/about#faith"], ["Founder's Office", "/about#office"], ["Media & Press", "/about#media"], ["Contact", "/contact"]] },
+    { name: "Knowledge and community", links: [["Search", "/discover"], ["Forum", "/community"], ["My Library", "/my-library"]] },
+    { name: "Website information", links: [["Privacy", "/privacy"], ["Accessibility", "/accessibility"], ["RSS", "/feed.xml"]] },
+  ];
+  for (const { name, links } of footerGroups) {
+    const nav = page.locator("footer").getByRole("navigation", { name, exact: true });
+    await expect(nav).toBeVisible();
+    for (const [label, href] of links) {
+      await expect(nav.getByRole("link", { name: label, exact: true })).toHaveAttribute("href", href);
+    }
   }
 });
 
