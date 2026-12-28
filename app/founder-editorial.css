@@ -114,9 +114,9 @@
   max-width: 36ch;
   text-wrap: pretty;
 }
-.home-founder-copy p { max-width: 48ch; text-wrap: pretty; }
+.home-experience .home-founder-story .home-founder-copy p { max-width: 48ch; text-wrap: pretty; }
 .home-founder-copy .home-link { min-height: 44px; display: inline-flex; align-items: center; }
-.biography-editorial .reading-section p { max-width: 68ch; line-height: 1.7; }
+.editorial .biography-editorial .reading-section p { max-width: 68ch; line-height: 1.7; }
 .biography-editorial .founder-section-nav { scroll-margin-top: 5rem; }
 .page-shell .masthead .mobile-nav nav.cinematic-menu { overscroll-behavior: contain; }
 .page-shell .masthead .cinematic-menu-primary a:focus-visible,
@@ -146,7 +146,7 @@
   .home-founder-image { aspect-ratio: 4 / 3; }
   .home-founder-copy { padding: 2rem clamp(1.25rem, 5vw, 1.75rem) 2.5rem; }
   .home-founder-copy h2 { font-size: clamp(2.45rem, 10vw, 3.7rem); max-width: 12ch; }
-  .home-founder-copy p { font-size: clamp(1rem, 4.4vw, 1.2rem); line-height: 1.6; }
+  .home-experience .home-founder-story .home-founder-copy p { font-size: clamp(1rem, 4.4vw, 1.2rem); line-height: 1.6; }
   .page-shell .masthead .mobile-nav nav.cinematic-menu {
     width: min(39rem, calc(100vw - 1.5rem));
     max-height: min(78dvh, calc(100dvh - 5.25rem));
@@ -169,5 +169,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .home-experience .builder-hero *,
-  .biography-editorial * { scroll-behavior: auto; }
+  .home-experience .biography-editorial * { scroll-behavior: auto; }
 }
