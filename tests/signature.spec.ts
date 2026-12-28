@@ -144,6 +144,7 @@ test("authorized biography assets decode; withheld image is never installed", as
   await page.goto("/about");
   for (const src of ["/photos/about-standing.webp", "/photos/about-seated.webp"]) {
     const photo = page.locator(`img[src="${src}"]`);
+    await photo.scrollIntoViewIfNeeded();
     await expect(photo).toBeVisible();
     await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
   }

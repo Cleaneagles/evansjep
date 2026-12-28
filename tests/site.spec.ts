@@ -101,7 +101,7 @@ test("cinematic homepage and biography connect to real editorial and institution
   await expect(page.locator(".builder-cinematic")).toBeVisible();
   await page.locator(".home-actions").getByRole("link", { name: "Biography" }).click();
   await expect(page).toHaveURL(/\/about$/u);
-  await expect(page.getByRole("heading", { level: 1, name: "A life devoted to purpose." })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "A life entrusted with purpose." })).toBeVisible();
   const portrait = page.locator(".environment-image");
   await expect(portrait).toBeVisible();
   const background = await portrait.evaluate((element) => getComputedStyle(element).backgroundImage);

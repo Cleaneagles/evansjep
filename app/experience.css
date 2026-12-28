@@ -408,3 +408,7 @@
   border-bottom: 1px solid var(--rule);
 }
 .biography-journey > section:last-child { border-bottom: 0; }
+
+/* Give the founder's long-form testimony distinct reading paragraphs. */
+.biography-conviction > p + p { margin-top: 1rem; }
+.biography-conviction > a { display: inline-block; margin-top: 1rem; }
