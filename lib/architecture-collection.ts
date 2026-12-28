@@ -23,5 +23,20 @@ export const architectureImages = {
 export type ArchitectureKey = keyof typeof architectureImages;
 export function architectureSrc(key: ArchitectureKey, width = 1440) {
   const id = architectureImages[key].id;
-  return `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=${width}`;
+  const slug: Partial<Record<ArchitectureKey, string>> = {
+  "light": "free-photo-of-a-long-hallway-with-sunlight-coming-through-the-windows",
+  "geometry": "free-photo-of-modern-geometric-glass-building-facade",
+  "monument": "free-photo-of-modern-concrete-architectural-space-with-minimalist-design",
+  "heritage": "free-photo-of-minimalist-architectural-brick-and-concrete-building",
+  "structure": "free-photo-of-a-modern-concrete-construction-in-city",
+  "enterprise": "free-photo-of-modern-glass-facade-of-office-building",
+  "precision": "free-photo-of-modern-glass-and-steel-architecture-facade",
+  "systems": "free-photo-of-modern-interior-architecture-with-concrete-design",
+  "knowledge": "free-photo-of-modern-library-interior",
+  "contemplation": "free-photo-of-minimalist-concrete-architectural-interior",
+  "horizon": "free-photo-of-minimalist-architectural-detail-in-sunlight",
+  "signature": "free-photo-of-minimalist-concrete-structure-in-clean-design"
+};
+  const tail = slug[key] ? `/${slug[key]}` : "";
+  return `https://images.pexels.com/photos/${id}/pexels-photo-${id}${tail}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=${width}`;
 }
