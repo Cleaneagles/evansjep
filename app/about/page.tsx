@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Editorial } from "@/components/Editorial";
+import { biographyPortraitScenes, founderPortraits } from "@/lib/founder-media";
+import { signatureMedia } from "@/lib/signature-media";
 import { biography } from "@/lib/biography";
 import { identity } from "@/lib/identity";
 import { pageMetadata } from "@/lib/metadata";
@@ -26,7 +28,7 @@ const pursuits = [
 
 export default function About() {
   return (
-    <Editorial title={identity.name} intro="Rooted in Christ. Shaped by responsibility, learning and purposeful creation." environment={{ title: "A life entrusted with purpose.", image: process.env.NEXT_PUBLIC_BIOGRAPHY_IMAGE_URL || "/photos/founder-silhouette.webp" }}>
+    <Editorial title={identity.name} intro="Rooted in Christ. Shaped by responsibility, learning and purposeful creation." environment={{ title: "A life entrusted with purpose.", cinematic: { source: signatureMedia("purpose-architecture-desktop.mp4"), mobileSource: signatureMedia("purpose-architecture-mobile.mp4"), poster: process.env.NEXT_PUBLIC_BIOGRAPHY_IMAGE_URL || founderPortraits.standing, portraitPoster: true, scenes: biographyPortraitScenes } }}>
       <div className="biography-experience">
         <nav aria-label="Founder page sections" className="founder-section-nav">
           <a href="#biography">Biography</a>
@@ -59,6 +61,7 @@ export default function About() {
           <p>{identity.foundation}</p>
           {biography.faith.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
           <Link href="/faith">Explore Faith &amp; Convictions</Link>
+          <figure className="biography-portrait"><Image src={founderPortraits.faith} alt="Evans Jep in brown traditional attire wearing a cross necklace" fill sizes="(max-width: 800px) 90vw, 520px" /></figure>
           <figure className="biography-portrait"><Image src="/photos/about-seated.webp" alt="Evans Jep seated" fill sizes="(max-width: 800px) 90vw, 520px" unoptimized /></figure>
         </section>
         <section id="method" className="reading reading-section">

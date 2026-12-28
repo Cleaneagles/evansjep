@@ -409,3 +409,36 @@
 }
 .biography-journey > section:last-child { border-bottom: 0; }
 
+
+/* Personal heritage: keep architectural motion and founder photography distinct. */
+.cinematic-portrait-frame {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 650ms ease;
+  pointer-events: none;
+  background: linear-gradient(90deg, #141715 0%, #141715 36%, #252823 100%);
+}
+.cinematic-portrait-frame.cinematic-portrait-visible { opacity: 1; }
+.builder-cinematic .cinematic-portrait-frame img {
+  object-fit: contain;
+  object-position: right center !important;
+}
+.builder-cinematic.cinematic-portrait-poster .cinematic-poster {
+  object-fit: contain;
+  object-position: right center;
+}
+.container .environment-cinematic .environment-copy {
+  padding-bottom: 2rem;
+}
+@media (max-width: 50rem) {
+  .builder-cinematic .cinematic-portrait-frame img,
+  .builder-cinematic.cinematic-portrait-poster .cinematic-poster {
+    object-fit: cover;
+    object-position: center 28% !important;
+  }
+  .container .environment-cinematic { align-items: flex-end; min-height: 82svh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-portrait-frame { transition: none; }
+}
