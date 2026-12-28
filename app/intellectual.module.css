@@ -37,5 +37,5 @@
 .labMeasures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem; }
 .labMeasures meter { width: 100%; height: 1.5rem; }
 .labFlow { list-style: none; padding: 0; display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
-.labFlow li { border: 1px solid var(--line); padding: .85rem; display: grid; gap: .35rem; min-width: 0; }
-.labFlow li span { font-size: .85rem; color: var(--muted); }
+.practiceLab .labFlow li { border: 1px solid var(--line); padding: .85rem; display: grid; gap: .35rem; min-width: 0; }
+.practiceLab .labFlow li span { font-size: .85rem; color: var(--muted); }
