@@ -23,7 +23,7 @@ export default function Focus() {
       <EnvironmentHero label="Focus" position="center" title="In pursuit of what can be." intro="Current areas of inquiry, development and creation." image={signatureMedia("focus.webp", process.env.NEXT_PUBLIC_FOCUS_IMAGE_URL)}><a className="environment-action" href="#focus-areas">Explore current focus</a></EnvironmentHero>
       <h2 id="focus-areas" tabIndex={-1}>What I’m building.</h2>
       <p>Areas of inquiry and development. These learning resources and institutional directions are not claims of completed research or commercial projects.</p>
-      <ul className="editorial-list">
+      <ul className="editorial-list experience-directory">
         {areas.map((area) => (
           <li key={area.href}>
             <h2>{area.title}</h2>

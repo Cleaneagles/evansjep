@@ -28,7 +28,7 @@ export default function Research() {
       <section className="reading" aria-labelledby="research-inquiries">
         <h2 id="research-inquiries" tabIndex={-1}>Areas of inquiry</h2>
         <p>Explore questions through reproducible instructional experiments. These resources are not claims of completed original research.</p>
-        <ul className="editorial-list">
+        <ul className="editorial-list experience-directory">
           {researchInquiries.map((lesson) => (
             <li key={lesson.id}>
               <h3><Link href={`/engineering/${lesson.id}`}>{lesson.domain}</Link></h3>

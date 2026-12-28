@@ -21,15 +21,21 @@ export function Navbar({ links }: { links: { href: string; label: string }[] }) 
     return () => window.removeEventListener("keydown", shortcut);
   }, []);
 
+  function current(href: string) {
+    return pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined;
+  }
+
+  function closeMenu() {
+    if (menu.current) menu.current.open = false;
+  }
+
   function navigation() {
     return links.map(({ href, label }) => (
       <Link
         key={href}
         href={href}
-        aria-current={pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined}
-        onClick={() => {
-          if (menu.current) menu.current.open = false;
-        }}
+        aria-current={current(href)}
+        onClick={closeMenu}
       >
         {label}
       </Link>
@@ -42,11 +48,11 @@ export function Navbar({ links }: { links: { href: string; label: string }[] }) 
       <BrandLockup />
       <nav className="desktop-nav" aria-label="Primary">
         {navigation()}
-        <Link href="/discover" aria-label="Search knowledge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></Link>
+        <Link href="/discover" aria-current={current("/discover")} aria-label="Search knowledge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></Link>
         <div className="desktop-nav-tools">
-          <Link href="/my-library">Library</Link>
-          <Link href="/community">Forum</Link>
-          <Link href="/account">Account</Link>
+          <Link href="/my-library" aria-current={current("/my-library")}>Library</Link>
+          <Link href="/community" aria-current={current("/community")}>Forum</Link>
+          <Link href="/account" aria-current={current("/account")}>Account</Link>
         </div>
       </nav>
       <details
@@ -84,13 +90,13 @@ export function Navbar({ links }: { links: { href: string; label: string }[] }) 
         <nav aria-label="Mobile navigation" className="cinematic-menu">
           <div className="cinematic-menu-primary">{navigation()}</div>
           <div className="cinematic-menu-secondary">
-            <Link href="/faith" onClick={() => { if (menu.current) menu.current.open = false; }}>Faith &amp; Convictions</Link>
-            <Link href="/community" onClick={() => { if (menu.current) menu.current.open = false; }}>The Forum</Link>
+            <Link href="/about#faith" onClick={closeMenu}>Faith &amp; Convictions</Link>
+            <Link href="/community" aria-current={current("/community")} onClick={closeMenu}>The Forum</Link>
           </div>
           <div className="compact-menu-tools">
-            <Link href="/discover" aria-label="Search knowledge" onClick={() => { if (menu.current) menu.current.open = false; }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></Link>
-            <Link href="/my-library" aria-label="My Library" onClick={() => { if (menu.current) menu.current.open = false; }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 4h5v16H4zM11 4h5v16h-5zM18 5l3 14"/></svg></Link>
-            <Link href="/account" aria-label="Account" onClick={() => { if (menu.current) menu.current.open = false; }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></Link>
+            <Link href="/discover" aria-current={current("/discover")} aria-label="Search knowledge" onClick={closeMenu}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search</span></Link>
+            <Link href="/my-library" aria-current={current("/my-library")} aria-label="My Library" onClick={closeMenu}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 4h5v16H4zM11 4h5v16h-5zM18 5l3 14"/></svg><span>Library</span></Link>
+            <Link href="/account" aria-current={current("/account")} aria-label="Account" onClick={closeMenu}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>Account</span></Link>
           </div>
         </nav>
       </details>

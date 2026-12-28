@@ -61,7 +61,7 @@ export default function About() {
         <section id="pursuits" className="reading reading-section">
           <h2>Research, architecture, engineering and enterprise.</h2>
           <p>My current direction includes software and digital infrastructure, applied intelligence, knowledge systems and commercial operations. These are areas of inquiry and development, not claims of completed products or operating ventures.</p>
-          <ul className="editorial-list">
+          <ul className="editorial-list experience-directory">
             {pursuits.map(([title, description, href]) => <li key={href}><h3><Link href={href}>{title}</Link></h3><p>{description}</p></li>)}
           </ul>
         </section>

@@ -265,3 +265,125 @@
   }
   .biography-experience [id] { scroll-margin-top: 4.5rem; }
 }
+
+
+/* EJ-EXPERIENCE-008: keep the existing photographic art direction while
+   concentrating the contrast behind the copy instead of dimming all media. */
+.container .environment-hero::after {
+  background: linear-gradient(90deg, rgba(10, 13, 12, .91) 0%, rgba(10, 13, 12, .72) 36%, rgba(10, 13, 12, .16) 76%, transparent 100%),
+    linear-gradient(0deg, rgba(10, 13, 12, .78) 0%, rgba(10, 13, 12, .32) 38%, transparent 78%);
+}
+.container .environment-image {
+  animation: none;
+  transform: none;
+}
+.environment-hero .environment-copy { max-width: 48rem; }
+.environment-hero .environment-copy h1 { text-shadow: 0 2px 18px #0a0d0c88; }
+.environment-hero .environment-action { margin-top: 1.15rem; }
+.environment-hero .environment-label { color: #f4f5f2; }
+
+/* Shared editorial directories are navigation, not publication cards. */
+.editorial .experience-directory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem;
+  max-width: none;
+  margin-block: 1.15rem 1.75rem;
+}
+.editorial .experience-directory > li {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--rule);
+  border-radius: .5rem;
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+.editorial .experience-directory > li:focus-within {
+  border-color: var(--forest);
+  background: var(--stone);
+}
+.editorial .experience-directory h3 > a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  min-height: 44px;
+  text-underline-offset: .2em;
+}
+.editorial .experience-directory h3 > a::after {
+  content: "";
+  flex: 0 0 .5rem;
+  height: .5rem;
+  border-block-start: 1.5px solid currentColor;
+  border-inline-end: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+.editorial .experience-directory > li > a {
+  display: inline-flex;
+  align-items: center;
+  align-self: start;
+  min-height: 44px;
+  margin-top: auto;
+  text-underline-offset: .2em;
+}
+@media (hover: hover) {
+  .editorial .experience-directory > li:hover { border-color: var(--forest); }
+}
+
+.page-shell .masthead .compact-menu-tools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .4rem;
+  border-top: 1px solid #53615a;
+  margin-top: .65rem;
+  padding-top: .75rem;
+}
+.page-shell .masthead .compact-menu-tools a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: .35rem;
+  min-width: 0;
+  min-height: 60px;
+  padding: .5rem .25rem;
+  font-size: .75rem;
+  text-align: center;
+}
+.page-shell .masthead .compact-menu-tools a[aria-current="page"] {
+  background: #29342e;
+  border-radius: .35rem;
+}
+.cinematic-footer.expanded-footer {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.cinematic-footer.expanded-footer > nav > strong {
+  margin-bottom: .5rem;
+  padding-bottom: .5rem;
+  border-bottom: 1px solid var(--rule);
+}
+.biography-experience .founder-section-nav {
+  border-bottom-color: var(--rule);
+  gap: .35rem .65rem;
+}
+.biography-experience .founder-section-nav a {
+  border: 1px solid var(--rule);
+  border-radius: .35rem;
+}
+.biography-experience .founder-section-nav a:hover,
+.biography-experience .founder-section-nav a:focus-visible {
+  background: var(--stone);
+  border-color: var(--forest);
+}
+@media (max-width: 50rem) {
+  .container .environment-hero::after {
+    background: linear-gradient(0deg, rgba(10, 13, 12, .94) 0%, rgba(10, 13, 12, .78) 38%, rgba(10, 13, 12, .56) 60%, rgba(10, 13, 12, .12) 88%);
+  }
+  .editorial .experience-directory { grid-template-columns: minmax(0, 1fr); }
+  .cinematic-footer.expanded-footer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 23rem) {
+  .cinematic-footer.expanded-footer { grid-template-columns: minmax(0, 1fr); }
+}
