@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Editorial } from "@/components/Editorial";
+import { biography } from "@/lib/biography";
 import { identity } from "@/lib/identity";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata("Founder & Biography", identity.description, "/about");
+export const metadata = pageMetadata("Founder & Biography", "Jonas Evans Ejiofor — Nigerian builder, founder of PECTRAN and independent learner. Rooted in Christ, pursuing purposeful creation.", "/about");
 
 const method = [
   "Discover and understand the problem",
@@ -25,10 +26,11 @@ const pursuits = [
 
 export default function About() {
   return (
-    <Editorial title={identity.name} intro="Rooted in Christ, shaped by knowledge and committed to the responsibility of creation." environment={{ title: "A life devoted to purpose.", image: process.env.NEXT_PUBLIC_BIOGRAPHY_IMAGE_URL || "/photos/founder-silhouette.webp" }}>
+    <Editorial title={identity.name} intro="Rooted in Christ. Shaped by responsibility, learning and purposeful creation." environment={{ title: "A life entrusted with purpose.", image: process.env.NEXT_PUBLIC_BIOGRAPHY_IMAGE_URL || "/photos/founder-silhouette.webp" }}>
       <div className="biography-experience">
         <nav aria-label="Founder page sections" className="founder-section-nav">
           <a href="#biography">Biography</a>
+          <a href="#journey">The journey</a>
           <a href="#faith">Faith &amp; convictions</a>
           <a href="#method">Operating model</a>
           <a href="#pursuits">Work &amp; interests</a>
@@ -38,15 +40,24 @@ export default function About() {
         <section id="biography" className="reading reading-section">
           <h2>To understand. To create. To contribute.</h2>
           <p><strong>{identity.positioning}</strong> {identity.mission}</p>
-          <p>I am drawn to the work of turning ideas into coherent systems, useful products and enduring institutions. My approach connects research, architecture, engineering and enterprise rather than treating software as a collection of disconnected features.</p>
-          <p>Artificial intelligence is a tool for extending human capability. Architecture, judgment, evidence, responsibility and security remain essential.</p>
+          <p>{biography.professional}</p>
           <p>{identity.signature}</p>
-          <Link href="#media">Media &amp; Press</Link>
+          <h3>Rooted in heritage. Directed by purpose.</h3>
+          <dl className="heritage-meaning">
+            {biography.heritage.map(item => <div key={item.letter}><dt>{item.letter} — {item.meaning}</dt><dd>{item.description}</dd></div>)}
+          </dl>
           <figure className="biography-portrait"><Image src="/photos/about-standing.webp" alt="Evans Jep standing" fill sizes="(max-width: 800px) 90vw, 520px" unoptimized /></figure>
+        </section>
+        <section id="journey" className="reading reading-section">
+          <h2>The journey of becoming.</h2>
+          <div className="biography-journey">
+            {biography.chapters.map(chapter => <section key={chapter.id} id={chapter.id} aria-labelledby={`${chapter.id}-title`}><h3 id={`${chapter.id}-title`}>{chapter.title}</h3>{chapter.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</section>)}
+          </div>
         </section>
         <section id="faith" className="biography-conviction">
           <h2>Faith and personal convictions.</h2>
           <p>{identity.foundation}</p>
+          {biography.faith.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
           <Link href="/faith">Explore Faith &amp; Convictions</Link>
           <figure className="biography-portrait"><Image src="/photos/about-seated.webp" alt="Evans Jep seated" fill sizes="(max-width: 800px) 90vw, 520px" unoptimized /></figure>
         </section>
@@ -67,7 +78,7 @@ export default function About() {
         </section>
         <section id="office" className="reading reading-section">
           <h2>Purpose expressed through institutions.</h2>
-          <p>PECTRAN is an independent institutional expression of research, architecture, engineering and enterprise creation.</p>
+          <p>My earlier explorations in digital systems evolved into the institutional direction of PECTRAN. PECTRAN is an independent institution in development, focused on research, architecture, engineering and enterprise.</p>
           <p>The Founder’s Office connects strategic direction, institutional stewardship and professional engagement.</p>
           <Link href="/founder">Explore the detailed Founder&apos;s Office</Link>
           <p><Link href="/pectran">Discover PECTRAN</Link></p>
@@ -84,7 +95,8 @@ export default function About() {
         </section>
         <section id="media" className="reading reading-section">
           <h2>Media &amp; press</h2>
-          <p>Approved public biography, editorial enquiries and media correspondence have one clear point of entry.</p>
+          <p>For professional introductions, the approved biography below can be used with attribution.</p>
+          <p>{biography.professional}</p>
           <p><Link href="/media">Media information</Link></p>
           <p><Link href="/contact">Contact and enquiries</Link></p>
         </section>

@@ -390,3 +390,21 @@
 @media (max-width: 23rem) {
   .cinematic-footer.expanded-footer { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* EJ-012A: readable heritage and narrative chapters. */
+.heritage-meaning {
+  display: grid;
+  gap: .75rem;
+  margin-block: 1rem 2rem;
+}
+.heritage-meaning > div {
+  padding-block: .75rem;
+  border-bottom: 1px solid var(--rule);
+}
+.heritage-meaning dt { font-weight: 600; }
+.heritage-meaning dd { margin: .35rem 0 0; }
+.biography-journey > section {
+  padding-block: clamp(1rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--rule);
+}
+.biography-journey > section:last-child { border-bottom: 0; }
