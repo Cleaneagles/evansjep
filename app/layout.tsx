@@ -7,6 +7,7 @@ import "./home.css";
 import "./experience.css";
 import "./mobile-cinematic.css";
 import "./knowledge.css";
+import "./signature-005.css";
 import type { Metadata } from "next";
 import { Instrument_Serif, Manrope } from "next/font/google";
 
@@ -16,6 +17,8 @@ import Link from "next/link";
 import { Container } from "@/components/Container";
 import { BrandLockup } from "@/components/BrandLockup";
 import { AppearanceControl } from "@/components/AppearanceControl";
+import { MotionPreferenceControl } from "@/components/MotionPreference";
+import { ArchitecturePicture } from "@/components/ArchitecturePicture";
 import { Navbar } from "@/components/Navbar";
 import { SiteMotion } from "@/components/SiteMotion";
 import { canIndex, identity } from "@/lib/identity";
@@ -78,8 +81,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/community">Forum</Link>
                 <Link href="/my-library">My Library</Link>
               </nav>
+              <div className="ej-footer-signature" aria-label="Architectural editorial signature"><ArchitecturePicture asset="signature" /><p>Understanding. Creation. Lasting value.</p></div>
               <div className="footer-bottom">
-                <AppearanceControl />
+                <div className="ej-display-tools" id="display-preferences"><AppearanceControl /><MotionPreferenceControl /></div>
                 <small>© {new Date().getFullYear()} Evans Jep</small>
                 <nav aria-label="Website information">
                   <Link href="/privacy">Privacy</Link>
