@@ -75,7 +75,7 @@ export default function Home() {
         <figure className="home-founder-image"><Image src={founderPortraits.seated} alt="Evans Jep in white traditional attire, seated in reflection" fill sizes="(max-width: 50rem) 100vw, 42vw" /></figure>
         <div className="home-founder-copy">
           <h2 id="home-founder-title">A life entrusted with purpose.</h2>
-          <p>From Obollo-Afor, Enugu State, a journey shaped by family, responsibility, faith and the pursuit of understanding.</p>
+          <p>Rooted in the values of family, faith and responsibility, Evans Jep’s journey reflects a continuing pursuit of knowledge, purposeful creation and lasting impact.</p>
           <Link href="/about" className="home-link">Discover the journey <Arrow /></Link>
         </div>
       </section>
