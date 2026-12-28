@@ -15,6 +15,8 @@ test("home profile, expanded menu and biography are accessible without hero cont
   await menu.getByRole("link", { name: "Founder", exact: true }).click();
   await expect(page).toHaveURL(/\/about$/u);
   await expect(page.locator(".cinematic-poster")).toBeVisible();
+  await expect(page.locator(".builder-cinematic")).toHaveAttribute("data-portrait", "true");
+  await expect(page.locator(".cinematic-poster")).toHaveCSS("filter", "none");
   await expect(page.locator(".cinematic-video")).toHaveCount(0);
   await expect(page.locator(".biography-introduction")).toBeVisible();
   await expect(page.locator(".biography-journey-portrait")).toBeVisible();

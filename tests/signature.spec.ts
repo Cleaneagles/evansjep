@@ -144,12 +144,13 @@ test("manual appearance overrides system preference on reading pages", async ({ 
 
 test("authorized biography assets decode; withheld image is never installed", async ({ page, request }) => {
   await page.goto("/about");
-  for (const src of ["/photos/about-standing.webp", "/photos/about-seated.webp"]) {
+  for (const src of ["/photos/heritage-profile-original.webp", "/photos/heritage-seated-original.webp"]) {
     const photo = page.locator(`img[src="${src}"]`);
     await photo.scrollIntoViewIfNeeded();
     await expect(photo).toBeVisible();
     await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
   }
+  await expect(page.locator('img[src="/photos/about-standing.webp"], img[src="/photos/about-seated.webp"]')).toHaveCount(0);
   const held = await request.get("/photos/global-outlook.webp");
   expect(held.status()).toBe(404);
   const legacy = await request.get("/media/purpose-loop.mp4");

@@ -51,14 +51,14 @@ export default function About() {
             {biography.heritage.map(item => <div key={item.letter}><dt>{item.letter} — {item.meaning}</dt><dd>{item.description}</dd></div>)}
           </dl>
           </div>
-          <figure className="biography-portrait"><Image src="/photos/about-standing.webp" alt="Evans Jep standing" fill sizes="(max-width: 800px) 90vw, 520px" unoptimized /></figure>
+          <figure className="biography-portrait"><Image src={founderPortraits.profile} alt="Evans Jep standing in white traditional attire" fill sizes="(max-width: 800px) 90vw, 520px" unoptimized /></figure>
         </section>
         <section id="journey" className="reading reading-section">
           <h2>The journey of becoming.</h2>
           <div className="biography-journey">
             {biography.chapters.map(chapter => <section key={chapter.id} id={chapter.id} aria-labelledby={`${chapter.id}-title`}><h3 id={`${chapter.id}-title`}>{chapter.title}</h3>{chapter.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</section>)}
           </div>
-          <figure className="biography-portrait biography-journey-portrait"><Image src="/photos/about-seated.webp" alt="Evans Jep seated" fill sizes="(max-width: 800px) 90vw, 520px" unoptimized /></figure>
+          <figure className="biography-portrait biography-journey-portrait"><Image src={founderPortraits.seated} alt="Evans Jep seated in white traditional attire" fill sizes="(max-width: 800px) 90vw, 520px" unoptimized /></figure>
         </section>
         <section id="faith" className="biography-conviction">
           <div className="biography-faith-copy">

@@ -2,42 +2,42 @@
    Architectural contrast, restrained metallic accents and the original mark. */
 :root {
   --signature-champagne: #d9c29a;
-  --signature-action: #f5f6f5;
+  --signature-action: #fff;
   --signature-action-hover: #dce2e2;
   --signature-charcoal: #171b1c;
   --signature-ink: #25292c;
-  --signature-limestone: #f1eee6;
+  --signature-limestone: #fff;
   --signature-petrol: #183940;
   --signature-navy: #242e38;
-  --signature-knowledge: #dfd9cd;
-  --signature-contemplation: #f0e5d6;
-  --signature-reading-ink: #282924;
-  --signature-reading-muted: #4b4a42;
-  --signature-reading-rule: #b8afa0;
+  --signature-knowledge: #e6eeed;
+  --signature-contemplation: #e9eeeb;
+  --signature-reading-ink: #172021;
+  --signature-reading-muted: #435154;
+  --signature-reading-rule: #b8c4c5;
 }
 :root[data-appearance="dark"] {
   --signature-limestone: #25292c;
-  --signature-knowledge: #393630;
-  --signature-contemplation: #342a29;
-  --signature-reading-ink: #f5f1e9;
-  --signature-reading-muted: #ded7ca;
-  --signature-reading-rule: #777065;
+  --signature-knowledge: #25373c;
+  --signature-contemplation: #203c36;
+  --signature-reading-ink: #fff;
+  --signature-reading-muted: #dde6e5;
+  --signature-reading-rule: #697779;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-appearance="light"]) {
     --signature-limestone: #25292c;
-    --signature-knowledge: #393630;
-    --signature-contemplation: #342a29;
-    --signature-reading-ink: #f5f1e9;
-    --signature-reading-muted: #ded7ca;
-    --signature-reading-rule: #777065;
+    --signature-knowledge: #25373c;
+    --signature-contemplation: #203c36;
+    --signature-reading-ink: #fff;
+    --signature-reading-muted: #dde6e5;
+    --signature-reading-rule: #697779;
   }
 }
 
 /* A small, genuine action, separated from navigation and the original artwork. */
 .page-shell .masthead {
   gap: clamp(.45rem, 1.2vw, 1rem);
-  border-bottom-color: #5b5141;
+  border-bottom-color: #424b4e;
 }
 .page-shell .masthead .brand-lockup-image {
   width: clamp(7rem, 12vw, 9rem);

@@ -1,0 +1,31 @@
+/* Founder image treatment: preserve the original cool whites and red cap.
+   A distinct copy scrim protects legibility without tinting the whole image. */
+.builder-cinematic .cinematic-portrait-frame {
+  background: #111519;
+}
+.builder-cinematic .cinematic-portrait-frame img,
+.builder-cinematic.cinematic-portrait-poster .cinematic-poster {
+  filter: none;
+  object-position: right center;
+}
+.home-experience .builder-hero:has(.builder-cinematic[data-portrait="true"])::after,
+.container .environment-hero:has(.builder-cinematic[data-portrait="true"])::after {
+  background: linear-gradient(90deg, #111519 0%, #111519 34%, #111519e8 45%, #11151900 65%);
+}
+.biography-editorial .biography-portrait {
+  background: #fff;
+}
+@media (max-width: 50rem) {
+  .builder-cinematic .cinematic-portrait-frame,
+  .builder-cinematic.cinematic-portrait-poster > picture { position: absolute; inset: 0 0 34%; }
+  .builder-cinematic[data-portrait="true"] { background: #111519; }
+  .builder-cinematic[data-portrait="true"] .cinematic-video { opacity: 0; }
+  .builder-cinematic .cinematic-portrait-frame img,
+  .builder-cinematic.cinematic-portrait-poster .cinematic-poster {
+    object-position: center top;
+  }
+  .home-experience .builder-hero:has(.builder-cinematic[data-portrait="true"])::after,
+  .container .environment-hero:has(.builder-cinematic[data-portrait="true"])::after {
+    background: linear-gradient(0deg, #111519 0%, #111519 34%, #111519ee 40%, #11151999 47%, #11151900 60%);
+  }
+}

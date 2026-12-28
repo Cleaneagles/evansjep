@@ -108,7 +108,7 @@ export function Navbar({ links }: { links: { href: string; label: string }[] }) 
             <Link href="/my-library" aria-current={current("/my-library")} aria-label="My Library" onClick={closeMenu}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 4h5v16H4zM11 4h5v16h-5zM18 5l3 14"/></svg><span>Library</span></Link>
             <Link href="/account" aria-current={current("/account")} aria-label="Account" onClick={closeMenu}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>Account</span></Link>
           </div>
-          <a className="menu-display-preferences" href="#display-preferences" onClick={closeMenu}>Display preferences</a>
+          <Link className="menu-display-preferences" href="#display-preferences" onClick={closeMenu}>Display preferences</Link>
         </nav>
       </details>
     </header>

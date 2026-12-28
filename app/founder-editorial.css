@@ -1,6 +1,6 @@
 /* Full homepage and Founder editorial experience. */
 .home-experience > .home-principle-strip {
-  background: #e3e7e5;
+  background: #fff;
   color: #171b1c;
 }
 .home-experience > .home-principle-strip a { color: #171b1c; }
@@ -8,17 +8,17 @@
   display: grid;
   grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
   align-items: stretch;
-  background: #171d1c;
-  color: #f5f6f5;
+  background: #fff;
+  color: #171b1c;
   min-width: 0;
 }
 .home-founder-image { position: relative; min-height: 26rem; margin: 0; overflow: hidden; }
 .home-founder-image img { object-fit: cover; object-position: 56% 29%; }
 .home-founder-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(2rem, 5vw, 5rem); min-width: 0; }
 .home-founder-copy h2 { font-family: var(--serif); font-size: clamp(2.8rem, 4.8vw, 5rem); line-height: 1.04; font-weight: 400; max-width: 16ch; margin: 0; color: inherit; }
-.home-founder-copy p { color: #e0e5e2; font-size: clamp(1rem, 1.5vw, 1.25rem); line-height: 1.65; max-width: 34ch; }
-.home-founder-copy .home-link { margin-top: 1.5rem; color: #fff; }
-.home-founder-copy :focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.home-founder-copy p { color: #394347; font-size: clamp(1rem, 1.5vw, 1.25rem); line-height: 1.65; max-width: 34ch; }
+.home-founder-copy .home-link { margin-top: 1.5rem; color: #171b1c; }
+.home-founder-copy :focus-visible { outline: 2px solid #171b1c; outline-offset: 4px; }
 .home-experience > .home-chapter { padding: clamp(2rem, 5vw, 5rem); gap: clamp(1.5rem, 3vw, 3rem); }
 .home-experience > .home-chapter > .chapter-visual { min-height: 22rem; }
 .home-experience > .chapter-enterprise > .chapter-visual { min-height: 0; aspect-ratio: 2.6 / 1; }
@@ -67,7 +67,7 @@
   padding: .4rem 0;
   margin: 0;
 }
-.biography-editorial .founder-section-nav a { border: 0; border-radius: 0; text-decoration: none; min-height: 48px; font-size: .9rem; }
+.biography-experience.biography-editorial .founder-section-nav a { border: 0; border-radius: 0; text-decoration: none; min-height: 48px; font-size: .9rem; }
 .biography-editorial .biography-introduction { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); align-items: start; gap: clamp(1.5rem, 4vw, 4rem); }
 .biography-editorial .biography-role { color: var(--forest); font-size: 1.05rem; font-weight: 600; }
 .biography-editorial .biography-introduction .biography-portrait { margin: 0; max-width: none; aspect-ratio: 3 / 4; }
@@ -84,7 +84,7 @@
 .biography-editorial .biography-method ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 2rem; list-style-position: inside; padding: 0; }
 .biography-editorial .biography-method ol li { border-bottom: 1px solid var(--rule); }
 .biography-editorial .biography-office { border-top: 1px solid var(--rule); padding-top: 1.5rem; }
-.biography-editorial .biography-closing { background: #e7ebe9; }
+.biography-editorial .biography-closing { background: #fff; }
 @media (max-width: 50rem) {
   .home-experience > .home-founder-story { grid-template-columns: 1fr; }
   .home-founder-image { min-height: 0; aspect-ratio: 5 / 4; }
