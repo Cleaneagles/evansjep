@@ -24,3 +24,13 @@ Verification still required:
 6. Keep protected preview only; require CI, browser QA and independent review before production.
 
 Mixkit warning: some specific clips are personal-use-only at free resolution and require premium commercial license; do not assume general catalog language applies to every asset.
+
+## Second-pass public source verification (2026-12-28)
+
+- Knowledge Hall alternative: https://www.pexels.com/video/walking-in-modern-library-14543425/ — source page lists 3840x2160, 13s, 23.98fps. Colorful bookshelves may not fit restrained neutral palette. License and footage inspection outstanding.
+- Knowledge Hall alternative: https://www.pexels.com/video/modern-library-with-people-reading-books-37735419/ — source page lists 3840x2160, 9s, 23.98fps. People present; reserve only if they are unobtrusive and releases/usage are appropriate.
+- Enduring Atrium alternative: https://www.pexels.com/video/empty-building-interior-12820367/ — source page lists 3840x2160, 17s, 25fps. Modern empty interior with city-facing windows, not yet confirmed to be a monumental atrium; conditional candidate only.
+- Knowledge Hall mobile alternative: https://www.pexels.com/video/the-interior-of-a-library-6550415/ — 2160x3840 portrait, 21s, 25fps. Framing and people must be inspected.
+- Rejected as desktop native 4K: https://www.pexels.com/video/view-inside-of-vast-modern-library-9848468/ (1920x1080); https://www.pexels.com/video/modern-multi-storey-building-1826708/ (1920x1080).
+
+All specifications above are publisher-listed metadata, not locally probed source files. No commercial rights or media hashes are yet recorded. Do not install based on metadata alone.
