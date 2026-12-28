@@ -55,3 +55,29 @@
   border: 1px solid #bac5c5;
   border-radius: .35rem;
 }
+
+/* EJ-PLATFORM-005R: separate portrait and architectural film into discrete shots.
+   Never composite a translucent portrait over the architectural footage. */
+.builder-cinematic[data-portrait="true"] .cinematic-video { opacity: 0; }
+.builder-cinematic .cinematic-portrait-frame {
+  background: #111519;
+  isolation: isolate;
+}
+.builder-cinematic .cinematic-portrait-frame img {
+  filter: none;
+  opacity: 1;
+}
+@media (max-width: 50rem) {
+  .builder-cinematic .cinematic-portrait-frame {
+    inset: 0 0 39%;
+    background: #fff;
+  }
+  .builder-cinematic .cinematic-portrait-frame img {
+    object-fit: contain;
+    object-position: center center;
+  }
+  .home-experience .builder-hero:has(.builder-cinematic[data-portrait="true"])::after,
+  .container .environment-hero:has(.builder-cinematic[data-portrait="true"])::after {
+    background: linear-gradient(to top, #111519 0%, #111519 35%, #111519e8 42%, transparent 61%);
+  }
+}
