@@ -32,7 +32,7 @@ export default function BooksPage() {
       <Catalogue records={records} />
       <EditorialDistribution section="books" />
       {records.length === 0 && (
-        <section aria-labelledby="available-reading">
+        <section className="publication-available-reading" aria-labelledby="available-reading">
           <h2 id="available-reading">Explore available knowledge</h2>
           <ul className={styles.directory}>
             <li><h3><Link href="/engineering">Engineering Library</Link></h3><p>Study existing technical lessons and exercises.</p></li>

@@ -29,3 +29,29 @@
     background: linear-gradient(0deg, #111519 0%, #111519 34%, #111519ee 40%, #11151999 47%, #11151900 60%);
   }
 }
+
+/* A white working surface gives search and publishing a deliberate contrast
+   against the selected page canvas, including in dark appearance. */
+.knowledge-directory .knowledge-directory-search,
+#publication-catalogue,
+.publication-available-reading {
+  --paper: #fff;
+  --canvas: #fff;
+  --ink: #171b1c;
+  --stone: #edf2f1;
+  --surface: #edf2f1;
+  --graphite: #435154;
+  --muted: #435154;
+  --rule: #bac5c5;
+  --line: #bac5c5;
+  --forest: #235151;
+  color: var(--ink);
+  color-scheme: light;
+  background: #fff;
+}
+#publication-catalogue,
+.publication-available-reading {
+  padding: clamp(1.2rem, 4vw, 2.5rem);
+  border: 1px solid #bac5c5;
+  border-radius: .35rem;
+}

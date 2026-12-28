@@ -24,3 +24,12 @@ test("home profile, expanded menu and biography are accessible without hero cont
   await expect(page.locator(".cinematic-toggle")).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
+
+test("white knowledge and publishing surfaces retain contrast in dark appearance", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/discover");
+  await expect(page.locator(".knowledge-directory-search")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(page.getByLabel("Search knowledge", { exact: true })).toHaveCSS("color", "rgb(23, 27, 28)");
+  await page.goto("/books");
+  await expect(page.locator("#publication-catalogue")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+});
