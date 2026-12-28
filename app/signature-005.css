@@ -64,3 +64,11 @@
 /* Consolidated descendant typography deliberately scoped to editorial sections. */
 .ej-footer-signature { font-family:var(--font-instrument),Georgia,serif; }
 .ej-feature-copy { color:inherit; }
+
+/* Contrast-verified overrides for existing theme rules on the new editorial surfaces. */
+.page-shell .masthead .masthead-cta, .page-shell .masthead .masthead-cta:visited { color:#111519; }
+.home-experience .ej-home-light .ej-feature-copy, .home-experience .ej-horizon-feature .ej-feature-copy { color:#111519; }
+.home-experience .ej-home-light .ej-feature-copy p, .home-experience .ej-horizon-feature .ej-feature-copy p { color:#29343c; opacity:1; }
+.home-experience .ej-home-light .ej-eyebrow, .home-experience .ej-horizon-feature .ej-eyebrow { color:#344e5b; }
+.home-experience .ej-founder-feature .ej-feature-copy, .home-experience .ej-ventures-feature .ej-feature-copy, .home-experience .ej-collaboration-feature .ej-feature-copy { color:#f4f3ef; }
+.home-experience .ej-founder-feature .ej-feature-copy p, .home-experience .ej-ventures-feature .ej-feature-copy p, .home-experience .ej-collaboration-feature .ej-feature-copy p { color:#f4f3ef; opacity:1; }
