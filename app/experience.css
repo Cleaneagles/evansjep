@@ -251,9 +251,6 @@
 .page-shell .cinematic-footer.expanded-footer nav {
   min-width: 0;
 }
-.page-shell .cinematic-footer.expanded-footer nav a {
-  overflow-wrap: anywhere;
-}
 @media (max-width: 50rem) {
   .founder-section-nav {
     gap: .35rem .5rem;
@@ -281,6 +278,11 @@
 .environment-hero .environment-copy h1 { text-shadow: 0 2px 18px #0a0d0c88; }
 .environment-hero .environment-action { margin-top: 1.15rem; }
 .environment-hero .environment-label { color: #f4f5f2; }
+
+.biography-experience .founder-section-nav a {
+  border: 1px solid var(--rule);
+  border-radius: .35rem;
+}
 
 /* Shared editorial directories are navigation, not publication cards. */
 .editorial .experience-directory {
@@ -332,6 +334,12 @@
   .editorial .experience-directory > li:hover { border-color: var(--forest); }
 }
 
+.biography-experience .founder-section-nav a:hover,
+.biography-experience .founder-section-nav a:focus-visible {
+  background: var(--stone);
+  border-color: var(--forest);
+}
+
 .page-shell .masthead .compact-menu-tools {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -352,6 +360,10 @@
   font-size: .75rem;
   text-align: center;
 }
+.page-shell .cinematic-footer.expanded-footer nav a {
+  overflow-wrap: anywhere;
+}
+
 .page-shell .masthead .compact-menu-tools a[aria-current="page"] {
   background: #29342e;
   border-radius: .35rem;
@@ -367,15 +379,6 @@
 .biography-experience .founder-section-nav {
   border-bottom-color: var(--rule);
   gap: .35rem .65rem;
-}
-.biography-experience .founder-section-nav a {
-  border: 1px solid var(--rule);
-  border-radius: .35rem;
-}
-.biography-experience .founder-section-nav a:hover,
-.biography-experience .founder-section-nav a:focus-visible {
-  background: var(--stone);
-  border-color: var(--forest);
 }
 @media (max-width: 50rem) {
   .container .environment-hero::after {
