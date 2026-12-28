@@ -44,7 +44,7 @@ export default function About() {
           <p>Artificial intelligence is a tool for extending human capability. Architecture, judgment, evidence, responsibility and security remain essential.</p>
           <p>{identity.signature}</p>
           <Link href="#media">Media &amp; Press</Link>
-          <figure className="biography-portrait"><Image src="/photos/about-standing.webp" alt="Evans Jep standing" fill sizes="(max-width: 800px) 90vw, 520px" unoptimized /></figure>
+          <figure className="biography-portrait"><Image src="/photos/about-standing.webp" alt="Evans Jep standing" fill sizes="(max-width: 800px) 90vw, 520px" unoptimized loading="eager" /></figure>
         </section>
         <section id="faith" className="biography-conviction">
           <h2>Faith and personal convictions.</h2>
