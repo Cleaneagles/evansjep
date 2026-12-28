@@ -40,3 +40,16 @@ test("malformed slugs, paths, dates, references and section anchors fail validat
     /Invalid related publication/,
   );
 });
+
+
+test("future publication, approval and revision dates are withheld from the public projection", () => {
+  const [essay, research] = fixtures;
+  const futureResearch = { ...research, firstPublished: "2027-01-01", approval: { status: "approved", date: "2027-01-01" } };
+  const before = publicPublications([essay, futureResearch], "2026-12-28");
+  assert.deepEqual(before.map(publicationPath), ["/thinking/fixture-essay"]);
+  assert.deepEqual(before[0].related, []);
+  assert.equal(publicPublications([essay, futureResearch], "2027-01-01").length, 2);
+  const approvedLater = { ...essay, related: [], approval: { status: "approved", date: "2027-01-01" } };
+  assert.equal(publicPublications([approvedLater], "2026-12-28").length, 0);
+  assert.equal(publicPublications([{ ...essay, related: [], revised: "2027-01-01" }], "2026-12-28").length, 0);
+});

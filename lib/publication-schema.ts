@@ -92,7 +92,7 @@ export function publicationBookmark(record: Pick<Publication, "collection" | "sl
   };
 }
 
-export function publicPublications(input: unknown): Publication[] {
+export function publicPublications(input: unknown, asOf = new Date().toISOString().slice(0, 10)): Publication[] {
   const all = z.array(publication).parse(input);
   const paths = new Set<string>();
   const approved = all.filter(({ approval }) => approval.status === "approved");
@@ -120,7 +120,12 @@ export function publicPublications(input: unknown): Publication[] {
       throw new Error(`Invalid related publication in ${path}`);
   }
 
-  return approved.sort(
+  // A future revision replaces the only stored body; withhold it until eligible.
+  // Earlier versions cannot be reconstructed from the public register.
+  const eligible = approved.filter(record => record.approval.status === "approved" &&
+    record.approval.date <= asOf && record.firstPublished <= asOf && (!record.revised || record.revised <= asOf));
+  const eligiblePaths = new Set(eligible.map(publicationPath));
+  return eligible.map(record => ({ ...record, related: record.related.filter(item => eligiblePaths.has(publicationPath(item))) })).sort(
     (a, b) =>
       b.firstPublished.localeCompare(a.firstPublished) ||
       publicationPath(a).localeCompare(publicationPath(b)),

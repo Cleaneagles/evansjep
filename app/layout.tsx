@@ -6,6 +6,7 @@ import "./editorial.css";
 import "./home.css";
 import "./experience.css";
 import "./mobile-cinematic.css";
+import "./knowledge.css";
 import type { Metadata } from "next";
 import { Instrument_Serif, Manrope } from "next/font/google";
 

@@ -34,6 +34,7 @@ export default function Thinking() {
       <EditorialDistribution section="insights" />
       <section aria-labelledby="knowledge-library">
         <h2 id="knowledge-library" tabIndex={-1}>Explore the knowledge library</h2>
+        <p><Link className="text-link" href="/archive">Browse the approved publication archive</Link></p>
         <ul className="editorial-list experience-directory">
           <li><h3><Link href="/research">Research</Link></h3><p>Questions, methods and reproducible experiments.</p></li>
           <li>

@@ -43,3 +43,18 @@ test("approved research can be bookmarked and reopened from the device library",
   await page.getByRole("button", { name: "Remove from My Library" }).click();
   await expect(page.getByRole("button", { name: "Save to My Library" })).toBeVisible();
 });
+
+
+test("unified public archive includes approved books and essays but no private or draft records", async ({ page }) => {
+  await page.goto("/archive?sort=newest");
+  const results = page.locator(".knowledge-directory-results");
+  await expect(results.getByRole("link", { name: "Synthetic publication fixture" })).toBeVisible();
+  await expect(results.getByRole("link", { name: "Synthetic archive & essay" })).toBeVisible();
+  await expect(results.getByRole("link", { name: "Synthetic research" })).toBeVisible();
+  await expect(results).not.toContainText("Synthetic draft marker");
+  await expect(results).not.toContainText("Draft synthetic book");
+  await page.goto("/discover?source=publications&q=synthetic");
+  await expect(page.locator(".knowledge-directory-results").getByRole("link", { name: "Synthetic research" })).toBeVisible();
+  await expect(page.locator(".knowledge-directory-results").getByRole("link", { name: "Synthetic publication fixture" })).toBeVisible();
+  await expect(page.locator(".knowledge-directory-results")).not.toContainText("Synthetic draft marker");
+});

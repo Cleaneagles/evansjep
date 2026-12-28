@@ -1,7 +1,11 @@
 import Link from "next/link";
 import { Editorial } from "@/components/Editorial";
 import { pageMetadata } from "@/lib/metadata";
-import { publications, publicationPath, collectionNames } from "@/lib/publications";
+import { KnowledgeDirectory } from "@/components/KnowledgeDirectory";
+import { approvedKnowledge } from "@/lib/knowledge-index";
+import { readKnowledgeFilters } from "@/lib/knowledge-search";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = pageMetadata("Living Knowledge Archive", "Explore approved public records and existing knowledge collections.", "/archive");
 
@@ -13,33 +17,17 @@ const destinations = [
   { title: "Books and publications", href: "/books", description: "Available publication catalogue." },
 ];
 
-export default function Archive() {
+export default async function Archive({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const records = approvedKnowledge();
+  const requested = readKnowledgeFilters(await searchParams);
+  const filters = { ...requested, source: requested.source === "research" || requested.source === "publications" ? requested.source : "all" as const };
   return (
     <Editorial title="Living Knowledge Archive" intro="A connected record of approved writings, research and public knowledge.">
       <Link className="text-link" href="/discover">Search the knowledge library</Link>
       <section aria-labelledby="archive-records">
         <h2 id="archive-records">Approved publications</h2>
-        <p>{publications.length} approved records. Drafts and private material are not included.</p>
-        {publications.length === 0 && <p>No approved publication records have been released yet.</p>}
-        {publications.length > 0 && Object.entries(collectionNames).map(([collection, label]) => {
-          const entries = publications.filter(record => record.collection === collection);
-          return (
-            <section key={collection} className="reading-section">
-              <h3>{label} ({entries.length})</h3>
-              {entries.length === 0 ? <p>No approved records in this collection.</p> : (
-                <ul className="editorial-list">
-                  {entries.map(record => (
-                    <li key={publicationPath(record)}>
-                      <h4><Link href={publicationPath(record)}>{record.title}</Link></h4>
-                      <p>{record.description}</p>
-                      <small>{record.author} · <time dateTime={record.firstPublished}>{record.firstPublished}</time>{record.revised && <> · Revised <time dateTime={record.revised}>{record.revised}</time></>}</small>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </section>
-          );
-        })}
+        <p>{records.length} approved records, including books and publications. Drafts and private material are not included.</p>
+        <KnowledgeDirectory records={records} filters={filters} path="/archive" />
       </section>
       <section aria-labelledby="archive-collections">
         <h2 id="archive-collections">Explore related public collections</h2>

@@ -1,0 +1,96 @@
+/* EJ-EDITORIAL-009: compact, server-rendered public discovery. */
+.knowledge-destinations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  margin-bottom: 1.2rem;
+}
+.knowledge-destinations a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--forest);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.knowledge-directory {
+  margin-block: 1.5rem 2rem;
+}
+.knowledge-directory .knowledge-directory-search {
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  align-items: end;
+  max-width: none;
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  border-radius: .5rem;
+  background: var(--stone);
+  gap: .9rem;
+}
+.knowledge-field {
+  display: grid;
+  gap: .4rem;
+  min-width: 0;
+}
+.knowledge-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.5rem;
+}
+.knowledge-directory .knowledge-directory-results {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: none;
+  gap: .8rem;
+}
+.knowledge-directory-results > li {
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  border-radius: .5rem;
+  min-width: 0;
+}
+.knowledge-directory-results > li > small {
+  margin: 0 0 .4rem;
+}
+.knowledge-directory-results h2 {
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+}
+.knowledge-pagination a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+}
+.knowledge-directory-results h2 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: .2em;
+}
+.knowledge-directory-results .publication-meta {
+  font-size: .85rem;
+  color: var(--graphite);
+}
+.knowledge-pagination {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  text-align: center;
+  gap: .5rem;
+  border-top: 1px solid var(--rule);
+}
+.knowledge-empty {
+  margin-top: .8rem;
+  padding: 1.25rem;
+  background: var(--stone);
+  border: 1px solid var(--rule);
+  border-radius: .5rem;
+}
+@media (max-width: 50rem) {
+  .knowledge-directory .knowledge-directory-search,
+  .knowledge-directory .knowledge-directory-results {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

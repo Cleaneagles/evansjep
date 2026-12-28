@@ -1,0 +1,63 @@
+import "server-only";
+import { books } from "./books";
+import { readingRecords } from "./divine-architecture/reading";
+import { lessons } from "./engineering-lessons";
+import { publications, publicationPath, collectionNames } from "./publications";
+import { researchInquiries } from "./research-inquiries";
+import type { KnowledgeResource } from "./knowledge-search";
+
+export function approvedKnowledge(): KnowledgeResource[] {
+  return [
+    ...publications.map<KnowledgeResource>(p => ({
+      id: publicationPath(p), title: p.title, description: p.description, author: p.author,
+      category: collectionNames[p.collection], topics: p.topics, date: p.firstPublished,
+      source: p.collection === "research" ? "research" : "publications", kind: "publication", href: publicationPath(p),
+    })),
+    ...books().map<KnowledgeResource>(b => ({
+      id: `book:${b.slug}`, title: b.title, description: b.description, author: b.author,
+      category: "Book", topics: b.topics, date: b.publishedAt?.slice(0, 10),
+      source: "publications", kind: "book", href: `/books/${b.slug}`,
+    })),
+  ];
+}
+
+export function publicKnowledge(): KnowledgeResource[] {
+  const destinations = [
+    ["About", "Personal identity and life journey", "/about"],
+    ["Enterprise ecosystem", "Institutional direction and approved venture records", "/enterprise"],
+    ["Impact & Legacy", "Documented contributions and long-term aspirations", "/impact"],
+    ["Learning Journeys", "Structured technical learning", "/journeys"],
+    ["Living Knowledge Archive", "Approved public records", "/archive"],
+    ["Founder’s Office", "Strategic direction and professional engagement", "/founder"],
+    ["Intelligence Atlas", "Connected knowledge pathways", "/atlas"],
+    ["Faith & Convictions", "Personal biblical foundations and declarations", "/faith"],
+    ["PECTRAN", "Independent enterprise introduction", "/pectran"],
+    ["My Library", "Personal learning workspace", "/my-library"],
+    ["The Forum", "Intellectual exchange", "/community"],
+    ["Current focus", "Areas of inquiry and development", "/focus"],
+    ["Collaboration", "Professional engagement", "/collaboration"],
+    ["Insights", "First principles and long-term thinking", "/thinking"],
+    ["Engineering Library", "Technical instruction and exercises", "/engineering"],
+  ];
+  return [
+    ...approvedKnowledge(),
+    ...destinations.map<KnowledgeResource>(([title, description, href]) => ({
+      id: href, title, description, href, category: "Platform destination", source: "platform", kind: "destination",
+    })),
+    ...lessons.map<KnowledgeResource>(l => ({
+      id: `lesson:${l.id}`, title: l.title, description: l.principle, category: l.domain,
+      source: "engineering", kind: "lesson", href: `/engineering/${l.id}`,
+    })),
+    ...researchInquiries.map<KnowledgeResource>(l => ({
+      id: `inquiry:${l.id}`, title: l.domain, description: `Instructional inquiry — ${l.exercise}`,
+      category: "Research exercises", source: "research", kind: "inquiry", href: `/engineering/${l.id}`,
+    })),
+    ...readingRecords.map<KnowledgeResource>(r => ({
+      id: r.id, title: r.title, description: `${r.reference} — ${r.kind === "Study topic" ? "Study prompt awaiting editorial review" : "Scripture reading reference"}`,
+      category: `Scripture ${r.kind}`, source: "scripture", kind: "scripture", href: r.href,
+    })),
+    { id: "/divine-architecture", title: "The Divine Architecture", description: "Scripture reading, human development and stewardship.", category: "Faith", source: "scripture", kind: "destination", href: "/divine-architecture" },
+    { id: "/research", title: "Research", description: "Questions and reproducible instructional experiments.", category: "Research", source: "research", kind: "destination", href: "/research" },
+    { id: "/books", title: "Books & Publications", description: "Approved editions and reading material.", category: "Publishing", source: "publications", kind: "destination", href: "/books" },
+  ];
+}
