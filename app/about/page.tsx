@@ -50,7 +50,7 @@ export default function About() {
           <h2>Faith and personal convictions.</h2>
           <p>{identity.foundation}</p>
           <Link href="/faith">Explore Faith &amp; Convictions</Link>
-          <figure className="biography-portrait"><Image src="/photos/about-seated.webp" alt="Evans Jep seated" fill sizes="(max-width: 800px) 90vw, 520px" unoptimized /></figure>
+          <figure className="biography-portrait"><Image src="/photos/about-seated.webp" alt="Evans Jep seated" fill sizes="(max-width: 800px) 90vw, 520px" unoptimized loading="eager" /></figure>
         </section>
         <figure className="ej-biography-still" aria-label="Editorial architectural study"><ArchitecturePicture asset="heritage" /></figure>
         <section id="method" className="reading reading-section">
