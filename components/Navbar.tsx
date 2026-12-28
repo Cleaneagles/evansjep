@@ -55,7 +55,7 @@ export function Navbar({ links }: { links: { href: string; label: string }[] }) 
           <Link href="/account" aria-current={current("/account")}>Account</Link>
         </div>
       </nav>
-      <Link href="/collaboration" className="masthead-cta" aria-label="Collaborate with Evans Jep"><span className="masthead-cta-label">Collaborate</span><span className="masthead-cta-compact">Connect</span><span aria-hidden="true">↗</span></Link>
+      <Link href="/collaboration" className="masthead-cta"><span className="masthead-cta-label">Collaborate</span><span className="masthead-cta-compact">Connect</span><span aria-hidden="true">↗</span></Link>
       <details
         className="mobile-nav"
         ref={menu}
