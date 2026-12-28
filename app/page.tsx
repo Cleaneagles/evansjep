@@ -1,6 +1,7 @@
 import { signatureMedia } from "@/lib/signature-media";
 import { CinematicBackground } from "@/components/CinematicBackground";
 import Link from "next/link";
+import Image from "next/image";
 import { JsonLd } from "@/components/JsonLd";
 import { annualWords } from "@/lib/annual-word";
 import { lessons } from "@/lib/engineering-lessons";
@@ -18,6 +19,14 @@ export const metadata = {
 
 function Arrow() {
   return <span className="home-arrow" aria-hidden="true" />;
+}
+
+function ChapterVisual({ source }: { source: string }) {
+  return (
+    <div className="chapter-visual" aria-hidden="true">
+      <Image src={source} alt="" fill sizes="(max-width: 800px) 90vw, 50vw" unoptimized />
+    </div>
+  );
 }
 
 export default function Home() {
@@ -61,6 +70,7 @@ export default function Home() {
       </section>
 
       <section className="home-knowledge home-chapter chapter-creation" aria-labelledby="home-knowledge-title">
+        <ChapterVisual source={signatureMedia("creation.webp")} />
         <div className="home-section-intro">
           <h2 id="home-knowledge-title">The intelligence behind creation.</h2>
           <p>
@@ -96,6 +106,7 @@ export default function Home() {
       </section>
 
       <section className="home-knowledge home-chapter chapter-focus" id="current-work" aria-labelledby="current-work-title">
+        <ChapterVisual source={signatureMedia("focus.webp")} />
         <div className="home-section-intro">
           <h2 id="current-work-title">What I’m building.</h2>
           <p>Explore current areas of inquiry, engineering and purposeful creation.</p>
@@ -109,6 +120,7 @@ export default function Home() {
       </section>
 
       <section className="home-discovery home-chapter chapter-understanding" aria-label="Explore the platform">
+        <ChapterVisual source={signatureMedia("understanding.webp")} />
         <div>
           <h2>Knowledge beyond the moment.</h2>
           <p>Read, learn, investigate and exchange ideas.</p>
@@ -123,6 +135,7 @@ export default function Home() {
       </section>
 
       <section className="home-spiritual home-chapter chapter-contemplation" aria-label="Faith and human development">
+        <ChapterVisual source={signatureMedia("contemplation.webp")} />
         <article>
           <h2>Created with purpose.</h2>
           <p>Scripture, human dignity, stewardship and spiritual formation.</p>
@@ -144,6 +157,7 @@ export default function Home() {
       </section>
 
       <section className="home-participate home-chapter chapter-enterprise" aria-label="Institution and collaboration">
+        <ChapterVisual source={signatureMedia("enterprise.webp")} />
         <article>
           <h2>PECTRAN</h2>
           <p>Architecting what comes next.</p>
