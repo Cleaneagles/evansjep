@@ -31,12 +31,12 @@ export function JourneyProgress({ journeys }: { journeys: Journey[] }) {
   const next = steps.find(step => !done.includes(step.id));
   return (
     <>
-      <label className="workspace-form">
-        Learning journey
-        <select value={selected} onChange={event => setSelected(event.target.value)}>
+      <div className="workspace-form">
+        <label htmlFor="learning-journey">Learning journey</label>
+        <select id="learning-journey" value={selected} onChange={event => setSelected(event.target.value)}>
           {journeys.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
         </select>
-      </label>
+      </div>
       <section aria-label="Learning milestones">
         <h2>{journey.title}</h2>
         <p>{journey.description}</p>

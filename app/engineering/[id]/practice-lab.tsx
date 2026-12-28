@@ -13,7 +13,7 @@ function BudgetLab() {
       <h2 id="budget-lab">Error budget laboratory</h2>
       <p>Change the synthetic measurement window, objective and unsuccessful requests. The model counts request outcomes, not time-based availability or latency.</p>
       <label>Eligible requests: {total}<input type="range" min="0" max="10000" step="100" value={total} onChange={e => { const count = Number(e.target.value); setTotal(count); setFailures(previous => Math.min(previous, count)); }} /></label>
-      <label>Target success rate<select value={target} onChange={e => setTarget(Number(e.target.value))}><option value="9900">99%</option><option value="9990">99.9%</option><option value="9999">99.99%</option></select></label>
+      <div><label htmlFor="budget-target">Target success rate</label><select id="budget-target" value={target} onChange={e => setTarget(Number(e.target.value))}><option value="9900">99%</option><option value="9990">99.9%</option><option value="9999">99.99%</option></select></div>
       <label>Unsuccessful requests: {failures}<input type="range" min="0" max={Math.min(total, 100)} value={failures} onChange={e => setFailures(Number(e.target.value))} /></label>
       <div role="status">
         <p>Allowed failures: {result.allowed}. Remaining budget: {result.remaining}.</p>
@@ -63,7 +63,7 @@ function ReleaseLab() {
         <label><input type="checkbox" checked={checks} onChange={e => { setChecks(e.target.checked); setPromoted(false); setHealthy(null); }} /> Candidate checks passed</label>
         <label><input type="checkbox" checked={authorized} onChange={e => { setAuthorized(e.target.checked); setPromoted(false); setHealthy(null); }} /> Release explicitly authorized</label>
         <label><input type="checkbox" checked={promoted} disabled={!eligible} onChange={e => { setPromoted(e.target.checked); setHealthy(null); }} /> Promote synthetic artifact</label>
-        <label>Live verification<select disabled={!eligible || !promoted} value={healthy === null ? "pending" : healthy ? "passed" : "failed"} onChange={e => setHealthy(e.target.value === "pending" ? null : e.target.value === "passed")}><option value="pending">Not run</option><option value="passed">Passed</option><option value="failed">Failed</option></select></label>
+        <div><label htmlFor="release-live-verification">Live verification</label><select id="release-live-verification" disabled={!eligible || !promoted} value={healthy === null ? "pending" : healthy ? "passed" : "failed"} onChange={e => setHealthy(e.target.value === "pending" ? null : e.target.value === "passed")}><option value="pending">Not run</option><option value="passed">Passed</option><option value="failed">Failed</option></select></div>
       </fieldset>
       <ol className={styles.labFlow} aria-label="Release stage flow">{stages.map(([label, done]) => <li key={label}><strong>{label}</strong><span>{done ? "Complete" : "Pending"}</span></li>)}</ol>
       <p role="status">{releaseDecision(build, checks, authorized, promoted, healthy)}</p>
