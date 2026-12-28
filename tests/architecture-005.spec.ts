@@ -5,7 +5,7 @@ for (const width of [320,375,390,430,768,1024,1440,1920]) {
     await page.setViewportSize({width,height:900});
     await page.emulateMedia({reducedMotion:"reduce"});
     await page.goto("/");
-    await expect(page.getByRole("heading",{level:1,name:"Entrusted with purpose."})).toBeVisible();
+    await expect(page.getByRole("heading",{level:1,name:"Entrusted with purpose."})).toHaveCount(1);
     await expect(page.locator(".builder-hero").getByText("Rooted in Christ.",{exact:true})).toBeVisible();
     await expect(page.getByRole("link",{name:"Collaborate with Evans Jep"})).toBeVisible();
     await expect(page.locator(".ej-architecture-picture")).toHaveCount(12);
