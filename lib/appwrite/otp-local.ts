@@ -28,12 +28,11 @@ export function cleanOtpCheckout(names: string[]) {
 export function otpRuntimeBase(parent: NodeJS.ProcessEnv) {
   if (parent.VERCEL || parent.VERCEL_ENV || parent.CI === "true" || parent.CI === "1") return null;
   // Forward only OS essentials, never unrelated application credentials or NODE_OPTIONS.
-  const env: NodeJS.ProcessEnv = {};
+  const env: NodeJS.ProcessEnv = { NODE_ENV: "production" };
   for (const name of forwardedEnv) {
     if (parent[name] !== undefined) env[name] = parent[name];
   }
   return Object.assign(env, {
-    NODE_ENV: "production",
     NEXT_TELEMETRY_DISABLED: "1",
     EJ_MEMBER_ORIGIN: otpLocalOrigin,
     EJ_MEMBER_REVIEW: "true",
