@@ -13,6 +13,7 @@ import { ClosureReview } from "@/components/AccountLibrary";
 import { EditorialWorkspace } from "@/components/EditorialWorkspace";
 import { canEdit, canApprove } from "@/lib/editorial-workflow";
 import Link from "next/link";
+import { commercialReviewAvailable } from "@/lib/commercial-review";
 import styles from "../intellectual.module.css";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Administrative workspace", robots: { index: false, follow: false } };
@@ -25,6 +26,7 @@ export default async function Administration() {
           Administrative review is disabled until the isolated acceptance project and server-controlled
           roles are verified.
         </p>
+        {commercialReviewAvailable(process.env) && <p><Link href="/client-workspace">Review the fictional commercial workspace</Link> without live authority or customer records.</p>}
       </main>
     );
   const user = await currentMember().catch(() => null);
