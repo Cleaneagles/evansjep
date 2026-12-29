@@ -7,10 +7,10 @@ export function StorefrontDemo() {
   const [basket, setBasket] = useState<DemoBasket>({});
   const { count, total } = summarizeBasket(basket);
   return (
-    <div className="ej-storefront" aria-label="Interactive storefront example">
+    <div className="ej-storefront" role="group" aria-label="Interactive storefront example">
       <div className="ej-storefront-masthead">
         <div><strong>FORM &amp; FIELD</strong><span>Illustrative shop · NGN</span></div>
-        <div className="ej-storefront-count" aria-label="Basket item count">Bag {count}</div>
+        <div className="ej-storefront-count">Bag {count}</div>
       </div>
       <div className="ej-storefront-collection">
         <strong>Everyday essentials.</strong>
@@ -30,7 +30,7 @@ export function StorefrontDemo() {
               </div>
               <div className="ej-product-controls">
                 <button type="button" aria-label={`Remove ${product.name}`} disabled={quantity === 0} onClick={() => setBasket(current => changeQuantity(current, product.id, -1))}>−</button>
-                <span aria-label={`${product.name} quantity`}>{quantity}</span>
+                <span>{quantity}</span>
                 <button type="button" aria-label={`Add ${product.name}`} disabled={quantity === quantityLimit} onClick={() => setBasket(current => changeQuantity(current, product.id, 1))}>+</button>
               </div>
             </li>

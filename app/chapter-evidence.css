@@ -102,10 +102,10 @@ html .home-feature .chapter-evidence .chapter-evidence-kind {
   color: #fff;
   cursor: pointer;
 }
-.ej-storefront button:disabled { background: #e8ebe5; border-color: #9daaa1; color: #526159; cursor: default; opacity: 1; }
 .ej-product-controls span { font-size: .8rem; font-weight: 650; color: #1b2723; }
 .ej-storefront-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .55rem; padding-top: .65rem; border-top: 1px solid #9ba99e; font-size: .85rem; }
 .ej-storefront-summary button { font-size: .78rem; }
+.ej-storefront button:disabled { background: #e8ebe5; border-color: #9daaa1; color: #526159; cursor: default; opacity: 1; }
 html .ej-storefront .ej-demo-notice, html .ej-policy-preview .ej-demo-notice { font-size: .73rem; color: #43554c; line-height: 1.4; margin: 0; }
 .ej-storefront button:focus-visible { outline: 2px solid #17667c; outline-offset: 3px; }
 .ej-policy-preview { display: grid; gap: .7rem; }
