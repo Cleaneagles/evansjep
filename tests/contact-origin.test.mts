@@ -16,6 +16,8 @@ test("rejects cross-origin browser requests and spoofed same-origin metadata", (
   assert.equal(contactOriginAllowed(request("https://attacker.example", "cross-site")), false);
   assert.equal(contactOriginAllowed(request("https://attacker.example", "same-origin")), false);
   assert.equal(contactOriginAllowed(request("null", "same-origin")), false);
+  assert.equal(contactOriginAllowed(request("https://evansjep.example/path", "same-origin")), false);
+  assert.equal(contactOriginAllowed(request("https://user@evansjep.example", "same-origin")), false);
   assert.equal(contactOriginAllowed(request("https://evansjep.example", "same-site")), false);
 });
 test("allows originless requests only as a compatibility measure", () => {

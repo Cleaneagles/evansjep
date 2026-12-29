@@ -3,7 +3,7 @@ name: Engineering checks
 on:
   pull_request:
   push:
-    branches: [main, review/ej-012a-personal-heritage]
+    branches: [main, review/ej-012a-personal-heritage, review/ej-006g2-commercial-acceptance]
 
 permissions:
   contents: read

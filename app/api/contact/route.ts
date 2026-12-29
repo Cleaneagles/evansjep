@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { readContactBody, validateContactPayload } from "@/lib/contact";
 import { contactClient } from "@/lib/supabase";
+import { reserveContactQuota } from "@/lib/contact-rate-limit";
 import { contactOriginAllowed } from "@/lib/contact-origin";
 
 const errors = {
@@ -30,6 +31,16 @@ export async function POST(request: Request) {
   try {
     const client = contactClient();
     if (client) {
+      const quota = await reserveContactQuota(request, validation.email);
+      if (quota === "limited") {
+        return NextResponse.json(
+          { error: "Too many correspondence attempts. Please try again later." },
+          { status: 429, headers: { "Retry-After": "600", "Cache-Control": "no-store" } },
+        );
+      }
+      if (quota !== "allowed") {
+        return NextResponse.json({ error: "The contact form is currently unavailable." }, { status: 503 });
+      }
       const { error } = await client.from("contacts").insert({
         email: validation.email,
         message: validation.message,
