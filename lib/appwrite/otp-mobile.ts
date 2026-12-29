@@ -1,5 +1,5 @@
 // Android review core. No HTTP listener, browser cookie, credential store, or provider import.
-import { createOtpCoordinator } from "./otp-challenge.ts";
+import type { createOtpCoordinator } from "./otp-challenge.ts";
 import { otpFixtureNames } from "./otp-local.ts";
 import type { OtpIdentity, OtpRole } from "./otp-review.ts";
 
