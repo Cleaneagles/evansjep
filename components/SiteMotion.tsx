@@ -12,6 +12,9 @@ const targets = [
   "main .editorial-list > li",
   "main [class*='directory'] > li",
   "main .biography-portrait",
+  "main .home-founder-image",
+  "main .chapter-visual",
+  "main .biography-chapter-background",
 ].join(", ");
 
 /** Settle newly encountered content once; never hide unobserved content. */

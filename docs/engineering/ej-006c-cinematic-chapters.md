@@ -26,7 +26,7 @@ Scope: protected review branch only. No main merge, production release, producti
 - [Simon Sinek](https://simonsinek.com/our-why): move from personal purpose to practical learning and institutional direction.
 - [Chris Do / The Futur](https://thefutur.com/people/chris-do): founder story connects biography, work, education and useful resources. Connect real existing Evans Jep material rather than claiming completed projects.
 
-No attempt was made to reproduce the sites' exact interaction implementation. Motion respects OS reduced motion, data saver, and the existing persistent setting. No scroll locking or hidden initial text.
+Live observation of Tobias’s homepage confirmed a progressive founder portrait reveal. Evans Jep uses a smaller, image-only two-second settling movement as chapters enter, with content always visible. No attempt was made to reproduce the sites' exact interaction implementation. Motion respects OS reduced motion, data saver, and the existing persistent setting. No scroll locking or hidden initial text.
 
 ## Verification
 

@@ -29,65 +29,6 @@
   to { transform: scale(1); }
 }
 
-.home-experience > .home-founder-story {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: center;
-  overflow: hidden;
-  min-height: clamp(34rem, 52vw, 46rem);
-  padding-block: clamp(2.5rem, 8vw, 7rem);
-  background: #183940;
-  color: #fff;
-}
-.home-experience .home-founder-story .home-founder-image {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 60%;
-  min-height: 0;
-  margin: 0;
-  aspect-ratio: auto;
-  z-index: -2;
-}
-.home-experience .home-founder-story .home-founder-image img {
-  object-fit: cover;
-  object-position: 24% 26%;
-  filter: none;
-}
-.home-experience > .home-founder-story::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(90deg, transparent 12%, #18394012 33%, #183940d9 51%, #183940 64%);
-}
-.home-experience .home-founder-story .home-founder-copy {
-  padding: 0;
-  margin-inline-start: auto;
-  width: min(100%, 32rem);
-  align-self: center;
-}
-.home-experience .home-founder-story .home-founder-copy .home-founder-name {
-  color: #e0eceb;
-}
-.home-experience .home-founder-story .home-founder-copy h2 {
-  color: #fff;
-  font-size: clamp(3rem, 5.3vw, 5.4rem);
-  max-width: 12ch;
-}
-.home-experience .home-founder-story .home-founder-copy p {
-  color: #f0f5f5;
-  max-width: 42ch;
-}
-.home-experience .home-founder-story .home-founder-copy .home-link {
-  color: #fff;
-}
-.home-experience .home-founder-story :focus-visible {
-  outline-color: #fff;
-}
-
 /* Each registered still is a background for its chapter, not a separate tile. */
 html .home-experience > .home-chapter {
   position: relative;
@@ -172,117 +113,12 @@ html .home-experience > .home-chapter.chapter-creation {
   margin-top: 1rem;
 }
 
-/* Portrait chapters: the image is an environmental layer, never a gallery. */
-.editorial .biography-editorial .biography-photo-chapter {
-  isolation: isolate;
-  position: relative;
-  overflow: hidden;
-  min-height: 35rem;
-  display: flex;
-  align-items: center;
-  background: #183940;
-  color: #fff;
-  padding: clamp(2rem, 5vw, 4.5rem);
-}
-.biography-photo-chapter .biography-chapter-background {
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: 62%;
-  z-index: -2;
-}
-.biography-chapter-background img {
-  object-fit: cover;
-  object-position: center 25%;
-  filter: none;
-}
-.biography-photo-chapter::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(90deg, #183940 0%, #183940 34%, #183940df 46%, #18394024 75%, transparent 100%);
-}
-.biography-photo-chapter .biography-photo-copy {
-  width: min(100%, 34rem);
-  min-width: 0;
-}
-.editorial .biography-photo-copy :is(h2, h3, p, a, li) {
-  color: #fff;
-}
-.editorial .biography-photo-copy h2 {
-  font-size: clamp(2.35rem, 4.1vw, 3.8rem);
-  line-height: 1.1;
-  text-wrap: balance;
-}
-.editorial .biography-photo-copy p {
-  line-height: 1.65;
-}
-.biography-photo-copy .biography-pursuits-list {
-  list-style: none;
-  max-width: 34rem;
-  margin: 1.25rem 0 0;
-  padding: 0;
-}
-.biography-pursuits-list > li {
-  border-top: 1px solid #ffffff6b;
-  padding-block: .65rem;
-}
-.biography-pursuits-list > li h3 {
-  margin: 0;
-}
-.biography-pursuits-list > li p {
-  margin: .25rem 0 0;
-}
-.biography-photo-copy a {
-  text-decoration: underline;
-  text-underline-offset: .2em;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
-.biography-photo-copy :focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 4px;
-}
-.biography-personal .biography-chapter-background img {
-  object-position: 38% 55%;
-}
-@media (max-width: 70rem) and (min-width: 50.001rem) {
-  .home-experience .home-founder-story .home-founder-copy {
-    width: 49%;
-  }
-}
 @media (max-width: 50rem) {
   .home-experience .builder-hero::after {
     background: linear-gradient(0deg, #111519 0%, #111519e8 25%, #111519bd 49%, #11151942 69%, transparent 90%);
   }
   .home-experience .builder-hero .cinematic-poster {
     object-position: 52% center;
-  }
-  .home-experience > .home-founder-story {
-    align-content: end;
-    min-height: 43rem;
-    padding-block: clamp(21rem, 95vw, 30rem) 2.5rem;
-  }
-  .home-experience .home-founder-story .home-founder-image {
-    inset: 0 0 auto;
-    width: 100%;
-    height: min(76%, 35rem);
-  }
-  .home-experience .home-founder-story .home-founder-image img {
-    object-position: 35% top;
-  }
-  .home-experience > .home-founder-story::after {
-    height: min(76%, 35rem);
-    background: linear-gradient(0deg, #183940 0%, #183940d9 16%, #18394027 52%, transparent 78%);
-  }
-  .home-experience .home-founder-story .home-founder-copy {
-    margin: 0;
-    width: 100%;
-  }
-  .home-experience .home-founder-story .home-founder-copy h2 {
-    font-size: clamp(2.6rem, 10vw, 4rem);
   }
   html .home-experience > .home-chapter {
     grid-template-columns: minmax(0, 1fr);
@@ -308,21 +144,14 @@ html .home-experience > .home-chapter.chapter-creation {
   .home-experience > .home-participate > article + article {
     padding-top: 1.35rem;
   }
-  .editorial .biography-editorial .biography-photo-chapter {
-    align-items: end;
-    min-height: 0;
-    padding: clamp(21rem, 100vw, 30rem) 1.25rem 2rem;
+}
+
+/* Entrance movement is image-only; content remains visible and interactive. */
+@media (prefers-reduced-motion: no-preference) {
+  #main-content :is(.home-founder-image, .chapter-visual, .biography-chapter-background)[data-ej-reveal="entered"] {
+    animation: none;
   }
-  .biography-photo-chapter .biography-chapter-background {
-    inset: 0 0 auto;
-    width: 100%;
-    height: clamp(26rem, 110vw, 36rem);
-  }
-  .biography-photo-chapter::after {
-    height: clamp(26rem, 110vw, 36rem);
-    background: linear-gradient(0deg, #183940 0%, #183940e8 22%, #1839404d 49%, transparent 85%);
-  }
-  .biography-personal .biography-chapter-background img {
-    object-position: 38% 63%;
+  #main-content :is(.home-founder-image, .chapter-visual, .biography-chapter-background)[data-ej-reveal="entered"] img {
+    animation: ej-photographic-settle 2s cubic-bezier(.16, 1, .3, 1) both;
   }
 }

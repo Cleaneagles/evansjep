@@ -1,0 +1,91 @@
+/* Founder transition — photograph and copy in one environment. */
+.home-experience > .home-founder-story {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  overflow: hidden;
+  min-height: clamp(34rem, 52vw, 46rem);
+  padding-block: clamp(2.5rem, 8vw, 7rem);
+  background: #183940;
+  color: #fff;
+}
+.home-experience .home-founder-story .home-founder-image {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 60%;
+  min-height: 0;
+  margin: 0;
+  aspect-ratio: auto;
+  z-index: -2;
+}
+.home-experience .home-founder-story .home-founder-image img {
+  object-fit: cover;
+  object-position: 24% 26%;
+  filter: none;
+}
+.home-experience > .home-founder-story::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 12%, #18394012 33%, #183940d9 51%, #183940 64%);
+}
+.home-experience .home-founder-story .home-founder-copy {
+  padding: 0;
+  margin-inline-start: auto;
+  width: min(100%, 32rem);
+  align-self: center;
+}
+.home-experience .home-founder-story .home-founder-copy .home-founder-name {
+  color: #e0eceb;
+}
+.home-experience .home-founder-story .home-founder-copy h2 {
+  color: #fff;
+  font-size: clamp(3rem, 5.3vw, 5.4rem);
+  max-width: 12ch;
+}
+.home-experience .home-founder-story .home-founder-copy p {
+  color: #f0f5f5;
+  max-width: 42ch;
+}
+.home-experience .home-founder-story .home-founder-copy .home-link {
+  color: #fff;
+}
+.home-experience .home-founder-story :focus-visible {
+  outline-color: #fff;
+}
+
+@media (max-width: 70rem) and (min-width: 50.001rem) {
+  .home-experience .home-founder-story .home-founder-copy {
+    width: 49%;
+  }
+}
+@media (max-width: 50rem) {
+  .home-experience > .home-founder-story {
+    align-content: end;
+    min-height: 43rem;
+    padding-block: clamp(21rem, 95vw, 30rem) 2.5rem;
+  }
+  .home-experience .home-founder-story .home-founder-image {
+    inset: 0 0 auto;
+    width: 100%;
+    height: min(76%, 35rem);
+  }
+  .home-experience .home-founder-story .home-founder-image img {
+    object-position: 35% top;
+  }
+  .home-experience > .home-founder-story::after {
+    height: min(76%, 35rem);
+    background: linear-gradient(0deg, #183940 0%, #183940d9 16%, #18394027 52%, transparent 78%);
+  }
+  .home-experience .home-founder-story .home-founder-copy {
+    margin: 0;
+    width: 100%;
+  }
+  .home-experience .home-founder-story .home-founder-copy h2 {
+    font-size: clamp(2.6rem, 10vw, 4rem);
+  }
+}

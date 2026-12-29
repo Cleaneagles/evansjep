@@ -1,0 +1,95 @@
+/* Portrait chapters: the image is an environmental layer, never a gallery. */
+.editorial .biography-editorial .biography-photo-chapter {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  min-height: 35rem;
+  display: flex;
+  align-items: center;
+  background: #183940;
+  color: #fff;
+  padding: clamp(2rem, 5vw, 4.5rem);
+}
+.biography-photo-chapter .biography-chapter-background {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 62%;
+  z-index: -2;
+}
+.biography-chapter-background img {
+  object-fit: cover;
+  object-position: center 25%;
+  filter: none;
+}
+.biography-photo-chapter::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, #183940 0%, #183940 34%, #183940df 46%, #18394024 75%, transparent 100%);
+}
+.biography-photo-chapter .biography-photo-copy {
+  width: min(100%, 34rem);
+  min-width: 0;
+}
+.editorial .biography-photo-copy :is(h2, h3, p, a, li) {
+  color: #fff;
+}
+.editorial .biography-photo-copy h2 {
+  font-size: clamp(2.35rem, 4.1vw, 3.8rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.editorial .biography-photo-copy p {
+  line-height: 1.65;
+}
+.biography-photo-copy .biography-pursuits-list {
+  list-style: none;
+  max-width: 34rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+}
+.biography-pursuits-list > li {
+  border-top: 1px solid #ffffff6b;
+  padding-block: .65rem;
+}
+.biography-pursuits-list > li h3 {
+  margin: 0;
+}
+.biography-photo-copy .biography-pursuits-list > li p {
+  margin: .25rem 0 0;
+}
+.editorial .biography-photo-copy a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.biography-photo-copy :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+.biography-personal .biography-chapter-background img {
+  object-position: 38% 55%;
+}
+@media (max-width: 50rem) {
+  .editorial .biography-editorial .biography-photo-chapter {
+    align-items: end;
+    min-height: 0;
+    padding: clamp(21rem, 100vw, 30rem) 1.25rem 2rem;
+  }
+  .biography-photo-chapter .biography-chapter-background {
+    inset: 0 0 auto;
+    width: 100%;
+    height: clamp(26rem, 110vw, 36rem);
+  }
+  .biography-photo-chapter::after {
+    height: clamp(26rem, 110vw, 36rem);
+    background: linear-gradient(0deg, #183940 0%, #183940e8 22%, #1839404d 49%, transparent 85%);
+  }
+  .biography-personal .biography-chapter-background img {
+    object-position: 38% 63%;
+  }
+}
