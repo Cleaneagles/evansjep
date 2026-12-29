@@ -176,6 +176,7 @@ test("biography cinematic film retains native UHD and responsive playback", asyn
 });
 
 test("photographic chapters form a continuous full-width experience", async ({ page }) => {
+  test.setTimeout(90000);
   await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "dark" });
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 844 });

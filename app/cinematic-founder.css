@@ -22,7 +22,7 @@
 }
 .home-experience .home-founder-story .home-founder-image img {
   object-fit: cover;
-  object-position: 24% 26%;
+  object-position: 24% top;
   filter: none;
 }
 .home-experience > .home-founder-story::after {
