@@ -111,7 +111,7 @@ export default function About() {
           <p><Link href="/media">Media information</Link></p>
           <p><Link href="/contact">Contact and enquiries</Link></p>
         </section>
-        <section className="biography-closing ej-biography-closing"><h2>Creating lasting value and advancing God’s purpose.</h2><Link className="ej-panel-action" href="/collaboration">Explore collaboration</Link></section>
+        <section className="biography-closing ej-biography-closing"><h2>Creating lasting value and advancing God’s purpose.</h2></section>
       </div>
     </Editorial>
   );

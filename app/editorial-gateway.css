@@ -97,8 +97,7 @@
   font-size: clamp(1.35rem, 2.2vw, 1.7rem);
   line-height: 1.25;
 }
-.ej-institution .ej-panel-action,
-.biography-editorial .ej-panel-action {
+.ej-institution .ej-panel-action {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -112,8 +111,7 @@
   text-underline-offset: .2em;
   font-weight: 600;
 }
-.ej-institution .ej-panel-action:focus-visible,
-.biography-editorial .ej-panel-action:focus-visible {
+.ej-institution .ej-panel-action:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 4px;
 }
