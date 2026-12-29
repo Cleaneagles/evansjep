@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { identity } from "@/lib/identity";
 import { pageMetadata } from "@/lib/metadata";
 import { startingPoints } from "@/lib/starting-points";
+import { professionalServices } from "@/lib/professional-services";
 
 const mission = "A founder-led platform for knowledge, technology, enterprise and meaningful creation.";
 
@@ -62,6 +63,7 @@ export default function Home() {
           <Link href="/engineering"><span>Learn a concept</span><Arrow /></Link>
           <Link href="/studio"><span>Practice a skill</span><Arrow /></Link>
           <Link href="/research"><span>Investigate a question</span><Arrow /></Link>
+          <Link href="/services"><span>Get professional project support</span><Arrow /></Link>
         </aside>
       </section>
 
@@ -98,6 +100,24 @@ export default function Home() {
           ))}
         </ul>
       </section>
+
+      <aside className="home-commercial" aria-labelledby="home-commercial-title">
+        <div className="home-commercial-intro">
+          <h2 id="home-commercial-title">Build with professional support.</h2>
+          <p>Plan a real project around the needs of your business, audience or organization. Explore a service, prepare a brief and consider a tailored quotation before committing.</p>
+          <Link href="/services" className="home-commercial-all">Explore all six services <Arrow /></Link>
+        </div>
+        <ul className="home-commercial-services">
+          {professionalServices.filter((service) => ["websites", "commerce", "products"].includes(service.id)).map((service) => (
+            <li key={service.id}>
+              <Link href={`/services/${service.id}`}>
+                <div><h3>{service.title}</h3><p>{service.description}</p></div>
+                <Arrow />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </aside>
 
       <section className="home-knowledge home-chapter home-feature chapter-creation" aria-labelledby="home-knowledge-title">
         <ChapterVisual source={signatureMedia("creation.webp")} />
@@ -167,7 +187,7 @@ export default function Home() {
         <p>Bring your idea, business or digital project into a considered development process.</p>
         <div className="home-actions">
           <Link href="/services" className="home-button">Explore professional services <Arrow /></Link>
-          <Link href="/contact" className="home-link">Send an enquiry <Arrow /></Link>
+          <Link href="/contact" className="home-link">Contact &amp; enquiry information <Arrow /></Link>
         </div>
       </section>
     </main>

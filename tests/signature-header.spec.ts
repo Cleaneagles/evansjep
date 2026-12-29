@@ -1,16 +1,16 @@
 import { expect, test } from "@playwright/test";
 
-test("signature header action and mark fit without overlap, and the action opens discovery", async ({ page }) => {
+test("signature header action and mark fit without overlap, and the action opens professional services", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "dark" });
   for (const width of [320, 390, 768, 1024, 1363]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/");
     const header = page.locator(".masthead");
     const brand = header.getByRole("link", { name: "Evans Jep home" });
-    const cta = header.getByRole("link", { name: "Explore the knowledge platform" });
+    const cta = header.getByRole("link", { name: "Work with me" });
     await expect(brand).toBeVisible();
     await expect(cta).toBeVisible();
-    await expect(cta).toHaveAttribute("href", "/discover");
+    await expect(cta).toHaveAttribute("href", "/services");
     const brandBounds = await brand.boundingBox();
     const ctaBounds = await cta.boundingBox();
     expect(brandBounds).not.toBeNull();
@@ -25,7 +25,7 @@ test("signature header action and mark fit without overlap, and the action opens
       expect((ctaBounds?.x ?? 0) + (ctaBounds?.width ?? 0)).toBeLessThanOrEqual(menuBounds?.x ?? 0);
     }
   }
-  await page.getByRole("link", { name: "Explore the knowledge platform" }).click();
-  await expect(page).toHaveURL(/\/discover$/u);
-  await expect(page.getByRole("heading", { level: 1, name: "Discover" })).toBeVisible();
+  await page.getByRole("link", { name: "Work with me" }).click();
+  await expect(page).toHaveURL(/\/services$/u);
+  await expect(page.getByRole("heading", { level: 1, name: "Build with clarity and purpose." })).toBeVisible();
 });

@@ -10,6 +10,12 @@ test("the homepage offers visible direct pathways and is the only site-directory
     await expect(beginning.getByRole("link", { name: "Learn a concept" })).toHaveAttribute("href", "/engineering");
     await expect(beginning.getByRole("link", { name: "Practice a skill" })).toHaveAttribute("href", "/studio");
     await expect(beginning.getByRole("link", { name: "Investigate a question" })).toHaveAttribute("href", "/research");
+    await expect(beginning.getByRole("link", { name: "Get professional project support" })).toHaveAttribute("href", "/services");
+    const commercial = page.getByRole("complementary", { name: "Build with professional support." });
+    await expect(commercial.getByRole("link", { name: "Explore all six services" })).toHaveAttribute("href", "/services");
+    for (const id of ["websites", "commerce", "products"]) {
+      await expect(commercial.locator(`a[href="/services/${id}"]`)).toHaveCount(1);
+    }
     await expect(page.locator(".home-directory")).toHaveCount(1);
     await expect(page.locator(".page-finale")).toHaveCount(0);
     await expect(page.getByRole("link", { name: "Evans Jep home" })).toHaveCount(2);

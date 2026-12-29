@@ -309,5 +309,5 @@ test("homepage ends with three concise professional perspectives and a clear inv
   await expect(perspectives.getByRole("link", { name: "Explore Practice Studio" })).toHaveAttribute("href", "/studio");
   await expect(landing.getByRole("heading", { name: "Created with purpose." })).toHaveCount(0);
   await expect(landing.locator(".home-closing").getByRole("link", { name: "Explore professional services" })).toHaveAttribute("href", "/services");
-  await expect(landing.locator(".home-closing").getByRole("link", { name: "Send an enquiry" })).toHaveAttribute("href", "/contact");
+  await expect(landing.locator(".home-closing").getByRole("link", { name: "Contact & enquiry information" })).toHaveAttribute("href", "/contact");
 });

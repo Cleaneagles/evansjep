@@ -87,12 +87,19 @@ test("scroll rhythm is progressive and respects motion preference", async ({ pag
   await page.goto("/");
   await expect(page.locator(".masthead")).toHaveCSS("background-color", "rgb(12, 14, 13)");
   const target = page.locator(".chapter-enterprise .home-section-intro");
+  await expect(page.locator("html")).toHaveAttribute("data-ej-motion", "on");
+  const image = page.locator(".chapter-enterprise .chapter-visual img");
+  if (await page.evaluate(() => CSS.supports("animation-timeline: view()") && CSS.supports("view-timeline-name: --ej-chapter"))) {
+    await expect(image).toHaveCSS("animation-name", "ej-chapter-drift");
+  }
   await expect(target).toHaveCSS("opacity", "1");
   await expect(target).toHaveAttribute("data-ej-reveal", "pending");
   await target.scrollIntoViewIfNeeded();
   await expect(target).toHaveAttribute("data-ej-reveal", "entered");
   await expect(target).toHaveCSS("opacity", "1");
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator("html")).not.toHaveAttribute("data-ej-motion", "on");
+  await expect(image).toHaveCSS("animation-name", "none");
   await expect(target).not.toHaveAttribute("data-ej-reveal", "entered");
   await expect(target).toHaveCSS("animation-name", "none");
   await page.goto("/books");

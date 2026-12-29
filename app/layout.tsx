@@ -19,6 +19,8 @@ import "./home-editorial-focus.css";
 import "./public-navigation.css";
 import "./public-opening.css";
 import "./public-experience.css";
+import "./kinetic-motion.css";
+import "./commercial-discovery.css";
 import type { Metadata } from "next";
 import { Instrument_Serif, Manrope } from "next/font/google";
 

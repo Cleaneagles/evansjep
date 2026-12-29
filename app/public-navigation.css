@@ -7,7 +7,7 @@
 .page-shell .masthead .desktop-nav {
   flex: 1;
   justify-content: center;
-  gap: clamp(.7rem, 1.6vw, 1.65rem);
+  gap: clamp(.55rem, 1.1vw, 1.25rem);
   flex-wrap: nowrap;
 }
 .page-shell .masthead .desktop-nav > a { font-weight: 550; white-space: nowrap; }
@@ -65,6 +65,6 @@
 @media (max-width: 36rem) {
   .page-shell .masthead { min-height: 4.25rem; }
   .page-shell .masthead .brand-lockup-image { width: clamp(7rem, 30vw, 8.4rem); }
-  .page-shell .masthead a.masthead-cta { padding-inline: .65rem; }
-  .masthead-cta-full { display: none; }
+  .page-shell .masthead a.masthead-cta { padding-inline: .5rem; }
+
 }

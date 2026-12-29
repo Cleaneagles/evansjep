@@ -39,11 +39,14 @@ function ScrollSettle() {
         delete element.dataset.ejReveal;
       }
       tracked.clear();
+      delete document.documentElement.dataset.ejMotion;
     }
 
     function observe() {
       reset();
-      if (motionDisabled() || !("IntersectionObserver" in window)) return;
+      if (motionDisabled()) return;
+      document.documentElement.dataset.ejMotion = "on";
+      if (!("IntersectionObserver" in window)) return;
 
       frame = requestAnimationFrame(() => {
         observer = new IntersectionObserver(

@@ -50,9 +50,10 @@ export function Navbar({ links }: { links: { href: string; label: string }[] }) 
       <BrandLockup />
       <nav className="desktop-nav" aria-label="Primary">
         {navigation()}
+        <Link href="/my-library" aria-current={current("/my-library")} onClick={closeMenu}>Library</Link>
       </nav>
-      <Link href="/discover" className="masthead-cta" aria-label="Explore the knowledge platform" aria-current={current("/discover")} onClick={closeMenu}>
-        <span>Explore<span className="masthead-cta-full"> knowledge</span></span> <span aria-hidden="true">↗</span>
+      <Link href="/services" className="masthead-cta" aria-current={current("/services")} onClick={closeMenu}>
+        <span>Work with me</span> <span aria-hidden="true">↗</span>
       </Link>
       <details
         className="mobile-nav"
@@ -102,6 +103,7 @@ export function Navbar({ links }: { links: { href: string; label: string }[] }) 
             <Link href="/engineering" onClick={closeMenu}>Learning resources</Link>
             <Link href="/studio" onClick={closeMenu}>Practice Studio</Link>
             <Link href="/books" onClick={closeMenu}>Publications</Link>
+            <Link href="/services" aria-current={current("/services")} onClick={closeMenu}>Professional services</Link>
           </div>
           <div id="display-preferences" className="display-preferences menu-display-preferences">
             <AppearanceControl />

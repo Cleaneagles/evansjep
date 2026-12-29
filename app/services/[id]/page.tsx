@@ -32,6 +32,7 @@ export default async function ServiceDetail({ params }: Props) {
         <h1>{service.title}</h1>
         <p>{service.description}</p>
         <Link href="#project-enquiry" className={styles.primary}>Prepare a project enquiry</Link>
+        {!correspondenceAvailable && <p>Enquiry submission is not available on this deployment. You can still prepare and download a private brief.</p>}
       </header>
       <section className={styles.outcome} aria-labelledby="service-outcome">
         <h2 id="service-outcome">Who this is for</h2>
