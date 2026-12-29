@@ -12,7 +12,8 @@
       "review/ej-006g7-commercial-journal": false,
       "review/ej-006g8-client-onboarding": false,
       "review/ej-006g9-staff-identity": false,
-      "review/ej-006g10d-local-otp": false
+      "review/ej-006g10d-local-otp": false,
+      "review/ej-006g10f-otp-boundary": false
     }
   }
 }

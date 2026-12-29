@@ -37,3 +37,7 @@ See [client registration and recovery](../engineering/ej-006g8-onboarding.md) be
 ### EJ-006G.9 access recovery
 
 Disable commercial review and restart before changing assignments. Preserve the existing configuration securely with its journal and independent checkpoints. Reassignment invalidates the journal binding. Use a fresh synthetic dataset for new assignments. See [identity checks and recovery](../engineering/ej-006g9-identity.md).
+
+### EJ-006G.10F local passwordless activation
+
+Use the [OTP boundary and acceptance checklist](../engineering/ej-006g10f-otp-boundary.md). Disable EJ_OTP_REVIEW and restart to invalidate outstanding process-local challenges. If a provider session was already minted, revoke it through the approved isolated project administration. No hosted OTP activation, journal seeding or public release is authorized by this review.

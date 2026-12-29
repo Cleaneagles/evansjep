@@ -82,3 +82,7 @@ Follow **Explore proposal approvals** in the local project workspace through reg
 ## Staff sign-in and client membership (EJ-006G.9)
 
 The assigned commercial review now requires Appwrite team membership checks and recent staff authenticator verification. Use a fresh synthetic dataset. See [configuration, hosted acceptance and recovery](docs/engineering/ej-006g9-identity.md). The sample walkthrough remains independent of Appwrite.
+
+## Isolated passwordless activation (EJ-006G.10F)
+
+The loopback-only Gmail activation candidate requires pre-existing exact synthetic accounts and a separate directory-read credential. See [OTP security boundary, local test setup and limitations](docs/engineering/ej-006g10f-otp-boundary.md). Leave the OTP and commercial flags disabled until the isolated provider gate passes.
