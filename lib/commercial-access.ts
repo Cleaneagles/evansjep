@@ -16,3 +16,9 @@ export function commercialSeat(env: NodeJS.ProcessEnv, user: VerifiedIdentity | 
   if (!isVerifiedMember(user)) return null;
   return commercialSeats(env)?.get(user.$id) ?? null;
 }
+
+export function commercialJournalConfig(env: NodeJS.ProcessEnv) {
+  const assignments = commercialSeats(env);
+  if (!assignments || !validId(env.EJ_COMMERCIAL_DATASET) || !env.APPWRITE_COMMERCIAL_KEY?.trim()) return null;
+  return { dataset: env.EJ_COMMERCIAL_DATASET, assignments };
+}

@@ -1,0 +1,54 @@
+{
+  "status": "candidate; manual isolated acceptance provisioning only",
+  "endpoint": "https://nyc.cloud.appwrite.io/v1",
+  "projectId": "evans-jep-acceptance",
+  "databaseId": "evans_jep_core",
+  "tableId": "commercial_journal_v1",
+  "rowSecurity": true,
+  "permissions": [],
+  "columns": [
+    {
+      "key": "stream",
+      "type": "varchar",
+      "size": 64,
+      "required": true
+    },
+    {
+      "key": "sequence",
+      "type": "integer",
+      "min": 1,
+      "max": 64,
+      "required": true
+    },
+    {
+      "key": "payload",
+      "type": "mediumtext",
+      "required": true
+    }
+  ],
+  "indexes": [
+    {
+      "key": "stream_sequence",
+      "type": "unique",
+      "columns": [
+        "stream",
+        "sequence"
+      ],
+      "orders": [
+        "ASC",
+        "ASC"
+      ]
+    }
+  ],
+  "rowId": "36-character SHA-256 prefix derived from stream and sequence",
+  "applicationLimits": {
+    "maxRowsPerStream": 64,
+    "maxPayloadBytes": 65536,
+    "oneGenesisPerFixture": true
+  },
+  "apiKeyScopes": [
+    "rows.read",
+    "rows.write"
+  ],
+  "scopeLimitation": "Project-scoped key is not an append-only or table-specific authorization boundary."
+}

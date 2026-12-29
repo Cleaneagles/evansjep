@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { headers } from "next/headers";
-import { commercialSeat, commercialSeats } from "@/lib/commercial-access";
+import { commercialSeat, commercialJournalConfig } from "@/lib/commercial-access";
 import { configuredOrigin, currentMember } from "@/lib/appwrite/server";
 import { ApprovalDesk } from "@/components/ApprovalDesk";
 
@@ -13,7 +13,7 @@ export const metadata = {
 
 export default async function CommercialPage() {
   const origin = configuredOrigin();
-  if (!origin || !commercialSeats(process.env) || (await headers()).get("host") !== new URL(origin).host) notFound();
+  if (!origin || !commercialJournalConfig(process.env) || (await headers()).get("host") !== new URL(origin).host) notFound();
   const member = await currentMember().catch(() => null);
   if (!commercialSeat(process.env, member)) notFound();
   return <ApprovalDesk mode="member" />;

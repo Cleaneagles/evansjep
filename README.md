@@ -70,3 +70,7 @@ The review candidate replaces anonymous application inserts with a proposed serv
 ## Commercial approvals review (EJ-006G.6)
 
 Open **Explore proposal approvals** in the local project workspace for the operator, founder and client walkthrough. A separate assigned review uses the existing local acceptance session and transient fictional records. See [commercial approvals and verification](docs/engineering/ej-006g6-commercial-approvals.md).
+
+## Persistent commercial journal (EJ-006G.7)
+
+The assigned local member review requires a separately authorized isolated Appwrite journal and explicit synthetic genesis. See [schema, acceptance and rollback](docs/engineering/ej-006g7-commercial-journal.md). The public sample walkthrough remains fictional and transient. No hosted migration is included.

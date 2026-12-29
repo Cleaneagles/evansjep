@@ -16,6 +16,8 @@ The example uses the existing NGN amounts in integer minor units. The 14-day val
 
 ## Assigned local member mode
 
+This section records the G6 baseline. [EJ-006G.7](ej-006g7-commercial-journal.md) replaces the transient server store with a disabled-by-default persistent acceptance journal.
+
 The separate /account/commercial page uses the existing local Appwrite acceptance session. Enable only in an isolated, single-process local review using the existing member acceptance configuration, EJ_COMMERCIAL_REVIEW=true, and four distinct verified synthetic account IDs in the EJ_COMMERCIAL_* variables in .env.example. Restart after changing assignments. Open the assigned review from /account and select **Refresh enquiries** after each other participant acts. No new accounts, labels, keys or hosted resources are created by this change.
 
 The /api/member/commercial route checks the configured loopback authority, origin on mutations, acceptance target, verified current member and assigned role for each request. It accepts only id, operation and version. Client roles are scoped to one fixture and receive only shared versions. The operator and founder see both fixtures and a sequence of successful decisions with role, timestamp, revision and version. Session identity, quote amounts, approval metadata and timestamps cannot be supplied through the command body. Stale decisions return 409. Each accepted action replaces the record and history together within a single synchronous process step. The service has no connection to the contact database.
