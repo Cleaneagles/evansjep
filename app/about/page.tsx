@@ -28,7 +28,7 @@ const pursuits = [
 
 export default function About() {
   return (
-    <Editorial title={identity.name} intro="Rooted in Christ. Shaped by responsibility, learning and purposeful creation." environment={{ title: "A life entrusted with purpose.", cinematic: { source: signatureMedia("purpose-architecture-desktop.mp4"), mobileSource: signatureMedia("purpose-architecture-mobile.mp4"), poster: process.env.NEXT_PUBLIC_BIOGRAPHY_IMAGE_URL || founderPortraits.standing, portraitPoster: true, scenes: biographyPortraitScenes } }}>
+    <Editorial title={identity.name} intro="Rooted in Christ. Shaped by responsibility, learning and purposeful creation." environment={{ label: "Founder & Biography", title: "A life entrusted with purpose.", cinematic: { source: signatureMedia("purpose-architecture-desktop.mp4"), mobileSource: signatureMedia("purpose-architecture-mobile.mp4"), poster: process.env.NEXT_PUBLIC_BIOGRAPHY_IMAGE_URL || founderPortraits.standing, portraitPoster: true, scenes: biographyPortraitScenes } }}>
       <div className="biography-experience biography-editorial">
         <nav aria-label="Founder page sections" className="founder-section-nav">
           <a href="#biography">Biography</a>
@@ -42,10 +42,11 @@ export default function About() {
         <section id="biography" className="reading reading-section biography-introduction">
           <div className="biography-intro-copy">
           <p className="biography-role">{identity.positioning}</p>
-          <h2>To understand. To create. To contribute.</h2>
+          <h2>{biography.fullName}</h2>
+          <p className="ej-founder-name">{biography.professionalName}</p>
           <p>{identity.mission}</p>
           <p>{biography.professional}</p>
-          <p>{identity.signature}</p>
+          <p className="ej-founder-signature">{identity.signature}</p>
           <h3>Rooted in heritage. Directed by purpose.</h3>
           <dl className="heritage-meaning">
             {biography.heritage.map(item => <div key={item.letter}><dt>{item.letter} — {item.meaning}</dt><dd>{item.description}</dd></div>)}
@@ -53,12 +54,14 @@ export default function About() {
           </div>
           <figure className="biography-portrait"><Image src={founderPortraits.profile} alt="Evans Jep standing in white traditional attire" fill sizes="(max-width: 800px) 90vw, 520px" unoptimized /></figure>
         </section>
-        <section id="journey" className="reading reading-section">
+        <section id="journey" className="reading reading-section ej-journey-section">
           <h2>The journey of becoming.</h2>
+          <div className="ej-journey-composition">
           <div className="biography-journey">
             {biography.chapters.map(chapter => <section key={chapter.id} id={chapter.id} aria-labelledby={`${chapter.id}-title`}><h3 id={`${chapter.id}-title`}>{chapter.title}</h3>{chapter.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</section>)}
           </div>
           <figure className="biography-portrait biography-journey-portrait"><Image src={founderPortraits.seated} alt="Evans Jep seated in white traditional attire" fill sizes="(max-width: 800px) 90vw, 520px" unoptimized /></figure>
+          </div>
         </section>
         <section id="faith" className="biography-conviction">
           <div className="biography-faith-copy">
@@ -69,11 +72,11 @@ export default function About() {
           </div>
           <figure className="biography-portrait"><Image src={founderPortraits.faith} alt="Evans Jep in brown traditional attire wearing a cross necklace" fill sizes="(max-width: 800px) 90vw, 520px" /></figure>
         </section>
-        <section id="method" className="reading reading-section biography-method">
+        <section id="method" className="reading reading-section biography-method ej-method-panel">
           <h2>From understanding to operational reality.</h2>
           <p>My working method starts with purpose and ends with a system that can be understood, evaluated, maintained and improved.</p>
           <ol className="editorial-list">
-            {method.map((step) => <li key={step}>{step}</li>)}
+            {method.map((step) => <li key={step} className="ej-biography-step">{step}</li>)}
           </ol>
           <p><Link href="/principles">Read the principles that guide this work</Link></p>
         </section>
@@ -101,14 +104,14 @@ export default function About() {
             <li><Link href="/books">Books &amp; Publications</Link></li>
           </ul>
         </section>
-        <section id="media" className="reading reading-section">
+        <section id="media" className="reading reading-section ej-media-panel">
           <h2>Media &amp; press</h2>
           <p>For professional introductions, the approved biography below can be used with attribution.</p>
           <p>{biography.professional}</p>
           <p><Link href="/media">Media information</Link></p>
           <p><Link href="/contact">Contact and enquiries</Link></p>
         </section>
-        <section className="biography-closing"><h2>Creating lasting value and advancing God’s purpose.</h2></section>
+        <section className="biography-closing ej-biography-closing"><h2>Creating lasting value and advancing God’s purpose.</h2><Link className="ej-panel-action" href="/collaboration">Explore collaboration</Link></section>
       </div>
     </Editorial>
   );

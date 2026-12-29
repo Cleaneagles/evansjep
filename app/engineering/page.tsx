@@ -1,4 +1,5 @@
 import { signatureMedia } from "@/lib/signature-media";
+import { EditorialGateway } from "@/components/EditorialGateway";
 import { EnvironmentHero } from "@/components/EnvironmentHero";
 import { pageMetadata } from "@/lib/metadata";
 import { EditorialDistribution } from "@/components/EditorialDistribution";
@@ -17,7 +18,12 @@ export default function EngineeringLibrary() {
         materials are instructional examples, not founder-attributed publications or verified project
         reports.
       </p>
-      <p><Link href="/journeys">Explore structured learning journeys</Link></p>
+      <EditorialGateway id="engineering-start" title="Start where you are." destinations={[
+        { title: "Learn through a structured journey", description: "Follow a sequence of related concepts and exercises.", href: "/journeys" },
+        { title: "Understand software systems", description: "Learn why input, output and constraints matter before implementation.", href: "/engineering/software" },
+        { title: "Create a product", description: "Start with a user problem and a measurable outcome.", href: "/engineering/product" },
+        { title: "Continue learning", description: "Return to resources saved on this device.", href: "/my-library" },
+      ]} />
       <LearningIndex />
       <EditorialDistribution section="engineering" />
       <Link href="/my-library">My learning progress</Link>

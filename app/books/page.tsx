@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { EditorialGateway } from "@/components/EditorialGateway";
 import { signatureMedia } from "@/lib/signature-media";
 import { EnvironmentHero } from "@/components/EnvironmentHero";
 import { EditorialDistribution } from "@/components/EditorialDistribution";
@@ -28,18 +28,15 @@ export default function BooksPage() {
   }));
   return (
     <main className={styles.page}>
-      <EnvironmentHero compact label="Books & Publications" position="left" title="Knowledge that endures." intro="A catalogue of approved books and available editions." image={signatureMedia("library.webp", process.env.NEXT_PUBLIC_LIBRARY_IMAGE_URL)} />
+      <EnvironmentHero compact label="Books & Publications" position="left" title="Knowledge that endures." intro="A catalogue of approved books and available editions." image={signatureMedia("library.webp", process.env.NEXT_PUBLIC_LIBRARY_IMAGE_URL)}><a className="environment-action" href="#publication-catalogue">Explore publications</a></EnvironmentHero>
       <Catalogue records={records} />
       <EditorialDistribution section="books" />
       {records.length === 0 && (
-        <section className="publication-available-reading" aria-labelledby="available-reading">
-          <h2 id="available-reading">Explore available knowledge</h2>
-          <ul className={styles.directory}>
-            <li><h3><Link href="/engineering">Engineering Library</Link></h3><p>Study existing technical lessons and exercises.</p></li>
-            <li><h3><Link href="/thinking">Insights</Link></h3><p>Explore the intellectual collections.</p></li>
-            <li><h3><Link href="/my-library">My Library</Link></h3><p>Organize learning resources on this device.</p></li>
-          </ul>
-        </section>
+        <EditorialGateway id="available-reading" title="Explore available knowledge" intro="While the publication catalogue awaits approved editions, these existing resources are available to explore." destinations={[
+          { title: "Engineering Library", description: "Study technical lessons and practical exercises.", href: "/engineering" },
+          { title: "Insights", description: "Explore intellectual collections and areas of inquiry.", href: "/thinking" },
+          { title: "My Library", description: "Organize learning resources on this device.", href: "/my-library" },
+        ]} />
       )}
     </main>
   );

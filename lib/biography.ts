@@ -11,7 +11,7 @@ export const biography = {
   ],
   chapters: [
     { id: "origins", title: "Origins & responsibility", paragraphs: [
-      "I grew up in Obollo-Afor, Enugu State, Nigeria, as the eldest of four sons. My parents were hardworking, loving, God-fearing and disciplined. Life was not always comfortable, and working alongside my mother taught me the dignity of labour and the responsibility of contributing to a household.",
+      "My formative years in Obollo-Afor, Enugu State, Nigeria, were shaped by family, faith and responsibility. As the eldest of four sons, I grew up under the guidance of hardworking, loving, God-fearing and disciplined parents. Life was not always comfortable, and working alongside my mother taught me the dignity of labour and the responsibility of contributing to a household.",
       "My father worked to lessen the burdens his children experienced. Having younger brothers who looked up to me reinforced the importance of responsibility and moral example. Leadership began for me at home."
     ] },
     { id: "education", title: "Education & discovery", paragraphs: [

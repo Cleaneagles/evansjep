@@ -1,6 +1,6 @@
 import { signatureMedia } from "@/lib/signature-media";
 import { EditorialDistribution } from "@/components/EditorialDistribution";
-import Link from "next/link";
+import { EditorialGateway } from "@/components/EditorialGateway";
 import { Editorial } from "@/components/Editorial";
 import { PublicationArchive } from "@/components/PublicationArchive";
 import { pageMetadata } from "@/lib/metadata";
@@ -30,38 +30,21 @@ const topics = [
 
 export default function Thinking() {
   return (
-    <Editorial title="Insights" intro={description} environment={{ compact: true, title: "The pursuit of understanding.", action: { href: "#knowledge-library", label: "Explore knowledge" }, image: signatureMedia("understanding.webp", process.env.NEXT_PUBLIC_UNDERSTANDING_IMAGE_URL) }}>
+    <Editorial title="Insights" intro={description} environment={{ compact: true, label: "Insights", title: "The pursuit of understanding.", action: { href: "#knowledge-library", label: "Explore knowledge" }, image: signatureMedia("understanding.webp", process.env.NEXT_PUBLIC_UNDERSTANDING_IMAGE_URL) }}>
+      <EditorialGateway id="knowledge-library" title="Explore the knowledge library" intro="Explore a discipline, study practical material or search the public knowledge catalogue." destinations={[
+        { title: "Engineering Library", description: "Work through systems, software and engineering lessons.", href: "/engineering" },
+        { title: "Research", description: "Explore research inquiries and reproducible experiments.", href: "/research" },
+        { title: "Books & Publications", description: "Browse approved editions and available reading resources.", href: "/books" },
+        { title: "Search the knowledge catalogue", description: "Find resources by subject, collection or title.", href: "/discover" },
+        { title: "Explore the publication archive", description: "Browse approved editorial records.", href: "/archive" },
+        { title: "Ideas & Collaboration", description: "Explore shared inquiry and professional collaboration.", href: "/collaboration" },
+      ]} />
       <EditorialDistribution section="insights" />
-      <section aria-labelledby="knowledge-library">
-        <h2 id="knowledge-library" tabIndex={-1}>Explore the knowledge library</h2>
-        <p><Link className="text-link" href="/archive">Browse the approved publication archive</Link></p>
-        <ul className="editorial-list experience-directory">
-          <li><h3><Link href="/research">Research</Link></h3><p>Questions, methods and reproducible experiments.</p></li>
-          <li>
-            <h3>
-              <Link href="/engineering">Engineering Library</Link>
-            </h3>
-            <p>Technical concepts, systems and learning resources.</p>
-          </li>
-          <li>
-            <h3>
-              <Link href="/books">Books &amp; Publications</Link>
-            </h3>
-            <p>Original publications and available editions.</p>
-          </li>
-          <li>
-            <h3>
-              <Link href="/collaboration">Ideas &amp; Collaboration</Link>
-            </h3>
-            <p>Professional exchange and shared inquiry.</p>
-          </li>
-        </ul>
-      </section>
       {publications.some(({ collection }) => collection === "thinking") ? (
         <PublicationArchive collection="thinking" />
       ) : (
-        <section aria-labelledby="thinking-topics">
-          <h2 id="thinking-topics">Topics</h2>
+        <section className="ej-topic-section" aria-labelledby="thinking-topics">
+          <h2 id="thinking-topics" className="ej-editorial-title">Areas of thought</h2>
           <ul className="editorial-list">
             {topics.map(({ title, description }) => (
               <li key={title}>

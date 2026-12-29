@@ -79,3 +79,42 @@ test("EJ-006A: founder follows architecture film and practical journeys use regi
   await expect(page).toHaveURL(/\/collaboration\/business$/u);
   await expect(page.getByRole("heading", { name: "Business partnerships", exact: true })).toBeVisible();
 });
+
+test("EJ-006B: portrait biography preserves the approved facts and chapter navigation", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/about");
+  await expect(page.getByRole("heading", { name: "Jonas Evans Ejiofor", exact: true })).toBeVisible();
+  await expect(page.locator("#origins")).toContainText("My formative years in Obollo-Afor, Enugu State, Nigeria");
+  await expect(page.locator("#origins")).toContainText("eldest of four sons");
+  await expect(page.locator("#journey .biography-journey-portrait img")).toHaveAttribute("src", /heritage-seated-original/);
+  await expect(page.locator("#faith .biography-portrait img")).toHaveAttribute("alt", /brown traditional attire/);
+  await page.getByRole("navigation", { name: "Founder page sections" }).getByRole("link", { name: "Media & press" }).click();
+  await expect(page).toHaveURL(/#media$/u);
+  await expect(page.locator("#media")).toContainText("approved biography");
+});
+
+test("EJ-006B: practical examples and editorial gateways link to existing material", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "dark" });
+  await page.goto("/pectran");
+  await expect(page.locator("#pectran-direction")).toBeVisible();
+  const examples = page.getByRole("region", { name: "Explore applied examples" });
+  await expect(examples).toContainText("not institutional case studies or completed client projects");
+  await expect(examples.getByRole("link")).toHaveCount(3);
+  await expect(examples.getByRole("link", { name: /Define a product/ })).toHaveAttribute("href", "/engineering/product");
+  await expect(examples).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(examples.getByRole("link").first()).toHaveCSS("color", "rgb(24, 57, 64)");
+  await examples.getByRole("link", { name: /Define a product/ }).click();
+  await expect(page).toHaveURL(/\/engineering\/product$/u);
+  await page.goto("/thinking");
+  const knowledge = page.getByRole("region", { name: "Explore the knowledge library" });
+  await expect(knowledge.getByRole("link")).toHaveCount(6);
+  await knowledge.getByRole("link", { name: /Engineering Library/ }).click();
+  await expect(page).toHaveURL(/\/engineering$/u);
+  await expect(page.getByRole("region", { name: "Start where you are." })).toBeVisible();
+  await expect(page.getByRole("searchbox", { name: "Search technical lessons" })).toBeVisible();
+  await page.goto("/books");
+  await expect(page.getByText("No approved publications are available yet.")).toBeVisible();
+  await expect(page.getByRole("region", { name: "Explore available knowledge" }).getByRole("link")).toHaveCount(3);
+});
