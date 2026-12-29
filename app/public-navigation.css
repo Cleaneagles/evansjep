@@ -1,0 +1,70 @@
+/* EJ-PUBLIC-EXPERIENCE-002: original Evans Jep editorial wayfinding. */
+.page-shell .masthead {
+  gap: clamp(.35rem, 1vw, 1rem);
+  min-height: 4.75rem;
+}
+.page-shell .masthead .brand-lockup-image { width: clamp(7rem, 13vw, 10rem); }
+.page-shell .masthead .desktop-nav {
+  flex: 1;
+  justify-content: center;
+  gap: clamp(.7rem, 1.6vw, 1.65rem);
+  flex-wrap: nowrap;
+}
+.page-shell .masthead .desktop-nav > a { font-weight: 550; white-space: nowrap; }
+.page-shell .masthead a.masthead-cta {
+  background: #f8f9f7;
+  color: #171b1c;
+  border-color: #f8f9f7;
+  min-height: 46px;
+  border-radius: .3rem;
+  font-size: .875rem;
+  padding-inline: .9rem;
+}
+.page-shell .masthead a.masthead-cta:hover { background: #dce8e6; color: #171b1c; }
+.page-shell .masthead .mobile-nav { display: block; flex: none; }
+.page-shell .masthead .mobile-nav summary { width: 46px; min-width: 46px; height: 46px; padding: 0; }
+.page-shell .masthead .mobile-nav nav.cinematic-menu {
+  position: absolute;
+  inset: 100% max(clamp(.75rem, 5cqw, 5rem), calc((100cqw - 72rem) / 2)) auto auto;
+  width: min(26rem, calc(100vw - 1.5rem));
+  max-height: min(75dvh, 42rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(.8rem, 2vw, 1.5rem);
+  z-index: 22;
+}
+.page-shell .masthead .menu-resource-links,
+.page-shell .masthead .menu-information {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .15rem .75rem;
+  padding-block: .5rem;
+  border-top: 1px solid #53615a;
+}
+.page-shell .masthead .menu-resource-links a,
+.page-shell .masthead .menu-information a { min-width: 0; font-size: .85rem; overflow-wrap: anywhere; }
+.page-shell .masthead .menu-display-preferences {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: .6rem;
+  padding-block: .85rem;
+  border-top: 1px solid #53615a;
+}
+.menu-display-preferences label {
+  display: grid;
+  font-size: .75rem;
+  gap: .35rem;
+  color: #e6eeed;
+}
+.menu-display-preferences select { width: 100%; min-width: 0; background: #fff; color: #171b1c; border-color: #aab6b5; }
+@media (max-width: 64rem) {
+  .page-shell .masthead .desktop-nav { display: none; }
+  .page-shell .masthead a.masthead-cta { margin-inline-start: auto; }
+}
+@media (max-width: 36rem) {
+  .page-shell .masthead { min-height: 4.25rem; }
+  .page-shell .masthead .brand-lockup-image { width: clamp(7rem, 30vw, 8.4rem); }
+  .page-shell .masthead a.masthead-cta { padding-inline: .65rem; }
+  .masthead-cta-full { display: none; }
+}

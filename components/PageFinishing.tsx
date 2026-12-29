@@ -55,7 +55,7 @@ type Props = { origin: string; registered: Readonly<Record<string, EndingFamily>
 function HomeDirectory({ origin, year }: Pick<Props, "origin" | "year">) {
   const url = publicShareUrl(origin, "/");
   return (
-    <footer className="home-directory" aria-label="Evans Jep website information">
+    <footer className="home-directory">
       <div className="home-directory-invitation">
         <div>
           <h2>Pass something useful on.</h2>
@@ -66,36 +66,36 @@ function HomeDirectory({ origin, year }: Pick<Props, "origin" | "year">) {
       <div className="home-directory-grid">
         <div className="home-directory-brand">
           <BrandLockup />
-          <p>Faith. Knowledge. Purpose. Creation.</p>
+          <p className="home-directory-tagline">Faith. Knowledge. Purpose. Creation.</p>
         </div>
         <nav aria-label="Learn and apply">
           <h3>Learn &amp; apply</h3>
-          <Link href="/start">Starting points</Link>
-          <Link href="/engineering">Engineering Library</Link>
-          <Link href="/studio">Practice Studio</Link>
-          <Link href="/books">Books &amp; Publications</Link>
+          <Link className="home-directory-link" href="/start">Starting points</Link>
+          <Link className="home-directory-link" href="/engineering">Engineering Library</Link>
+          <Link className="home-directory-link" href="/studio">Practice Studio</Link>
+          <Link className="home-directory-link" href="/books">Books &amp; Publications</Link>
         </nav>
         <nav aria-label="Founder and engagement">
           <h3>Understand &amp; connect</h3>
-          <Link href="/about">Founder &amp; Biography</Link>
-          <Link href="/pectran">PECTRAN</Link>
-          <Link href="/services">Professional services</Link>
-          <Link href="/contact">Contact</Link>
+          <Link className="home-directory-link" href="/about">Founder &amp; Biography</Link>
+          <Link className="home-directory-link" href="/pectran">PECTRAN</Link>
+          <Link className="home-directory-link" href="/services">Professional services</Link>
+          <Link className="home-directory-link" href="/contact">Contact</Link>
         </nav>
         <nav aria-label="Knowledge and community">
           <h3>Continue exploring</h3>
-          <Link href="/discover">Search knowledge</Link>
-          <Link href="/research">Research</Link>
-          <Link href="/community">Forum</Link>
-          <Link href="/my-library">My Library</Link>
+          <Link className="home-directory-link" href="/discover">Search knowledge</Link>
+          <Link className="home-directory-link" href="/research">Research</Link>
+          <Link className="home-directory-link" href="/community">Forum</Link>
+          <Link className="home-directory-link" href="/my-library">My Library</Link>
         </nav>
       </div>
       <div className="home-directory-legal">
         <small>© {year} Evans Jep</small>
         <nav aria-label="Website information">
-          <Link href="/privacy">Privacy</Link>
-          <Link href="/accessibility">Accessibility</Link>
-          <a href="/feed.xml">RSS</a>
+          <Link className="home-directory-link" href="/privacy">Privacy</Link>
+          <Link className="home-directory-link" href="/accessibility">Accessibility</Link>
+          <a className="home-directory-link" href="/feed.xml">RSS</a>
         </nav>
       </div>
     </footer>
@@ -118,7 +118,7 @@ export function PageFinishing({ origin, registered, year }: Props) {
         </div>
         <nav aria-label="Continue from this page" className="page-finale-next">
           {ending.actions.map(({ href, label, description }) => (
-            <Link key={href} href={href}>
+            <Link className="page-finale-next-link" key={href} href={href}>
               <div><strong>{label}</strong><p>{description}</p></div>
               <span aria-hidden="true">↗</span>
             </Link>

@@ -31,3 +31,5 @@ Registry is generated server-side using the existing public knowledge projection
 Run focused node tests, full repository CI (lint, types, unit, build, browser/axe, publishing, member safeguards and security scan), disposable production-mode fixture, then exact protected preview with mobile and desktop visual checks. Test native share with synthetic browser stubs, clipboard denial, valid and unknown paths, no private share, header focus and escape, and screen width. Real-device Android share and independent review remain required before promotion.
 
 Focused local Node 24 policy tests: 3/3 passed. Full build, browser and accessibility checks are required on the exact candidate; the local workspace holds only a partial repository and no installed dependencies.
+
+First CI run identified selector-specificity warnings and an unsupported footer label. Styles are now split by responsibility and links have explicit component classes; the redundant ARIA label is removed. These fixes retain the existing lint gate without suppressions. Re-run full CI.
