@@ -90,3 +90,11 @@ The loopback-only Gmail activation candidate requires pre-existing exact synthet
 ## User-assisted local activation (EJ-006G.10G)
 
 The isolated project now has two temporary narrowly scoped keys and three empty synthetic teams. Use the [private local activation procedure](docs/engineering/ej-006g10g-local-activation.md) and `npm run otp:local` on your trusted computer. `npm run otp:check` provides read-only identity preflight. No real provider session, OTP verification, MFA enrollment or commercial access is accepted yet.
+
+## Android-only isolated acceptance (EJ-006G.10H-M)
+
+The [Android toolkit and qualification procedure](docs/engineering/ej-006g10h-mobile-acceptance.md)
+reuses the exact OTP boundary in a terminal-only, no-listener runner with a slim pinned dependency
+closure. Run the offline doctor before entering any credentials. The actual Android device, user-assisted
+Gmail sign-in and separate email verification, MFA enrollment/challenge, membership, journal isolation
+and application integration are separate acceptance gates. No hosted review or production activation.

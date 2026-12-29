@@ -45,3 +45,11 @@ Use the [OTP boundary and acceptance checklist](../engineering/ej-006g10f-otp-bo
 ### EJ-006G.10G local activation and cleanup
 
 Follow [the user-assisted local launcher procedure](../engineering/ej-006g10g-local-activation.md). Use a new clean checkout, build before entering any credentials, and keep secrets in the dedicated process rather than an environment file. Restrict review to loopback; close the process, revoke the two short-lived acceptance keys and revoke any synthetic sessions after use. Leave the three teams empty and journal review disabled until the actual identity, MFA and organizational gates pass.
+
+### EJ-006G.10H-M Android-only review
+
+Use the [mobile qualification and activation procedure](../engineering/ej-006g10h-mobile-acceptance.md).
+No network listener, public tunnel or automatic hosting. The doctor uses no credentials;
+live activation requires separate approval and explicit per-role participation. Stop on incompatible
+runtime, provider ambiguity or cleanup failure. Independently inspect/revoke acceptance sessions and
+keys after use; leave MFA, organizational authorization, journal and production gated.
