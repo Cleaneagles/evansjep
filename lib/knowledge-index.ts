@@ -4,6 +4,7 @@ import { readingRecords } from "./divine-architecture/reading";
 import { lessons } from "./engineering-lessons";
 import { publications, publicationPath, collectionNames } from "./publications";
 import { researchInquiries } from "./research-inquiries";
+import { studioProjects } from "./practice-studio";
 import { startingPoints } from "./starting-points";
 import type { KnowledgeResource } from "./knowledge-search";
 
@@ -28,6 +29,7 @@ export function publicKnowledge(): KnowledgeResource[] {
     ["Enterprise ecosystem", "Institutional direction and approved venture records", "/enterprise"],
     ["Impact & Legacy", "Documented contributions and long-term aspirations", "/impact"],
     ["Learning Journeys", "Structured technical learning", "/journeys"],
+    ["Practice Studio", "Guided applied projects, worked examples and project briefs", "/studio"],
     ["Living Knowledge Archive", "Approved public records", "/archive"],
     ["Founder’s Office", "Strategic direction and professional engagement", "/founder"],
     ["Intelligence Atlas", "Connected knowledge pathways", "/atlas"],
@@ -41,6 +43,9 @@ export function publicKnowledge(): KnowledgeResource[] {
   ];
   return [
     ...approvedKnowledge(),
+    ...studioProjects.map<KnowledgeResource>((project) => ({
+      id: `practice:${project.id}`, title: project.title, description: project.description, category: "Practice project", source: "platform", kind: "destination", href: `/studio/${project.id}`,
+    })),
     ...startingPoints.map<KnowledgeResource>((point) => ({
       id: `roadmap:${point.id}`, title: point.title, description: point.introduction, category: "Practical roadmap", source: "platform", kind: "destination", href: `/start/${point.id}`,
     })),

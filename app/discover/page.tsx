@@ -15,6 +15,7 @@ export default async function Discover({ searchParams }: { searchParams: Promise
     <Editorial title="Discover" intro="Find technical learning, research, published ideas and practical opportunities.">
       <nav className="knowledge-destinations" aria-label="Knowledge destinations">
         <Link href="/start">Find your starting point</Link>
+        <Link href="/studio">Practice Studio</Link>
         <Link href="/archive">Approved publication archive</Link>
         <Link href="/atlas">Explore the Intelligence Atlas</Link>
         <Link href="/journeys">Learning journeys</Link>

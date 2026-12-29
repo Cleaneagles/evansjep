@@ -32,6 +32,11 @@ export default function CollaborationPage() {
           ))}
         </ul>
       </section>
+      <section aria-labelledby="collaboration-practice">
+        <h2 id="collaboration-practice">Prepare before you enquire.</h2>
+        <p>Use a self-guided practice project to organize your idea, business or website requirements. Briefs are generated privately on your device and are not automatically submitted.</p>
+        <Link href="/studio">Explore Practice Studio</Link>
+      </section>
       <section aria-labelledby="collaboration-boundaries">
         <h2 id="collaboration-boundaries">Before making an inquiry</h2>
         <p>

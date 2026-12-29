@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Editorial } from "@/components/Editorial";
 import { pageMetadata } from "@/lib/metadata";
 import { lessons } from "@/lib/engineering-lessons";
@@ -21,6 +22,11 @@ export default function Journeys() {
     <Editorial title="Learning Journeys" intro="Develop understanding through structured study and practical application.">
       <p>Choose a journey. Lessons are ordered by prerequisites; revisit a concept or proceed at your own pace. Completion is self-reported, not an accredited qualification.</p>
       <JourneyProgress journeys={journeys} />
+      <section>
+        <h2>Apply what you learn.</h2>
+        <p>Prepare a small digital portfolio project, test it with fictional data and reflect on your progress.</p>
+        <Link href="/studio/skills">Open the digital skills practice project</Link>
+      </section>
     </Editorial>
   );
 }

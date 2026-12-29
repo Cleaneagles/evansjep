@@ -93,6 +93,11 @@ export function RoadmapPlanner({ point }: { point: StartingPoint }) {
       {message && <p className={styles.note} role="status">{message}</p>}
       <noscript><p className={styles.note}>You can read the roadmap without JavaScript. Saving progress and downloading the worksheet require JavaScript.</p></noscript>
       <p className={styles.note}>Checkmarks are stored only in this browser, not in an account. Worksheets are generated on your device. Keep any completed notes private. This roadmap is a self-guided planning resource, not a certification or commitment to services. <Link href="/privacy">Privacy</Link></p>
+      <section className={styles.next} aria-labelledby="roadmap-practice">
+        <h2 id="roadmap-practice">Apply the roadmap.</h2>
+        <p>Work through a related practical project, prepare your own brief and check your understanding.</p>
+        <Link className={styles.primary} href={`/studio/${point.id}`}>Open the practice project</Link>
+      </section>
       <section className={styles.next} aria-labelledby="roadmap-next">
         <h2 id="roadmap-next">Your next direction</h2>
         <p>{point.next.description}</p>

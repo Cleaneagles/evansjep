@@ -151,8 +151,8 @@ export default function Home() {
         </article>
         <article className="home-professional-note home-professional-value">
           <h2>From concept to possibility.</h2>
-          <p>Explore a practical learning example of turning a defined problem into a testable product.</p>
-          <Link href="/engineering/product" className="home-link">Explore an applied example <Arrow /></Link>
+          <p>Apply what you learn through practical projects and prepare a brief for your next step.</p>
+          <Link href="/studio" className="home-link">Explore Practice Studio <Arrow /></Link>
         </article>
       </section>
 

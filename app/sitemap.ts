@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { lessons } from "@/lib/engineering-lessons";
+import { studioProjects } from "@/lib/practice-studio";
 import { startingPoints } from "@/lib/starting-points";
 import { identity } from "@/lib/identity";
 import { publicationPath, publications } from "@/lib/publications";
@@ -15,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "/engineering",
       "/journeys",
       "/start",
+      "/studio",
+      ...studioProjects.map(({ id }) => `/studio/${id}`),
       ...startingPoints.map(({ id }) => `/start/${id}`),
       ...lessons.map(({ id }) => `/engineering/${id}`),
       "/focus",

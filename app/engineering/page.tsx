@@ -22,6 +22,7 @@ export default function EngineeringLibrary() {
         { title: "Learn through a structured journey", description: "Follow a sequence of related concepts and exercises.", href: "/journeys" },
         { title: "Understand software systems", description: "Learn why input, output and constraints matter before implementation.", href: "/engineering/software" },
         { title: "Create a product", description: "Start with a user problem and a measurable outcome.", href: "/engineering/product" },
+        { title: "Practice a digital project", description: "Apply technical concepts to an example and prepare a project brief.", href: "/studio/skills" },
         { title: "Continue learning", description: "Return to resources saved on this device.", href: "/my-library" },
       ]} />
       <LearningIndex />

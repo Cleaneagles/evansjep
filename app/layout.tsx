@@ -67,6 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <nav aria-label="Explore">
                 <strong>Explore</strong>
                 <Link href="/start">Start here</Link>
+                <Link href="/studio">Practice Studio</Link>
                 <Link href="/about">Founder &amp; Biography</Link>
                 <Link href="/pectran">PECTRAN</Link>
                 <Link href="/thinking">Insights</Link>

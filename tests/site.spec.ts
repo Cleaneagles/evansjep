@@ -5,6 +5,7 @@ const publicRoutes = [
   "/",
   "/about",
   "/start",
+  "/studio",
   "/media",
   "/thinking",
   "/research",
@@ -293,7 +294,7 @@ test("homepage ends with three concise professional perspectives and a clear inv
   await expect(perspectives.getByRole("heading", { level: 2 })).toHaveCount(3);
   await expect(perspectives.getByRole("link", { name: "Operating model" })).toHaveAttribute("href", "/about#method");
   await expect(perspectives.getByRole("link", { name: "Explore research" })).toHaveAttribute("href", "/research");
-  await expect(perspectives.getByRole("link", { name: "Explore an applied example" })).toHaveAttribute("href", "/engineering/product");
+  await expect(perspectives.getByRole("link", { name: "Explore Practice Studio" })).toHaveAttribute("href", "/studio");
   await expect(landing.getByRole("heading", { name: "Created with purpose." })).toHaveCount(0);
   await expect(landing.locator(".home-closing").getByRole("link", { name: "Send an enquiry" })).toHaveAttribute("href", "/contact");
 });

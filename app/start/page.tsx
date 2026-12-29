@@ -23,6 +23,11 @@ export default function StartPage() {
           </li>
         ))}
       </ul>
+      <section className={styles.next} aria-labelledby="start-practice">
+        <h2 id="start-practice">Put your plan into practice.</h2>
+        <p>Use guided projects, fictional worked examples and an editable brief to apply what you are learning.</p>
+        <Link href="/studio" className={styles.primary}>Explore Practice Studio</Link>
+      </section>
       <p className={styles.note}>These are self-guided roadmaps. No account, payment or professional engagement is required. If you have started a roadmap, <Link href="/my-library">continue in My Library</Link>.</p>
     </main>
   );

@@ -6,6 +6,7 @@ import { MemberDataExport } from "@/components/MemberDataExport";
 import { AccountLibrary } from "@/components/AccountLibrary";
 import { MemberEntitlements } from "@/components/ComplimentaryReview";
 import Link from "next/link";
+import { StudioLibrary } from "@/components/PracticeStudio";
 import { RoadmapLibrary } from "@/components/RoadmapPlanner";
 import { LibraryWorkspace } from "../../components/LocalLibrary";
 import styles from "../intellectual.module.css";
@@ -16,6 +17,7 @@ export default function Library() {
     <main className={styles.page}>
       <EnvironmentHero compact label="My Library" position="center" title="Knowledge in continuous development." intro="Your saved resources and learning progress on this device." image={signatureMedia("library.webp", process.env.NEXT_PUBLIC_LIBRARY_IMAGE_URL)} />
       <RoadmapLibrary />
+      <StudioLibrary />
       <LibraryWorkspace />
       {libraryAvailable() && <AccountLibrary />}
       {memberExportAvailable() && <MemberDataExport />}
