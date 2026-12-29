@@ -57,3 +57,38 @@ jobs:
           printf '%s  %s\n' "$checksum" "$archive" | sha256sum --check
           tar -xzf "$archive" gitleaks
           ./gitleaks git --redact --no-banner "$GITHUB_WORKSPACE"
+
+  contact-authority:
+    name: Disposable PostgreSQL contact authority
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Verify candidate grants, writer identity and retry semantics locally
+        run: |
+          set -euo pipefail
+          sudo systemctl start postgresql.service
+          sudo -u postgres createdb ej_contact_fixture
+          # All input is checked-in synthetic SQL; never connect to a hosted database.
+          fixture="$(mktemp -d)"
+          chmod 755 "$fixture"
+          mkdir -p "$fixture/tests/sql" "$fixture/docs/engineering/sql" "$fixture/supabase"
+          cp tests/sql/contact-authority-fixture.sql "$fixture/tests/sql/"
+          cp docs/engineering/sql/ej-006g5-contact-authority-candidate.sql "$fixture/docs/engineering/sql/"
+          cp supabase/schema.sql "$fixture/supabase/"
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d ej_contact_fixture -f "$fixture/tests/sql/contact-authority-fixture.sql"
+          # Two independent connections race the same synthetic request.
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d ej_contact_fixture -c 'update ej_contact_private.writer_authority set enabled=true'
+          sql="set role authenticated; set request.jwt.claim.sub = '11111111-1111-4111-8111-111111111111'; select public.ej_submit_contact_v1(repeat('d',64),repeat('e',64),'one@example.test','Fictional concurrent retry.');"
+          sudo -u postgres psql -X -Atq -v ON_ERROR_STOP=1 -d ej_contact_fixture -c "$sql" > "$fixture/retry-1" &
+          pid1=$!
+          sudo -u postgres psql -X -Atq -v ON_ERROR_STOP=1 -d ej_contact_fixture -c "$sql" > "$fixture/retry-2" &
+          pid2=$!
+          wait "$pid1"
+          wait "$pid2"
+          grep -Fx accepted "$fixture/retry-1"
+          grep -Fx accepted "$fixture/retry-2"
+          test "$(sudo -u postgres psql -X -Atq -v ON_ERROR_STOP=1 -d ej_contact_fixture -c "select count(*) from ej_contact_private.enquiries where request_key=repeat('d',64)")" = 1
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d ej_contact_fixture -c 'update ej_contact_private.writer_authority set enabled=false'

@@ -6,6 +6,7 @@ export function ContactForm({initialMessage = ""}: {initialMessage?: string}) {
   const [message, setMessage] = useState("");
   const [pending, setPending] = useState(false);
   const submitting = useRef(false);
+  const attempt = useRef<{ email: FormDataEntryValue | null; body: FormDataEntryValue | null; id: string } | null>(null);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -17,13 +18,19 @@ export function ContactForm({initialMessage = ""}: {initialMessage?: string}) {
     setMessage("");
 
     try {
+      const email = data.get("email");
+      const body = data.get("message");
+      if (!attempt.current || attempt.current.email !== email || attempt.current.body !== body) {
+        attempt.current = { email, body, id: crypto.randomUUID() };
+      }
       const response = await fetch("/api/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: data.get("email"), message: data.get("message"), website: data.get("website") }),
+        headers: { "Content-Type": "application/json", "Idempotency-Key": attempt.current.id },
+        body: JSON.stringify({ email, message: body, website: data.get("website") }),
       });
       const result = await response.json();
       if (response.status === 201 && result?.success === true) {
+        attempt.current = null;
         form.reset();
         setMessage("Your message was received.");
       } else {

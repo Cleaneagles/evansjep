@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { readContactBody, validateContactPayload } from "@/lib/contact";
 import { contactClient } from "@/lib/supabase";
+import { validContactRequestId, writeContact } from "@/lib/contact-writer";
 import { reserveContactQuota } from "@/lib/contact-rate-limit";
 import { contactOriginAllowed } from "@/lib/contact-origin";
 
@@ -31,6 +32,10 @@ export async function POST(request: Request) {
   try {
     const client = contactClient();
     if (client) {
+      const id = request.headers.get("idempotency-key");
+      if (!id || !validContactRequestId(id)) {
+        return NextResponse.json({ error: "Refresh the form and try again." }, { status: 400 });
+      }
       const quota = await reserveContactQuota(request, validation.email);
       if (quota === "limited") {
         return NextResponse.json(
@@ -41,12 +46,12 @@ export async function POST(request: Request) {
       if (quota !== "allowed") {
         return NextResponse.json({ error: "The contact form is currently unavailable." }, { status: 503 });
       }
-      const { error } = await client.from("contacts").insert({
-        email: validation.email,
-        message: validation.message,
-      });
-      if (!error) return NextResponse.json({ success: true }, { status: 201 });
-      console.error("Contact insert failed");
+      const result = await writeContact(client, id, validation.email, validation.message);
+      if (result === "accepted") return NextResponse.json({ success: true }, { status: 201 });
+      if (result === "conflict") {
+        return NextResponse.json({ error: "The submission changed. Refresh the form and try again." }, { status: 409 });
+      }
+      console.error("Contact writer unavailable");
     }
   } catch {
     console.error("Contact provider unavailable");

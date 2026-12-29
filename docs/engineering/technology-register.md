@@ -22,3 +22,5 @@ Plain CSS and native disclosure cover existing interface needs. Radix, React Ari
 ## Proposed commercial-intake dependency (EJ-006G.4)
 
 A dependency-free, server-side [Upstash Redis REST](https://upstash.com/docs/redis/features/restapi) adapter is staged as a candidate shared counter. It uses standard Redis EVAL and HTTPS; no npm package, account, hosted database, credentials or subscription has been added. Replace the adapter with an approved equivalent providing atomic multi-key reservations; a local memory counter is not equivalent across serverless instances. Provider approval, cost limits, data processing/region, secret rotation and live acceptance remain release gates.
+
+EJ-006G.5 retains the installed Supabase JS SDK solely for the proposed narrow legacy contact adapter. The candidate uses a normal server-authenticated identity, not an admin API key. No new SDK, service account, secret, hosted SQL change or platform architecture adoption. See [contact authority review](ej-006g5-contact-authority.md).

@@ -83,7 +83,7 @@ test("accepts normal payloads and rejects honeypot, extra fields, wrong shape an
   assert.equal(validateContactPayload({ ...valid, website: "" }).valid, true);
   assert.equal(validateContactPayload(valid).valid, true);
   for (const payload of [null, [], "text", { ...valid, website: "https://spam.example" },
-    { ...valid, website: null }, { ...valid, role: "admin" }, { ...valid, message: "short" },
+    { ...valid, website: null }, { ...valid, role: "admin" }, { ...valid, message: "short" }, { ...valid, message: "NUL\u0000 in a message." }, { ...valid, email: "x\u0000@example.test" },
     { ...valid, message: "a".repeat(4001) }, { ...valid, email: "bad" }]) {
     assert.equal(validateContactPayload(payload).valid, false);
   }

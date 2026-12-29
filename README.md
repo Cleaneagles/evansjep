@@ -62,3 +62,7 @@ Five knowledge landing pages now integrate the approved-only acceptance reading 
 ## Professional services and commercial operations review (EJ-006H)
 
 The services catalogue connects structured, device-local enquiry preparation to a fictional client/founder workspace. The interactive preview exercises enquiry triage, proposal revision, non-binding scope confirmation, milestone rework/acceptance, example communication, reconciled illustrative billing allocations and an activity trail. All state is transient, the review route is unavailable in the Vercel production environment, and no live authentication, payments, communication, customer data or provider resources are introduced. See [EJ-006H commercial architecture and release gates](docs/engineering/ej-006h-commercial-workspace.md).
+
+## Contact authority acceptance (EJ-006G.5)
+
+The review candidate replaces anonymous application inserts with a proposed server-authenticated, restricted RPC and transactional replay protection. The SQL is a review artifact and is tested only with synthetic fixtures in disposable CI. Contact remains off pending actual isolated database, abuse-control and operator acceptance. See [contact authority](docs/engineering/ej-006g5-contact-authority.md).
