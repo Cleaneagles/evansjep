@@ -90,14 +90,14 @@ export default function Home() {
 
       <section className="home-pathways" aria-labelledby="home-pathways-title">
         <div className="home-pathways-intro">
-          <h2 id="home-pathways-title">Ideas deserve to become reality.</h2>
-          <p>Choose what you want to explore. Discover existing resources or prepare an idea for discussion.</p>
+          <h2 className="home-pathways-heading" id="home-pathways-title">Ideas deserve to become reality.</h2>
+          <p className="home-pathways-intro-copy">Choose what you want to explore. Discover existing resources or prepare an idea for discussion.</p>
         </div>
         <ul className="home-pathway-list">
           {visitorPaths.map((pathway) => (
-            <li key={pathway.title}>
-              <Link href={pathway.href}>
-                <div><h3>{pathway.title}</h3><p>{pathway.description}</p></div>
+            <li className="home-pathway-item" key={pathway.title}>
+              <Link className="home-pathway-link" href={pathway.href}>
+                <div><h3 className="home-pathway-title">{pathway.title}</h3><p className="home-pathway-description">{pathway.description}</p></div>
                 <Arrow />
               </Link>
             </li>
@@ -218,7 +218,7 @@ export default function Home() {
       </section>
 
       <section className="home-closing" aria-labelledby="home-closing-title">
-        <h2 id="home-closing-title">Let’s discuss what comes next.</h2>
+        <h2 className="home-closing-title" id="home-closing-title">Let’s discuss what comes next.</h2>
         <div className="home-actions">
           <Link href="/collaboration" className="home-button">Ideas &amp; Collaboration <Arrow /></Link>
           <Link href="/contact" className="home-link">Send an enquiry <Arrow /></Link>

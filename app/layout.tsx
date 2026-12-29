@@ -10,6 +10,7 @@ import "./knowledge.css";
 import "./signature-materials.css";
 import "./founder-editorial.css";
 import "./portrait-colour.css";
+import "./home-discovery.css";
 import type { Metadata } from "next";
 import { Instrument_Serif, Manrope } from "next/font/google";
 
