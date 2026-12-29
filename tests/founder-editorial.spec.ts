@@ -99,6 +99,7 @@ test("EJ-006B: practical examples and editorial gateways link to existing materi
   await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "dark" });
   await page.goto("/pectran");
   await expect(page.locator("#pectran-direction")).toBeVisible();
+  await expect(page.locator(".ej-institution-prose p").first()).toHaveCSS("color", "rgb(67, 81, 84)");
   const examples = page.getByRole("region", { name: "Explore applied examples" });
   await expect(examples).toContainText("not institutional case studies or completed client projects");
   await expect(examples.getByRole("link")).toHaveCount(3);

@@ -67,6 +67,10 @@
   border-radius: .35rem;
 }
 .ej-institution-intro {
+  --text-secondary: #435154;
+  --graphite: #435154;
+  --ink: #171b1c;
+  color-scheme: light;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   background: #e6eeed;
   color: #171b1c;
