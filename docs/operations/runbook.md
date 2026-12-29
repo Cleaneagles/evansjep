@@ -41,3 +41,7 @@ Disable commercial review and restart before changing assignments. Preserve the 
 ### EJ-006G.10F local passwordless activation
 
 Use the [OTP boundary and acceptance checklist](../engineering/ej-006g10f-otp-boundary.md). Disable EJ_OTP_REVIEW and restart to invalidate outstanding process-local challenges. If a provider session was already minted, revoke it through the approved isolated project administration. No hosted OTP activation, journal seeding or public release is authorized by this review.
+
+### EJ-006G.10G local activation and cleanup
+
+Follow [the user-assisted local launcher procedure](../engineering/ej-006g10g-local-activation.md). Use a new clean checkout, build before entering any credentials, and keep secrets in the dedicated process rather than an environment file. Restrict review to loopback; close the process, revoke the two short-lived acceptance keys and revoke any synthetic sessions after use. Leave the three teams empty and journal review disabled until the actual identity, MFA and organizational gates pass.

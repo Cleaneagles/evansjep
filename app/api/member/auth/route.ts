@@ -1,5 +1,6 @@
 import { AppwriteException, AuthenticationFactor } from "node-appwrite";
 import { authInput } from "@/lib/appwrite/input";
+import { otpAssignedUser, otpLocalActionAllowed } from "@/lib/appwrite/otp-local";
 import { gate, readJson, reply } from "@/lib/appwrite/http";
 import {
   clearSession,
@@ -36,6 +37,10 @@ export async function POST(request: Request) {
   const parsed = authInput.safeParse(await readJson(request).catch(() => null));
   if (!parsed.success) return reply({ error: "Invalid account request." }, 400);
   const input = parsed.data;
+  if (!otpLocalActionAllowed(process.env, {
+    action: input.action,
+    userId: input.action === "verify-confirm" ? input.userId : undefined,
+  })) return reply({ error: "Use the local OTP activation interface." }, 403);
   const origin = configuredOrigin();
   try {
     switch (input.action) {
@@ -80,6 +85,8 @@ export async function POST(request: Request) {
       case "verify-request": {
         const account = await sessionAccount();
         if (!account) return reply({ error: "Sign in required." }, 401);
+        if (process.env.EJ_OTP_LOCAL_ONLY === "true" && !otpAssignedUser(process.env, (await account.get()).$id))
+          return reply({ error: "Assigned synthetic identity required." }, 403);
         await account.createVerification({ url: `${origin}/account?flow=verify` });
         return reply({ message: "Verification request received." }, 202);
       }

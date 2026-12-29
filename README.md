@@ -86,3 +86,7 @@ The assigned commercial review now requires Appwrite team membership checks and 
 ## Isolated passwordless activation (EJ-006G.10F)
 
 The loopback-only Gmail activation candidate requires pre-existing exact synthetic accounts and a separate directory-read credential. See [OTP security boundary, local test setup and limitations](docs/engineering/ej-006g10f-otp-boundary.md). Leave the OTP and commercial flags disabled until the isolated provider gate passes.
+
+## User-assisted local activation (EJ-006G.10G)
+
+The isolated project now has two temporary narrowly scoped keys and three empty synthetic teams. Use the [private local activation procedure](docs/engineering/ej-006g10g-local-activation.md) and `npm run otp:local` on your trusted computer. `npm run otp:check` provides read-only identity preflight. No real provider session, OTP verification, MFA enrollment or commercial access is accepted yet.
