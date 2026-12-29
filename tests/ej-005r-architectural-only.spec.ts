@@ -7,7 +7,7 @@ test("homepage cinematic contains no founder portrait frames", async ({ page }) 
   await expect(film.locator(".cinematic-portrait-frame")).toHaveCount(0);
   await expect(film).not.toHaveClass(/cinematic-portrait-poster/);
   await expect(page.locator(".home-founder-story img")).toHaveCount(1);
-  await expect(page.getByRole("heading", { name: "A life entrusted with purpose." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "A life shaped by conviction." })).toBeVisible();
 });
 
 test("biography retains approved editorial portraits", async ({ page }) => {
