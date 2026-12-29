@@ -84,7 +84,7 @@ test("scroll rhythm is progressive and respects motion preference", async ({ pag
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   await expect(page.locator(".masthead")).toHaveCSS("background-color", "rgb(12, 14, 13)");
-  const target = page.locator(".chapter-enterprise article:last-child h2");
+  const target = page.locator(".chapter-enterprise .home-section-intro");
   await expect(target).toHaveCSS("opacity", "1");
   await expect(target).toHaveAttribute("data-ej-reveal", "pending");
   await target.scrollIntoViewIfNeeded();
@@ -105,7 +105,7 @@ test("no JavaScript is needed to read the initial and below-fold content", async
     const page = await context.newPage();
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    const heading = page.locator(".chapter-enterprise article:last-child h2");
+    const heading = page.locator(".chapter-enterprise h2");
     await heading.scrollIntoViewIfNeeded();
     await expect(heading).toHaveCSS("opacity", "1");
     await expect(heading).toBeInViewport();

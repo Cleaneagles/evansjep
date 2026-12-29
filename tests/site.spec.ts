@@ -120,6 +120,8 @@ test("cinematic homepage and biography connect to real editorial and institution
   const hero = await request.get("/photos/evans-jep-hero-enhanced.webp");
   expect(hero.headers()["content-type"]).toContain("image/webp");
   await expect(page.getByRole("link", { name: "Institutional introduction" })).toHaveAttribute("href", "/pectran");
+  await expect(page.locator(".home-experience").getByRole("link", { name: /Boundaries and dependency direction/ })).toHaveCount(0);
+  await page.locator(".chapter-creation").getByRole("link", { name: "Engineering Library" }).click();
   await expect(page.getByRole("link", { name: /Boundaries and dependency direction/ })).toHaveAttribute(
     "href",
     "/engineering/architecture",
@@ -131,7 +133,9 @@ test("cinematic homepage and biography connect to real editorial and institution
   await expect(page.locator(".home-experience")).toHaveCount(0);
   await page.goto("/");
   await expect(page.locator(".builder-hero").getByText("Rooted in Christ.", { exact: true })).toBeVisible();
-  await page.getByRole("link", { name: "Read the declaration" }).click();
+  await expect(page.locator(".home-experience").getByRole("heading", { name: /My Word/ })).toHaveCount(0);
+  await page.locator(".home-founder-story").getByRole("link", { name: "Discover the journey" }).click();
+  await page.getByRole("link", { name: "My Word — 2027", exact: true }).click();
   await expect(page).toHaveURL(/\/my-word\/2027$/u);
   await expect(page.getByText("A trophy of His victory.", { exact: true })).toBeVisible();
 });
@@ -229,8 +233,12 @@ test("knowledge discovery filters real resources and handles empty results", asy
 });
 
 
-test("public discovery includes Scripture taxonomy without private reflections", async ({ page }) => {
+test("professional discovery separates optional Scripture taxonomy without private reflections", async ({ page }) => {
   await page.goto("/discover?q=bezalel");
+  await expect(page.getByLabel("Resource type")).toHaveValue("professional");
+  await expect(page.getByRole("status")).toHaveText("0 resources found.");
+  await expect(page.getByText("Scripture references and study prompts", { exact: false })).toHaveCount(0);
+  await page.goto("/discover?q=bezalel&source=scripture");
   await expect(page.getByRole("link", { name: "Bezalel", exact: true })).toHaveAttribute(
     "href",
     "/divine-architecture/subjects/bezalel",
@@ -253,7 +261,7 @@ test("research distinguishes approved publications from instructional inquiries"
 });
 
 test("knowledge discovery filters public source types and resets safely", async ({ page }) => {
-  await page.goto("/discover?q=bezalel");
+  await page.goto("/discover?q=bezalel&source=scripture");
   await expect(page.getByRole("link", { name: "Bezalel", exact: true })).toBeVisible();
   await page.getByLabel("Resource type").selectOption("engineering");
   await page.getByRole("button", { name: "Search", exact: true }).click();
@@ -263,9 +271,28 @@ test("knowledge discovery filters public source types and resets safely", async 
   await expect(page.getByRole("link", { name: "Bezalel", exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Clear search", exact: true }).click();
   await expect(page).toHaveURL(/\/discover$/u);
-  await expect(page.getByLabel("Resource type")).toHaveValue("all");
+  await expect(page.getByLabel("Resource type")).toHaveValue("professional");
   await expect(page.getByRole("searchbox", { name: "Search knowledge" })).toHaveValue("");
   await page.goto("/discover?q=bezalel&source=unknown");
-  await expect(page.getByLabel("Resource type")).toHaveValue("all");
+  await expect(page.getByLabel("Resource type")).toHaveValue("professional");
+  await expect(page.getByRole("status")).toHaveText("0 resources found.");
+  await page.goto("/discover?q=bezalel&source=all");
   await expect(page.getByRole("link", { name: "Bezalel", exact: true })).toBeVisible();
+});
+
+test("homepage ends with three concise professional perspectives and a clear invitation", async ({ page }) => {
+  await page.goto("/");
+  const landing = page.locator(".home-experience");
+  await expect(landing.locator(".home-chapter")).toHaveCount(5);
+  for (const chapter of await landing.locator(".home-chapter").all()) {
+    await expect(chapter.getByRole("heading", { level: 2 })).toHaveCount(1);
+    await expect(chapter.getByRole("link")).toHaveCount(1);
+  }
+  const perspectives = landing.getByRole("region", { name: "Professional perspectives" });
+  await expect(perspectives.getByRole("heading", { level: 2 })).toHaveCount(3);
+  await expect(perspectives.getByRole("link", { name: "Operating model" })).toHaveAttribute("href", "/about#method");
+  await expect(perspectives.getByRole("link", { name: "Explore research" })).toHaveAttribute("href", "/research");
+  await expect(perspectives.getByRole("link", { name: "Impact & Legacy" })).toHaveAttribute("href", "/impact");
+  await expect(landing.getByRole("heading", { name: "Created with purpose." })).toHaveCount(0);
+  await expect(landing.locator(".home-closing").getByRole("link", { name: "Send an enquiry" })).toHaveAttribute("href", "/contact");
 });

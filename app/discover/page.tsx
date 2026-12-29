@@ -10,15 +10,16 @@ export const metadata = pageMetadata("Discover", "Search public learning resourc
 export const dynamic = "force-dynamic";
 
 export default async function Discover({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const filters = readKnowledgeFilters(await searchParams);
+  const filters = readKnowledgeFilters(await searchParams, "professional");
   return (
-    <Editorial title="Discover" intro="Explore public knowledge across engineering, research, publishing and Scripture.">
+    <Editorial title="Discover" intro="Find technical learning, research, published ideas and practical opportunities.">
       <nav className="knowledge-destinations" aria-label="Knowledge destinations">
         <Link href="/archive">Approved publication archive</Link>
         <Link href="/atlas">Explore the Intelligence Atlas</Link>
         <Link href="/journeys">Learning journeys</Link>
       </nav>
-      <p>Public learning materials and approved publication metadata only. Scripture references and study prompts are not approved theological interpretations.</p>
+      <p>Public learning materials and approved publication metadata only.</p>
+      {(filters.source === "scripture" || filters.source === "all") && <p>Scripture references and study prompts are not approved theological interpretations.</p>}
       <KnowledgeDirectory records={publicKnowledge()} filters={filters} path="/discover" />
       <EditorialGateway id="discover-goals" title="Find your next step." intro="Choose a useful starting point for what you want to learn or create." destinations={[
         { title: "Build technical foundations", description: "Follow structured lessons and apply what you learn through exercises.", href: "/journeys" },

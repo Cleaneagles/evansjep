@@ -15,6 +15,7 @@ import "./editorial-gateway.css";
 import "./cinematic-chapters.css";
 import "./cinematic-founder.css";
 import "./biography-chapters.css";
+import "./home-editorial-focus.css";
 import type { Metadata } from "next";
 import { Instrument_Serif, Manrope } from "next/font/google";
 

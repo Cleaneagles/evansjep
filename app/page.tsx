@@ -4,21 +4,17 @@ import { CinematicBackground } from "@/components/CinematicBackground";
 import Link from "next/link";
 import Image from "next/image";
 import { JsonLd } from "@/components/JsonLd";
-import { annualWords } from "@/lib/annual-word";
-import { lessons } from "@/lib/engineering-lessons";
 import { identity } from "@/lib/identity";
 import { pageMetadata } from "@/lib/metadata";
 
 const mission = identity.mission;
-const featuredLessons = lessons.filter((lesson) => ["architecture", "distributed"].includes(lesson.id));
-const annualWord = annualWords[0];
 const visitorPaths = [
-  { title: "Start a business", description: "Clarify who you serve, what you offer and how the business could create value.", href: "/collaboration/business" },
-  { title: "Learn digital skills", description: "Build foundations through structured lessons, exercises and independent practice.", href: "/engineering" },
-  { title: "Build a website", description: "Define a useful website for a business, church, school or organization.", href: "/collaboration/engineering" },
-  { title: "Develop an idea", description: "Turn an initial thought into a defined problem, audience and exploration plan.", href: "/collaboration/ideas" },
-  { title: "Create a product", description: "Explore product decisions, requirements and the path from concept to prototype.", href: "/focus" },
-  { title: "Develop an organization", description: "Consider how digital systems can support an organization’s mission and operations.", href: "/collaboration/institutional" },
+  { title: "Start a business", description: "Give a business idea a clear starting point.", href: "/collaboration/business" },
+  { title: "Learn digital skills", description: "Develop practical, independent capability.", href: "/engineering" },
+  { title: "Build a website", description: "Create a useful digital presence.", href: "/collaboration/engineering" },
+  { title: "Develop an idea", description: "Find a direction for an emerging idea.", href: "/collaboration/ideas" },
+  { title: "Create a product", description: "Move from concept toward a product.", href: "/focus" },
+  { title: "Develop an organization", description: "Build digital capability for your organization.", href: "/collaboration/institutional" },
 ] as const;
 
 export const metadata = {
@@ -75,7 +71,7 @@ export default function Home() {
         <div className="home-founder-copy">
           <p className="home-founder-name">Evans Jep · Founder</p>
           <h2 id="home-founder-title">A life entrusted with purpose.</h2>
-          <p>Rooted in the values of family, faith and responsibility, my journey is a continuing pursuit of understanding and purposeful creation. I believe knowledge gains its fullest value when it helps us build responsibly and serve others.</p>
+          <p>Rooted in the values of family, faith and responsibility, I pursue understanding and purposeful creation.</p>
           <Link href="/about" className="home-link">Discover the journey <Arrow /></Link>
         </div>
       </section>
@@ -90,7 +86,7 @@ export default function Home() {
       <section className="home-pathways" aria-labelledby="home-pathways-title">
         <div className="home-pathways-intro">
           <h2 className="home-pathways-heading" id="home-pathways-title">Ideas deserve to become reality.</h2>
-          <p className="home-pathways-intro-copy">Whether you are beginning a business, learning a digital skill or bringing an idea to life, start with the problem you want to solve. Explore learning resources or prepare a practical brief for collaboration.</p>
+          <p className="home-pathways-intro-copy">Begin wherever you are. Choose a direction, then discover the resources and opportunities that fit your next step.</p>
         </div>
         <ul className="home-pathway-list">
           {visitorPaths.map((pathway) => (
@@ -104,122 +100,72 @@ export default function Home() {
         </ul>
       </section>
 
-      <section className="home-participate home-chapter chapter-enterprise" aria-label="Institution and collaboration">
+      <section className="home-participate home-chapter home-feature chapter-enterprise" aria-labelledby="home-enterprise-title">
         <ChapterVisual source={signatureMedia("enterprise.webp")} />
-        <article>
-          <h2>PECTRAN</h2>
-          <p>Architecting what comes next. PECTRAN brings research, architecture, engineering and enterprise into one institutional direction: understand first, then design and establish systems responsibly.</p>
-          <Link href="/pectran" className="home-link">
-            Institutional introduction <Arrow />
-          </Link>
-        </article>
-        <article>
-          <h2>Current focus</h2>
-          <p>Explore the questions that shape my work, from software infrastructure and applied intelligence to knowledge systems and independent enterprise.</p>
-          <Link href="/focus" className="home-link">
-            Explore focus <Arrow />
-          </Link>
-        </article>
-        <article>
-          <h2>Possibilities worth building.</h2>
-          <p>A promising idea needs more than enthusiasm. Define its purpose, test the assumptions and consider what a meaningful first implementation would require.</p>
-          <Link href="/collaboration" className="home-link">
-            Discuss an idea <Arrow />
-          </Link>
-        </article>
+        <div className="home-section-intro">
+          <h2 id="home-enterprise-title">PECTRAN</h2>
+          <p>Architecting what comes next. A distinct institutional direction for ideas that demand deeper research and responsible engineering.</p>
+          <Link href="/pectran" className="home-link">Institutional introduction <Arrow /></Link>
+        </div>
       </section>
 
-      <section className="home-knowledge home-chapter chapter-focus" id="current-work" aria-labelledby="current-work-title">
+      <section className="home-knowledge home-chapter home-feature chapter-focus" id="current-work" aria-labelledby="current-work-title">
         <ChapterVisual source={signatureMedia("focus.webp")} />
         <div className="home-section-intro">
           <h2 id="current-work-title">What I’m building.</h2>
-          <p>My work begins with understanding how things function and why they matter. Explore the active areas of inquiry, learning and development that connect ideas to useful systems.</p>
+          <p>An evolving practice of inquiry, experimentation and development.</p>
           <Link href="/focus" className="home-link">Current focus <Arrow /></Link>
         </div>
-        <ul className="home-reading-list">
-          <li><Link href="/engineering/agents"><span><small>Learning laboratory</small>Applied intelligence</span><Arrow /></Link></li>
-          <li><Link href="/engineering/architecture"><span><small>Technical education</small>Systems architecture</span><Arrow /></Link></li>
-          <li><Link href="/pectran"><span><small>Institutional direction</small>Enterprise development</span><Arrow /></Link></li>
-          <li><Link href="/engineering/product"><span><small>Practical exploration</small>Product architecture</span><Arrow /></Link></li>
-        </ul>
       </section>
 
-      <section className="home-knowledge home-chapter chapter-creation" aria-labelledby="home-knowledge-title">
+      <section className="home-knowledge home-chapter home-feature chapter-creation" aria-labelledby="home-knowledge-title">
         <ChapterVisual source={signatureMedia("creation.webp")} />
         <div className="home-section-intro">
           <h2 id="home-knowledge-title">The intelligence behind creation.</h2>
-          <p>
-            Learn to reason about digital systems, not merely use tools. The Engineering Library brings together foundational lessons, practical exercises and the decisions that make software understandable, resilient and maintainable.
-          </p>
-          <Link href="/engineering" className="home-link">
-            Engineering Library <Arrow />
-          </Link>
+          <p>Go beyond using technology. Understand how it works, and learn to build with confidence.</p>
+          <Link href="/engineering" className="home-link">Engineering Library <Arrow /></Link>
         </div>
-        <ul className="home-reading-list">
-          {featuredLessons.map((lesson) => (
-            <li key={lesson.id}>
-              <Link href={`/engineering/${lesson.id}`}>
-                <span>
-                  <small>{lesson.domain} · Lesson</small>
-                  {lesson.title}
-                </span>
-                <Arrow />
-              </Link>
-            </li>
-          ))}
-          <li><Link href="/journeys"><span><small>Structured progression</small>Learning journeys</span><Arrow /></Link></li>
-          <li>
-            <Link href="/thinking">
-              <span>
-                <small>Intellectual exploration</small>
-                Explore Insights
-              </span>
-              <Arrow />
-            </Link>
-          </li>
-        </ul>
       </section>
 
-      <section className="home-discovery home-chapter chapter-understanding" aria-label="Explore the platform">
+      <section className="home-discovery home-chapter home-feature chapter-understanding" aria-labelledby="home-discovery-title">
         <ChapterVisual source={signatureMedia("understanding.webp")} />
-        <div>
-          <h2>Knowledge beyond the moment.</h2>
-          <p>Read across engineering, research, publishing and Scripture. Find an article, follow a structured learning journey, or explore the public knowledge collections at your own pace.</p>
+        <div className="home-section-intro">
+          <h2 id="home-discovery-title">Knowledge beyond the moment.</h2>
+          <p>Find perspectives, technical resources and opportunities to deepen your understanding.</p>
           <Link href="/discover" className="home-link">Explore all knowledge <Arrow /></Link>
         </div>
-        <ul className="home-reading-list">
-          <li><Link href="/books"><span><small>Publishing</small>Books &amp; Publications</span><Arrow /></Link></li>
-          <li><Link href="/engineering/agents"><span><small>Applied intelligence</small>Agentic Systems Laboratory</span><Arrow /></Link></li>
-          <li><Link href="/my-library"><span><small>Personal learning</small>My Library</span><Arrow /></Link></li>
-          <li><Link href="/community"><span><small>Intellectual exchange</small>The Forum</span><Arrow /></Link></li>
-        </ul>
       </section>
 
-      <section className="home-spiritual home-chapter chapter-contemplation" aria-label="Faith and human development">
+      <section className="home-knowledge home-chapter home-feature chapter-contemplation" aria-labelledby="home-insights-title">
         <ChapterVisual source={signatureMedia("contemplation.webp")} />
-        <article>
-          <h2>Created with purpose.</h2>
-          <p>Faith informs the way I understand purpose, human dignity and responsibility. Explore Scripture-led reflections on stewardship, formation and the responsibility to create with care.</p>
-          <Link href="/divine-architecture" className="home-link">
-            The Divine Architecture <Arrow />
-          </Link>
+        <div className="home-section-intro">
+          <h2 id="home-insights-title">A longer view.</h2>
+          <p>Thoughtful perspectives on the decisions, possibilities and responsibilities that shape what comes next.</p>
+          <Link href="/thinking" className="home-link">Explore Insights <Arrow /></Link>
+        </div>
+      </section>
+
+      <section className="home-professional-notes" aria-label="Professional perspectives">
+        <article className="home-professional-note home-professional-method">
+          <h2>How I work.</h2>
+          <p>Clarity before construction. Explore the principles that guide a considered approach to building.</p>
+          <Link href="/about#method" className="home-link">Operating model <Arrow /></Link>
         </article>
-        <article className="home-declaration">
-          <h2>My Word — {annualWord.year}</h2>
-          <blockquote>
-            {annualWord.declaration.slice(0, 3).map((line) => (
-              <span key={line}>{line}</span>
-            ))}
-          </blockquote>
-          <Link href={`/my-word/${annualWord.year}`} className="home-link">
-            Read the declaration <Arrow />
-          </Link>
+        <article className="home-professional-note home-professional-inquiry">
+          <h2>Questions worth pursuing.</h2>
+          <p>Good work begins with better questions. Explore the research direction and open areas of inquiry.</p>
+          <Link href="/research" className="home-link">Explore research <Arrow /></Link>
+        </article>
+        <article className="home-professional-note home-professional-value">
+          <h2>Value beyond the immediate.</h2>
+          <p>Consider what it means to build for enduring usefulness, responsibility and contribution.</p>
+          <Link href="/impact" className="home-link">Impact &amp; Legacy <Arrow /></Link>
         </article>
       </section>
 
       <section className="home-closing" aria-labelledby="home-closing-title">
         <h2 className="home-closing-title" id="home-closing-title">Let’s discuss what comes next.</h2>
-        <p>Bring a question, a new idea or a defined digital project. Begin with clarity about the outcome you want to achieve.</p>
+        <p>If you have an idea, a challenge or a project to discuss, let’s find a meaningful next step.</p>
         <div className="home-actions">
           <Link href="/collaboration" className="home-button">Ideas &amp; Collaboration <Arrow /></Link>
           <Link href="/contact" className="home-link">Send an enquiry <Arrow /></Link>
