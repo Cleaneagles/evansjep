@@ -98,3 +98,11 @@ reuses the exact OTP boundary in a terminal-only, no-listener runner with a slim
 closure. Run the offline doctor before entering any credentials. The actual Android device, user-assisted
 Gmail sign-in and separate email verification, MFA enrollment/challenge, membership, journal isolation
 and application integration are separate acceptance gates. No hosted review or production activation.
+
+## Official domain readiness (EJ-006G.11)
+
+The [domain cutover and security plan](docs/operations/official-domain.md) prepares
+the purchased `evansjep.com` as the exact canonical apex while preserving the
+existing Vercel address by default. The optional `EJ_CANONICAL_ORIGIN` setting
+affects public metadata only. No DNS, deployment, Appwrite origin, email, OTP,
+payment, or production configuration changes are authorized by this candidate.

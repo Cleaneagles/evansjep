@@ -53,3 +53,11 @@ No network listener, public tunnel or automatic hosting. The doctor uses no cred
 live activation requires separate approval and explicit per-role participation. Stop on incompatible
 runtime, provider ambiguity or cleanup failure. Independently inspect/revoke acceptance sessions and
 keys after use; leave MFA, organizational authorization, journal and production gated.
+
+### EJ-006G.11 official domain
+
+Follow the [official domain cutover plan](official-domain.md). The purchased apex
+is not yet connected. Keep the existing public origin by default; the new
+allowlisted metadata configuration is tested with a local noindex build.
+Separately authorize production routing, environment settings, TLS, and release.
+No custom hostname may expose a protected review or local identity workflow.
