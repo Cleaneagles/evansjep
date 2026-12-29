@@ -46,6 +46,13 @@ jobs:
       - run: npx --no-install playwright install --with-deps chromium
       - run: npm run verify
       - run: npm run test:publishing
+      - name: Verify the proposed canonical domain in a local noindex build
+        if: github.head_ref == 'review/ej-006g11-domain-cutover'
+        env:
+          EJ_CANONICAL_ORIGIN: https://evansjep.com
+        run: |
+          npm run build
+          npx --no-install playwright test tests/site.spec.ts --grep 'public and historical routes|discovery documents'
       - name: Scan repository history for secrets
         run: |
           scan_dir="$(mktemp -d)"

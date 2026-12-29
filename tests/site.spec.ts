@@ -1,6 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
+const expectedOrigin = process.env.EJ_CANONICAL_ORIGIN || "https://evansjep.vercel.app";
+
 const publicRoutes = [
   "/",
   "/about",
@@ -23,7 +25,7 @@ test("public and historical routes resolve with the correct disclosure policy", 
       expect(html, route).toContain('name="robots" content="noindex, nofollow"');
     } else {
       const canonical =
-        route === "/" ? "https://evansjep.vercel.app" : `https://evansjep.vercel.app${route}`;
+        route === "/" ? expectedOrigin : `${expectedOrigin}${route}`;
       expect(html).toMatch(new RegExp(`rel="canonical" href="${canonical.replaceAll(".", "\\.")}"`));
     }
   }
@@ -62,12 +64,21 @@ test("discovery documents and social imagery return the expected format", async 
   expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /");
   const sitemap = await (await request.get("/sitemap.xml")).text();
   for (const route of publicRoutes)
-    expect(sitemap).toContain(`<loc>https://evansjep.vercel.app${route}</loc>`);
+    expect(sitemap).toContain(`<loc>${expectedOrigin}${route}</loc>`);
+  const otherOrigin =
+    expectedOrigin === "https://evansjep.com" ? "https://evansjep.vercel.app" : "https://evansjep.com";
+  expect(sitemap).not.toContain(otherOrigin);
   expect(sitemap).not.toContain("god-architect");
   expect(sitemap).not.toContain("/ventures</loc>");
   const rss = await request.get("/feed.xml");
   expect(rss.headers()["content-type"]).toContain("application/rss+xml");
-  expect(await rss.text()).toContain("<rss");
+  const rssBody = await rss.text();
+  expect(rssBody).toContain("<rss");
+  expect(rssBody).toContain(`<link>${expectedOrigin}</link>`);
+  expect(rssBody).not.toContain(otherOrigin);
+  const html = await home.text();
+  expect(html).toContain(`property="og:url" content="${expectedOrigin}`);
+  expect(html).toContain(`"url":"${expectedOrigin}"`);
   const image = await request.get("/opengraph-image");
   expect(image.headers()["content-type"]).toContain("image/png");
 });

@@ -17,3 +17,11 @@ The checked-in SQL enables row-level security. An insert policy and active datab
 Capture the current production deployment and source before release. Verify production branch tracking and authorization, then record the exact approved commit. Keep the prior READY deployment available as a rollback candidate. If a separately authorized release fails, roll back in Vercel to the recorded candidate and verify domains and route health. Investigate build failures in Actions and Vercel logs. Avoid sharing logs that contain personal information.
 
 Vercel lists the existing site URL, application name and Supabase project ID, URL and anonymous key variable names in production and preview. The implemented contact adapter uses the URL and anonymous key. The contact enable switch was absent during inspection. The verified domain is `evansjep.vercel.app`, which supplies canonical URLs. Project-level build overrides and production branch tracking were unavailable in the project response. Domain adoption, production changes, observability integrations and retention decisions are separate approvals.
+
+### EJ-006G.11 official domain
+
+Follow the [official domain cutover plan](official-domain.md). The purchased apex
+is not yet connected. Keep the existing public origin by default; the new
+allowlisted metadata configuration is tested with a local noindex build.
+Separately authorize production routing, environment settings, TLS, and release.
+No custom hostname may expose a protected review or local identity workflow.

@@ -58,3 +58,11 @@ The isolated review candidate adds authoring and independent approval with immut
 ## Isolated distribution and data lifecycle (EJ-PLATFORM-003)
 
 Five knowledge landing pages now integrate the approved-only acceptance reading projection, with slug detail, category and full-text filtering, bounded MathML/ordered flow notation, and private manuscript/discovery separation. The consent-gated owner account data export includes additional app-owned profile, forum, inquiry and entitlement records without secrets or protected files. Full account deletion and hosted activation remain disabled. See [platform-003 engineering contract](docs/engineering/platform-003.md).
+
+## Official domain readiness (EJ-006G.11)
+
+The [domain cutover and security plan](docs/operations/official-domain.md) prepares
+the purchased `evansjep.com` as the exact canonical apex while preserving the
+existing Vercel address by default. The optional `EJ_CANONICAL_ORIGIN` setting
+affects public metadata only. No DNS, deployment, Appwrite origin, email, OTP,
+payment, or production configuration changes are authorized by this candidate.
