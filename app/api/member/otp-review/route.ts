@@ -1,6 +1,7 @@
+import { cookies } from "next/headers";
 import { AppwriteException } from "node-appwrite";
 import { gate, readJson, reply } from "@/lib/appwrite/http";
-import { publicAccount, storeSession } from "@/lib/appwrite/server";
+import { loginAccount, publicAccount, storeSession } from "@/lib/appwrite/server";
 import { otpIdentity } from "@/lib/appwrite/otp-review";
 
 export const runtime = "nodejs";
@@ -17,7 +18,11 @@ export async function POST(request: Request) {
     const identity = otpIdentity(process.env, value.role);
     if (!identity) return reply({ error: "OTP acceptance is disabled." }, 503);
     try {
-      await publicAccount().createEmailToken({ userId: identity.userId, email: identity.email });
+      const token = await publicAccount().createEmailToken({ userId: identity.userId, email: identity.email });
+      if (token.userId !== identity.userId || !token.$id) throw new Error("Unexpected token identity");
+      (await cookies()).set("ej_otp_pending", JSON.stringify({ tokenId: token.$id, role: identity.role }), {
+        httpOnly: true, sameSite: "strict", secure: false, path: "/api/member/otp-review", maxAge: 600,
+      });
     } catch {
       // Do not disclose whether a specific account or email exists.
       return reply({ error: "OTP request unavailable. Wait before retrying." }, 503);
@@ -29,7 +34,13 @@ export async function POST(request: Request) {
     const identity = otpIdentity(process.env, value.role);
     if (!identity) return reply({ error: "OTP acceptance is disabled." }, 503);
     try {
-      const session = await publicAccount().createSession({ userId: identity.userId, secret: value.code });
+      const jar = await cookies();
+      const pending = JSON.parse(jar.get("ej_otp_pending")?.value ?? "null");
+      if (!pending || pending.role !== identity.role || typeof pending.tokenId !== "string")
+        return reply({ error: "Request a new code." }, 401);
+      const session = await loginAccount().createSession({ tokenId: pending.tokenId, secret: value.code });
+      jar.delete({ name: "ej_otp_pending", path: "/api/member/otp-review" });
+      if (session.userId !== identity.userId) throw new Error("Unexpected session identity");
       await storeSession(session.secret, session.expire);
       return reply({ message: "Code accepted. Continue with identity and MFA verification." });
     } catch (error) {
