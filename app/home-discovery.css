@@ -34,7 +34,7 @@
 }
 .home-pathways-intro { max-width: 46rem; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
 .home-pathways .home-pathways-heading { font-size: clamp(2.5rem, 5vw, 4.5rem); max-width: 17ch; text-wrap: balance; }
-.home-pathways-intro-copy, .home-pathways .home-pathway-description { color: #435154; line-height: 1.55; }
+.home-pathways .home-pathways-intro-copy, .home-pathways .home-pathway-description { color: #435154; line-height: 1.55; }
 .home-pathways .home-pathways-intro-copy { margin-top: .85rem; max-width: 54ch; font-size: 1.05rem; }
 .home-pathway-list {
   display: grid;
@@ -95,7 +95,7 @@
   .home-founder-copy h2 { font-size: clamp(2.35rem, 9vw, 3.4rem); max-width: 14ch; }
   .home-founder-copy h2 + p { margin-top: .85rem; }
   .home-pathways { padding: 2rem 1.25rem; }
-  .home-pathways-heading { font-size: clamp(2.35rem, 9vw, 3.25rem); }
+  .home-pathways .home-pathways-heading { font-size: clamp(2.35rem, 9vw, 3.25rem); }
   .home-pathway-list { grid-template-columns: minmax(0, 1fr); }
   .home-pathway-link { min-height: 5rem; }
   .home-closing { padding: 2.5rem 1.25rem; }

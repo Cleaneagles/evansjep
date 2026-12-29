@@ -68,6 +68,8 @@ test("EJ-006A: founder follows architecture film and practical journeys use regi
     const pathways = page.getByRole("region", { name: "Ideas deserve to become reality." });
     const routes = ["/collaboration/business", "/engineering", "/collaboration/engineering", "/collaboration/ideas", "/focus", "/collaboration/institutional"];
     await expect(pathways.getByRole("link")).toHaveCount(routes.length);
+    await expect(pathways.locator(".home-pathways-intro-copy")).toHaveCSS("color", "rgb(67, 81, 84)");
+    await expect(pathways.locator(".home-pathway-description").first()).toHaveCSS("color", "rgb(67, 81, 84)");
     for (const [index, href] of routes.entries()) {
       await expect(pathways.getByRole("link").nth(index)).toHaveAttribute("href", href);
     }
