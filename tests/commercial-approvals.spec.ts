@@ -1,0 +1,62 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+test("operator, founder and client review two versions before sample onboarding", async ({ page }) => {
+  test.setTimeout(90000);
+  const mutations: string[] = [];
+  page.on("request", (req) => { if (req.method() === "POST") mutations.push(req.url()); });
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto("/client-workspace");
+  await page.getByRole("link", { name: "Explore proposal approvals" }).click();
+  await expect(page.getByRole("heading", { name: "Proposal approvals" })).toBeVisible();
+  const role = page.getByLabel("Sample role");
+  const button = (name: string) => page.getByRole("button", { name, exact: true });
+  await button("Qualify enquiry").click();
+  await button("Prepare essential scope").click();
+  await expect(button("Share approved revision")).toHaveCount(0);
+  await role.selectOption("school");
+  await expect(page.getByText(/Proposal · Version/)).toHaveCount(0);
+  await expect(page.getByText("Decision history")).toHaveCount(0);
+  await role.selectOption("founder");
+  await button("Approve scope and quotation").click();
+  await role.selectOption("operator");
+  await button("Share approved revision").click();
+  await role.selectOption("school");
+  await button("Request scope changes").click();
+  await role.selectOption("operator");
+  await button("Prepare expanded scope").click();
+  await role.selectOption("founder");
+  await expect(page.getByRole("heading", { name: "Proposal · Version 2" })).toBeVisible();
+  await button("Approve scope and quotation").click();
+  await role.selectOption("operator");
+  await button("Share approved revision").click();
+  await role.selectOption("school");
+  await button("Confirm sample scope").click();
+  await role.selectOption("founder");
+  await expect(button("Authorize sample onboarding")).toHaveCount(0);
+  await role.selectOption("operator");
+  await button("Record sample agreement").click();
+  await role.selectOption("founder");
+  await button("Authorize sample onboarding").click();
+  await expect(page.getByRole("list", { name: "Decision history" }).getByRole("listitem")).toHaveCount(11);
+  await expect(page.getByText("This review is closed.")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  expect(mutations).toEqual([]);
+  for (const colorScheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+    expect(result.violations, colorScheme).toEqual([]);
+  }
+  await page.reload();
+  await expect(button("Qualify enquiry")).toBeVisible();
+});
+test("member-only surface denies access by default and approval example stays unindexed", async ({ request }) => {
+  expect((await request.get("/account/commercial")).status()).toBe(404);
+  const api = await request.get("/api/member/commercial");
+  expect(api.status()).toBe(503);
+  expect(api.headers()["cache-control"]).toContain("no-store");
+  const review = await request.get("/client-workspace/approvals");
+  expect(review.headers()["cache-control"]).toContain("no-store");
+  expect(await review.text()).toContain("noindex");
+  expect(await (await request.get("/sitemap.xml")).text()).not.toContain("/client-workspace/approvals");
+});

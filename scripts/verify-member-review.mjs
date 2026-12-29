@@ -48,6 +48,9 @@ try {
   });
   const cases = [
     ["/account", {}, 200, "Local engineering review only"],
+    ["/api/member/commercial", {}, 503, "Commercial review unavailable."],
+    ["/api/member/commercial", post({ operation: "approve" }), 503, "Commercial review unavailable."],
+    ["/api/member/commercial", post({ operation: "approve" }, "http://external.invalid"), 403, "Request denied."],
     ["/api/member/auth", {}, 401, "Sign in required."],
     ["/api/member/profile", {}, 403, "Verified member required."],
     ["/api/member/catalogue", {}, 503, "Catalogue unavailable."],

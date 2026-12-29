@@ -68,7 +68,7 @@ const sampleMilestones = (service: string): Milestone[] => {
   const evidence = ["Reviewed scope and requirements checklist", "Reviewable sample deliverable and feedback record", "Acceptance checklist and handover summary"];
   return titles.map((title, i) => ({ id: `milestone-${i + 1}`, title, evidence: evidence[i], status: "pending" }));
 };
-function quote(service: string, revision: number, option: Package): Proposal {
+export function quote(service: string, revision: number, option: Package): Proposal {
   // These are clearly fictional examples; amounts are integers in minor units.
   const product = service === "Digital products & applications";
   const items = [
