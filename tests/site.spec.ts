@@ -4,6 +4,7 @@ import { expect, test } from "@playwright/test";
 const publicRoutes = [
   "/",
   "/about",
+  "/start",
   "/media",
   "/thinking",
   "/research",
@@ -74,9 +75,9 @@ test("discovery documents and social imagery return the expected format", async 
 
 test("home and editorial pages render and their internal links resolve", async ({ page, request }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1, name: "Entrusted with purpose." })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Where ideas take shape." })).toBeVisible();
   await expect(
-    page.getByText("Pursuing understanding, cultivating possibilities and creating lasting value.", { exact: true }),
+    page.getByText("Explore knowledge, develop your capabilities and turn possibilities into meaningful creations.", { exact: true }),
   ).toBeVisible();
   await expect(page.locator(".builder-cinematic")).toBeVisible();
   await page.getByRole("link", { name: "Explore Insights" }).click();
@@ -119,7 +120,7 @@ test("cinematic homepage and biography connect to real editorial and institution
   expect(logo.headers()["content-type"]).toContain("image/svg+xml");
   const hero = await request.get("/photos/evans-jep-hero-enhanced.webp");
   expect(hero.headers()["content-type"]).toContain("image/webp");
-  await expect(page.getByRole("link", { name: "Institutional introduction" })).toHaveAttribute("href", "/pectran");
+  await expect(page.getByRole("link", { name: "Discover PECTRAN" })).toHaveAttribute("href", "/pectran");
   await expect(page.locator(".home-experience").getByRole("link", { name: /Boundaries and dependency direction/ })).toHaveCount(0);
   await page.locator(".chapter-creation").getByRole("link", { name: "Engineering Library" }).click();
   await expect(page.getByRole("link", { name: /Boundaries and dependency direction/ })).toHaveAttribute(
@@ -292,7 +293,7 @@ test("homepage ends with three concise professional perspectives and a clear inv
   await expect(perspectives.getByRole("heading", { level: 2 })).toHaveCount(3);
   await expect(perspectives.getByRole("link", { name: "Operating model" })).toHaveAttribute("href", "/about#method");
   await expect(perspectives.getByRole("link", { name: "Explore research" })).toHaveAttribute("href", "/research");
-  await expect(perspectives.getByRole("link", { name: "Impact & Legacy" })).toHaveAttribute("href", "/impact");
+  await expect(perspectives.getByRole("link", { name: "Explore an applied example" })).toHaveAttribute("href", "/engineering/product");
   await expect(landing.getByRole("heading", { name: "Created with purpose." })).toHaveCount(0);
   await expect(landing.locator(".home-closing").getByRole("link", { name: "Send an enquiry" })).toHaveAttribute("href", "/contact");
 });

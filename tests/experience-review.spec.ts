@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const routes = [
-  "/", "/about", "/founder", "/enterprise", "/impact", "/pectran",
+  "/", "/start", "/start/business", "/about", "/founder", "/enterprise", "/impact", "/pectran",
   "/thinking", "/focus", "/faith", "/contact", "/discover", "/atlas",
   "/archive", "/journeys", "/engineering", "/engineering/architecture",
   "/engineering/agents", "/research", "/books", "/community",

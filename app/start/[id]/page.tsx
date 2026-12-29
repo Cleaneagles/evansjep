@@ -1,0 +1,34 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { RoadmapPlanner } from "@/components/RoadmapPlanner";
+import { pageMetadata } from "@/lib/metadata";
+import { findStartingPoint, startingPoints } from "@/lib/starting-points";
+import styles from "../start.module.css";
+
+type Props = { params: Promise<{ id: string }> };
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return startingPoints.map(({ id }) => ({ id }));
+}
+
+export async function generateMetadata({ params }: Props) {
+  const point = findStartingPoint((await params).id);
+  if (!point) notFound();
+  return pageMetadata(point.title, point.introduction, `/start/${point.id}`);
+}
+
+export default async function StartingPointPage({ params }: Props) {
+  const point = findStartingPoint((await params).id);
+  if (!point) notFound();
+  return (
+    <main className={styles.page}>
+      <header className={styles.opening}>
+        <Link href="/start" className={styles.back}>All starting points</Link>
+        <h1>{point.title}</h1>
+        <p>{point.introduction}</p>
+      </header>
+      <RoadmapPlanner key={point.id} point={point} />
+    </main>
+  );
+}

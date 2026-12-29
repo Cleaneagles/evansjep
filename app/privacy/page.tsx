@@ -23,6 +23,7 @@ export default function Privacy() {
             does not synchronize to an account. You can export or clear those records there. Spiritual
             reflections remain in page memory unless you choose to download a local file.
           </p>
+          <p>Starting-point roadmap checkmarks are also stored locally in your browser. You can reset each roadmap on its own page. Downloaded worksheets are generated on your device; no worksheet notes are collected by the site.</p>
           <h2>Correspondence</h2>
           <p>
             When the contact form is available, it sends your email address and message to the site’s

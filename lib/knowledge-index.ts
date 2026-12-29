@@ -4,6 +4,7 @@ import { readingRecords } from "./divine-architecture/reading";
 import { lessons } from "./engineering-lessons";
 import { publications, publicationPath, collectionNames } from "./publications";
 import { researchInquiries } from "./research-inquiries";
+import { startingPoints } from "./starting-points";
 import type { KnowledgeResource } from "./knowledge-search";
 
 export function approvedKnowledge(): KnowledgeResource[] {
@@ -40,6 +41,9 @@ export function publicKnowledge(): KnowledgeResource[] {
   ];
   return [
     ...approvedKnowledge(),
+    ...startingPoints.map<KnowledgeResource>((point) => ({
+      id: `roadmap:${point.id}`, title: point.title, description: point.introduction, category: "Practical roadmap", source: "platform", kind: "destination", href: `/start/${point.id}`,
+    })),
     ...destinations.map<KnowledgeResource>(([title, description, href]) => ({
       id: href, title, description, href, category: "Platform destination", source: "platform", kind: "destination",
     })),

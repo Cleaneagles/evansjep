@@ -51,7 +51,7 @@ test("EJ-006A: founder follows the architectural opening and practical journeys 
     await expect(sections.nth(1)).toHaveClass("home-founder-story");
     await expect(sections.nth(2)).toHaveClass("home-principle-strip");
     await expect(sections.nth(3)).toHaveClass("home-pathways");
-    await expect(sections.nth(4)).toHaveClass(/chapter-enterprise/u);
+    await expect(sections.nth(4)).toHaveClass(/chapter-creation/u);
     await expect(page.locator(".builder-hero .builder-cinematic")).toHaveAttribute("data-portrait", "false");
     await expect(page.locator(".builder-hero .cinematic-portrait-frame")).toHaveCount(0);
     const hero = page.locator(".builder-hero");
@@ -66,8 +66,8 @@ test("EJ-006A: founder follows the architectural opening and practical journeys 
     await expect.poll(() => portrait.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
     await expect(portrait).toHaveCSS("filter", "none");
     await expect(portrait).toHaveAttribute("src", "/photos/founder-reflection.webp");
-    const pathways = page.getByRole("region", { name: "Ideas deserve to become reality." });
-    const routes = ["/collaboration/business", "/engineering", "/collaboration/engineering", "/collaboration/ideas", "/focus", "/collaboration/institutional"];
+    const pathways = page.getByRole("region", { name: "What would you like to achieve?" });
+    const routes = ["/start/business", "/start/skills", "/start/website", "/start/idea", "/start/product", "/start/organization"];
     await expect(pathways.getByRole("link")).toHaveCount(routes.length);
     await expect(pathways.locator(".home-pathways-intro-copy")).toHaveCSS("color", "rgb(67, 81, 84)");
     await expect(pathways.locator(".home-pathway-description").first()).toHaveCSS("color", "rgb(67, 81, 84)");
@@ -76,7 +76,10 @@ test("EJ-006A: founder follows the architectural opening and practical journeys 
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }
-  await page.getByRole("region", { name: "Ideas deserve to become reality." }).getByRole("link", { name: /Start a business/ }).click();
+  await page.getByRole("region", { name: "What would you like to achieve?" }).getByRole("link", { name: /Start a business/ }).click();
+  await expect(page).toHaveURL(/\/start\/business$/u);
+  await expect(page.getByRole("heading", { name: "Start a business", exact: true })).toBeVisible();
+  await page.getByRole("link", { name: "Explore business collaboration" }).click();
   await expect(page).toHaveURL(/\/collaboration\/business$/u);
   await expect(page.getByRole("heading", { name: "Business partnerships", exact: true })).toBeVisible();
 });

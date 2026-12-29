@@ -66,6 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </div>
               <nav aria-label="Explore">
                 <strong>Explore</strong>
+                <Link href="/start">Start here</Link>
                 <Link href="/about">Founder &amp; Biography</Link>
                 <Link href="/pectran">PECTRAN</Link>
                 <Link href="/thinking">Insights</Link>
@@ -77,6 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/about#faith">Faith &amp; Convictions</Link>
                 <Link href="/about#office">Founder&apos;s Office</Link>
                 <Link href="/about#media">Media &amp; Press</Link>
+                <Link href="/impact">Impact &amp; Legacy</Link>
                 <Link href="/collaboration">Collaboration</Link>
                 <Link href="/contact">Contact</Link>
               </nav>
