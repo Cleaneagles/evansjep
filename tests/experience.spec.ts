@@ -8,10 +8,25 @@ test("editorial directories adapt without horizontal overflow", async ({ page })
     for (const route of ["/thinking", "/research", "/focus", "/about", "/pectran", "/engineering", "/books"]) {
       await page.goto(route);
       const gateway = ["/thinking", "/pectran", "/engineering", "/books"].includes(route);
-      const directory = page.locator(gateway ? ".ej-gateway-list" : ".experience-directory").first();
+      const portraitChapter = route === "/about";
+      const directory = page.locator(gateway ? ".ej-gateway-list" : portraitChapter ? ".biography-pursuits-list" : ".experience-directory").first();
       await expect(directory).toBeVisible();
-      const columns = await directory.evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(" ").length);
-      expect(columns, route + " at " + width).toBe(width > 800 ? 2 : 1);
+      if (portraitChapter) {
+        await expect(page.locator("#pursuits .biography-chapter-background")).toHaveCSS("position", "absolute");
+        await expect(directory.locator("li")).toHaveCount(5);
+        const items = await directory.locator("li").evaluateAll(elements => elements.map(element => {
+          const bounds = element.getBoundingClientRect();
+          return { left: bounds.left, right: bounds.right, top: bounds.top, bottom: bounds.bottom };
+        }));
+        for (const [index, item] of items.entries()) {
+          expect(item.left).toBeGreaterThanOrEqual(0);
+          expect(item.right).toBeLessThanOrEqual(width + 1);
+          if (index > 0) expect(item.top).toBeGreaterThanOrEqual(items[index - 1].bottom - 1);
+        }
+      } else {
+        const columns = await directory.evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(" ").length);
+        expect(columns, route + " at " + width).toBe(width > 800 ? 2 : 1);
+      }
       const link = directory.locator("a").first();
       if (gateway) {
         expect(await link.evaluate(element => element.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
