@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { readContactBody, validateContactPayload } from "@/lib/contact";
 import { contactClient } from "@/lib/supabase";
+import { contactOriginAllowed } from "@/lib/contact-origin";
 
 const errors = {
   400: "Submit a valid JSON message.",
@@ -9,8 +10,7 @@ const errors = {
 };
 
 export async function POST(request: Request) {
-  const site = request.headers.get("sec-fetch-site");
-  if (site === "cross-site" || site === "same-site") {
+  if (!contactOriginAllowed(request)) {
     return NextResponse.json({ error: "Submit correspondence from this site." }, { status: 403 });
   }
 
