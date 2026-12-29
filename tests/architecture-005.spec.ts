@@ -20,6 +20,7 @@ test("EJ-PLATFORM-005 architectural imagery resolves to a valid image or its loc
   await page.goto("/");
   const images=page.locator(".ej-architecture-picture img");
   await expect(images).toHaveCount(12);
+  await images.evaluateAll(nodes=>nodes.forEach(node=>{(node as HTMLImageElement).loading="eager";}));
   await expect.poll(async()=>images.evaluateAll(nodes=>nodes.every(node=>(node as HTMLImageElement).complete&&(node as HTMLImageElement).naturalWidth>0)),{timeout:20000}).toBe(true);
   const sources=await images.evaluateAll(nodes=>nodes.map(node=>(node as HTMLImageElement).currentSrc));
   for(const source of sources){
