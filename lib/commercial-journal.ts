@@ -46,7 +46,7 @@ function restore(config: JournalConfig, item: Enquiry, rows: JournalRow[]) {
     if (row.stream !== stream || row.sequence !== previous.sequence + 1 ||
         row.id !== rowId(stream, row.sequence) || Buffer.byteLength(row.payload) > maxBytes) fail();
     const event = JSON.parse(row.payload) as JournalEvent;
-    if (!event || event.protocol !== 1 || event.binding !== bindingId(config) ||
+    if (event?.protocol !== 1 || event.binding !== bindingId(config) ||
         event.prior !== hash(previous.payload) || !event.actor || !event.seat || !event.operation ||
         config.assignments.get(event.actor) !== event.seat ||
         !Object.hasOwn(seats, event.seat) || !Object.hasOwn(operations, event.operation) ||
