@@ -16,11 +16,12 @@ export default async function Discover({ searchParams }: { searchParams: Promise
       <nav className="knowledge-destinations" aria-label="Knowledge destinations">
         <Link href="/start">Find your starting point</Link>
         <Link href="/studio">Practice Studio</Link>
+        <Link href="/services">Explore project services</Link>
         <Link href="/archive">Approved publication archive</Link>
         <Link href="/atlas">Explore the Intelligence Atlas</Link>
         <Link href="/journeys">Learning journeys</Link>
       </nav>
-      <p>Public learning materials and approved publication metadata only.</p>
+      <p>Search public learning materials, approved publication metadata and registered platform destinations.</p>
       {(filters.source === "scripture" || filters.source === "all") && <p>Scripture references and study prompts are not approved theological interpretations.</p>}
       <KnowledgeDirectory records={publicKnowledge()} filters={filters} path="/discover" />
       <EditorialGateway id="discover-goals" title="Find your next step." intro="Choose a useful starting point for what you want to learn or create." destinations={[

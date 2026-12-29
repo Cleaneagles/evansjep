@@ -80,6 +80,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/about#office">Founder&apos;s Office</Link>
                 <Link href="/about#media">Media &amp; Press</Link>
                 <Link href="/impact">Impact &amp; Legacy</Link>
+                <Link href="/services">Professional services</Link>
                 <Link href="/collaboration">Collaboration</Link>
                 <Link href="/contact">Contact</Link>
               </nav>

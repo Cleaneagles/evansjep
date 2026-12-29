@@ -28,6 +28,11 @@ export default async function Contact({searchParams}: {searchParams: Promise<{to
       }
     >
       {pathway && <section><h2>{pathway.title}</h2><p>{pathway.prompt}</p><p>Do not submit confidential information or trade secrets.</p></section>}
+      <section>
+        <h2>Project or service enquiry?</h2>
+        <p>Explore service scopes and prepare a non-confidential project draft before sharing it through the correspondence channel.</p>
+        <Link href="/services">Explore professional services</Link>
+      </section>
       {available && <ContactForm initialMessage={pathway ? `Inquiry: ${pathway.title}\n\n` : ""} />}
       <Link className="text-link" href="/privacy">
         How contact information is handled

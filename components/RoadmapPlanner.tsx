@@ -33,7 +33,7 @@ function save(progress: RoadmapProgress) {
   } catch { return false; }
 }
 
-export function RoadmapPlanner({ point }: { point: StartingPoint }) {
+export function RoadmapPlanner({ point, serviceHref }: { point: StartingPoint; serviceHref?: string }) {
   const stored = useProgress();
   const [temporary, setTemporary] = useState<RoadmapProgress | null>(null);
   const [message, setMessage] = useState("");
@@ -102,6 +102,7 @@ export function RoadmapPlanner({ point }: { point: StartingPoint }) {
         <h2 id="roadmap-next">Your next direction</h2>
         <p>{point.next.description}</p>
         <Link className={styles.primary} href={point.next.href}>{point.next.title}</Link>
+        {serviceHref && <Link className={styles.resource} href={serviceHref}>Explore related professional services</Link>}
         <Link className={styles.resource} href="/start">Choose another starting point</Link>
       </section>
     </div>

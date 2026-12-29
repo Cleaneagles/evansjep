@@ -42,7 +42,7 @@ export default function StudioPage() {
       <section className={styles.next}>
         <h2>Build the foundations first.</h2>
         <p>Practice is most useful when it is connected to understanding. Explore the existing structured lessons and technical exercises, or choose a broader starting-point roadmap.</p>
-        <div className={styles.controls}><Link href="/journeys" className={styles.primary}>Learning journeys</Link><Link href="/start" className={styles.secondary}>Starting points</Link></div>
+        <div className={styles.controls}><Link href="/journeys" className={styles.primary}>Learning journeys</Link><Link href="/start" className={styles.secondary}>Starting points</Link><Link href="/services" className={styles.secondary}>Professional project services</Link></div>
       </section>
     </main>
   );

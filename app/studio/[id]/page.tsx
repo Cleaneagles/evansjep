@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { PracticeStudio } from "@/components/PracticeStudio";
 import { pageMetadata } from "@/lib/metadata";
 import { findStudioProject, studioProjects } from "@/lib/practice-studio";
+import { serviceForRoadmap } from "@/lib/professional-services";
 import { findStartingPoint } from "@/lib/starting-points";
 import styles from "../studio.module.css";
 
@@ -23,6 +24,7 @@ export default async function StudioProjectPage({ params }: Props) {
   const project = findStudioProject((await params).id);
   if (!project) notFound();
   const point = findStartingPoint(project.id);
+  const service = serviceForRoadmap(project.id);
   return (
     <main className={styles.page}>
       <header className={styles.opening}>
@@ -52,6 +54,7 @@ export default async function StudioProjectPage({ params }: Props) {
         <ul className={styles.resources}>
           {project.resources.map((resource) => <li key={resource.href}><Link href={resource.href}>{resource.title}</Link></li>)}
         </ul>
+        {service && <Link href={`/services/${service.id}`} className={styles.primary}>Explore related professional services</Link>}
         <Link href="/studio" className={styles.secondary}>Explore another project</Link>
       </section>
     </main>

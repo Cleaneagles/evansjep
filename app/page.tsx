@@ -158,9 +158,9 @@ export default function Home() {
 
       <section className="home-closing" aria-labelledby="home-closing-title">
         <h2 className="home-closing-title" id="home-closing-title">What could we build together?</h2>
-        <p>Bring forward a question, an idea, a business opportunity or a meaningful challenge.</p>
+        <p>Bring your idea, business or digital project into a considered development process.</p>
         <div className="home-actions">
-          <Link href="/collaboration" className="home-button">Ideas &amp; Collaboration <Arrow /></Link>
+          <Link href="/services" className="home-button">Explore professional services <Arrow /></Link>
           <Link href="/contact" className="home-link">Send an enquiry <Arrow /></Link>
         </div>
       </section>

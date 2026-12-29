@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { RoadmapPlanner } from "@/components/RoadmapPlanner";
+import { serviceForRoadmap } from "@/lib/professional-services";
 import { pageMetadata } from "@/lib/metadata";
 import { findStartingPoint, startingPoints } from "@/lib/starting-points";
 import styles from "../start.module.css";
@@ -21,6 +22,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function StartingPointPage({ params }: Props) {
   const point = findStartingPoint((await params).id);
   if (!point) notFound();
+  const service = serviceForRoadmap(point.id);
   return (
     <main className={styles.page}>
       <header className={styles.opening}>
@@ -28,7 +30,7 @@ export default async function StartingPointPage({ params }: Props) {
         <h1>{point.title}</h1>
         <p>{point.introduction}</p>
       </header>
-      <RoadmapPlanner key={point.id} point={point} />
+      <RoadmapPlanner key={point.id} point={point} serviceHref={service ? `/services/${service.id}` : undefined} />
     </main>
   );
 }

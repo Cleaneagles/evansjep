@@ -25,6 +25,8 @@ export default function Privacy() {
           </p>
           <p>Starting-point roadmap checkmarks are also stored locally in your browser. You can reset each roadmap on its own page. Downloaded worksheets are generated on your device; no worksheet notes are collected by the site.</p>
           <p>Practice Studio draft text, example answers and calculator inputs remain in page memory and are not submitted or stored by the site. Downloaded briefs are generated on your device. Only self-reported project completion identifiers are stored in this browser, and each can be removed on its project page. Avoid entering confidential or personal information.</p>
+          <h2>Professional service enquiry drafts</h2>
+          <p>Service enquiry requirements remain in page memory while you edit and review them. Drafts and readiness checklists are generated on your device, not stored in a browser database, submitted automatically or placed in a URL. If correspondence is available, you may explicitly submit the reviewed message and your email through the existing contact form. Do not include confidential records or credentials.</p>
           <h2>Correspondence</h2>
           <p>
             When the contact form is available, it sends your email address and message to the site’s
