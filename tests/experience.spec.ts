@@ -5,13 +5,19 @@ test("editorial directories adapt without horizontal overflow", async ({ page })
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const width of [320, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 812 });
-    for (const route of ["/thinking", "/research", "/focus", "/about"]) {
+    for (const route of ["/thinking", "/research", "/focus", "/about", "/pectran", "/engineering", "/books"]) {
       await page.goto(route);
-      const directory = page.locator(".experience-directory").first();
+      const gateway = ["/thinking", "/pectran", "/engineering", "/books"].includes(route);
+      const directory = page.locator(gateway ? ".ej-gateway-list" : ".experience-directory").first();
       await expect(directory).toBeVisible();
       const columns = await directory.evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(" ").length);
       expect(columns, route + " at " + width).toBe(width > 800 ? 2 : 1);
-      await expect(directory.locator("a").first()).toHaveCSS("min-height", "44px");
+      const link = directory.locator("a").first();
+      if (gateway) {
+        expect(await link.evaluate(element => element.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+      } else {
+        await expect(link).toHaveCSS("min-height", "44px");
+      }
       expect(await page.evaluate(() => document.documentElement.scrollWidth), route + " at " + width).toBe(width);
     }
   }
