@@ -14,7 +14,8 @@
       "review/ej-006g9-staff-identity": false,
       "review/ej-006g10d-local-otp": false,
       "review/ej-006g10f-otp-boundary": false,
-      "review/ej-006g10g-local-activation": false
+      "review/ej-006g10g-local-activation": false,
+      "review/ej-006g10h-mobile-acceptance": false
     }
   }
 }

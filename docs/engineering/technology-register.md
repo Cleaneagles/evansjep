@@ -24,3 +24,11 @@ Plain CSS and native disclosure cover existing interface needs. Radix, React Ari
 A dependency-free, server-side [Upstash Redis REST](https://upstash.com/docs/redis/features/restapi) adapter is staged as a candidate shared counter. It uses standard Redis EVAL and HTTPS; no npm package, account, hosted database, credentials or subscription has been added. Replace the adapter with an approved equivalent providing atomic multi-key reservations; a local memory counter is not equivalent across serverless instances. Provider approval, cost limits, data processing/region, secret rotation and live acceptance remain release gates.
 
 EJ-006G.5 retains the installed Supabase JS SDK solely for the proposed narrow legacy contact adapter. The candidate uses a normal server-authenticated identity, not an admin API key. No new SDK, service account, secret, hosted SQL change or platform architecture adoption. See [contact authority review](ej-006g5-contact-authority.md).
+
+## Android acceptance toolkit (EJ-006G.10H-M)
+
+Retain node-appwrite 33.0.0 (BSD-3-Clause) and its existing Undici, JSON-bigint and bignumber.js
+(MIT) dependency closure in the dedicated mobile lock. No additional runtime dependency or
+authentication provider. Termux is an external native Android terminal runtime; Aegis is an
+external authenticator option for the separately approved MFA phase. The Appwrite CLI and
+Android SDK are reference/deferred only. See [source qualification and device gates](ej-006g10h-mobile-acceptance.md).
