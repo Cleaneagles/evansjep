@@ -75,3 +75,7 @@ information are consolidated. Contact provider access remains source-locked
 pending acceptance; hosted identity, payment and private workspace activation
 remain excluded. The existing public hostname remains the default. Full CI,
 visual and independent approval precede production release.
+
+## Purposeful public experience (EJ-PUBLIC-EXPERIENCE-002)
+
+See the [experience and open-source qualification](docs/engineering/ej-public-experience-002.md). The homepage is a practical orientation and the only full site directory footer. Registered public sections receive context-specific closing chapters and canonical sharing where suitable. Appearance and motion controls remain in the navigation menu. No new live services or production promotion.

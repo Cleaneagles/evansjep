@@ -56,12 +56,14 @@ test("the homepage uses a refined architectural image and respects motion prefer
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await expect(hero.locator(".builder-cinematic")).toHaveAttribute("data-motion", "on");
   await expect(poster).toHaveCSS("animation-name", "ej-photographic-settle");
+  await page.getByLabel("Toggle navigation").click();
   const motion = page.getByLabel("Background motion", { exact: true });
   await motion.selectOption("off");
   await expect(hero.locator(".builder-cinematic")).toHaveAttribute("data-motion", "off");
   await expect(poster).toHaveCSS("animation-name", "none");
   await motion.selectOption("system");
   await expect(hero.locator(".builder-cinematic")).toHaveAttribute("data-motion", "on");
+  await page.getByLabel("Toggle navigation").click();
   await page.locator(".builder-hero").scrollIntoViewIfNeeded();
   const bounds = await hero.boundingBox();
   expect(bounds?.x).toBe(0);
@@ -88,25 +90,21 @@ test("biography retains native mobile cinematic playback and reduced motion fall
   await expect(page.locator(".cinematic-toggle")).toHaveCount(0);
 });
 
-test("Biography closes with only the mission before the site footer", async ({ page }) => {
+test("Biography keeps its mission and receives a contextual final chapter rather than a site footer", async ({ page }) => {
   await page.goto("/about");
   const closing = page.locator(".biography-closing:last-child");
   await expect(closing).toHaveText("Creating lasting value and advancing God’s purpose.");
   await expect(closing.locator("> *")).toHaveCount(1);
-  await expect(page.locator("footer .brand-lockup-image")).toHaveCSS("filter", "none");
-  const footerGroups = [
-    { name: "Explore", links: [["Founder & Biography", "/about"], ["Books & Publications", "/books"]] },
-    { name: "Founder and engagement", links: [["Faith & Convictions", "/about#faith"], ["Founder's Office", "/about#office"], ["Media & Press", "/about#media"], ["Contact", "/contact"]] },
-    { name: "Knowledge and community", links: [["Search", "/discover"], ["Forum", "/community"], ["My Library", "/my-library"]] },
-    { name: "Website information", links: [["Privacy", "/privacy"], ["Accessibility", "/accessibility"], ["RSS", "/feed.xml"]] },
-  ];
-  for (const { name, links } of footerGroups) {
-    const nav = page.locator("footer").getByRole("navigation", { name, exact: true });
-    await expect(nav).toBeVisible();
-    for (const [label, href] of links) {
-      await expect(nav.getByRole("link", { name: label, exact: true })).toHaveAttribute("href", href);
-    }
+  await expect(page.locator(".home-directory")).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Let understanding become action." })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Continue from this page" }).getByRole("link", { name: /guiding principles/ })).toHaveAttribute("href", "/principles");
+  await page.getByLabel("Toggle navigation").click();
+  const menu = page.getByRole("navigation", { name: "Mobile navigation" });
+  for (const [label, href] of [["Privacy", "/privacy"], ["Accessibility", "/accessibility"], ["RSS", "/feed.xml"]]) {
+    await expect(menu.getByRole("link", { name: label, exact: true })).toHaveAttribute("href", href);
   }
+  await expect(menu.getByLabel("Appearance", { exact: true })).toBeVisible();
+  await expect(menu.getByLabel("Background motion", { exact: true })).toBeVisible();
 });
 
 test("research searches include instructional inquiries", async ({ page }) => {
@@ -133,11 +131,13 @@ test("the additional impeller photograph decodes", async ({ page }) => {
 test("manual appearance overrides system preference on reading pages", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/discover");
+  await page.getByLabel("Toggle navigation").click();
   const appearance = page.getByLabel("Appearance", { exact: true });
   await appearance.selectOption("light");
   await expect(page.locator("html")).toHaveAttribute("data-appearance", "light");
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(248, 249, 247)");
   await page.reload();
+  await page.getByLabel("Toggle navigation").click();
   await expect(appearance).toHaveValue("light");
   await appearance.selectOption("dark");
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(12, 14, 13)");

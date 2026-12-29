@@ -38,6 +38,7 @@ test("hero navigation is readable, and background motion can be disabled with a 
   const header = page.locator(".masthead");
   await expect(header).toHaveCSS("background-color", "rgb(12, 14, 13)");
   await expect(header.getByRole("link", { name: "Founder", exact: true })).toHaveCSS("color", "rgb(248, 249, 247)");
+  await page.getByLabel("Toggle navigation").click();
   const preference = page.getByLabel("Background motion", { exact: true });
   await preference.focus();
   await page.keyboard.press("End");
@@ -49,6 +50,7 @@ test("hero navigation is readable, and background motion can be disabled with a 
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await expect(page.locator(".cinematic-video")).toHaveCount(0);
   await page.reload();
+  await page.getByLabel("Toggle navigation").click();
   await expect(preference).toHaveValue("off");
   await expect(page.locator(".cinematic-toggle")).toHaveCount(0);
   await preference.selectOption("system");

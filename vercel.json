@@ -12,7 +12,8 @@
       "review/ej-platform-005-cinematic-architecture": false,
       "review/ej-006g11-domain-readiness": false,
       "review/ej-006g11-domain-cutover": false,
-      "review/ej-public-release-001": false
+      "review/ej-public-release-001": false,
+      "review/ej-public-experience-002": false
     }
   }
 }

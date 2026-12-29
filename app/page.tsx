@@ -57,6 +57,12 @@ export default function Home() {
             </Link>
           </div>
         </div>
+        <aside className="hero-orientation" aria-label="Begin exploring">
+          <h2>What brings you here?</h2>
+          <Link href="/engineering"><span>Learn a concept</span><Arrow /></Link>
+          <Link href="/studio"><span>Practice a skill</span><Arrow /></Link>
+          <Link href="/research"><span>Investigate a question</span><Arrow /></Link>
+        </aside>
       </section>
 
       <section className="home-founder-story" aria-labelledby="home-founder-title">

@@ -27,6 +27,7 @@ test("homepage chapter photos form responsive environmental backgrounds", async 
       await expect(knowledge).toHaveCSS("grid-column-end", "-1");
       expect(await knowledge.evaluate(element => getComputedStyle(element).gridTemplateColumns.split(" ").length)).toBe(2);
     }
+    await page.getByLabel("Toggle navigation").click();
     await page.getByLabel("Appearance", { exact: true }).selectOption("light");
     await expect(page.locator(".chapter-creation")).toHaveCSS("background-color", "rgb(17, 21, 25)");
     await page.getByLabel("Appearance", { exact: true }).selectOption("dark");
