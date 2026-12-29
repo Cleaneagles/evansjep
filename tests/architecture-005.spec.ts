@@ -15,6 +15,19 @@ for (const width of [320,375,390,430,768,1024,1440,1920]) {
   });
 }
 
+test("EJ-PLATFORM-005 architectural imagery resolves to a valid image or its local fallback",async ({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("/");
+  const images=page.locator(".ej-architecture-picture img");
+  await expect(images).toHaveCount(12);
+  await expect.poll(async()=>images.evaluateAll(nodes=>nodes.every(node=>(node as HTMLImageElement).complete&&(node as HTMLImageElement).naturalWidth>0)),{timeout:20000}).toBe(true);
+  const sources=await images.evaluateAll(nodes=>nodes.map(node=>(node as HTMLImageElement).currentSrc));
+  for(const source of sources){
+    const url=new URL(source);
+    expect(url.pathname.startsWith("/media/") || /^\/photos\/\d+\/pexels-photo-\d+\.jpeg$/.test(url.pathname)).toBe(true);
+  }
+});
+
 test("EJ-PLATFORM-005 editorial images are distinct from founder photography and motion can be disabled",async ({page})=>{
   await page.goto("/about");
   await expect(page.locator(".ej-biography-still")).toHaveCount(2);
