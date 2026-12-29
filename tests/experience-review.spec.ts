@@ -38,15 +38,15 @@ test("hero navigation is readable, and motion can be paused with a keyboard", as
   const header = page.locator(".masthead");
   await expect(header).toHaveCSS("background-color", "rgb(12, 14, 13)");
   await expect(header.getByRole("link", { name: "Founder", exact: true })).toHaveCSS("color", "rgb(248, 249, 247)");
-  const pause = page.getByRole("button", { name: "Pause background motion" });
-  await pause.focus();
-  await page.keyboard.press("Enter");
-  await expect(page.locator(".cinematic-video")).toHaveJSProperty("paused", true);
+  await expect(page.locator(".cinematic-toggle")).toHaveCount(0);
+  const motion = page.getByLabel("Background motion", { exact: true });
+  await motion.selectOption("off");
+  await expect(page.locator(".cinematic-video")).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await motion.selectOption("system");
   await expect(page.locator("video")).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await expect(page.locator(".cinematic-video")).toHaveJSProperty("paused", true);
-  await expect(page.getByRole("button", { name: "Play background motion" })).toBeVisible();
+  await expect(page.locator(".cinematic-video")).toHaveCount(1);
 });
 
 test("review journeys remain truthful and keyboard-accessible in both appearances", async ({ page }) => {

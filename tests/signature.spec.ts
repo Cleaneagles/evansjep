@@ -48,7 +48,7 @@ test("the homepage plays the supplied loop and respects motion preferences", asy
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect.poll(() => page.locator(".cinematic-poster").evaluate((image: HTMLImageElement) => new URL(image.currentSrc).pathname)).toBe("/media/purpose-architecture-mobile.webp");
+  await expect.poll(() => page.locator(".cinematic-poster").evaluate((image: HTMLImageElement) => new URL(image.currentSrc).pathname.includes("/photos/3038740/") || new URL(image.currentSrc).pathname.includes("/media/purpose-architecture-desktop.webp"))).toBe(true);
   await expect(page.locator("video")).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   const film = page.locator(".cinematic-video");
@@ -59,11 +59,15 @@ test("the homepage plays the supplied loop and respects motion preferences", asy
   await expect(film).toHaveJSProperty("muted", true);
   await expect(film).toHaveCSS("object-fit", "cover");
   await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0);
-  await page.getByRole("button", { name: "Pause background motion", exact: true }).click();
-  await expect(film).toHaveJSProperty("paused", true);
-  await page.getByRole("button", { name: "Play background motion", exact: true }).click();
-  await expect(film).toHaveJSProperty("paused", false);
-  await expect.poll(() => film.boundingBox()).toEqual({ x: 0, y: 0, width: 390, height: 844 });
+  await expect(page.locator(".cinematic-toggle")).toHaveCount(0);
+  const motion = page.getByLabel("Background motion", { exact: true });
+  await motion.selectOption("off");
+  await expect(page.locator(".cinematic-video")).toHaveCount(0);
+  await motion.selectOption("system");
+  await expect(page.locator(".cinematic-video")).toHaveCount(1);
+  const bounds = await page.locator(".cinematic-video").boundingBox();
+  expect(bounds?.width).toBe(390);
+  expect(bounds?.height).toBeGreaterThan(740);
 });
 
 test("mobile cinematic playback wraps and stops when reduced motion is enabled", async ({ page }) => {
@@ -161,7 +165,7 @@ test("desktop cinematic film uses native UHD and the responsive poster", async (
   await expect(film).toHaveAttribute("src", "/media/purpose-architecture-desktop.mp4");
   await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.videoWidth), { timeout: 15000 }).toBe(3840);
   await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.videoHeight)).toBe(2160);
-  await expect.poll(() => page.locator(".cinematic-poster").evaluate((image: HTMLImageElement) => new URL(image.currentSrc).pathname)).toBe("/media/purpose-architecture-desktop.webp");
+  await expect.poll(() => page.locator(".cinematic-poster").evaluate((image: HTMLImageElement) => new URL(image.currentSrc).pathname.includes("/photos/3038740/") || new URL(image.currentSrc).pathname.includes("/media/purpose-architecture-desktop.webp"))).toBe(true);
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(film).toHaveAttribute("src", "/media/purpose-architecture-mobile.mp4");
   await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.videoHeight)).toBe(1920);

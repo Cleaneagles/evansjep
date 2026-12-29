@@ -55,6 +55,7 @@ export function Navbar({ links }: { links: { href: string; label: string }[] }) 
           <Link href="/account" aria-current={current("/account")}>Account</Link>
         </div>
       </nav>
+      <Link href="/collaboration" className="masthead-cta"><span className="masthead-cta-label">Collaborate</span><span className="masthead-cta-compact">Connect</span><span aria-hidden="true">↗</span></Link>
       <details
         className="mobile-nav"
         ref={menu}
@@ -89,6 +90,7 @@ export function Navbar({ links }: { links: { href: string; label: string }[] }) 
         </summary>
         <nav aria-label="Mobile navigation" className="cinematic-menu">
           <div className="cinematic-menu-primary">{navigation()}</div>
+          <div className="cinematic-menu-knowledge"><strong>Knowledge</strong><Link href="/engineering" onClick={closeMenu}>Engineering Library</Link><Link href="/books" onClick={closeMenu}>Books &amp; Publications</Link><Link href="/research" onClick={closeMenu}>Research</Link><Link href="/divine-architecture" onClick={closeMenu}>The Divine Architecture</Link></div>
           <div className="cinematic-menu-secondary">
             <Link href="/about#faith" onClick={closeMenu}>Faith &amp; Convictions</Link>
             <Link href="/community" aria-current={current("/community")} onClick={closeMenu}>The Forum</Link>
@@ -98,6 +100,7 @@ export function Navbar({ links }: { links: { href: string; label: string }[] }) 
             <Link href="/my-library" aria-current={current("/my-library")} aria-label="My Library" onClick={closeMenu}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 4h5v16H4zM11 4h5v16h-5zM18 5l3 14"/></svg><span>Library</span></Link>
             <Link href="/account" aria-current={current("/account")} aria-label="Account" onClick={closeMenu}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>Account</span></Link>
           </div>
+          <Link href="/accessibility#display-preferences" className="menu-display-preferences" onClick={closeMenu}>Display preferences</Link>
         </nav>
       </details>
     </header>
