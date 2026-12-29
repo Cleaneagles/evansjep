@@ -78,40 +78,7 @@
   .page-shell .masthead a.masthead-cta { padding-inline: .65rem; }
 }
 
-/* Different material families create hierarchy without replacing the imagery. */
-:root .home-experience > .home-chapter.chapter-creation {
-  background-color: var(--signature-limestone);
-  color: var(--signature-reading-ink);
-  --graphite: var(--signature-reading-muted);
-  --rule: var(--signature-reading-rule);
-  --forest: currentColor;
-}
-:root .home-experience > .home-chapter.chapter-focus {
-  background-color: var(--signature-petrol);
-  color: #f6f4ef;
-  --graphite: #d6e3e0;
-  --rule: #688383;
-}
-:root .home-experience > .home-chapter.chapter-understanding {
-  background-color: var(--signature-knowledge);
-  color: var(--signature-reading-ink);
-  --graphite: var(--signature-reading-muted);
-  --rule: var(--signature-reading-rule);
-  --forest: currentColor;
-}
-:root .home-experience > .home-chapter.chapter-contemplation {
-  background-color: var(--signature-contemplation);
-  color: var(--signature-reading-ink);
-  --graphite: var(--signature-reading-muted);
-  --rule: var(--signature-reading-rule);
-  --forest: currentColor;
-}
-:root .home-experience > .home-chapter.chapter-enterprise {
-  background-color: var(--signature-navy);
-  color: #f5f1e9;
-  --graphite: #d9dfe4;
-  --rule: #697580;
-}
+/* Photographic chapter materials are defined in cinematic-chapters.css. */
 .home-experience > .home-principle-strip {
   background: var(--signature-champagne);
   color: var(--signature-charcoal);

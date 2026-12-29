@@ -52,7 +52,7 @@ test("hero navigation is readable, and background motion can be disabled with a 
   await expect(preference).toHaveValue("off");
   await expect(page.locator(".cinematic-toggle")).toHaveCount(0);
   await preference.selectOption("system");
-  await expect(page.locator(".cinematic-video")).toBeVisible();
+  await expect(page.locator(".builder-hero .builder-cinematic")).toHaveAttribute("data-motion", "on");
 });
 
 test("review journeys remain truthful and keyboard-accessible in both appearances", async ({ page }) => {

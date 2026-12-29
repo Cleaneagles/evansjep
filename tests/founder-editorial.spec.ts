@@ -41,7 +41,7 @@ test("white knowledge and publishing surfaces retain contrast in dark appearance
   await expect(page.locator("#publication-catalogue")).toHaveCSS("background-color", "rgb(255, 255, 255)");
 });
 
-test("EJ-006A: founder follows architecture film and practical journeys use registered routes", async ({ page }) => {
+test("EJ-006A: founder follows the architectural opening and practical journeys use registered routes", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const width of [320, 390, 768, 1363]) {
     await page.setViewportSize({ width, height: 844 });
@@ -65,6 +65,7 @@ test("EJ-006A: founder follows architecture film and practical journeys use regi
     await portrait.scrollIntoViewIfNeeded();
     await expect.poll(() => portrait.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
     await expect(portrait).toHaveCSS("filter", "none");
+    await expect(portrait).toHaveAttribute("src", "/photos/founder-reflection.webp");
     const pathways = page.getByRole("region", { name: "Ideas deserve to become reality." });
     const routes = ["/collaboration/business", "/engineering", "/collaboration/engineering", "/collaboration/ideas", "/focus", "/collaboration/institutional"];
     await expect(pathways.getByRole("link")).toHaveCount(routes.length);

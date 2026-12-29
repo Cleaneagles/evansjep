@@ -4,6 +4,9 @@ export const founderPortraits = {
   seated: "/photos/heritage-seated-original.webp",
   standing: "/photos/heritage-standing-original.webp",
   profile: "/photos/heritage-profile-original.webp",
+  reflection: "/photos/founder-reflection.webp",
+  heritageGold: "/photos/founder-heritage-gold.webp",
+  personal: "/photos/founder-personal.webp",
   faith: "/photos/heritage-faith.png",
 };
 

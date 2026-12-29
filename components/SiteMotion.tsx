@@ -1,5 +1,6 @@
 "use client";
 
+import { motionPreferenceEvent, readMotionPreference } from "@/components/MotionPreference";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
@@ -22,6 +23,8 @@ export function SiteMotion() {
 function ScrollSettle() {
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const connection = (navigator as Navigator & { connection?: EventTarget & { saveData?: boolean } }).connection;
+    const motionDisabled = () => preference.matches || readMotionPreference() === "off" || Boolean(connection?.saveData);
     let observer: IntersectionObserver | undefined;
     let frame = 0;
     const tracked = new Set<HTMLElement>();
@@ -37,7 +40,7 @@ function ScrollSettle() {
 
     function observe() {
       reset();
-      if (preference.matches || !("IntersectionObserver" in window)) return;
+      if (motionDisabled() || !("IntersectionObserver" in window)) return;
 
       frame = requestAnimationFrame(() => {
         observer = new IntersectionObserver(
@@ -46,7 +49,7 @@ function ScrollSettle() {
               if (!entry.isIntersecting) continue;
               const element = entry.target as HTMLElement;
               observer?.unobserve(element);
-              if (preference.matches || element.contains(document.activeElement)) continue;
+              if (motionDisabled() || element.contains(document.activeElement)) continue;
               element.dataset.ejReveal = "entered";
             }
           },
@@ -67,9 +70,15 @@ function ScrollSettle() {
 
     observe();
     preference.addEventListener("change", observe);
+    window.addEventListener(motionPreferenceEvent, observe);
+    window.addEventListener("storage", observe);
+    connection?.addEventListener("change", observe);
     return () => {
       reset();
       preference.removeEventListener("change", observe);
+      window.removeEventListener(motionPreferenceEvent, observe);
+      window.removeEventListener("storage", observe);
+      connection?.removeEventListener("change", observe);
     };
   }, []);
 

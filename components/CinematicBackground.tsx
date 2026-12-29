@@ -5,9 +5,9 @@ import { useEffect, useState } from "react";
 import { motionPreferenceEvent, readMotionPreference } from "@/components/MotionPreference";
 
 export type CinematicScene = { image: string; start: number; end: number };
-export type CinematicProps = { source?: string; poster?: string; mobileSource?: string; mobilePoster?: string; scenes?: CinematicScene[]; portraitPoster?: boolean };
+export type CinematicProps = { source?: string; poster?: string; mobileSource?: string; mobilePoster?: string; scenes?: CinematicScene[]; portraitPoster?: boolean; movingPoster?: boolean };
 
-export function CinematicBackground({ source, poster, mobileSource, mobilePoster, scenes, portraitPoster }: CinematicProps) {
+export function CinematicBackground({ source, poster, mobileSource, mobilePoster, scenes, portraitPoster, movingPoster }: CinematicProps) {
   const [enabled, setEnabled] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -47,7 +47,7 @@ export function CinematicBackground({ source, poster, mobileSource, mobilePoster
     : Boolean(scenes?.some((scene) => progress >= scene.start && progress < scene.end));
 
   return (
-    <div data-portrait={portraitVisible} className={`builder-cinematic${portraitPoster ? " cinematic-portrait-poster" : ""}`} aria-hidden="true" inert>
+    <div data-portrait={portraitVisible} data-motion={enabled && movingPoster ? "on" : "off"} className={`builder-cinematic${portraitPoster ? " cinematic-portrait-poster" : ""}`} aria-hidden="true" inert>
         {poster && <picture>
           {mobilePoster && <source media="(max-width: 50rem)" srcSet={mobilePoster} />}
           <Image className="cinematic-poster" src={poster} alt="" fill sizes="100vw" unoptimized={!portraitPoster || !poster.startsWith("/")} loading="eager" fetchPriority="high" />

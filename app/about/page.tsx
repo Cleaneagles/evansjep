@@ -80,12 +80,15 @@ export default function About() {
           </ol>
           <p><Link href="/principles">Read the principles that guide this work</Link></p>
         </section>
-        <section id="pursuits" className="reading reading-section">
+        <section id="pursuits" className="biography-photo-chapter biography-gold">
+          <div className="biography-chapter-background"><Image src={founderPortraits.heritageGold} alt="Evans Jep in golden traditional attire" fill sizes="(max-width: 50rem) 100vw, 55vw" unoptimized /></div>
+          <div className="biography-photo-copy">
           <h2>Research, architecture, engineering and enterprise.</h2>
           <p>My current direction includes software and digital infrastructure, applied intelligence, knowledge systems and commercial operations. These are areas of inquiry and development, not claims of completed products or operating ventures.</p>
-          <ul className="editorial-list experience-directory">
+          <ul className="biography-pursuits-list">
             {pursuits.map(([title, description, href]) => <li key={href}><h3><Link href={href}>{title}</Link></h3><p>{description}</p></li>)}
           </ul>
+          </div>
         </section>
         <section id="office" className="reading reading-section biography-office">
           <h2>Purpose expressed through institutions.</h2>
@@ -94,7 +97,9 @@ export default function About() {
           <Link href="/founder">Explore the detailed Founder&apos;s Office</Link>
           <p><Link href="/pectran">Discover PECTRAN</Link></p>
         </section>
-        <section className="reading reading-section">
+        <section className="biography-photo-chapter biography-personal">
+          <div className="biography-chapter-background"><Image src={founderPortraits.personal} alt="An informal portrait of Evans Jep" fill sizes="(max-width: 50rem) 100vw, 55vw" unoptimized /></div>
+          <div className="biography-photo-copy">
           <h2>A life in continuous formation.</h2>
           <p>Learning, building and reflection belong together. I use this platform to share established knowledge, document the process of developing capabilities and invite thoughtful collaboration. Personal convictions and independent enterprise activity retain their own boundaries.</p>
           <ul className="editorial-list">
@@ -103,6 +108,7 @@ export default function About() {
             <li><Link href="/focus">Current focus</Link></li>
             <li><Link href="/books">Books &amp; Publications</Link></li>
           </ul>
+          </div>
         </section>
         <section id="media" className="reading reading-section ej-media-panel">
           <h2>Media &amp; press</h2>

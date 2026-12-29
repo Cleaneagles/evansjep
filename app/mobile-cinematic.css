@@ -118,37 +118,7 @@
 }
 .home-experience > .home-principle-strip h2 { max-width: 26ch; }
 
-/* Honor the selected appearance while keeping chapter materials distinct. */
-:root[data-appearance="dark"] .home-experience > :is(.chapter-creation, .chapter-understanding, .chapter-contemplation) {
-  --rule: #53615a;
-  --graphite: #d1dbd5;
-  --forest: #b9d9c4;
-  color: #f4f5f2;
-  background-color: #202a25;
-}
-:root[data-appearance="dark"] .home-experience > .chapter-understanding { background-color: #303b38; }
-:root[data-appearance="dark"] .home-experience > .chapter-contemplation {
-  --rule: #655e53;
-  --graphite: #e3dacc;
-  --forest: #e2d4bf;
-  background-color: #312d27;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-appearance="light"]) .home-experience > :is(.chapter-creation, .chapter-understanding, .chapter-contemplation) {
-    --rule: #53615a;
-    --graphite: #d1dbd5;
-    --forest: #b9d9c4;
-    color: #f4f5f2;
-    background-color: #202a25;
-  }
-  :root:not([data-appearance="light"]) .home-experience > .chapter-understanding { background-color: #303b38; }
-  :root:not([data-appearance="light"]) .home-experience > .chapter-contemplation {
-    --rule: #655e53;
-    --graphite: #e3dacc;
-    --forest: #e2d4bf;
-    background-color: #312d27;
-  }
-}
+/* Photographic chapters use a fixed contrast surface in either appearance. */
 @media (max-width: 50rem) {
   .home-experience .builder-hero {
     align-items: flex-end;

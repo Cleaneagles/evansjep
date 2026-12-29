@@ -12,6 +12,7 @@ import "./founder-editorial.css";
 import "./portrait-colour.css";
 import "./home-discovery.css";
 import "./editorial-gateway.css";
+import "./cinematic-chapters.css";
 import type { Metadata } from "next";
 import { Instrument_Serif, Manrope } from "next/font/google";
 
