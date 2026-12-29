@@ -99,10 +99,10 @@ export function CommercialWorkspace() {
         <div className={styles.notice}><strong>Interactive review only.</strong> All projects, organizations, amounts and roles are fictional. Role switching is a demonstration, not a secure sign-in. No data is saved, sent, invoiced or paid; refreshing resets the walkthrough.</div>
       </header>
       <section className={styles.rolebar} aria-label="Demonstration controls">
-        <div className={styles.switcher} role="group" aria-label="Sample role">
+        <fieldset className={styles.switcher}><legend className={styles.srOnly}>Sample role</legend>
           <button type="button" aria-pressed={!founder} onClick={() => changeRole("client")}>Client workspace</button>
           <button type="button" aria-pressed={founder} onClick={() => changeRole("founder")}>Founder dashboard</button>
-        </div>
+        </fieldset>
         {!founder && <div className={styles.field}><label htmlFor="sample-client">Sample client</label><select id="sample-client" value={client} onChange={(e) => { setClient(e.target.value); chooseProject(""); }}>{sampleClients.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></div>}
         <button type="button" className={styles.outline} onClick={reset}>Reset walkthrough</button>
       </section>
