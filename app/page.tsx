@@ -8,6 +8,8 @@ import { identity } from "@/lib/identity";
 import { pageMetadata } from "@/lib/metadata";
 import { startingPoints } from "@/lib/starting-points";
 import { professionalServices } from "@/lib/professional-services";
+import { StorefrontDemo } from "@/components/StorefrontDemo";
+import { FocusPolicyPreview } from "@/components/FocusPolicyPreview";
 
 const mission = "A founder-led platform for knowledge, technology, enterprise and meaningful creation.";
 
@@ -124,8 +126,15 @@ export default function Home() {
         <div className="home-section-intro">
           <h2 id="home-knowledge-title">Beyond using technology.</h2>
           <p>Develop the understanding required to reason about, design and build digital systems.</p>
-          <Link href="/engineering" className="home-link">Engineering Library <Arrow /></Link>
         </div>
+        <article className="chapter-evidence chapter-store" aria-labelledby="evidence-store">
+          <p className="chapter-evidence-kind">Interactive template</p>
+          <h3 id="evidence-store">Build an online store.</h3>
+          <p>Try adding items to a fictional basket. See how a storefront connects a product catalogue to quantity and subtotal logic.</p>
+          <StorefrontDemo />
+          <Link className="chapter-evidence-link" href="/engineering/storefront">Open &amp; download the starter <Arrow /></Link>
+        </article>
+        <div className="home-chapter-action"><Link href="/engineering" className="home-link">Engineering Library <Arrow /></Link></div>
       </section>
 
       <section className="home-knowledge home-chapter home-feature chapter-focus" id="current-work" aria-labelledby="current-work-title">
@@ -133,8 +142,15 @@ export default function Home() {
         <div className="home-section-intro">
           <h2 id="current-work-title">Exploring what comes next.</h2>
           <p>An evolving exploration of intelligent systems, digital infrastructure and enterprise development.</p>
-          <Link href="/focus" className="home-link">Current focus <Arrow /></Link>
         </div>
+        <article className="chapter-evidence chapter-policy" aria-labelledby="evidence-policy">
+          <p className="chapter-evidence-kind">Applied intelligence</p>
+          <h3 id="evidence-policy">Should an AI agent be allowed to act?</h3>
+          <p>Change the proposed action and see how authorization and approval determine the outcome.</p>
+          <FocusPolicyPreview />
+          <Link className="chapter-evidence-link" href="/engineering/agents">Open the full agent laboratory <Arrow /></Link>
+        </article>
+        <div className="home-chapter-action"><Link href="/focus" className="home-link">Current focus <Arrow /></Link></div>
       </section>
 
       <section className="home-discovery home-chapter home-feature chapter-understanding" aria-labelledby="home-discovery-title">
@@ -142,8 +158,18 @@ export default function Home() {
         <div className="home-section-intro">
           <h2 id="home-discovery-title">Knowledge beyond the moment.</h2>
           <p>Explore learning resources, research and new directions across disciplines.</p>
-          <Link href="/discover" className="home-link">Explore all knowledge <Arrow /></Link>
         </div>
+        <article className="chapter-evidence chapter-learning" aria-labelledby="evidence-learning">
+          <p className="chapter-evidence-kind">Learning pathway</p>
+          <h3 id="evidence-learning">From understanding to building.</h3>
+          <ol className="chapter-learning-steps">
+            <li><div><Link href="/engineering/software">Start with software contracts</Link><p>Define input, output and failure conditions.</p></div></li>
+            <li><div><Link href="/engineering/architecture">Understand system boundaries</Link><p>Separate business policy from infrastructure.</p></div></li>
+            <li><div><Link href="/studio/website">Practice a website project</Link><p>Prepare a practical brief and test your understanding.</p></div></li>
+          </ol>
+          <Link className="chapter-evidence-link" href="/journeys">Find a structured learning journey <Arrow /></Link>
+        </article>
+        <div className="home-chapter-action"><Link href="/discover" className="home-link">Explore all knowledge <Arrow /></Link></div>
       </section>
 
       <section className="home-participate home-chapter home-feature chapter-enterprise" aria-labelledby="home-enterprise-title">
@@ -151,8 +177,20 @@ export default function Home() {
         <div className="home-section-intro">
           <h2 id="home-enterprise-title">PECTRAN</h2>
           <p>Architecting what comes next. An independent institution bringing research, architecture, engineering and enterprise into a unified direction.</p>
-          <Link href="/pectran" className="home-link">Discover PECTRAN <Arrow /></Link>
         </div>
+        <article className="chapter-evidence chapter-method" aria-labelledby="evidence-method">
+          <p className="chapter-evidence-kind">Institutional development framework</p>
+          <h3 id="evidence-method">How an idea becomes a system.</h3>
+          <ol className="chapter-method-steps">
+            <li><strong>Discover &amp; understand</strong><span>Establish the problem and evidence.</span></li>
+            <li><strong>Originate &amp; architect</strong><span>Define the concept, boundaries and approach.</span></li>
+            <li><strong>Engineer &amp; validate</strong><span>Build and test against requirements.</span></li>
+            <li><strong>Establish &amp; evolve</strong><span>Assess readiness and learn from operation.</span></li>
+          </ol>
+          <p>This is the institution’s development method, not a claim of completed ventures or client work.</p>
+          <Link className="chapter-evidence-link" href="/pectran#pectran-method">Explore the method <Arrow /></Link>
+        </article>
+        <div className="home-chapter-action"><Link href="/pectran" className="home-link">Discover PECTRAN <Arrow /></Link></div>
       </section>
 
       <section className="home-knowledge home-chapter home-feature chapter-contemplation" aria-labelledby="home-insights-title">
@@ -160,8 +198,19 @@ export default function Home() {
         <div className="home-section-intro">
           <h2 id="home-insights-title">Ideas in perspective.</h2>
           <p>Explore systems thinking, technology, enterprise and the responsibilities of building.</p>
-          <Link href="/thinking" className="home-link">Explore Insights <Arrow /></Link>
         </div>
+        <article className="chapter-evidence chapter-insight" aria-labelledby="evidence-insight">
+          <p className="chapter-evidence-kind">Thinking exercise</p>
+          <h3 id="evidence-insight">What would change your mind?</h3>
+          <p>Before deciding that one approach is better, make the question measurable and test competing explanations.</p>
+          <ol className="chapter-insight-steps">
+            <li>State one assumption.</li>
+            <li>Compare two alternatives under the same conditions.</li>
+            <li>Record the evidence that could disprove your assumption.</li>
+          </ol>
+          <Link className="chapter-evidence-link" href="/engineering/research">Work through evidence over assumptions <Arrow /></Link>
+        </article>
+        <div className="home-chapter-action"><Link href="/thinking" className="home-link">Explore Insights <Arrow /></Link></div>
       </section>
 
       <section className="home-professional-notes" aria-label="Professional perspectives">

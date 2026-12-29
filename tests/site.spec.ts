@@ -300,7 +300,9 @@ test("homepage ends with three concise professional perspectives and a clear inv
   await expect(landing.locator(".home-chapter")).toHaveCount(5);
   for (const chapter of await landing.locator(".home-chapter").all()) {
     await expect(chapter.getByRole("heading", { level: 2 })).toHaveCount(1);
-    await expect(chapter.getByRole("link")).toHaveCount(1);
+    await expect(chapter.locator(".home-chapter-action").getByRole("link")).toHaveCount(1);
+    await expect(chapter.locator(".chapter-evidence").getByRole("heading", { level: 3 })).toHaveCount(1);
+    await expect(chapter.locator(".chapter-evidence-link")).toHaveCount(1);
   }
   const perspectives = landing.getByRole("region", { name: "Professional perspectives" });
   await expect(perspectives.getByRole("heading", { level: 2 })).toHaveCount(3);

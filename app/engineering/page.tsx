@@ -25,6 +25,10 @@ export default function EngineeringLibrary() {
         { title: "Practice a digital project", description: "Apply technical concepts to an example and prepare a project brief.", href: "/studio/skills" },
         { title: "Continue learning", description: "Return to resources saved on this device.", href: "/my-library" },
       ]} />
+      <section className="ej-featured-template" aria-labelledby="featured-template-title">
+        <div><h2 id="featured-template-title">Build something useful.</h2><p>Try an interactive online store, inspect how its basket works and download an offline HTML starter.</p></div>
+        <Link href="/engineering/storefront">Explore the online store template</Link>
+      </section>
       <LearningIndex />
       <EditorialDistribution section="engineering" />
       <Link href="/my-library">My learning progress</Link>

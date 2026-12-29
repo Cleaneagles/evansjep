@@ -12,6 +12,16 @@ export type Lesson = Readonly<{
 // Instructional examples, not founder-authored publications or accounts of real projects.
 export const lessons: readonly Lesson[] = [
   {
+    id: "storefront",
+    domain: "Digital product engineering",
+    title: "Build an online store template",
+    principle: "A storefront represents a catalogue, quantity constraints and a calculated basket. A production purchase requires server-authoritative prices, inventory, verified payment and order state.",
+    example: "A fictional shop has two products. Adding or removing an item changes only the local basket. Its subtotal is the sum of each item price multiplied by its quantity.",
+    exercise: "Download the portable HTML starter, change the product names, add one item, and verify the basket totals and quantity bounds. Sketch the server-side order workflow separately.",
+    check: "Quantities stay within bounds; the total is recalculated accurately; the demonstration never requests or accepts a real order or payment.",
+    reference: { title: "MDN Web Docs", url: "https://developer.mozilla.org/en-US/docs/Web" },
+  },
+  {
     id: "software",
     domain: "Software engineering",
     title: "Contracts before implementation",
@@ -294,7 +304,7 @@ export const pathways = [
   { title: "Responsible intelligence", ids: ["ai", "agents", "retrieval", "security", "identity"] },
   {
     title: "Engineering practice",
-    ids: ["product", "enterprise", "opensource", "research", "leadership", "testing", "release-engineering"],
+    ids: ["product", "storefront", "enterprise", "opensource", "research", "leadership", "testing", "release-engineering"],
   },
 ] as const;
 export const findLesson = (id: string) => lessons.find((item) => item.id === id);

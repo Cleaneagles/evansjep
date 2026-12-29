@@ -5,6 +5,8 @@ import { findLesson, lessons } from "../../../lib/engineering-lessons";
 import { SaveResource } from "../../../components/LocalLibrary";
 import { curriculum } from "../../../lib/learning-curriculum";
 import { Assessment } from "./assessment";
+import { StorefrontDemo } from "@/components/StorefrontDemo";
+import { StorefrontDownload } from "@/components/StorefrontDownload";
 import { AgentLab, EvaluationLab } from "./agent-lab";
 import { Lab } from "./lab";
 import { PracticeLab } from "./practice-lab";
@@ -65,6 +67,18 @@ export default async function LessonPage({ params }: Props) {
         <h2>Worked example</h2>
         <p>{l.example}</p>
       </section>
+      {l.id === "storefront" && (
+        <section id="storefront-template" aria-labelledby="storefront-template-title">
+          <h2 id="storefront-template-title">Try the online store template.</h2>
+          <p>Change the quantities and watch the subtotal update. The downloadable starter is a self-contained HTML file with CSS and JavaScript; it runs offline with fictional data.</p>
+          <StorefrontDemo />
+          <StorefrontDownload />
+          <h3>Build beyond this demo</h3>
+          <p>Replace the sample catalogue, choose a real content and inventory model, then design server-side validation, accessibility, payment authorization and delivery. The starter deliberately implements none of these live commerce capabilities.</p>
+          <Link href="/studio/website">Prepare a website project brief</Link>
+          <Link href="/services/commerce">Explore professional commerce development</Link>
+        </section>
+      )}
       {l.lab && <Lab kind={l.lab} />}
       {l.id === "architecture" && <SystemsLab kind="cache" />}
       {l.id === "architecture" && <LatencyLab />}
