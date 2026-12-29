@@ -130,7 +130,7 @@ export function parseRoadmapProgress(raw: string): RoadmapProgress {
 
 export function changeRoadmapProgress(current: RoadmapProgress, pointId: string, stepId: string, complete: boolean): RoadmapProgress {
   const point = findStartingPoint(pointId);
-  if (!point || !point.steps.some((step) => step.id === stepId)) return current;
+  if (!point?.steps.some((step) => step.id === stepId)) return current;
   const completed = new Set(current[pointId] ?? []);
   if (complete) completed.add(stepId);
   else completed.delete(stepId);
