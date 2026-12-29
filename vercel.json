@@ -11,7 +11,8 @@
       "review/ej-006g6-commercial-approvals": false,
       "review/ej-006g7-commercial-journal": false,
       "review/ej-006g8-client-onboarding": false,
-      "review/ej-006g9-staff-identity": false
+      "review/ej-006g9-staff-identity": false,
+      "review/ej-006g10d-passwordless-activation": false
     }
   }
 }
