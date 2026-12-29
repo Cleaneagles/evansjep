@@ -29,3 +29,7 @@ The [restricted writer candidate](../engineering/ej-006g5-contact-authority.md) 
 ### EJ-006G.7 commercial journal
 
 The [commercial journal review](../engineering/ej-006g7-commercial-journal.md) requires a separately approved isolated table, dedicated key, fixture assignments and explicit seed. Hosted review remains disabled. Disable EJ_COMMERCIAL_REVIEW or revoke the dedicated key to close access; preserve existing journal records for review. No production migration or reset is authorized.
+
+### EJ-006G.8 onboarding
+
+See [client registration and recovery](../engineering/ej-006g8-onboarding.md) before exercising assigned review. Disable EJ_COMMERCIAL_REVIEW and restart to stop access. Preserve the journal and trusted audit evidence. G7 cannot replay the new actions. Do not downgrade against a dataset containing G8 events.

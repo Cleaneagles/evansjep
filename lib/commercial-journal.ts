@@ -91,13 +91,16 @@ export async function readCommercialJournal(store: JournalStore, config: Journal
     restore(config, item, await store.read(streamId(config, item.id))).record));
   return { seat, enquiries: approvalView(records, seat, now) };
 }
-export async function writeCommercialJournal(store: JournalStore, config: JournalConfig, actor: string, input: unknown, clock = Date.now) {
+export async function writeCommercialJournal(store: JournalStore, config: JournalConfig, actor: string, input: unknown,
+  clock = Date.now, recheck?: () => Promise<boolean>) {
   const seat = config.assignments.get(actor);
   if (!seat) return { ok: false, status: 403 } as const;
   if (!valid(input)) return { ok: false, status: 400 } as const;
   const fixture = allowedFixtures(seat).find(item => item.id === input.id);
   if (!fixture) return { ok: false, status: 403 } as const;
   const { record, previous } = restore(config, fixture, await store.read(streamId(config, fixture.id)));
+  // Refresh the authenticated identity after I/O, immediately before making the decision.
+  if (recheck && !(await recheck())) return { ok: false, status: 403 } as const;
   const now = clock();
   if (now < (record.events.at(-1)?.at ?? 0)) fail();
   const result = decide([record], seat, input, now);
@@ -109,4 +112,24 @@ export async function writeCommercialJournal(store: JournalStore, config: Journa
     actor, seat, operation: input.operation, at: now, snapshot: result.records[0],
   }));
   return inserted ? { ok: true } as const : { ok: false, status: 409 } as const;
+}
+
+// Compare against an independently retained checkpoint before issuing its successor.
+// Private review tooling only. No snapshot data or account identifiers leave the journal.
+export async function checkpointCommercialJournal(store: Pick<JournalStore, "read">, config: JournalConfig, prior?: unknown) {
+  const fixtures = initialEnquiries();
+  if (prior !== undefined && (!Array.isArray(prior) || prior.length !== fixtures.length)) fail();
+  const result = [];
+  for (const [index, item] of fixtures.entries()) {
+    const stream = streamId(config, item.id);
+    const rows = await store.read(stream);
+    const { previous } = restore(config, item, rows);
+    if (Array.isArray(prior)) {
+      const old = prior[index];
+      if (old?.stream !== stream || !Number.isSafeInteger(old.sequence) ||
+          old.sequence < 1 || old.sequence > rows.length || old.digest !== hash(rows[old.sequence - 1].payload)) fail();
+    }
+    result.push({ stream, sequence: previous.sequence, digest: hash(previous.payload) });
+  }
+  return result;
 }
