@@ -74,3 +74,7 @@ Open **Explore proposal approvals** in the local project workspace for the opera
 ## Persistent commercial journal (EJ-006G.7)
 
 The assigned local member review requires a separately authorized isolated Appwrite journal and explicit synthetic genesis. See [schema, acceptance and rollback](docs/engineering/ej-006g7-commercial-journal.md). The public sample walkthrough remains fictional and transient. No hosted migration is included.
+
+## Client registration and delivery review (EJ-006G.8)
+
+Follow **Explore proposal approvals** in the local project workspace through registration, operator verification, founder activation and client milestone decisions. The walkthrough resets on reload. Assigned review uses the G7 journal with existing synthetic identities. See [onboarding, audit checkpoints and release assessment](docs/engineering/ej-006g8-onboarding.md).

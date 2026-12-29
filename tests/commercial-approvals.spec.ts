@@ -39,7 +39,24 @@ test("operator, founder and client review two versions before sample onboarding"
   await role.selectOption("founder");
   await button("Authorize sample onboarding").click();
   await expect(page.getByRole("list", { name: "Decision history" }).getByRole("listitem")).toHaveCount(11);
-  await expect(page.getByText("This review is closed.")).toBeVisible();
+  await role.selectOption("school");
+  await button("Register my organization").click();
+  await expect(button("Activate engagement")).toHaveCount(0);
+  await role.selectOption("operator");
+  await button("Verify organization assignment").click();
+  await role.selectOption("founder");
+  await button("Activate engagement").click();
+  await role.selectOption("operator");
+  await button("Submit current milestone").click();
+  await role.selectOption("school");
+  await button("Request milestone changes").click();
+  await role.selectOption("operator");
+  await button("Submit current milestone").click();
+  await role.selectOption("school");
+  await button("Accept milestone").click();
+  await expect(page.getByText(/1 of 4 accepted/)).toBeVisible();
+  await expect(page.getByRole("list", { name: "Delivery milestones" }).getByRole("listitem")).toHaveCount(4);
+  await expect(page.getByText("Decision history")).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   expect(mutations).toEqual([]);
   for (const colorScheme of ["light", "dark"] as const) {
@@ -47,6 +64,14 @@ test("operator, founder and client review two versions before sample onboarding"
     const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
     expect(result.violations, colorScheme).toEqual([]);
   }
+  await role.selectOption("founder");
+  await button("Revoke engagement access").click();
+  await button("Cancel").click();
+  await button("Revoke engagement access").click();
+  await button("Confirm decision").click();
+  await role.selectOption("school");
+  await expect(page.getByText("No enquiries are available for this account.")).toBeVisible();
+  await expect(page.getByText(/Proposal · Version/)).toHaveCount(0);
   await page.reload();
   await expect(button("Qualify enquiry")).toBeVisible();
 });

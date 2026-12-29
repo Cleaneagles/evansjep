@@ -24,13 +24,17 @@ async function handle(request: Request, mutation: boolean) {
   if (!member || !commercialSeat(process.env, member)) return reply({ error: "Commercial review access required." }, 403);
   try {
     const store = appwriteCommercialStore(commercialClient());
+    const stillAssigned = async () => {
+      const fresh = await currentMember();
+      return fresh?.$id === member.$id && commercialSeat(process.env, fresh) === config.assignments.get(member.$id);
+    };
     if (mutation) {
-      const result = await writeCommercialJournal(store, config, member.$id, body);
+      const result = await writeCommercialJournal(store, config, member.$id, body, Date.now, stillAssigned);
       if (!result.ok) return reply({ error: result.status === 409
         ? "This enquiry changed. Refresh before deciding." : "Decision unavailable." }, result.status);
     }
     const snapshot = await readCommercialJournal(store, config, member.$id, Date.now());
-    return snapshot ? reply(snapshot) : reply({ error: "Commercial review access required." }, 403);
+    return snapshot && await stillAssigned() ? reply(snapshot) : reply({ error: "Commercial review access required." }, 403);
   } catch {
     // An uncertain write may have committed. Never retry automatically or fall back to memory.
     return reply({ error: "Commercial journal unavailable. Refresh before continuing." }, 503);

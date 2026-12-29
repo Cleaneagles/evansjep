@@ -16,6 +16,7 @@ export function ApprovalDesk({ mode }: { mode: "walkthrough" | "member" }) {
   const [seat, setSeat] = useState<Seat>("operator");
   const [selected, setSelected] = useState("");
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
+  const [confirmation, setConfirmation] = useState<Decision | null>(null);
   const [notice, setNotice] = useState("");
   const [pending, setPending] = useState(false);
   const lock = useRef(false);
@@ -24,12 +25,13 @@ export function ApprovalDesk({ mode }: { mode: "walkthrough" | "member" }) {
   const current = item?.revisions.at(-1);
   const record = demo ? records.find((entry) => entry.id === item?.id) : undefined;
   const next = record && (Object.keys(seats) as Seat[]).find((candidate) =>
-    approvalView([record], candidate, Date.now())[0]?.operations.length);
+    approvalView([record], candidate, Date.now())[0]?.operations.some(op => op !== "revoke"));
   const activeSeat = demo ? seat : snapshot?.seat;
 
   async function load(decision?: Decision) {
     if (lock.current) return;
     lock.current = true;
+    setConfirmation(null);
     setPending(true);
     setNotice("");
     try {
@@ -57,6 +59,12 @@ export function ApprovalDesk({ mode }: { mode: "walkthrough" | "member" }) {
   function act(operation: Decision["operation"]) {
     if (!item) return;
     const decision = { operation, id: item.id, version: item.version };
+    if ((operation === "revoke" || operation === "reject") &&
+        (confirmation?.id !== item.id || confirmation.version !== item.version || confirmation.operation !== operation)) {
+      setConfirmation(decision);
+      return;
+    }
+    setConfirmation(null);
     if (!demo) { void load(decision); return; }
     const result = decide(records, seat, decision, Date.now());
     if (result.ok) {
@@ -80,13 +88,13 @@ export function ApprovalDesk({ mode }: { mode: "walkthrough" | "member" }) {
           <div className={styles.field}>
             <label htmlFor="approval-role">Sample role</label>
             <select id="approval-role" value={seat} onChange={(event) => {
-              setSelected(item?.id ?? ""); setSeat(event.target.value as Seat); setNotice("");
+              setConfirmation(null); setSelected(item?.id ?? ""); setSeat(event.target.value as Seat); setNotice("");
             }}>
               {Object.entries(seats).map(([key, label]) => <option value={key} key={key}>{label}</option>)}
             </select>
           </div>
           <button type="button" className={styles.outline} onClick={() => {
-            setRecords(initialEnquiries()); setSelected(""); setSeat("operator"); setNotice("Example reset.");
+            setConfirmation(null); setRecords(initialEnquiries()); setSelected(""); setSeat("operator"); setNotice("Example reset.");
           }}>Reset example</button>
         </> : <>
           <strong>{activeSeat ? seats[activeSeat] : "Local acceptance"}</strong>
@@ -96,13 +104,14 @@ export function ApprovalDesk({ mode }: { mode: "walkthrough" | "member" }) {
         </>}
       </div>
       <p role="status" className={styles.status}>{notice}</p>
+      {!item && (demo || snapshot) && <p className={styles.notice}>No enquiries are available for this account.</p>}
       {item && <div className={styles.grid}>
         <section className={styles.queue} aria-label="Enquiry queue">
           <h2>Enquiries</h2>
           <ul className={styles.projects}>
             {visible.map((entry) => <li key={entry.id}>
               <button type="button" aria-pressed={entry.id === item.id} disabled={pending}
-                onClick={() => { setSelected(entry.id); setNotice(""); }}>
+                onClick={() => { setConfirmation(null); setSelected(entry.id); setNotice(""); }}>
                 <strong>{entry.organization}</strong><span>{entry.status}</span>
               </button>
             </li>)}
@@ -115,9 +124,21 @@ export function ApprovalDesk({ mode }: { mode: "walkthrough" | "member" }) {
           </div>
           <div className={styles.content}>
             <p>{item.outcome}</p>
+            {item.engagement && <section className={styles.actionBox} aria-label="Client engagement">
+              <h3>Client engagement</h3>
+              <p>Registered {date(item.engagement.registeredAt)} · Scope v{item.engagement.revision}</p>
+              {item.engagement.activatedAt !== undefined && <>
+                <p>Activated {date(item.engagement.activatedAt)} · {item.engagement.completed} of {item.engagement.milestones.length} accepted</p>
+                <ol className={styles.history} aria-label="Delivery milestones">
+                  {item.engagement.milestones.map(step => <li key={step.title}>
+                    <strong>{step.title}</strong><span>{step.status}</span>
+                  </li>)}
+                </ol>
+              </>}
+            </section>}
             {current && <>
               <ProposalDocument proposal={current.proposal} />
-              <p>Sample quotation valid until {date(current.expires)}.</p>
+              {current.proposal.status !== "confirmed" && <p>Sample quotation valid until {date(current.expires)}.</p>}
             </>}
             {item.revisions.length > 1 && <details key={item.id}>
               <summary>Previous revisions ({item.revisions.length - 1})</summary>
@@ -129,11 +150,22 @@ export function ApprovalDesk({ mode }: { mode: "walkthrough" | "member" }) {
               {item.operations.includes("confirm") && <p>Scope confirmation is non-binding. A separate agreement and founder authorization precede onboarding.</p>}
               {item.operations.includes("agreement") && <p>This step simulates checking a separate agreement for the confirmed revision.</p>}
               {item.operations.includes("onboard") && <p>Review the confirmed quotation and sample agreement in the decision history before authorizing onboarding.</p>}
-              {item.operations.map((operation, index) => <button key={operation} type="button"
+              {item.operations.includes("register") && <p>Link your assigned sample account to {item.organization} for this scope. An operator checks the assignment before founder activation.</p>}
+              {item.operations.includes("verify") && <p>Check the client role in the registration record against the organization and confirmed scope.</p>}
+              {item.operations.includes("activate") && <p>Confirm that the assigned client registered and a separate operator verified the organization.</p>}
+              {item.operations.includes("acceptWork") && <p>Review the current sample milestone before accepting it. Acceptance advances the engagement.</p>}
+              {confirmation ? <>
+                <p role="alert">{confirmation.operation === "revoke"
+                  ? "The client will lose access to this enquiry on refresh. The decision history will remain available to staff."
+                  : "This will close the registration. The client will still see the decision."}</p>
+                <button type="button" className={styles.outline} onClick={() => setConfirmation(null)}>Cancel</button>
+                <button type="button" className={styles.primary} onClick={() => act(confirmation.operation)}>Confirm decision</button>
+              </> : item.operations.map((operation, index) => <button key={operation} type="button"
                 className={index === 0 ? styles.primary : styles.outline} disabled={pending}
                 onClick={() => act(operation)}>{operations[operation]}</button>)}
-              {!item.operations.length && <p>{next ? "Switch the sample role to " + seats[next] + " to continue." :
-                item.status === "Onboarding authorized" || item.status === "Declined" ? "This review is closed." : "No decision is due from you."}</p>}
+              {next && next !== activeSeat && !confirmation && <p>Switch the sample role to {seats[next]} to continue.</p>}
+              {!next && !item.operations.length && <p>{["Declined", "Registration declined", "Access revoked", "Engagement complete"].includes(item.status)
+                ? "This review is closed." : "No decision is due from you."}</p>}
             </div>
             {item.events && <>
               <h3>Decision history</h3>

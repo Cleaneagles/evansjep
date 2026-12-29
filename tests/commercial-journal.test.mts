@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { commercialJournalConfig } from "../lib/commercial-access.ts";
-import { readCommercialJournal, seedCommercialJournal, writeCommercialJournal, type JournalRow, type JournalStore } from "../lib/commercial-journal.ts";
+import { checkpointCommercialJournal, readCommercialJournal, seedCommercialJournal, writeCommercialJournal, type JournalRow, type JournalStore } from "../lib/commercial-journal.ts";
 import type { Operation } from "../lib/commercial-approvals.ts";
 
 const env = {
@@ -204,4 +204,134 @@ test("committed but lost acknowledgement is safely recoverable from a fresh proc
       assert.equal(view?.enquiries[0].version, 2);
     } finally { connection.db.close(); }
   });
+});
+
+const registrationPath = [
+  ["operator", "qualify"], ["operator", "expanded"], ["founder", "approve"], ["operator", "share"],
+  ["school", "confirm"], ["operator", "agreement"], ["founder", "onboard"], ["school", "register"],
+  ["operator", "verify"], ["founder", "activate"],
+] as const;
+
+test("registration is scoped to the confirmed client and requires separate verification and activation", async () => {
+  await temporary(async path => {
+    const { db, store } = open(path);
+    try {
+      await seedCommercialJournal(store, config);
+      let version = 1;
+      for (const [role, op] of registrationPath) {
+        for (const wrong of ["school", "community", "operator", "founder"].filter(candidate => candidate !== role)) {
+          assert.deepEqual(await writeCommercialJournal(store, config, actor(wrong), command(op, version), () => now + version),
+            { ok: false, status: 403 });
+        }
+        if (op === "register") {
+          const forged = { ...command(op, version), organization: "other" };
+          assert.deepEqual(await writeCommercialJournal(store, config, actor(role), forged), { ok: false, status: 400 });
+        }
+        if (op === "verify") {
+          assert.deepEqual(await writeCommercialJournal(store, config, actor("founder"), command("activate", version), () => now + version),
+            { ok: false, status: 403 });
+        }
+        await apply(store, role, op, version++);
+      }
+      const other = await readCommercialJournal(store, config, actor("community"), now + version);
+      assert.equal(other?.enquiries.length, 1);
+      assert.equal(other?.enquiries[0].engagement, null);
+      await apply(store, "operator", "submitWork", version++);
+      await apply(store, "school", "rework", version++);
+      for (let index = 0; index < 4; index++) {
+        await apply(store, "operator", "submitWork", version++);
+        await apply(store, "school", "acceptWork", version++);
+        const client = await readCommercialJournal(store, config, actor("school"), now + version);
+        assert.equal(client?.enquiries[0].engagement?.completed, index + 1);
+        assert.equal(client?.enquiries[0].events, undefined);
+        assert.equal(JSON.stringify(client).includes("fixture-"), false);
+      }
+      await apply(store, "founder", "close", version++);
+      const closed = await readCommercialJournal(store, config, actor("school"), now + version);
+      assert.equal(closed?.enquiries[0].status, "Engagement complete");
+      assert.deepEqual(closed?.enquiries[0].operations, []);
+      assert.equal(closed?.enquiries[0].engagement?.milestones.every(item => item.status === "Accepted"), true);
+    } finally { db.close(); }
+  });
+});
+
+test("revocation survives restart, hides the enquiry and defeats a stale acceptance", async () => {
+  await temporary(async path => {
+    let connection = open(path);
+    try {
+      await seedCommercialJournal(connection.store, config);
+      let version = 1;
+      for (const [role, op] of registrationPath) await apply(connection.store, role, op, version++);
+      await apply(connection.store, "operator", "submitWork", version++);
+      await apply(connection.store, "founder", "revoke", version);
+      connection.db.close();
+      connection = open(path);
+      assert.deepEqual((await readCommercialJournal(connection.store, config, actor("school"), now + version))?.enquiries, []);
+      assert.deepEqual(await writeCommercialJournal(connection.store, config, actor("school"), command("acceptWork", version)),
+        { ok: false, status: 403 });
+      const staff = await readCommercialJournal(connection.store, config, actor("operator"), now + version);
+      assert.equal(staff?.enquiries[0].events?.at(-1)?.operation, "revoke");
+      assert.deepEqual(staff?.enquiries[0].operations, []);
+    } finally { connection.db.close(); }
+  });
+});
+
+test("identity loss during journal read prevents the pending decision", async () => {
+  await temporary(async path => {
+    const { db, store } = open(path);
+    try {
+      await seedCommercialJournal(store, config);
+      let read = false;
+      const guarded = { ...store, async read(stream: string) { read = true; return store.read(stream); } };
+      const result = await writeCommercialJournal(guarded, config, actor("operator"), command("qualify", 1), () => now,
+        async () => { assert.equal(read, true); return false; });
+      assert.deepEqual(result, { ok: false, status: 403 });
+      assert.equal(db.prepare("SELECT count(*) AS n FROM journal").get()?.n, 2);
+    } finally { db.close(); }
+  });
+});
+
+test("a declined registration cannot be reopened or activated", async () => {
+  await temporary(async path => {
+    const { db, store } = open(path);
+    try {
+      await seedCommercialJournal(store, config);
+      let version = 1;
+      for (const [role, op] of registrationPath.slice(0, 8)) await apply(store, role, op, version++);
+      await apply(store, "operator", "reject", version++);
+      for (const [role, op] of [["school", "register"], ["founder", "activate"], ["operator", "verify"]] as const) {
+        assert.deepEqual(await writeCommercialJournal(store, config, actor(role), command(op, version)), { ok: false, status: 403 });
+      }
+    } finally { db.close(); }
+  });
+});
+
+test("a trusted checkpoint detects removal of a valid suffix and divergent replay without disclosing account details", async () => {
+  await temporary(async path => {
+    const { db, store } = open(path);
+    try {
+      await seedCommercialJournal(store, config);
+      const first = await checkpointCommercialJournal(store, config);
+      await apply(store, "operator", "qualify", 1);
+      const next = await checkpointCommercialJournal(store, config, first);
+      assert.deepEqual(Object.keys(next[0]), ["stream", "sequence", "digest"]);
+      assert.equal(JSON.stringify(next).includes("fixture-"), false);
+      await assert.rejects(checkpointCommercialJournal(store, config, []));
+      await assert.rejects(checkpointCommercialJournal(store, config, [...next].reverse()));
+      db.prepare("DELETE FROM journal WHERE sequence=2").run();
+      await assert.rejects(checkpointCommercialJournal(store, config, next));
+      await apply(store, "operator", "decline", 1);
+      await assert.rejects(checkpointCommercialJournal(store, config, next));
+      assert.equal((await checkpointCommercialJournal(store, config, first))[0].sequence, 2);
+    } finally { db.close(); }
+  });
+});
+
+test("checkpoint command refuses an unconfigured process before provider access", async () => {
+  const { spawnSync } = await import("node:child_process");
+  const result = spawnSync(process.execPath, ["scripts/check-commercial-history.mjs", "--initial"],
+    { env: { PATH: process.env.PATH, CI: "true" }, encoding: "utf8" });
+  assert.equal(result.status, 2);
+  assert.match(result.stderr, /No provider calls made/);
+  assert.equal(result.stdout, "");
 });
