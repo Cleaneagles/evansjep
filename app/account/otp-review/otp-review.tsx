@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 
 const roles = [
   ["operator", "Operator"],
@@ -28,9 +29,9 @@ export function OtpReview() {
       const result = await response.json();
       setMessage(result.message ?? result.error ?? "Request unavailable.");
       if (response.ok && action === "request") setSent(true);
-      if (response.ok && action === "confirm") { setCode(""); setSent(false); }
+      if (response.ok && action === "confirm") setSent(false);
     } catch { setMessage("Local acceptance service unavailable."); }
-    finally { setBusy(false); }
+    finally { if (action === "confirm") setCode(""); setBusy(false); }
   }
   function confirm(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -55,6 +56,6 @@ export function OtpReview() {
       <button type="submit" disabled={busy || code.length !== 6}>Verify code</button>
     </form>}
     <p role="status" aria-live="polite">{message}</p>
-    <p>After sign-in, use the member account screen for identity checks. Staff MFA enrollment requires separate verification.</p>
+    <p>After sign-in, use the <Link href="/account">member account screen</Link> for identity checks and sign out before switching roles. Staff MFA enrollment requires separate verification.</p>
   </main>;
 }

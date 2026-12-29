@@ -31,6 +31,17 @@ export function loginAccount() {
   return new Account(baseClient().setKey(key));
 }
 
+// Separate read-only key; never reuse the session writer as a directory credential.
+export function otpDirectoryUser(userId: string) {
+  const key = process.env.APPWRITE_OTP_DIRECTORY_READ_KEY?.trim();
+  if (!key || key === process.env.APPWRITE_SESSION_KEY?.trim()) throw new Error("OTP directory unavailable");
+  return new Users(baseClient().setKey(key)).get({ userId });
+}
+
+export function revokeOtpSession(secret: string) {
+  return new Account(baseClient().setSession(secret)).deleteSession({ sessionId: "current" });
+}
+
 export function dataClient() {
   const key = process.env.APPWRITE_CONTENT_READ_KEY;
   if (!key) throw new Error("Content review not configured");

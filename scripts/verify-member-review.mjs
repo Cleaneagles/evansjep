@@ -12,6 +12,8 @@ const child = spawn(
       ...process.env,
       EJ_MEMBER_REVIEW: "true",
       EJ_APPWRITE_ACCEPTANCE: "false",
+      EJ_OTP_REVIEW: "false",
+      APPWRITE_OTP_DIRECTORY_READ_KEY: "",
       EJ_MEMBER_ORIGIN: origin,
       VERCEL: "",
       VERCEL_ENV: "",
@@ -48,6 +50,11 @@ try {
   });
   const cases = [
     ["/account", {}, 200, "Local engineering review only"],
+    ["/api/member/otp-review", post({ action: "request", role: "operator" }), 503, "OTP acceptance is disabled."],
+    ["/api/member/otp-review", post({ action: "request", role: "operator" }, "http://external.invalid"), 403, "Request denied."],
+    ["/api/member/otp-review", post({ action: "request", role: "operator", email: "fixture@example.invalid" }), 400, "Invalid request."],
+    ["/api/member/otp-review", post({ action: "confirm", role: "operator", code: "12345" }), 400, "Invalid request."],
+    ["/api/member/otp-review", post({ action: "confirm", role: "operator", code: "012345", tokenId: "foreign" }), 400, "Invalid request."],
     ["/api/member/commercial", {}, 503, "Commercial review unavailable."],
     ["/api/member/commercial", post({ operation: "approve" }), 503, "Commercial review unavailable."],
     ["/api/member/commercial", post({ operation: "approve" }, "http://external.invalid"), 403, "Request denied."],
