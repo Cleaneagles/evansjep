@@ -2,7 +2,8 @@
 import { createHash } from "node:crypto";
 import { approvalView, decide, initialEnquiries, operations, seats, type Decision, type Enquiry, type Seat } from "./commercial-approvals.ts";
 
-export type JournalConfig = { dataset: string; assignments: ReadonlyMap<string, Seat> };
+import type { commercialJournalConfig } from "./commercial-access.ts";
+export type JournalConfig = NonNullable<ReturnType<typeof commercialJournalConfig>>;
 export type JournalRow = { id: string; stream: string; sequence: number; payload: string };
 export type JournalStore = {
   read(stream: string): Promise<JournalRow[]>;
@@ -18,7 +19,10 @@ const maxBytes = 65536;
 const hash = (value: string) => createHash("sha256").update(value).digest("hex");
 const encode = (value: unknown) => JSON.stringify(value);
 const streamId = (config: JournalConfig, id: string) => hash(encode(["ej-commercial-v1", config.dataset, id]));
-const bindingId = (config: JournalConfig) => hash(encode([...config.assignments].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)));
+const bindingId = (config: JournalConfig) => hash(encode([
+  "ej-organization-bindings-v1", config.organizations,
+  [...config.assignments].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0),
+]));
 const rowId = (stream: string, sequence: number) => hash(encode([stream, sequence])).slice(0, 36);
 function fail(): never { throw new Error("Commercial journal integrity failure"); }
 

@@ -33,3 +33,7 @@ The [commercial journal review](../engineering/ej-006g7-commercial-journal.md) r
 ### EJ-006G.8 onboarding
 
 See [client registration and recovery](../engineering/ej-006g8-onboarding.md) before exercising assigned review. Disable EJ_COMMERCIAL_REVIEW and restart to stop access. Preserve the journal and trusted audit evidence. G7 cannot replay the new actions. Do not downgrade against a dataset containing G8 events.
+
+### EJ-006G.9 access recovery
+
+Disable commercial review and restart before changing assignments. Preserve the existing configuration securely with its journal and independent checkpoints. Reassignment invalidates the journal binding. Use a fresh synthetic dataset for new assignments. See [identity checks and recovery](../engineering/ej-006g9-identity.md).

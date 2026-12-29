@@ -13,6 +13,9 @@ const env = {
   EJ_COMMERCIAL_REVIEW: "true", EJ_APPWRITE_ACCEPTANCE: "true",
   EJ_COMMERCIAL_OPERATOR: "fixture-operator", EJ_COMMERCIAL_FOUNDER: "fixture-founder",
   EJ_COMMERCIAL_SCHOOL: "fixture-school", EJ_COMMERCIAL_COMMUNITY: "fixture-community",
+  EJ_COMMERCIAL_STAFF_TEAM: "staff", EJ_COMMERCIAL_SCHOOL_TEAM: "school", EJ_COMMERCIAL_COMMUNITY_TEAM: "community",
+  EJ_COMMERCIAL_OPERATOR_MEMBERSHIP: "operator-member", EJ_COMMERCIAL_FOUNDER_MEMBERSHIP: "founder-member",
+  EJ_COMMERCIAL_SCHOOL_MEMBERSHIP: "school-member", EJ_COMMERCIAL_COMMUNITY_MEMBERSHIP: "community-member",
   EJ_COMMERCIAL_DATASET: "synthetic-01", APPWRITE_COMMERCIAL_KEY: "fixture",
 };
 const config = commercialJournalConfig(env);
@@ -65,6 +68,10 @@ test("unseeded or inaccessible journal fails closed; explicit idempotent genesis
       assert.equal(await readCommercialJournal(store, changed, actor("school"), now), null);
       await assert.rejects(readCommercialJournal(store, changed, actor("operator"), now));
       await assert.rejects(seedCommercialJournal(store, changed));
+      const reassigned = commercialJournalConfig({ ...env, EJ_COMMERCIAL_SCHOOL_TEAM: "replacement" });
+      assert.ok(reassigned);
+      await assert.rejects(readCommercialJournal(store, reassigned, actor("school"), now));
+      await assert.rejects(seedCommercialJournal(store, reassigned));
     } finally { db.close(); }
   });
 });

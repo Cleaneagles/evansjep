@@ -29,7 +29,7 @@ export default function AccountPage() {
           <Link href="/engineering">Explore the Engineering Library</Link>
         </section>
       )}
-      {commercialJournalConfig(process.env) && <p><Link href="/account/commercial" prefetch={false}>Open assigned commercial review</Link></p>}
+      {commercialJournalConfig(process.env) && <p>Staff must sign in with an enrolled authenticator within the last 30 minutes.{" "}<Link href="/account/commercial" prefetch={false}>Open assigned commercial review</Link></p>}
       {commercialReviewAvailable(process.env) && <section aria-labelledby="client-review-link"><h2 id="client-review-link">Project workspace review</h2><p>Walk through fictional projects and proposal reviews without a live account.</p><Link href="/client-workspace">Explore the project workspace</Link></section>}
       <p>
         <Link href="/my-library">Return to My Library</Link>

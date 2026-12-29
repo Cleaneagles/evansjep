@@ -78,3 +78,7 @@ The assigned local member review requires a separately authorized isolated Appwr
 ## Client registration and delivery review (EJ-006G.8)
 
 Follow **Explore proposal approvals** in the local project workspace through registration, operator verification, founder activation and client milestone decisions. The walkthrough resets on reload. Assigned review uses the G7 journal with existing synthetic identities. See [onboarding, audit checkpoints and release assessment](docs/engineering/ej-006g8-onboarding.md).
+
+## Staff sign-in and client membership (EJ-006G.9)
+
+The assigned commercial review now requires Appwrite team membership checks and recent staff authenticator verification. Use a fresh synthetic dataset. See [configuration, hosted acceptance and recovery](docs/engineering/ej-006g9-identity.md). The sample walkthrough remains independent of Appwrite.
