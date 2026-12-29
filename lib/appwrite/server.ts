@@ -1,6 +1,7 @@
 import "server-only";
 import { Account, Client, ID, Permission, Query, Role, Storage, TablesDB, Users } from "node-appwrite";
 import { cookies } from "next/headers";
+import { commercialJournalConfig } from "../commercial-access";
 import { acceptanceTarget } from "./acceptance";
 import { assertAppwriteConfigured } from "./config";
 import { isVerifiedMember, reviewOrigin, type VerifiedIdentity } from "./policy";
@@ -94,6 +95,11 @@ export function libraryClient() {
   if (!libraryAvailable()) throw new Error("Library review unavailable");
   const key = process.env.APPWRITE_LIBRARY_KEY;
   if (!key) throw Error("Library key unavailable");
+  return new TablesDB(baseClient().setKey(key));
+}
+export function commercialClient() {
+  const key = process.env.APPWRITE_COMMERCIAL_KEY;
+  if (!key || !commercialJournalConfig(process.env)) throw new Error("Commercial journal unavailable");
   return new TablesDB(baseClient().setKey(key));
 }
 export function memberExportAvailable() {

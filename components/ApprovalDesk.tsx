@@ -44,7 +44,7 @@ export function ApprovalDesk({ mode }: { mode: "walkthrough" | "member" }) {
       }
       const result: Snapshot = await response.json();
       setSnapshot(result);
-      setNotice(decision ? "Decision recorded in the local review." : "Enquiries refreshed.");
+      setNotice(decision ? "Decision recorded in the acceptance journal." : "Enquiries refreshed.");
     } catch {
       setSnapshot(null);
       setNotice("Unable to verify the current state. Refresh before continuing.");
@@ -72,7 +72,7 @@ export function ApprovalDesk({ mode }: { mode: "walkthrough" | "member" }) {
       <header className={styles.masthead}>
         <Link className={styles.back} href={demo ? "/client-workspace" : "/account"}>{demo ? "Project workspace" : "Member account"}</Link>
         <h1>Proposal approvals</h1>
-        <p>{demo ? "Switch between sample roles to review each decision. Reloading resets this example." : "Only your assigned role is available. Records reset when the local review server restarts."}</p>
+        <p>{demo ? "Switch between sample roles to review each decision. Reloading resets this example." : "Only your assigned role is available. Decisions are stored in the isolated acceptance journal."}</p>
         <div className={styles.notice}>Fictional enquiries only. No messages, contracts, payments or accounts are created.</div>
       </header>
       <div className={styles.rolebar}>

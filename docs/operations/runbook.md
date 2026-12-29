@@ -25,3 +25,7 @@ The review branch now additionally requires a configured production-only shared 
 ### EJ-006G.5 authority gate
 
 The [restricted writer candidate](../engineering/ej-006g5-contact-authority.md) requires an approved dedicated Supabase Auth identity and private RPC/grants, a separate idempotency HMAC key, operator authority and isolated live acceptance. Do not apply candidate SQL to a hosted project or configure credentials without separate approval. Disable contact and revoke the allowlist for rollback; never restore anonymous inserts as fallback.
+
+### EJ-006G.7 commercial journal
+
+The [commercial journal review](../engineering/ej-006g7-commercial-journal.md) requires a separately approved isolated table, dedicated key, fixture assignments and explicit seed. Hosted review remains disabled. Disable EJ_COMMERCIAL_REVIEW or revoke the dedicated key to close access; preserve existing journal records for review. No production migration or reset is authorized.
