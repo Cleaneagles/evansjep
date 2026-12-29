@@ -34,10 +34,11 @@
   line-height: 1.02;
   letter-spacing: -.04em;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
-.heroContent > p:not(.kicker) { color: #e6eeed; max-width: 54ch; line-height: 1.6; }
+.heroContent > p:not(:where(.kicker)) { color: #e6eeed; max-width: 54ch; line-height: 1.6; }
 .opening { max-width: 58rem; }
-.opening > p:not(.kicker), .section > p, .library > p, .next > p { color: var(--graphite); line-height: 1.65; max-width: 76ch; }
+.opening > p:not(:where(.kicker)), .section > p, .library > p, .next > p { color: var(--graphite); line-height: 1.65; max-width: 76ch; }
 .page h2, .library h2 {
   font-family: var(--serif);
   font-weight: 400;
@@ -139,12 +140,13 @@
 .results dl > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; border-bottom: 1px solid #738b8e; padding-bottom: .7rem; }
 .results dl > div:last-child { border: 0; padding: 0; }
 .results dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
-.results dt { color: #e6eeed; }
+.results dt, .results p { color: #e6eeed; }
 .questions { border: 1px solid #c4d0cf; padding: clamp(1rem, 3vw, 1.5rem); margin: 0; display: grid; gap: .5rem; background: #fff; color: #171b1c; min-inline-size: 0; }
 .questions legend { float: left; width: 100%; margin: 0 0 .7rem; padding: 0; font-weight: 650; line-height: 1.55; }
 .option { padding: .75rem .5rem; min-height: 48px; display: flex; align-items: flex-start; gap: .75rem; cursor: pointer; line-height: 1.55; }
 .option input { accent-color: #183940; height: 1.3rem; width: 1.3rem; margin: .16rem 0 0; flex: 0 0 auto; }
 .feedback, .confirm { background: #e6eeed; color: #171b1c; display: grid; padding: 1rem; gap: .5rem; }
+.feedback p, .confirm p { color: #435154; }
 .completion { background: #183940; color: #fff; padding: clamp(1.25rem, 4vw, 2rem); display: grid; gap: .8rem; }
 .completion p { color: #e6eeed; }
 .completion .primary { border-color: #fff; background: #fff; color: #183940; }
@@ -153,7 +155,7 @@
 .libraryList, .resources { display: grid; gap: .65rem; list-style: none; padding: 0; margin: 0; }
 .libraryList li { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; padding: 1rem; min-width: 0; border: 1px solid var(--rule); background: var(--stone); }
 .libraryList a { text-decoration: underline; text-underline-offset: .2em; }
-.page :focus-visible, .library :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.page :focus-visible, .library :focus-visible { outline: 3px solid #183940; outline-offset: 3px; box-shadow: 0 0 0 5px #fff; }
 .next .secondary, .section > .primary, .section > .secondary { justify-self: start; }
 @media (max-width: 48rem) {
   .hero { grid-template-columns: minmax(0, 1fr); }
