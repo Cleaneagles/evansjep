@@ -12,6 +12,7 @@ export const authInput = z.discriminatedUnion("action", [
     name: z.string().trim().min(1).max(120),
   }),
   z.strictObject({ action: z.literal("login"), email, password: z.string().min(1).max(256) }),
+  z.strictObject({ action: z.literal("totp"), code: z.string().regex(/^[0-9]{6}$/u) }),
   z.strictObject({ action: z.literal("logout") }),
   z.strictObject({ action: z.literal("verify-request") }),
   z.strictObject({ action: z.literal("verify-confirm"), userId, secret: token }),

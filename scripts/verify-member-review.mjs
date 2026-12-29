@@ -67,6 +67,10 @@ try {
       400,
       "Invalid account request.",
     ],
+    ["/api/member/auth", post({ action: "totp", code: "012345" }), 401, "Sign in required."],
+    ["/api/member/auth", post({ action: "totp", code: "12345" }), 400, "Invalid account request."],
+    ["/api/member/auth", post({ action: "totp", code: "012345", challengeId: "foreign" }), 400, "Invalid account request."],
+    ["/api/member/auth", post({ action: "totp", code: "012345" }, "http://external.invalid"), 403, "Request denied."],
     ["/api/member/auth", post({ action: "logout" }), 200, "Signed out."],
     [
       "/api/member/data-export",
@@ -89,6 +93,40 @@ try {
     console.log(`PASS ${options.method ?? "GET"} ${path} => ${status}`);
   }
   console.log(`${cases.length}/${cases.length} local member review checks passed`);
+  const { chromium } = await import("@playwright/test");
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH });
+  try {
+    const page = await browser.newPage({ viewport: { width: 360, height: 800 } });
+    let verified = false;
+    let attempts = 0;
+    await page.route("**/api/member/auth", async route => {
+      if (route.request().method() === "GET") {
+        return verified ? route.fulfill({ json: { member: { name: "Sample operator", emailVerified: false } } }) :
+          route.fulfill({ status: 401, json: { mfaRequired: true } });
+      }
+      const data = route.request().postDataJSON();
+      assert.deepEqual(Object.keys(data).sort(), ["action", "code"]);
+      assert.equal(data.action, "totp");
+      attempts++;
+      verified = data.code === "012345";
+      return verified ? route.fulfill({ json: { message: "Authenticator verified." } }) :
+        route.fulfill({ status: 400, json: { error: "Check the code." } });
+    });
+    await page.goto(origin + "/account");
+    const field = page.getByLabel("Authenticator code");
+    await field.fill("123456");
+    await page.getByRole("button", { name: "Verify code" }).click();
+    await page.getByText("Check the code.").waitFor();
+    assert.equal(await field.inputValue(), "");
+    await field.fill("012345");
+    await page.getByRole("button", { name: "Verify code" }).click();
+    await page.getByText("Signed in as Sample operator.").waitFor();
+    assert.equal(attempts, 2);
+    assert.equal(page.url(), origin + "/account");
+    console.log("PASS | Simulated authenticator retry, input clearing and sign-in.");
+  } finally {
+    await browser.close();
+  }
 } finally {
   child.kill("SIGTERM");
 }

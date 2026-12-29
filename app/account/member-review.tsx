@@ -7,6 +7,7 @@ type Callback = { flow: "verify" | "recover"; userId: string; secret: string };
 type Profile = { displayName: string; bio: string };
 
 export function MemberReview() {
+  const [challenge, setChallenge] = useState(false);
   const [member, setMember] = useState<Member | null>(null);
   const [profile, setProfile] = useState<Profile>({ displayName: "", bio: "" });
   const [callback, setCallback] = useState<Callback | null>(null);
@@ -17,6 +18,7 @@ export function MemberReview() {
   const refresh = useCallback(async () => {
     const response = await fetch("/api/member/auth", { cache: "no-store" });
     const data = await response.json();
+    setChallenge(response.status === 401 && data.mfaRequired === true);
     setMember(response.ok ? data.member : null);
     if (response.ok && data.member.emailVerified) {
       const result = await fetch("/api/member/profile", { cache: "no-store" });
@@ -53,6 +55,7 @@ export function MemberReview() {
       if (response.ok) {
         if (body.action === "verify-confirm" || body.action === "recovery-confirm") setCallback(null);
         await refresh();
+        if (body.action === "login") setMessage("");
       }
     } catch {
       setMessage("Account service unavailable.");
@@ -113,6 +116,24 @@ export function MemberReview() {
           </button>
           <button type="button" onClick={() => setCallback(null)}>
             Cancel
+          </button>
+        </form>
+      ) : challenge ? (
+        <form onSubmit={(event) => {
+          event.preventDefault();
+          const code = String(new FormData(event.currentTarget).get("code") ?? "");
+          event.currentTarget.reset();
+          void submit("/api/member/auth", { action: "totp", code });
+        }}>
+          <h2>Verify sign-in</h2>
+          <p>Enter the six-digit code from your enrolled authenticator app.</p>
+          <label>Authenticator code{" "}
+            <input name="code" type="text" inputMode="numeric" autoComplete="one-time-code"
+              pattern="[0-9]{6}" minLength={6} maxLength={6} required />
+          </label>
+          <button type="submit" disabled={busy}>Verify code</button>
+          <button type="button" disabled={busy} onClick={() => void submit("/api/member/auth", { action: "logout" })}>
+            Cancel sign-in
           </button>
         </form>
       ) : member ? (

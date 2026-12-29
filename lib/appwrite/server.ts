@@ -1,6 +1,7 @@
 import "server-only";
-import { Account, Client, ID, Permission, Query, Role, Storage, TablesDB, Users } from "node-appwrite";
+import { Account, Client, ID, Permission, Query, Role, Storage, TablesDB, Teams, Users } from "node-appwrite";
 import { cookies } from "next/headers";
+import { resolveCommercialIdentity } from "../commercial-identity";
 import { commercialJournalConfig } from "../commercial-access";
 import { acceptanceTarget } from "./acceptance";
 import { assertAppwriteConfigured } from "./config";
@@ -120,6 +121,19 @@ export function profileClient() {
 export async function sessionAccount() {
   const session = (await cookies()).get(SESSION_COOKIE)?.value;
   return session ? new Account(baseClient().setSession(session)) : null;
+}
+
+export async function currentCommercialIdentity() {
+  const secret = (await cookies()).get(SESSION_COOKIE)?.value;
+  if (!secret) return null;
+  const client = baseClient().setSession(secret);
+  const account = new Account(client);
+  const teams = new Teams(client);
+  return resolveCommercialIdentity(process.env, {
+    user: () => account.get(),
+    session: () => account.getSession({ sessionId: "current" }),
+    membership: input => teams.getMembership(input),
+  });
 }
 
 export async function currentMember() {

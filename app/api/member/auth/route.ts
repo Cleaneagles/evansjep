@@ -1,4 +1,4 @@
-import { AppwriteException } from "node-appwrite";
+import { AppwriteException, AuthenticationFactor } from "node-appwrite";
 import { authInput } from "@/lib/appwrite/input";
 import { gate, readJson, reply } from "@/lib/appwrite/http";
 import {
@@ -23,7 +23,9 @@ export async function GET(request: Request) {
     return user
       ? reply({ member: { name: user.name, emailVerified: user.emailVerification } })
       : reply({ error: "Sign in required." }, 401);
-  } catch {
+  } catch (error) {
+    if (error instanceof AppwriteException && error.type === "user_more_factors_required")
+      return reply({ mfaRequired: true }, 401);
     return reply({ error: "Sign in required." }, 401);
   }
 }
@@ -54,7 +56,15 @@ export async function POST(request: Request) {
           password: input.password,
         });
         await storeSession(session.secret, session.expire);
-        return reply({ message: "Signed in." });
+        return reply({ message: "Checking sign-in…" });
+      }
+      case "totp": {
+        const account = await sessionAccount();
+        if (!account) return reply({ error: "Sign in required." }, 401);
+        const challenge = await account.createMFAChallenge({ factor: AuthenticationFactor.Totp });
+        await account.updateMFAChallenge({ challengeId: challenge.$id, otp: input.code });
+        await account.get();
+        return reply({ message: "Authenticator verified." });
       }
       case "logout": {
         const account = await sessionAccount();
