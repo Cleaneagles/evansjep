@@ -7,7 +7,7 @@ export function StorefrontDemo() {
   const [basket, setBasket] = useState<DemoBasket>({});
   const { count, total } = summarizeBasket(basket);
   return (
-    <div className="ej-storefront" role="group" aria-label="Interactive storefront example">
+    <div className="ej-storefront">
       <div className="ej-storefront-masthead">
         <div><strong>FORM &amp; FIELD</strong><span>Illustrative shop · NGN</span></div>
         <div className="ej-storefront-count">Bag {count}</div>
