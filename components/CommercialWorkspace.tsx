@@ -22,7 +22,7 @@ function matches(p: ProjectView, filter: Filter) {
     || (filter === "delivery" && p.stage === "active") || (filter === "complete" && p.stage === "completed");
 }
 
-function ProposalDocument({ proposal }: { proposal: Proposal }) {
+export function ProposalDocument({ proposal }: { proposal: Proposal }) {
   return (
     <div className={styles.document}>
       <div className={styles.documentHead}><div><p>Sample scope of work</p><h3>Proposal · Version {proposal.revision}</h3></div><span className={styles.badge}>{proposal.status.replaceAll("-", " ")}</span></div>
@@ -196,6 +196,11 @@ export function CommercialWorkspace() {
           </> : <h2 id="project-title">No sample project available</h2>}
         </section>
       </div>
+      <section className={styles.bottom}>
+        <h2>Review a quotation before sharing it</h2>
+        <p>Follow a separate example from operator triage through founder approval and client onboarding.</p>
+        <div><Link className={styles.outline} href="/client-workspace/approvals">Explore proposal approvals</Link></div>
+      </section>
       <section className={styles.bottom}><h2>Ready to discuss a real project?</h2><p>Prepare a non-confidential project enquiry using the professional services catalogue. Live client accounts and payment functionality are not open.</p><div><Link className={styles.primary} href="/services">Explore services</Link> <Link className={styles.outline} href="/account">Account availability</Link></div></section>
       <noscript><p>The sample walkthrough requires JavaScript. No data will be transmitted.</p></noscript>
     </main>

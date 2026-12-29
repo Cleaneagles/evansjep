@@ -66,3 +66,7 @@ The services catalogue connects structured, device-local enquiry preparation to 
 ## Contact authority acceptance (EJ-006G.5)
 
 The review candidate replaces anonymous application inserts with a proposed server-authenticated, restricted RPC and transactional replay protection. The SQL is a review artifact and is tested only with synthetic fixtures in disposable CI. Contact remains off pending actual isolated database, abuse-control and operator acceptance. See [contact authority](docs/engineering/ej-006g5-contact-authority.md).
+
+## Commercial approvals review (EJ-006G.6)
+
+Open **Explore proposal approvals** in the local project workspace for the operator, founder and client walkthrough. A separate assigned review uses the existing local acceptance session and transient fictional records. See [commercial approvals and verification](docs/engineering/ej-006g6-commercial-approvals.md).

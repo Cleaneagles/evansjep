@@ -25,8 +25,10 @@ const nextConfig = {
       },
       ...[
         "/account",
+        "/account/commercial",
         "/administration",
         "/client-workspace",
+        "/client-workspace/approvals",
         "/my-library",
         "/editorial-library/:path*",
         "/api/member/:path*",
