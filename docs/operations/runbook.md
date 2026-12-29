@@ -8,12 +8,20 @@ The review configuration explicitly selects the Next.js framework preset and `.n
 
 ## Contact
 
-The existing Supabase insert path remains opt-in via `CONTACT_ENABLED`, `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Vercel previews cannot enable it. The contact endpoint limits and validates the request before calling the provider. The API distinguishes invalid input and service unavailability. Provider details and message bodies are excluded from error responses and application logs.
+The candidate contact path remains opt-in via `CONTACT_ENABLED` and the proposed server-only writer/abuse-control configuration. No legacy anonymous insert or public credential fallback is used by the candidate. Vercel previews cannot enable it. The contact endpoint limits and validates the request before calling the provider. The API distinguishes invalid input and service unavailability. Provider details and message bodies are excluded from error responses and application logs.
 
-The checked-in SQL enables row-level security. An insert policy and active database permissions were not verified. Before enabling contact, use an approved environment to verify insert-only access, absence of public reads, retention, human monitoring and a persistent abuse control. Confirm the correspondence destination and privacy disclosure with the founder. No live email or contact submission is part of this foundation review.
+The checked-in SQL enables row-level security. The historical hosted policy and active database permissions are unverified. Before enabling contact, use an approved environment to verify insert-only access, absence of public reads, retention, human monitoring and a persistent abuse control. Confirm the correspondence destination and privacy disclosure with the founder. No live email or contact submission is part of this foundation review.
 
 ## Recovery
 
 Capture the current production deployment and source before release. Verify production branch tracking and authorization, then record the exact approved commit. Keep the prior READY deployment available as a rollback candidate. If a separately authorized release fails, roll back in Vercel to the recorded candidate and verify domains and route health. Investigate build failures in Actions and Vercel logs. Avoid sharing logs that contain personal information.
 
-Vercel lists the existing site URL, application name and Supabase project ID, URL and anonymous key variable names in production and preview. The implemented contact adapter uses the URL and anonymous key. The contact enable switch was absent during inspection. The verified domain is `evansjep.vercel.app`, which supplies canonical URLs. Project-level build overrides and production branch tracking were unavailable in the project response. Domain adoption, production changes, observability integrations and retention decisions are separate approvals.
+Vercel lists the existing site URL, application name and Supabase project ID, URL and anonymous key variable names in production and preview. The historical contact adapter used that URL and anonymous key; the review candidate no longer uses them. The contact enable switch was absent during inspection. The verified domain is `evansjep.vercel.app`, which supplies canonical URLs. Project-level build overrides and production branch tracking were unavailable in the project response. Domain adoption, production changes, observability integrations and retention decisions are separate approvals.
+
+### EJ-006G.4 contact gate
+
+The review branch now additionally requires a configured production-only shared abuse-control provider before the contact form can be enabled. See [commercial intake security](../engineering/ej-006g4-contact-security.md). Leave CONTACT_ENABLED=false; do not configure live secrets or enable production contact until a separately approved isolated acceptance proves the old anonymous insert cannot bypass the guarded route. The provider is proposed and unprovisioned. Preview remains disabled.
+
+### EJ-006G.5 authority gate
+
+The [restricted writer candidate](../engineering/ej-006g5-contact-authority.md) requires an approved dedicated Supabase Auth identity and private RPC/grants, a separate idempotency HMAC key, operator authority and isolated live acceptance. Do not apply candidate SQL to a hosted project or configure credentials without separate approval. Disable contact and revoke the allowlist for rollback; never restore anonymous inserts as fallback.
