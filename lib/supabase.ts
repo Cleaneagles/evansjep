@@ -1,8 +1,10 @@
 import { createClient } from "@supabase/supabase-js";
 import { contactRateLimitConfigured } from "@/lib/contact-rate-limit";
 import { contactWriterConfigured } from "@/lib/contact-writer";
+import { contactProviderAccepted } from "@/lib/contact-release";
 
 export function contactClient() {
+  if (!contactProviderAccepted()) return null;
   if (process.env.CONTACT_ENABLED !== "true") return null;
   if (!contactRateLimitConfigured() || !contactWriterConfigured()) return null;
 

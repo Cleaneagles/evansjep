@@ -25,3 +25,11 @@ The review branch now additionally requires a configured production-only shared 
 ### EJ-006G.5 authority gate
 
 The [restricted writer candidate](../engineering/ej-006g5-contact-authority.md) requires an approved dedicated Supabase Auth identity and private RPC/grants, a separate idempotency HMAC key, operator authority and isolated live acceptance. Do not apply candidate SQL to a hosted project or configure credentials without separate approval. Disable contact and revoke the allowlist for rollback; never restore anonymous inserts as fallback.
+
+### Public release reconciliation
+
+Follow [the public release and rollback procedure](public-release.md). Do not
+promote the acceptance stack to release the public site. The contact provider
+has a source-level denial in this candidate and all member/authorization
+features remain isolated. Keep the existing origin until separately authorized
+[domain cutover](official-domain.md).

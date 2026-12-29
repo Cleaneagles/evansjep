@@ -66,3 +66,12 @@ The services catalogue connects structured, device-local enquiry preparation to 
 ## Contact authority acceptance (EJ-006G.5)
 
 The review candidate replaces anonymous application inserts with a proposed server-authenticated, restricted RPC and transactional replay protection. The SQL is a review artifact and is tested only with synthetic fixtures in disposable CI. Contact remains off pending actual isolated database, abuse-control and operator acceptance. See [contact authority](docs/engineering/ej-006g5-contact-authority.md).
+
+## Public release reconciliation (EJ-PUBLIC-RELEASE-001)
+
+See the [public release plan](docs/operations/public-release.md). Public pages,
+founder-approved media, discovery, local learning tools and professional-service
+information are consolidated. Contact provider access remains source-locked
+pending acceptance; hosted identity, payment and private workspace activation
+remain excluded. The existing public hostname remains the default. Full CI,
+visual and independent approval precede production release.

@@ -46,6 +46,19 @@ jobs:
       - run: npx --no-install playwright install --with-deps chromium
       - run: npm run verify
       - run: npm run test:publishing
+      - name: Verify public release using a disposable production-mode build
+        if: github.head_ref == 'review/ej-public-release-001'
+        env:
+          VERCEL: "1"
+          VERCEL_ENV: production
+          EJ_PUBLIC_RELEASE_FIXTURE: "1"
+          EJ_CANONICAL_ORIGIN: https://evansjep.vercel.app
+          CONTACT_ENABLED: "false"
+          EJ_MEMBER_REVIEW: "false"
+          EJ_APPWRITE_ACCEPTANCE: "false"
+        run: |
+          npm run build
+          npx --no-install playwright test tests/public-release.spec.ts
       - name: Scan repository history for secrets
         run: |
           scan_dir="$(mktemp -d)"
