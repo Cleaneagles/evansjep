@@ -15,6 +15,8 @@
     "verify": "npm run lint && npm run typecheck && npm test && npm run build && npm run test:e2e && npm run test:member-review && npm audit --audit-level=high",
     "test:publishing": "node scripts/verify-publishing.mjs",
     "test:member-review": "node scripts/verify-member-review.mjs",
+    "otp:local": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/launch-otp-review.mjs --launch",
+    "otp:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/launch-otp-review.mjs --check",
     "test:appwrite-live": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/verify-appwrite-live.mjs",
     "verify:public-registers": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/verify-public-registers.mjs"
   },
