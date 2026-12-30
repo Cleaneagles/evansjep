@@ -33,7 +33,7 @@ function save(progress: RoadmapProgress) {
   } catch { return false; }
 }
 
-export function RoadmapPlanner({ point, serviceHref }: { point: StartingPoint; serviceHref?: string }) {
+export function RoadmapPlanner({ point, origin, serviceHref }: { point: StartingPoint; origin: string; serviceHref?: string }) {
   const stored = useProgress();
   const [temporary, setTemporary] = useState<RoadmapProgress | null>(null);
   const [message, setMessage] = useState("");
@@ -51,7 +51,7 @@ export function RoadmapPlanner({ point, serviceHref }: { point: StartingPoint; s
   }
 
   function download() {
-    const href = URL.createObjectURL(new Blob([roadmapWorksheet(point, completed)], { type: "text/plain;charset=utf-8" }));
+    const href = URL.createObjectURL(new Blob([roadmapWorksheet(point, completed, origin)], { type: "text/plain;charset=utf-8" }));
     const a = document.createElement("a");
     a.href = href;
     a.download = `evans-jep-${point.id}-worksheet.txt`;

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { RoadmapPlanner } from "@/components/RoadmapPlanner";
 import { serviceForRoadmap } from "@/lib/professional-services";
 import { pageMetadata } from "@/lib/metadata";
+import { identity } from "@/lib/identity";
 import { findStartingPoint, startingPoints } from "@/lib/starting-points";
 import styles from "../start.module.css";
 
@@ -30,7 +31,7 @@ export default async function StartingPointPage({ params }: Props) {
         <h1>{point.title}</h1>
         <p>{point.introduction}</p>
       </header>
-      <RoadmapPlanner key={point.id} point={point} serviceHref={service ? `/services/${service.id}` : undefined} />
+      <RoadmapPlanner key={point.id} point={point} origin={identity.url} serviceHref={service ? `/services/${service.id}` : undefined} />
     </main>
   );
 }

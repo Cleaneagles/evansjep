@@ -71,6 +71,34 @@ jobs:
           tar -xzf "$archive" gitleaks
           ./gitleaks git --redact --no-banner "$GITHUB_WORKSPACE"
 
+  official-domain-fixture:
+    name: Disposable official-domain production fixture
+    if: github.head_ref == 'review/ej-public-experience-002'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      VERCEL: "1"
+      VERCEL_ENV: production
+      EJ_PUBLIC_RELEASE_FIXTURE: "1"
+      EJ_CANONICAL_ORIGIN: https://evansjep.com
+      CONTACT_ENABLED: "false"
+      EJ_MEMBER_REVIEW: "false"
+      EJ_APPWRITE_ACCEPTANCE: "false"
+      CHROMIUM_EXECUTABLE_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: npm run build
+      - run: npx --no-install playwright test tests/public-release.spec.ts
+
   contact-authority:
     name: Disposable PostgreSQL contact authority
     runs-on: ubuntu-24.04

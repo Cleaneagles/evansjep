@@ -90,7 +90,7 @@ test("home and editorial pages render and their internal links resolve", async (
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1, name: "Where ideas take shape." })).toBeVisible();
   await expect(
-    page.getByText("Explore knowledge, develop your capabilities and turn possibilities into meaningful creations.", { exact: true }),
+    page.getByText("Explore engineering, research and practical resources to develop your capabilities and build something meaningful.", { exact: true }),
   ).toBeVisible();
   await expect(page.locator(".builder-cinematic")).toBeVisible();
   await page.getByRole("link", { name: "Explore Insights" }).click();

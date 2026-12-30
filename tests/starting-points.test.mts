@@ -29,10 +29,13 @@ test("roadmap state accepts only registered goals and steps and safely handles c
 test("worksheets contain real guidance and only the selected roadmap status", () => {
   const point = findStartingPoint("business");
   assert.ok(point);
-  const worksheet = roadmapWorksheet(point, ["market"]);
+  const worksheet = roadmapWorksheet(point, ["market"], "https://evansjep.vercel.app");
   assert.match(worksheet, /EVANS JEP — Start a business/);
   assert.match(worksheet, /Understand your market\nStatus: Complete/);
   assert.match(worksheet, /Define the opportunity\nStatus: To do/);
   assert.match(worksheet, /My notes \(keep private\)/);
   assert.match(worksheet, /https:\/\/evansjep\.vercel\.app\/collaboration\/business/);
+  const officialWorksheet = roadmapWorksheet(point, ["market"], "https://evansjep.com");
+  assert.match(officialWorksheet, /https:\/\/evansjep\.com\/collaboration\/business/);
+  assert.doesNotMatch(officialWorksheet, /evansjep\.vercel\.app/);
 });

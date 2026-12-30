@@ -141,7 +141,7 @@ export function changeRoadmapProgress(current: RoadmapProgress, pointId: string,
   return next;
 }
 
-export function roadmapWorksheet(point: StartingPoint, completed: readonly string[]): string {
+export function roadmapWorksheet(point: StartingPoint, completed: readonly string[], origin: string): string {
   const sections = point.steps.map((step, index) =>
     [`${index + 1}. ${step.title}`, `Status: ${completed.includes(step.id) ? "Complete" : "To do"}`, step.action, `Deliverable: ${step.deliverable}`, "My notes (keep private):", "________________________________"].join("\n"),
   );
@@ -150,6 +150,6 @@ export function roadmapWorksheet(point: StartingPoint, completed: readonly strin
     point.outcome,
     "This is a self-guided planning worksheet, not an agreement or certification. Keep your completed worksheet private.",
     ...sections,
-    `Next: ${point.next.title} — https://evansjep.vercel.app${point.next.href}`,
+    `Next: ${point.next.title} — ${origin}${point.next.href}`,
   ].join("\n\n");
 }

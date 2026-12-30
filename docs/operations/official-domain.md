@@ -82,6 +82,31 @@ Assess cache/propagation lag and verify the old URL and security controls. Do no
 enable a gated feature or downgrade auth to fix routing. No real data migration,
 Appwrite writes, DNS mutations, Vercel settings changes or live OTPs in this candidate.
 
+## 30 December 2026 — domain preparation and review candidate
+
+The owner reconfirmed the Spaceship purchase. Read-only Vercel configuration checks
+for apex and www report `launch1.spaceship.net` and `launch2.spaceship.net`,
+external DNS and a mismatch with Vercel's expected records. The project domain
+list still contains only verified `evansjep.vercel.app`. These observations do not
+establish registrar account access, registrant email verification or an HTTPS
+certificate for the new domain. Do not copy provisional DNS recommendations
+blindly: refresh them after explicitly authorized production assignment.
+
+Use Spaceship's Advanced DNS to edit only the records Vercel then recommends.
+Official references: [Spaceship domain management](https://www.spaceship.com/domain-management/)
+and [Vercel custom domains](https://vercel.com/docs/domains/working-with-domains/add-a-domain).
+Retain Spaceship nameservers and registration; there is no need to transfer
+the domain. Obtain a private snapshot of existing DNS records first.
+
+PR #34's review head adds a separate disposable production-mode CI job using
+the apex, with the existing legacy-origin production fixture retained. Both
+origins exercise metadata, robots, sitemap, RSS, worksheet download and hosted
+security denials. The roadmap worksheet receives the authoritative origin
+through the server-rendered page rather than the browser hostname or a hardcoded
+legacy URL. No production environment variable, custom domain assignment, DNS
+record, authentication, payment, or mailbox has been changed. Full exact-head
+CI and independent review are required before proceeding.
+
 ## Remaining evidence gates
 
 Actual registrar ownership verification, exact authoritative DNS snapshot, production
