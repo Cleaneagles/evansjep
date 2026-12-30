@@ -1,3 +1,4 @@
+import { navigationDisclosure } from "./helpers/navigation-disclosure";
 import { expect, test } from "@playwright/test";
 
 test("wordmark and discovery retain a useful narrow-screen navigation", async ({ page }) => {
@@ -20,10 +21,11 @@ test("wordmark and discovery retain a useful narrow-screen navigation", async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByLabel("Toggle navigation").click();
   const menu = page.getByRole("navigation", { name: "Mobile navigation" });
-  await menu.getByRole("button", { name: "Investigate", exact: true }).click();
-  await expect(menu.getByRole("button", { name: "Investigate", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await navigationDisclosure(menu, "Insights").click();
   await expect(menu.getByRole("link", { name: "Research inquiries", exact: true })).toHaveAttribute("href", "/research");
-  await menu.getByRole("button", { name: "Build", exact: true }).click();
+  await expect(navigationDisclosure(menu, "All navigation")).toBeVisible();
+  await navigationDisclosure(menu, "All navigation").click();
+  await navigationDisclosure(menu, "Focus").click();
   await expect(menu.getByRole("link", { name: "Professional services", exact: true })).toHaveAttribute("href", "/services");
   await page.keyboard.press("Escape");
   await expect(page.locator("details.mobile-nav")).not.toHaveAttribute("open", "");

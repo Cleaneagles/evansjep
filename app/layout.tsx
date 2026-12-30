@@ -26,6 +26,7 @@ import "./applied-experience.css";
 import "./editorial-discovery.css";
 import "./opening-evidence.css";
 import "./signature-opening.css";
+import "./progressive-navigation.css";
 import type { Metadata } from "next";
 import { Instrument_Serif, Manrope } from "next/font/google";
 

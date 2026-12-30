@@ -1,3 +1,4 @@
+import { navigationDisclosure } from "./helpers/navigation-disclosure";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
@@ -39,6 +40,7 @@ test("hero navigation is readable, and background motion can be disabled with a 
   await expect(header).toHaveCSS("background-color", "rgb(255, 255, 255)");
   await expect(header.getByRole("link", { name: "Founder", exact: true })).toHaveCSS("color", "rgb(23, 27, 28)");
   await page.getByLabel("Toggle navigation").click();
+  await navigationDisclosure(page, "Display preferences").click();
   const preference = page.getByLabel("Background motion", { exact: true });
   await preference.focus();
   await page.keyboard.press("End");
@@ -51,6 +53,7 @@ test("hero navigation is readable, and background motion can be disabled with a 
   await expect(page.locator(".cinematic-video")).toHaveCount(0);
   await page.reload();
   await page.getByLabel("Toggle navigation").click();
+  await navigationDisclosure(page, "Display preferences").click();
   await expect(preference).toHaveValue("off");
   await expect(page.locator(".cinematic-toggle")).toHaveCount(0);
   await preference.selectOption("system");
