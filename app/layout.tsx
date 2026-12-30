@@ -7,17 +7,37 @@ import "./home.css";
 import "./experience.css";
 import "./mobile-cinematic.css";
 import "./knowledge.css";
+import "./signature-materials.css";
+import "./founder-editorial.css";
+import "./portrait-colour.css";
+import "./home-discovery.css";
+import "./editorial-gateway.css";
+import "./cinematic-chapters.css";
+import "./cinematic-founder.css";
+import "./biography-chapters.css";
+import "./home-editorial-focus.css";
+import "./public-navigation.css";
+import "./public-opening.css";
+import "./public-experience.css";
+import "./kinetic-motion.css";
+import "./commercial-discovery.css";
+import "./chapter-evidence.css";
+import "./applied-experience.css";
+import "./editorial-discovery.css";
+import "./opening-evidence.css";
+import "./signature-opening.css";
+import "./progressive-navigation.css";
 import type { Metadata } from "next";
 import { Instrument_Serif, Manrope } from "next/font/google";
 
 const instrument = Instrument_Serif({ subsets: ["latin"], weight: "400", display: "swap", variable: "--font-instrument" });
 const manrope = Manrope({ subsets: ["latin"], display: "swap", variable: "--font-manrope" });
-import Link from "next/link";
 import { Container } from "@/components/Container";
-import { BrandLockup } from "@/components/BrandLockup";
-import { AppearanceControl } from "@/components/AppearanceControl";
 import { Navbar } from "@/components/Navbar";
 import { SiteMotion } from "@/components/SiteMotion";
+import { PageFinishing } from "@/components/PageFinishing";
+import { publicKnowledge } from "@/lib/knowledge-index";
+import { type EndingFamily, registeredDetailFamily } from "@/lib/page-endings";
 import { canIndex, identity } from "@/lib/identity";
 
 export const metadata: Metadata = {
@@ -37,6 +57,11 @@ const links = [
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const registered: Record<string, EndingFamily> = {};
+  for (const resource of publicKnowledge()) {
+    const family = registeredDetailFamily(resource.href);
+    if (family) registered[resource.href] = family;
+  }
   return (
     <html lang="en" className={`${instrument.variable} ${manrope.variable}`}>
       <body>
@@ -50,44 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               {children}
             </div>
             <SiteMotion />
-            <footer className="editorial-footer expanded-footer cinematic-footer">
-              <div>
-                <BrandLockup />
-              </div>
-              <nav aria-label="Explore">
-                <strong>Explore</strong>
-                <Link href="/about">Founder &amp; Biography</Link>
-                <Link href="/pectran">PECTRAN</Link>
-                <Link href="/thinking">Insights</Link>
-                <Link href="/books">Books &amp; Publications</Link>
-                <Link href="/engineering">Engineering Library</Link>
-              </nav>
-              <nav aria-label="Founder and engagement">
-                <strong>Founder &amp; Connect</strong>
-                <Link href="/about#faith">Faith &amp; Convictions</Link>
-                <Link href="/about#office">Founder&apos;s Office</Link>
-                <Link href="/about#media">Media &amp; Press</Link>
-                <Link href="/collaboration">Collaboration</Link>
-                <Link href="/contact">Contact</Link>
-              </nav>
-              <nav aria-label="Knowledge and community">
-                <strong>Knowledge &amp; Community</strong>
-                <Link href="/discover">Search</Link>
-                <Link href="/research">Research</Link>
-                <Link href="/divine-architecture">The Divine Architecture</Link>
-                <Link href="/community">Forum</Link>
-                <Link href="/my-library">My Library</Link>
-              </nav>
-              <div className="footer-bottom">
-                <AppearanceControl />
-                <small>© {new Date().getFullYear()} Evans Jep</small>
-                <nav aria-label="Website information">
-                  <Link href="/privacy">Privacy</Link>
-                  <Link href="/accessibility">Accessibility</Link>
-                  <a href="/feed.xml">RSS</a>
-                </nav>
-              </div>
-            </footer>
+            <PageFinishing origin={identity.url} registered={registered} year={new Date().getFullYear()} />
           </Container>
         </div>
       </body>

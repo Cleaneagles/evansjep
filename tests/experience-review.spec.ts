@@ -1,8 +1,9 @@
+import { navigationDisclosure } from "./helpers/navigation-disclosure";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const routes = [
-  "/", "/about", "/founder", "/enterprise", "/impact", "/pectran",
+  "/", "/start", "/start/business", "/about", "/founder", "/enterprise", "/impact", "/pectran",
   "/thinking", "/focus", "/faith", "/contact", "/discover", "/atlas",
   "/archive", "/journeys", "/engineering", "/engineering/architecture",
   "/engineering/agents", "/research", "/books", "/community",
@@ -32,21 +33,31 @@ for (const width of [320, 375, 390, 768, 1024, 1363]) {
   });
 }
 
-test("hero navigation is readable, and motion can be paused with a keyboard", async ({ page }) => {
+test("hero navigation is readable, and background motion can be disabled with a keyboard", async ({ page }) => {
   await page.setViewportSize({ width: 1363, height: 936 });
   await page.goto("/");
   const header = page.locator(".masthead");
-  await expect(header).toHaveCSS("background-color", "rgb(12, 14, 13)");
-  await expect(header.getByRole("link", { name: "Founder", exact: true })).toHaveCSS("color", "rgb(248, 249, 247)");
-  const pause = page.getByRole("button", { name: "Pause background motion" });
-  await pause.focus();
+  await expect(header).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(header.getByRole("link", { name: "Founder", exact: true })).toHaveCSS("color", "rgb(23, 27, 28)");
+  await page.getByLabel("Toggle navigation").click();
+  await navigationDisclosure(page, "Display preferences").click();
+  const preference = page.getByLabel("Background motion", { exact: true });
+  await preference.focus();
+  await page.keyboard.press("End");
   await page.keyboard.press("Enter");
-  await expect(page.locator(".cinematic-video")).toHaveJSProperty("paused", true);
+  await expect(preference).toHaveValue("off");
+  await expect(page.locator(".cinematic-video")).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator("video")).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await expect(page.locator(".cinematic-video")).toHaveJSProperty("paused", true);
-  await expect(page.getByRole("button", { name: "Play background motion" })).toBeVisible();
+  await expect(page.locator(".cinematic-video")).toHaveCount(0);
+  await page.reload();
+  await page.getByLabel("Toggle navigation").click();
+  await navigationDisclosure(page, "Display preferences").click();
+  await expect(preference).toHaveValue("off");
+  await expect(page.locator(".cinematic-toggle")).toHaveCount(0);
+  await preference.selectOption("system");
+  await expect(page.locator(".builder-hero .builder-cinematic")).toHaveAttribute("data-motion", "on");
 });
 
 test("review journeys remain truthful and keyboard-accessible in both appearances", async ({ page }) => {
@@ -77,14 +88,21 @@ test("scroll rhythm is progressive and respects motion preference", async ({ pag
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  await expect(page.locator(".masthead")).toHaveCSS("background-color", "rgb(12, 14, 13)");
-  const target = page.locator(".chapter-enterprise article:last-child h2");
+  await expect(page.locator(".masthead")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  const target = page.locator(".chapter-enterprise .home-section-intro");
+  await expect(page.locator("html")).toHaveAttribute("data-ej-motion", "on");
+  const image = page.locator(".chapter-enterprise .chapter-visual img");
+  if (await page.evaluate(() => CSS.supports("animation-timeline: view()") && CSS.supports("view-timeline-name: --ej-chapter"))) {
+    await expect(image).toHaveCSS("animation-name", "ej-chapter-drift");
+  }
   await expect(target).toHaveCSS("opacity", "1");
   await expect(target).toHaveAttribute("data-ej-reveal", "pending");
   await target.scrollIntoViewIfNeeded();
   await expect(target).toHaveAttribute("data-ej-reveal", "entered");
   await expect(target).toHaveCSS("opacity", "1");
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator("html")).not.toHaveAttribute("data-ej-motion", "on");
+  await expect(image).toHaveCSS("animation-name", "none");
   await expect(target).not.toHaveAttribute("data-ej-reveal", "entered");
   await expect(target).toHaveCSS("animation-name", "none");
   await page.goto("/books");
@@ -99,7 +117,7 @@ test("no JavaScript is needed to read the initial and below-fold content", async
     const page = await context.newPage();
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    const heading = page.locator(".chapter-enterprise article:last-child h2");
+    const heading = page.locator(".chapter-enterprise h2");
     await heading.scrollIntoViewIfNeeded();
     await expect(heading).toHaveCSS("opacity", "1");
     await expect(heading).toBeInViewport();

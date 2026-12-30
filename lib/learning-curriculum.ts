@@ -12,6 +12,16 @@ type Curriculum = {
   code?: string;
 };
 export const curriculum: Readonly<Record<string, Curriculum>> = {
+  storefront: {
+    level: "Beginner",
+    minutes: 30,
+    prerequisites: ["product"],
+    question: "Where must an actual online store confirm price and stock before accepting an order?",
+    options: ["Only in the browser basket", "On an authoritative server", "In the product image"],
+    correct: 1,
+    explanation: "The browser is an untrusted client. A real commerce backend validates pricing, stock, authorization and order state.",
+    diagram: "Catalogue → Local basket → Proposed order\nProduction boundary: server validation → inventory and payment → confirmed order",
+  },
   software: {
     level: "Beginner",
     minutes: 35,

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Editorial } from "@/components/Editorial";
+import { biography } from "@/lib/biography";
 import { identity } from "@/lib/identity";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -18,8 +19,7 @@ export default function Media() {
           {identity.name} — {identity.positioning} {identity.mission}
         </p>
         <p>
-          This platform brings together intellectual inquiry, engineering, research, technology
-          development and enterprise creation as expressions of purposeful building.
+          {biography.professional}
         </p>
         <p>
           {identity.signature} {identity.foundation}

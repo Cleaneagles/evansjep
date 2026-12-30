@@ -32,6 +32,16 @@ export default function CollaborationPage() {
           ))}
         </ul>
       </section>
+      <section aria-labelledby="collaboration-services">
+        <h2 id="collaboration-services">Seeking professional project development?</h2>
+        <p>For a website, digital product, commercial concept or organizational development project, explore the service scopes and prepare a structured enquiry for human review.</p>
+        <Link href="/services">Explore professional services</Link>
+      </section>
+      <section aria-labelledby="collaboration-practice">
+        <h2 id="collaboration-practice">Prepare before you enquire.</h2>
+        <p>Use a self-guided practice project to organize your idea, business or website requirements. Briefs are generated privately on your device and are not automatically submitted.</p>
+        <Link href="/studio">Explore Practice Studio</Link>
+      </section>
       <section aria-labelledby="collaboration-boundaries">
         <h2 id="collaboration-boundaries">Before making an inquiry</h2>
         <p>

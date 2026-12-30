@@ -1,0 +1,122 @@
+.page {
+  color: var(--ink);
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding-block: clamp(1.5rem, 5vw, 4rem);
+  min-width: 0;
+}
+.opening {
+  max-width: 50rem;
+  display: grid;
+  gap: .9rem;
+}
+.opening h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.65rem, 7vw, 4.9rem);
+  line-height: 1.05;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.opening p { color: var(--graphite); max-width: 60ch; line-height: 1.65; }
+.back { min-height: 44px; display: inline-flex; align-items: center; justify-self: start; text-decoration: underline; text-underline-offset: .2em; }
+.directory {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1px;
+  background: #c4d0cf;
+  border: 1px solid #c4d0cf;
+}
+.directoryItem { min-width: 0; background: #fff; color: #171b1c; }
+.directoryLink {
+  min-height: 12rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .8rem;
+  text-decoration: none;
+}
+.directoryLink:hover { background: #e6eeed; }
+.directoryLink h2 { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.45rem); font-weight: 400; line-height: 1.1; }
+.directoryLink p { color: #435154; line-height: 1.55; }
+.directoryAction { margin-top: auto; color: #183940; font-weight: 650; font-size: .9rem; }
+.planner {
+  display: grid;
+  gap: clamp(1.25rem, 4vw, 2.5rem);
+  min-width: 0;
+}
+.summary {
+  background: #183940;
+  color: #fff;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  display: grid;
+  gap: .8rem;
+}
+.summary h2, .next h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 4vw, 2.85rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.summary p { color: #e6eeed; line-height: 1.5; }
+.summary progress { width: 100%; height: .8rem; accent-color: #fff; }
+.progressText { font-variant-numeric: tabular-nums; }
+.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 1px; background: #c4d0cf; border: 1px solid #c4d0cf; }
+.step {
+  background: #fff;
+  color: #171b1c;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .8rem;
+  min-width: 0;
+}
+.stepTitle { display: flex; align-items: baseline; gap: .8rem; }
+.stepNumber { color: #435154; font-variant-numeric: tabular-nums; font-size: .9rem; }
+.stepTitle h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.65rem, 3.5vw, 2.3rem); line-height: 1.15; }
+.step > p { color: #435154; line-height: 1.65; max-width: 68ch; }
+.deliverable { padding: 1rem; background: #e6eeed; color: #183940; display: grid; gap: .4rem; }
+.deliverable strong { font-size: .85rem; }
+.check { min-height: 48px; display: inline-flex; align-items: center; gap: .65rem; font-weight: 600; cursor: pointer; justify-self: start; }
+.check input { accent-color: #183940; width: 1.35rem; height: 1.35rem; margin: 0; flex: none; }
+.resource { display: inline-flex; min-height: 44px; align-items: center; color: #183940; text-decoration: underline; text-underline-offset: .2em; justify-self: start; }
+.controls { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.primary, .secondary {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  font-weight: 650;
+  text-align: center;
+  padding: .7rem 1.15rem;
+  border: 1px solid #183940;
+  border-radius: 99px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.primary { background: #183940; color: #fff; }
+.secondary { background: #fff; color: #183940; }
+.secondary:disabled { opacity: .6; cursor: not-allowed; }
+.next { background: #e6eeed; color: #171b1c; padding: clamp(1.25rem, 4vw, 2.5rem); display: grid; gap: 1rem; }
+.next p { color: #435154; }
+.next .primary { justify-self: start; }
+.note { color: var(--graphite); font-size: .9rem; line-height: 1.6; }
+.note a { text-decoration: underline; text-underline-offset: .2em; }
+.library { display: grid; gap: 1rem; }
+.libraryList { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.libraryEntry { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem; padding: 1rem; background: var(--stone); border: 1px solid var(--rule); }
+.libraryEntry a { text-decoration: underline; text-underline-offset: .2em; }
+.directoryLink:focus-visible, .step :focus-visible, .primary:focus-visible, .secondary:focus-visible {
+  outline: 3px solid #183940;
+  outline-offset: 3px;
+}
+@media (max-width: 40rem) {
+  .directoryLink { min-height: 0; }
+  .controls > * { flex: 1 1 100%; }
+}

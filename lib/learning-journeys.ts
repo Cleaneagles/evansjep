@@ -4,7 +4,7 @@ import { curriculum } from "./learning-curriculum.ts";
 export const learningJourneys = [
   { id: "systems", title: "Systems engineering foundations", description: "Follow contracts, architecture, data, distributed behaviour, API boundaries and capacity.", goals: ["api-contracts", "data-modeling", "distributed", "cloud", "security", "ai", "agents"] },
   { id: "intelligence", title: "Responsible applied intelligence", description: "Evaluate AI, retrieve authorized evidence and keep tool execution under policy.", goals: ["retrieval", "agents"] },
-  { id: "production", title: "Production engineering and stewardship", description: "Work from user outcomes through testing, observability and authorized release.", goals: ["opensource", "enterprise", "release-engineering"] },
+  { id: "production", title: "Production engineering and stewardship", description: "Work from user outcomes through testing, observability and authorized release.", goals: ["storefront", "opensource", "enterprise", "release-engineering"] },
 ] as const;
 
 // Stable depth-first prerequisite closure. A shared prerequisite appears once,

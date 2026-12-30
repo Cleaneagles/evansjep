@@ -9,31 +9,17 @@ export const siteConfig = {
   },
 
   description:
-    "Founder operating system documenting the building of technology, commerce, and identity systems across Africa and global digital infrastructure. Focused on long-term value creation, execution, and institutional building.",
+    "Personal intellectual platform for faith, knowledge, purposeful creation and institutional development.",
 
   focus:
     "Building enduring systems, companies, and platforms that outlast their builder.",
 
   ecosystem: [
     {
-      name: "Clesla",
-      type: "Commerce Infrastructure",
-      status: "Building",
-      description: "Audio systems commerce and operations infrastructure.",
-    },
-    {
-      name: "Dee Cleaneagles",
-      type: "Technology Commerce Platform",
-      status: "Building",
-      description:
-        "Cross-border technology commerce systems for Africa and global digital operations.",
-    },
-    {
-      name: "Orviansla",
-      type: "Creator Infrastructure",
-      status: "Design Phase",
-      description:
-        "Identity and commerce infrastructure for creators and businesses.",
+      name: "PECTRAN",
+      type: "Institutional development",
+      status: "In development",
+      description: "Research, architecture, engineering and enterprise. Independent institutions retain their own identities.",
     },
   ],
 

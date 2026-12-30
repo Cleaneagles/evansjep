@@ -1,0 +1,57 @@
+/* Commercial discovery is an editorial invitation, not a checkout. */
+.home-experience > .home-commercial {
+  background: #e6eeed;
+  color: #171b1c;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  padding: clamp(2rem, 5vw, 4.5rem) 1.25rem;
+}
+@supports (width: 100cqw) {
+  .home-experience > .home-commercial {
+    width: 100cqw;
+    margin-inline: calc(50% - 50cqw);
+    padding-inline: max(clamp(1.25rem, 5cqw, 5rem), calc((100cqw - 72rem) / 2));
+  }
+}
+.home-commercial-intro h2 {
+  color: #171b1c;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 5vw, 4.3rem);
+  line-height: 1.06;
+  text-wrap: balance;
+}
+.home-commercial-intro p { color: #435154; line-height: 1.65; max-width: 48ch; margin-block: .95rem 1.25rem; }
+.home-commercial-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2rem;
+  min-height: 48px;
+  background: #183940;
+  color: #fff;
+  padding: .75rem 1rem;
+  border-radius: .25rem;
+  font-weight: 650;
+}
+.home-commercial-services { list-style: none; margin: 0; padding: 0; border-top: 1px solid #82918f; }
+.home-commercial-services li { border-bottom: 1px solid #82918f; }
+.home-commercial-services a {
+  color: #183940;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.1rem;
+  min-height: 56px;
+  padding-block: 1.05rem;
+}
+.home-commercial-services h3 { color: #183940; font-family: var(--serif); font-weight: 400; font-size: clamp(1.5rem, 3vw, 2.15rem); line-height: 1.13; }
+.home-commercial-services p { color: #435154; font-size: .95rem; line-height: 1.58; margin-top: .4rem; max-width: 45ch; }
+.home-commercial .home-arrow { flex: none; }
+.home-commercial-services a:hover h3 { text-decoration: underline; text-underline-offset: .15em; }
+.home-commercial-all:hover { background: #102d34; color: #fff; }
+.page-shell .home-commercial :focus-visible { outline: 2px solid #183940; outline-offset: 4px; box-shadow: 0 0 0 7px #e6eeed; }
+@media (max-width: 50rem) {
+  .home-experience > .home-commercial { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+}

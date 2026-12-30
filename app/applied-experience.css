@@ -1,0 +1,85 @@
+/* EJ-PUBLIC-EXPERIENCE-005: practical, mobile-first learning. */
+.ej-lesson-opening { display: grid; gap: .75rem; padding-block: clamp(.5rem, 2vw, 1.5rem); }
+.ej-lesson-opening > a { width: fit-content; font-size: .9rem; min-height: 44px; align-content: center; }
+.ej-lesson-opening h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.55rem, 6vw, 4.5rem); line-height: 1.04; max-width: 18ch; text-wrap: balance; }
+.ej-lesson-opening .ej-lesson-domain { text-transform: none; font-size: .85rem; font-weight: 650; }
+.ej-lesson-opening .ej-lesson-meta { font-size: .88rem; }
+.ej-lesson-opening .ej-lesson-lead { font-size: 1rem; line-height: 1.55; }
+.ej-lesson-actions, .ej-applied-actions { display: flex; flex-wrap: wrap; gap: .65rem 1rem; align-items: center; }
+html .ej-lesson-opening .ej-applied-primary { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; background: var(--ink); color: var(--paper); padding: .65rem 1.15rem; border-radius: 999px; text-decoration: none; font-weight: 650; font-size: .9rem; }
+.ej-lesson-actions > div { min-width: 0; }
+html .ej-lesson-actions button { font-size: .9rem; background: transparent; color: var(--ink); }
+.ej-lesson-jumps { display: flex; align-items: center; flex-wrap: wrap; gap: .2rem 1.25rem; border-top: 1px solid var(--rule); padding-top: .35rem; }
+.ej-lesson-jumps a, .ej-applied-actions a { display: inline-flex; align-items: center; min-height: 44px; font-size: .88rem; }
+.ej-lesson-demo { display: grid; gap: clamp(1rem, 3vw, 2rem); min-width: 0; }
+.ej-lesson-workspace :is(#lesson-demonstration, #lesson-principle, #lesson-practice, #lesson-check) { scroll-margin-top: 8rem; }
+.ej-lesson-reading { border-top: 1px solid var(--rule); padding-top: 1.5rem; }
+.ej-lesson-prerequisites { display: grid; gap: .5rem; padding: 1rem; background: var(--stone); border-radius: .35rem; }
+.ej-lesson-prerequisites ul { margin: 0; padding-inline-start: 1.2rem; }
+
+html .ej-applied-surface {
+  color: #183940;
+  background: #e6eeed;
+  border: 1px solid #aebfbc;
+  padding: clamp(1rem, 3vw, 2.25rem);
+  border-radius: .4rem;
+  min-width: 0;
+  display: grid;
+  gap: 1.15rem;
+  overflow-wrap: anywhere;
+}
+html .ej-applied-surface :is(h2,h3,dt,strong,a) { color: #183940; }
+html .ej-applied-surface :is(p,dd,li) { color: #354b4c; line-height: 1.55; }
+html .ej-applied-surface > h2 { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; line-height: 1.08; }
+html .ej-applied-surface a { text-decoration: underline; text-underline-offset: .22em; }
+html .ej-applied-surface .ej-applied-link { display: flex; min-height: 44px; width: fit-content; align-items: center; gap: .65rem; font-size: .94rem; font-weight: 650; }
+html .ej-applied-surface :focus-visible { outline: 2px solid #17667c; outline-offset: 3px; box-shadow: none; }
+.ej-applied-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .8rem; }
+.ej-applied-tile {
+  display: grid;
+  align-content: start;
+  gap: .6rem;
+  background: #fff;
+  border: 1px solid #b9c8c4;
+  padding: 1rem;
+  border-radius: .28rem;
+  min-width: 0;
+}
+html .ej-applied-tile h3 { font-family: var(--serif); font-size: clamp(1.6rem, 2vw, 2rem); font-weight: 400; line-height: 1.12; }
+html .ej-applied-tile p { font-size: .9rem; }
+html .ej-applied-tile a { min-height: 44px; align-content: center; font-size: .9rem; font-weight: 650; border-top: 1px solid #c4cfcc; padding-top: .4rem; }
+.ej-applied-split { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); align-items: start; }
+.ej-mini-store, .ej-mini-flow, .ej-mini-brief { min-height: 8.5rem; display: grid; align-content: center; gap: .45rem; padding: .8rem; background: #f4f5f0; border: 1px solid #c9d5cd; color: #183940; font-size: .72rem; font-weight: 650; }
+.ej-mini-store > div { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; }
+.ej-mini-store i { height: 3.5rem; background: linear-gradient(125deg,#c7d7ca,#8ba79a); border-radius: .25rem; }
+.ej-mini-store i + i { background: linear-gradient(125deg,#e7dcc5,#bca685); }
+.ej-mini-flow { background: #183940; color: #fff; }
+.ej-mini-flow span { border: 1px solid #8ea7a7; padding: .3rem .5rem; text-align: center; }
+.ej-mini-brief { grid-template-columns: repeat(2,minmax(0,1fr)); align-content: stretch; }
+.ej-mini-brief span { display: grid; place-items: center; border: 1px solid #b1c5bd; background: #fff; text-align: center; padding: .35rem; }
+.ej-method-example { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); margin: 0; padding: 0; gap: .8rem; }
+.ej-method-example > div { border-top: 1px solid #94a9a3; padding-top: .8rem; }
+.ej-applied-split > div:first-child { display: grid; gap: .85rem; }
+.ej-method-example dt { font-size: .96rem; font-weight: 700; margin-bottom: .4rem; }
+.ej-method-example dd { margin: 0; font-size: .9rem; }
+.ej-brief-check { display: grid; gap: .85rem; }
+.ej-brief-check fieldset { display: grid; gap: .3rem; padding: .75rem; margin: 0; background: #fff; border: 1px solid #b2c2be; min-inline-size: 0; }
+.ej-brief-check legend { font-weight: 650; font-size: .85rem; padding-inline: .35rem; }
+.ej-brief-check label { display: flex; align-items: start; gap: .6rem; min-height: 44px; padding-block: .55rem; cursor: pointer; }
+.ej-brief-check input { accent-color: #183940; margin-top: .3rem; flex: none; }
+.ej-brief-check label > span { display: grid; gap: .25rem; }
+.ej-brief-check label > span > span { font-size: .86rem; color: #354b4c; line-height: 1.5; }
+.ej-brief-result { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
+html .ej-brief-result button { background: #183940; color: #fff; border-color: #183940; }
+html .ej-brief-result button:disabled { background: #d8e2df; color: #405752; opacity: 1; }
+html .ej-applied-surface .ej-applied-note { font-size: .81rem; }
+html .ej-storefront-lesson .ej-storefront { padding: clamp(.75rem, 2.5vw, 1.6rem); }
+html .ej-storefront-lesson .ej-storefront button { color: white; }
+html .ej-storefront-lesson .ej-storefront button:disabled { color: #526159; }
+@media (max-width: 40rem) {
+  .ej-lesson-opening { gap: .55rem; }
+  .ej-lesson-opening h1 { font-size: clamp(2.25rem, 8vw, 3.25rem); }
+  .ej-lesson-jumps { gap: .2rem .9rem; }
+  .ej-applied-grid { gap: .65rem; }
+  .ej-mini-store, .ej-mini-flow, .ej-mini-brief { min-height: 6.5rem; }
+}

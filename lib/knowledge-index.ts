@@ -4,6 +4,9 @@ import { readingRecords } from "./divine-architecture/reading";
 import { lessons } from "./engineering-lessons";
 import { publications, publicationPath, collectionNames } from "./publications";
 import { researchInquiries } from "./research-inquiries";
+import { professionalServices } from "./professional-services";
+import { studioProjects } from "./practice-studio";
+import { startingPoints } from "./starting-points";
 import type { KnowledgeResource } from "./knowledge-search";
 
 export function approvedKnowledge(): KnowledgeResource[] {
@@ -27,10 +30,11 @@ export function publicKnowledge(): KnowledgeResource[] {
     ["Enterprise ecosystem", "Institutional direction and approved venture records", "/enterprise"],
     ["Impact & Legacy", "Documented contributions and long-term aspirations", "/impact"],
     ["Learning Journeys", "Structured technical learning", "/journeys"],
+    ["Practice Studio", "Guided applied projects, worked examples and project briefs", "/studio"],
+    ["Professional Services", "Project development services and structured project enquiry preparation", "/services"],
     ["Living Knowledge Archive", "Approved public records", "/archive"],
     ["Founder’s Office", "Strategic direction and professional engagement", "/founder"],
     ["Intelligence Atlas", "Connected knowledge pathways", "/atlas"],
-    ["Faith & Convictions", "Personal biblical foundations and declarations", "/faith"],
     ["PECTRAN", "Independent enterprise introduction", "/pectran"],
     ["My Library", "Personal learning workspace", "/my-library"],
     ["The Forum", "Intellectual exchange", "/community"],
@@ -41,6 +45,15 @@ export function publicKnowledge(): KnowledgeResource[] {
   ];
   return [
     ...approvedKnowledge(),
+    ...professionalServices.map<KnowledgeResource>((service) => ({
+      id: `service:${service.id}`, title: service.title, description: service.description, category: "Professional service", topics: service.scope.map((option) => option.label), source: "platform", kind: "destination", href: `/services/${service.id}`,
+    })),
+    ...studioProjects.map<KnowledgeResource>((project) => ({
+      id: `practice:${project.id}`, title: project.title, description: project.description, category: "Practice project", source: "platform", kind: "destination", href: `/studio/${project.id}`,
+    })),
+    ...startingPoints.map<KnowledgeResource>((point) => ({
+      id: `roadmap:${point.id}`, title: point.title, description: point.introduction, category: "Practical roadmap", source: "platform", kind: "destination", href: `/start/${point.id}`,
+    })),
     ...destinations.map<KnowledgeResource>(([title, description, href]) => ({
       id: href, title, description, href, category: "Platform destination", source: "platform", kind: "destination",
     })),
@@ -56,6 +69,8 @@ export function publicKnowledge(): KnowledgeResource[] {
       id: r.id, title: r.title, description: `${r.reference} — ${r.kind === "Study topic" ? "Study prompt awaiting editorial review" : "Scripture reading reference"}`,
       category: `Scripture ${r.kind}`, source: "scripture", kind: "scripture", href: r.href,
     })),
+    { id: "/faith", title: "Faith & Convictions", description: "Personal biblical foundations and declarations.", category: "Faith", source: "scripture", kind: "destination", href: "/faith" },
+    { id: "/my-word", title: "My Word", description: "Annual personal declarations.", category: "Faith", source: "scripture", kind: "destination", href: "/my-word" },
     { id: "/divine-architecture", title: "The Divine Architecture", description: "Scripture reading, human development and stewardship.", category: "Faith", source: "scripture", kind: "destination", href: "/divine-architecture" },
     { id: "/research", title: "Research", description: "Questions and reproducible instructional experiments.", category: "Research", source: "research", kind: "destination", href: "/research" },
     { id: "/books", title: "Books & Publications", description: "Approved editions and reading material.", category: "Publishing", source: "publications", kind: "destination", href: "/books" },

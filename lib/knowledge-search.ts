@@ -1,8 +1,9 @@
 export const resourceSources = [
-  { value: "all", label: "All resources" },
+  { value: "professional", label: "Professional resources" },
+  { value: "all", label: "All collections" },
   { value: "engineering", label: "Engineering" },
   { value: "publications", label: "Publications" },
-  { value: "scripture", label: "Scripture" },
+  { value: "scripture", label: "Faith & Scripture" },
   { value: "research", label: "Research" },
   { value: "platform", label: "Platform destinations" },
 ] as const;
@@ -19,7 +20,7 @@ export type KnowledgeResource = {
   description: string;
   category: string;
   href: string;
-  source: Exclude<(typeof resourceSources)[number]["value"], "all">;
+  source: Exclude<(typeof resourceSources)[number]["value"], "all" | "professional">;
   kind: "publication" | "book" | "lesson" | "inquiry" | "scripture" | "destination";
   author?: string;
   topics?: readonly string[];
@@ -33,10 +34,10 @@ export type KnowledgeFilters = {
   page: number;
 };
 
-export function readKnowledgeFilters(params: Params): KnowledgeFilters {
+export function readKnowledgeFilters(params: Params, defaultSource: KnowledgeFilters["source"] = "all"): KnowledgeFilters {
   return {
     q: typeof params.q === "string" ? params.q.trim().slice(0, 160) : "",
-    source: resourceSources.find(option => option.value === params.source)?.value ?? "all",
+    source: resourceSources.find(option => option.value === params.source)?.value ?? defaultSource,
     sort: resourceSorts.find(option => option.value === params.sort)?.value ?? "relevance",
     page: typeof params.page === "string" && /^\d{1,6}$/.test(params.page) ? Math.max(1, Number(params.page)) : 1,
   };
@@ -50,7 +51,9 @@ export function searchKnowledge(records: readonly KnowledgeResource[], filters: 
   const query = fold(filters.q);
   const terms = [...new Set(query.split(/\s+/u).filter(Boolean))];
   const matches = records.flatMap(record => {
-    if (filters.source !== "all" && record.source !== filters.source &&
+    if (filters.source === "professional") {
+      if (record.source === "scripture") return [];
+    } else if (filters.source !== "all" && record.source !== filters.source &&
       !(filters.source === "publications" && (record.kind === "publication" || record.kind === "book"))) return [];
     const title = fold(record.title);
     const metadata = fold([record.category, record.author ?? "", ...(record.topics ?? [])].join(" "));
@@ -78,7 +81,7 @@ export function searchKnowledge(records: readonly KnowledgeResource[], filters: 
 export function knowledgeHref(path: "/discover" | "/archive", filters: KnowledgeFilters, page: number) {
   const params = new URLSearchParams();
   if (filters.q) params.set("q", filters.q);
-  if (filters.source !== "all") params.set("source", filters.source);
+  if (filters.source !== (path === "/discover" ? "professional" : "all")) params.set("source", filters.source);
   if (filters.sort !== "relevance") params.set("sort", filters.sort);
   if (page > 1) params.set("page", String(page));
   const query = params.toString();

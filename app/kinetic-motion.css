@@ -1,0 +1,70 @@
+/* Original Evans Jep chapter pacing; static content is the default. */
+html .home-experience > .home-feature {
+  --chapter-image-height: clamp(16rem, 70vw, 23rem);
+  --chapter-copy-start: clamp(11rem, 48vw, 16rem);
+  --chapter-drift: 2%;
+}
+html .home-experience > .chapter-focus {
+  --chapter-image-height: clamp(14rem, 60vw, 20rem);
+  --chapter-copy-start: clamp(9rem, 41vw, 14rem);
+}
+html .home-experience > .chapter-understanding {
+  --chapter-image-height: clamp(17rem, 75vw, 25rem);
+  --chapter-copy-start: clamp(12rem, 53vw, 18rem);
+}
+html .home-experience > .chapter-enterprise {
+  --chapter-image-height: clamp(15rem, 64vw, 21rem);
+  --chapter-copy-start: clamp(10rem, 44vw, 15rem);
+}
+@media (min-width: 50.01rem) {
+  .home-experience > :is(.chapter-focus, .chapter-contemplation) > .home-section-intro {
+    justify-self: end;
+    width: min(100%, 38rem);
+  }
+  .home-experience > :is(.chapter-focus, .chapter-contemplation)::after {
+    background: linear-gradient(270deg, #111519f5 0%, #111519db 30%, #1115198a 60%, #11151922 100%), linear-gradient(0deg, #111519 0%, transparent 58%);
+  }
+}
+@media (max-width: 50rem) {
+  html .home-experience > .home-chapter.home-feature {
+    padding-block-start: var(--chapter-copy-start);
+    padding-block-end: clamp(1.85rem, 6vw, 2.5rem);
+    --chapter-drift: 1.5%;
+  }
+  html .home-experience > .home-feature > .chapter-visual,
+  .home-experience > .home-feature::after {
+    height: var(--chapter-image-height);
+  }
+}
+@keyframes ej-chapter-drift {
+  from { transform: scale(1.055) translateY(calc(-1 * var(--chapter-drift))); }
+  to { transform: scale(1.025) translateY(0); }
+}
+@keyframes ej-route-settle {
+  from { transform: translateY(10px); }
+  to { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-ej-motion="on"] :is(.home-portrait-copy, .environment-copy):not(:focus-within) {
+    animation: ej-route-settle 620ms cubic-bezier(.22, .8, .25, 1);
+  }
+  @supports (animation-timeline: view()) and (view-timeline-name: --ej-chapter) {
+    html[data-ej-motion="on"] .home-experience > .home-feature {
+      view-timeline-name: --ej-chapter;
+      view-timeline-axis: block;
+    }
+    html[data-ej-motion="on"] #main-content .home-experience .chapter-visual img {
+      animation: ej-chapter-drift 1ms linear both;
+      animation-timeline: --ej-chapter;
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  html[data-ej-motion="on"] :is(.home-link, .home-pathway-link, .home-commercial-all, .home-commercial-services a) .home-arrow {
+    transition: transform 180ms cubic-bezier(.22, .8, .25, 1);
+  }
+  html[data-ej-motion="on"] :is(.home-link, .home-pathway-link, .home-commercial-all, .home-commercial-services a):hover .home-arrow {
+    transform: translateX(4px) rotate(45deg);
+  }
+}

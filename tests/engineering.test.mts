@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { lessons, pathways, queueBacklog, simulateIdempotency } from "../lib/engineering-lessons.ts";
-test("20 unique lesson routes and complete learning pathways", () => {
-  assert.equal(lessons.length, 20);
-  assert.equal(new Set(lessons.map((x) => x.id)).size, 20);
-  assert.equal(new Set(pathways.flatMap((x) => [...x.ids])).size, 20);
+test("21 unique lesson routes and complete learning pathways", () => {
+  assert.equal(lessons.length, 21);
+  assert.equal(new Set(lessons.map((x) => x.id)).size, lessons.length);
+  assert.equal(new Set(pathways.flatMap((x) => [...x.ids])).size, lessons.length);
   assert.ok(pathways.every((p) => p.ids.every((id) => lessons.some((l) => l.id === id))));
 });
 test("learning lab models queue growth and idempotency", () => {
@@ -16,7 +16,7 @@ test("learning lab models queue growth and idempotency", () => {
 import { curriculum } from "../lib/learning-curriculum.ts";
 import { runInNewContext } from "node:vm";
 test("all curriculum modules have assessments and acyclic prerequisites; executable examples pass", () => {
-  assert.equal(Object.keys(curriculum).length, 20);
+  assert.equal(Object.keys(curriculum).length, lessons.length);
   function visit(id: string, seen = new Set<string>()) {
     assert.ok(!seen.has(id));
     const curr = curriculum[id];

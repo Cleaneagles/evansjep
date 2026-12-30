@@ -1,0 +1,157 @@
+/* EJ-006C — continuous photographic chapters. Keep text in normal document flow. */
+.home-experience > :is(.home-founder-story, .home-principle-strip, .home-pathways, .home-chapter, .home-professional-notes, .home-closing) {
+  width: 100%;
+  margin-inline: 0;
+}
+@supports (width: 100cqw) {
+  .home-experience > :is(.home-founder-story, .home-principle-strip, .home-pathways, .home-chapter, .home-professional-notes, .home-closing) {
+    width: 100cqw;
+    margin-inline: calc(50% - 50cqw);
+    padding-inline: max(clamp(1.25rem, 5cqw, 5rem), calc((100cqw - 72rem) / 2));
+  }
+}
+
+.home-experience .builder-hero::after {
+  background: linear-gradient(90deg, #111519f2 0%, #111519c9 32%, #11151946 63%, transparent 86%),
+    linear-gradient(0deg, #111519bb 0%, transparent 65%);
+}
+.home-experience .builder-hero .cinematic-poster {
+  object-position: center;
+  filter: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-experience .builder-hero .builder-cinematic[data-motion="on"] .cinematic-poster {
+    animation: ej-photographic-settle 12s cubic-bezier(.16, 1, .3, 1) both;
+  }
+}
+@keyframes ej-photographic-settle {
+  from { transform: scale(1.06); }
+  to { transform: scale(1); }
+}
+
+/* Each registered still is a background for its chapter, not a separate tile. */
+html .home-experience > .home-chapter {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "intro links";
+  align-content: end;
+  align-items: end;
+  min-height: clamp(36rem, 56vw, 48rem);
+  padding-block: clamp(10rem, 22vw, 17rem) clamp(2.5rem, 6vw, 5rem);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  color: #fff;
+  background: #111519;
+  border-top: 0;
+  --rule: #ffffff6b;
+  --home-rule: #ffffff6b;
+  --home-muted: #e6eeed;
+  --graphite: #e6eeed;
+  --forest: #fff;
+}
+html .home-experience > .home-chapter > .chapter-visual {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: auto;
+  z-index: -2;
+}
+.home-experience .chapter-visual img {
+  object-fit: cover;
+  object-position: center;
+}
+.home-experience > .home-chapter::after {
+  position: absolute;
+  content: "";
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(0deg, #111519 0%, #111519ed 28%, #111519c9 53%, #1115194f 74%, transparent 100%);
+}
+html .home-experience > .chapter-enterprise {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas: "first second third";
+}
+html .home-experience > .home-chapter.chapter-creation {
+  min-height: clamp(36rem, 56vw, 48rem);
+}
+.home-experience > .chapter-contemplation > .home-declaration {
+  border-color: var(--rule);
+}
+.home-experience > .home-chapter :is(h2, p, a, small) {
+  color: inherit;
+}
+.home-experience > .home-chapter h2 {
+  font-size: clamp(2.5rem, 4.6vw, 4.3rem);
+  max-width: 16ch;
+}
+.home-experience > .home-chapter p {
+  line-height: 1.65;
+  font-size: clamp(1rem, 1.45vw, 1.15rem);
+  max-width: 48ch;
+  color: #eef3f2;
+}
+.home-experience > .home-chapter .home-reading-list {
+  align-self: end;
+}
+.home-experience > .home-chapter .home-reading-list small {
+  color: #e6eeed;
+}
+.home-experience > .home-chapter .home-reading-list a {
+  min-height: 62px;
+}
+.home-experience > .home-participate > article + article {
+  border-color: var(--rule);
+}
+.home-experience .home-closing p {
+  color: #e6eeed;
+  max-width: 49ch;
+  line-height: 1.65;
+  margin-top: 1rem;
+}
+
+@media (max-width: 50rem) {
+  .home-experience .builder-hero::after {
+    background: linear-gradient(0deg, #111519 0%, #111519e8 25%, #111519bd 49%, #11151942 69%, transparent 90%);
+  }
+  .home-experience .builder-hero .cinematic-poster {
+    object-position: 52% center;
+  }
+  html .home-experience > .home-chapter {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "links";
+    min-height: 0;
+    padding-block: clamp(12rem, 54vw, 19rem) 2.5rem;
+    gap: 1.5rem;
+  }
+  html .home-experience > .chapter-enterprise {
+    grid-template-areas: "first" "second" "third";
+  }
+  html .home-experience > .home-chapter.chapter-creation { min-height: 0; }
+  html .home-experience > .home-chapter > .chapter-visual {
+    height: clamp(17rem, 76vw, 24rem);
+  }
+  .home-experience > .home-chapter::after {
+    height: clamp(17rem, 76vw, 24rem);
+    background: linear-gradient(0deg, #111519 0%, #111519ed 25%, #11151947 57%, transparent 100%);
+  }
+  .home-experience > .home-chapter h2 {
+    font-size: clamp(2.35rem, 9vw, 3.4rem);
+  }
+  .home-experience > .home-participate > article + article {
+    padding-top: 1.35rem;
+  }
+}
+
+/* Entrance movement is image-only; content remains visible and interactive. */
+@media (prefers-reduced-motion: no-preference) {
+  #main-content :is(.home-founder-image, .chapter-visual, .biography-chapter-background)[data-ej-reveal="entered"] {
+    animation: none;
+  }
+  #main-content :is(.home-founder-image, .chapter-visual, .biography-chapter-background)[data-ej-reveal="entered"] img {
+    animation: ej-photographic-settle 2s cubic-bezier(.16, 1, .3, 1) both;
+  }
+}

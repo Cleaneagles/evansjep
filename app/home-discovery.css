@@ -1,0 +1,112 @@
+/* EJ-006A — founder-first editorial sequence and practical visitor discovery. */
+.home-experience > .home-founder-story {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+}
+.home-founder-image { min-height: clamp(27rem, 42vw, 38rem); }
+.home-founder-image img { object-position: center 28%; filter: none; }
+.home-experience .home-founder-story .home-founder-copy .home-founder-name {
+  color: #435154;
+  font-family: var(--sans);
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0 0 1rem;
+}
+.home-founder-copy h2 {
+  font-size: clamp(2.6rem, 5vw, 4.8rem);
+  text-wrap: balance;
+}
+.home-founder-copy h2 + p { margin-top: 1.15rem; }
+.home-experience > .home-principle-strip {
+  background: #e6eeed;
+  color: #171b1c;
+}
+.page-shell:has(.home-experience) .home-principle-strip :focus-visible,
+.page-shell:has(.home-experience) .home-pathways :focus-visible {
+  outline-color: #183940;
+  outline-offset: 4px;
+}
+.home-pathways {
+  background: #fff;
+  color: #171b1c;
+  padding: clamp(2rem, 5vw, 5rem);
+  border-top: 1px solid #cdd7d6;
+}
+.home-pathways-intro { max-width: 46rem; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+.home-pathways .home-pathways-heading { font-size: clamp(2.5rem, 5vw, 4.5rem); max-width: 17ch; text-wrap: balance; }
+.home-pathways .home-pathways-intro-copy, .home-pathways .home-pathway-description { color: #435154; line-height: 1.55; }
+.home-pathways .home-pathways-intro-copy { margin-top: .85rem; max-width: 54ch; font-size: 1.05rem; }
+.home-pathway-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1.5rem, 4vw, 3.5rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.home-pathway-item { min-width: 0; border-top: 1px solid #cdd7d6; }
+.home-pathway-link {
+  display: flex;
+  min-height: 6rem;
+  padding: 1rem 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.home-pathways .home-pathway-title {
+  color: #183940;
+  font-family: var(--serif);
+  font-size: clamp(1.55rem, 2.6vw, 2rem);
+  font-weight: 400;
+  letter-spacing: -.025em;
+  line-height: 1.15;
+}
+.home-pathways .home-pathway-description { margin-top: .35rem; font-size: .9375rem; }
+.home-pathway-link:hover .home-pathway-title { text-decoration: underline; text-underline-offset: .2em; }
+.home-closing {
+  padding: clamp(2.5rem, 6vw, 5rem);
+  background: #183940;
+  color: #fff;
+}
+.home-closing-title { font-size: clamp(2.25rem, 5vw, 4.25rem); text-wrap: balance; }
+.home-closing .home-button { background: #fff; color: #171b1c; }
+.home-closing .home-link { color: #fff; }
+.home-experience .builder-hero .home-portrait-copy h1 {
+  font-size: clamp(4.75rem, 7.3vw, 6.5rem);
+  max-width: 12ch;
+  line-height: 1.01;
+}
+.home-experience .builder-hero .home-portrait-copy > p:not(.builder-signature) {
+  font-size: clamp(1.0625rem, 1.7vw, 1.25rem);
+  line-height: 1.55;
+  max-width: 42ch;
+}
+.home-experience .builder-hero .home-portrait-copy .builder-signature {
+  font-size: .875rem;
+  line-height: 1.5;
+}
+.page-shell .masthead .mobile-nav nav.cinematic-menu {
+  width: min(25rem, calc(100vw - 1.5rem));
+}
+@media (max-width: 50rem) {
+  .home-experience > .home-founder-story { grid-template-columns: minmax(0, 1fr); }
+  .home-founder-image { min-height: 0; aspect-ratio: 4 / 5; }
+  .home-founder-copy { padding: 1.75rem clamp(1.25rem, 5vw, 1.75rem) 2rem; }
+  .home-founder-copy h2 { font-size: clamp(2.35rem, 9vw, 3.4rem); max-width: 14ch; }
+  .home-founder-copy h2 + p { margin-top: .85rem; }
+  .home-pathways { padding: 2rem 1.25rem; }
+  .home-pathways .home-pathways-heading { font-size: clamp(2.35rem, 9vw, 3.25rem); }
+  .home-pathway-list { grid-template-columns: minmax(0, 1fr); }
+  .home-pathway-link { min-height: 5rem; }
+  .home-closing { padding: 2.5rem 1.25rem; }
+  .home-experience .builder-hero .home-portrait-copy h1 {
+    font-size: clamp(2.375rem, 11vw, 3rem);
+    line-height: 1.04;
+    max-width: 12ch;
+  }
+  .home-experience .builder-hero .home-portrait-copy > p:not(.builder-signature) {
+    font-size: clamp(1rem, 4.2vw, 1.125rem);
+    line-height: 1.5;
+    max-width: 34ch;
+  }
+}

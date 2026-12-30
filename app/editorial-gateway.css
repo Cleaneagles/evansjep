@@ -1,0 +1,169 @@
+/* EJ-006B — shared editorial discovery and founder/institution reading surfaces. */
+.ej-gateway {
+  --ej-editorial-ink: #171b1c;
+  --ej-editorial-muted: #435154;
+  --ej-editorial-line: #c3cecd;
+  background: #fff;
+  color: var(--ej-editorial-ink);
+  padding: clamp(1.4rem, 4vw, 3.5rem);
+  border: 1px solid var(--ej-editorial-line);
+  border-radius: .35rem;
+  margin-block: clamp(1.25rem, 3vw, 2.5rem);
+  min-width: 0;
+  color-scheme: light;
+}
+.ej-gateway .ej-editorial-title,
+.ej-institution .ej-editorial-title,
+.ej-topic-section .ej-editorial-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.25vw, 3.6rem);
+  line-height: 1.12;
+  color: inherit;
+  letter-spacing: -.025em;
+  margin: 0;
+  max-width: 24ch;
+  text-wrap: balance;
+}
+.ej-gateway .ej-editorial-description,
+.ej-gateway .ej-gateway-description {
+  color: var(--ej-editorial-muted);
+  line-height: 1.6;
+}
+.ej-gateway-intro { margin-bottom: 1.35rem; }
+.ej-gateway .ej-editorial-description { margin-top: .85rem; max-width: 58ch; }
+.ej-gateway-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1.25rem, 3vw, 3rem);
+}
+.ej-gateway-item { border-top: 1px solid var(--ej-editorial-line); min-width: 0; }
+.ej-gateway .ej-gateway-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .85rem;
+  padding: 1rem 0;
+  min-height: 5.5rem;
+  text-decoration: none;
+  color: #183940;
+}
+.ej-gateway-copy { display: grid; gap: .3rem; min-width: 0; }
+.ej-gateway-title { font-family: var(--serif); font-size: clamp(1.5rem, 2.4vw, 1.95rem); line-height: 1.2; }
+.ej-gateway .ej-gateway-description { font-family: var(--sans); font-size: .9375rem; }
+.ej-gateway-arrow { flex: 0 0 auto; font-size: 1.2rem; }
+.ej-gateway-link:hover .ej-gateway-title { text-decoration: underline; text-underline-offset: .16em; }
+.ej-gateway .ej-gateway-link:focus-visible { outline: 2px solid #183940; outline-offset: 4px; }
+.ej-topic-section { padding: clamp(1.25rem, 3vw, 2.5rem) 0; }
+
+.ej-institution-intro, .ej-institution-method, .ej-institution-engage {
+  display: grid;
+  gap: clamp(1rem, 3vw, 2rem);
+  padding: clamp(1.4rem, 4vw, 3.5rem);
+  margin-block: clamp(1.25rem, 3vw, 2.5rem);
+  border-radius: .35rem;
+}
+.ej-institution-intro {
+  --text-secondary: #435154;
+  --graphite: #435154;
+  --ink: #171b1c;
+  color-scheme: light;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: #e6eeed;
+  color: #171b1c;
+  align-items: start;
+}
+.ej-institution .ej-institution-prose { display: grid; gap: 1rem; line-height: 1.7; max-width: 60ch; }
+.ej-institution-method { background: #111519; color: #fff; }
+.ej-institution-engage { background: #183940; color: #fff; justify-items: start; gap: 1rem; }
+.ej-institution .ej-institution-method .ej-editorial-description,
+.ej-institution .ej-institution-engage .ej-editorial-description { color: #f0f5f4; line-height: 1.65; max-width: 58ch; }
+.ej-method-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 1.25rem;
+  list-style-position: inside;
+  margin: 0;
+  padding: 0;
+}
+.ej-method-step {
+  border-top: 1px solid #859b9b;
+  min-width: 0;
+  padding: 1rem 0;
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  line-height: 1.25;
+}
+.ej-institution .ej-panel-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  width: fit-content;
+  max-width: 100%;
+  padding: .6rem 1rem;
+  border-radius: .2rem;
+  background: #fff;
+  color: #183940;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  font-weight: 600;
+}
+.ej-institution .ej-panel-action:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.editorial .biography-editorial .biography-introduction {
+  align-items: start;
+  margin-top: 0;
+}
+.editorial .biography-editorial .biography-introduction .ej-founder-name {
+  color: var(--graphite);
+  font-size: .95rem;
+  font-weight: 600;
+  margin: .4rem 0 1.2rem;
+}
+.editorial .biography-editorial .biography-introduction .ej-founder-signature {
+  color: var(--forest);
+  font-weight: 600;
+  margin-block: 1rem 1.75rem;
+}
+.ej-journey-composition {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+.biography-editorial .ej-journey-composition .biography-journey { margin-top: 1rem; }
+.biography-editorial .ej-journey-composition .biography-journey-portrait {
+  margin: 1.5rem 0 0;
+  max-width: none;
+  aspect-ratio: 4 / 5;
+}
+.biography-editorial .ej-journey-composition .biography-journey-portrait img { object-position: center 28%; filter: none; }
+.biography-editorial .ej-method-panel, .biography-editorial .ej-media-panel {
+  border-block: 1px solid var(--rule);
+  padding-block: clamp(1.25rem, 3vw, 2.75rem);
+}
+.biography-editorial .ej-biography-step { line-height: 1.55; min-width: 0; }
+.editorial .biography-editorial .ej-biography-closing {
+  background: #183940;
+  color: #fff;
+  display: grid;
+  justify-items: start;
+  gap: 1.2rem;
+  text-align: left;
+}
+.editorial .biography-editorial .ej-biography-closing h2 { color: #fff; max-width: 22ch; text-wrap: balance; }
+@media (max-width: 50rem) {
+  .ej-gateway-list, .ej-institution-intro, .ej-journey-composition { grid-template-columns: minmax(0, 1fr); }
+  .ej-gateway .ej-gateway-link { min-height: 4.75rem; }
+  .ej-method-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .biography-editorial .ej-journey-composition .biography-journey-portrait { max-width: 30rem; margin-top: 0; }
+}
+@media (max-width: 23rem) {
+  .ej-method-list { grid-template-columns: minmax(0, 1fr); }
+}

@@ -58,3 +58,24 @@ The isolated review candidate adds authoring and independent approval with immut
 ## Isolated distribution and data lifecycle (EJ-PLATFORM-003)
 
 Five knowledge landing pages now integrate the approved-only acceptance reading projection, with slug detail, category and full-text filtering, bounded MathML/ordered flow notation, and private manuscript/discovery separation. The consent-gated owner account data export includes additional app-owned profile, forum, inquiry and entitlement records without secrets or protected files. Full account deletion and hosted activation remain disabled. See [platform-003 engineering contract](docs/engineering/platform-003.md).
+
+## Professional services and commercial operations review (EJ-006H)
+
+The services catalogue connects structured, device-local enquiry preparation to a fictional client/founder workspace. The interactive preview exercises enquiry triage, proposal revision, non-binding scope confirmation, milestone rework/acceptance, example communication, reconciled illustrative billing allocations and an activity trail. All state is transient, the review route is unavailable in the Vercel production environment, and no live authentication, payments, communication, customer data or provider resources are introduced. See [EJ-006H commercial architecture and release gates](docs/engineering/ej-006h-commercial-workspace.md).
+
+## Contact authority acceptance (EJ-006G.5)
+
+The review candidate replaces anonymous application inserts with a proposed server-authenticated, restricted RPC and transactional replay protection. The SQL is a review artifact and is tested only with synthetic fixtures in disposable CI. Contact remains off pending actual isolated database, abuse-control and operator acceptance. See [contact authority](docs/engineering/ej-006g5-contact-authority.md).
+
+## Public release reconciliation (EJ-PUBLIC-RELEASE-001)
+
+See the [public release plan](docs/operations/public-release.md). Public pages,
+founder-approved media, discovery, local learning tools and professional-service
+information are consolidated. Contact provider access remains source-locked
+pending acceptance; hosted identity, payment and private workspace activation
+remain excluded. The existing public hostname remains the default. Full CI,
+visual and independent approval precede production release.
+
+## Purposeful public experience (EJ-PUBLIC-EXPERIENCE-002)
+
+See the [experience and open-source qualification](docs/engineering/ej-public-experience-002.md). The homepage is a practical orientation and the only full site directory footer. Registered public sections receive context-specific closing chapters and canonical sharing where suitable. Appearance and motion controls remain in the navigation menu. No new live services or production promotion.

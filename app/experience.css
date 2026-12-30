@@ -390,3 +390,55 @@
 @media (max-width: 23rem) {
   .cinematic-footer.expanded-footer { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* EJ-012A: readable heritage and narrative chapters. */
+.heritage-meaning {
+  display: grid;
+  gap: .75rem;
+  margin-block: 1rem 2rem;
+}
+.heritage-meaning > div {
+  padding-block: .75rem;
+  border-bottom: 1px solid var(--rule);
+}
+.heritage-meaning dt { font-weight: 600; }
+.heritage-meaning dd { margin: .35rem 0 0; }
+.biography-journey > section {
+  padding-block: clamp(1rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--rule);
+}
+.biography-journey > section:last-child { border-bottom: 0; }
+
+
+/* Personal heritage: keep architectural motion and founder photography distinct. */
+.cinematic-portrait-frame {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 650ms ease;
+  pointer-events: none;
+  background: linear-gradient(90deg, #141715 0%, #141715 36%, #252823 100%);
+}
+.cinematic-portrait-frame.cinematic-portrait-visible { opacity: 1; }
+.builder-cinematic .cinematic-portrait-frame img {
+  object-fit: contain;
+  object-position: right center;
+}
+.builder-cinematic.cinematic-portrait-poster .cinematic-poster {
+  object-fit: contain;
+  object-position: right center;
+}
+.container .environment-cinematic .environment-copy {
+  padding-bottom: 2rem;
+}
+@media (max-width: 50rem) {
+  .builder-cinematic .cinematic-portrait-frame img,
+  .builder-cinematic.cinematic-portrait-poster .cinematic-poster {
+    object-fit: cover;
+    object-position: center 28%;
+  }
+  .container .environment-cinematic { align-items: flex-end; min-height: 82svh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-portrait-frame { transition: none; }
+}

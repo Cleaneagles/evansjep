@@ -1,9 +1,15 @@
+import { navigationDisclosure } from "./helpers/navigation-disclosure";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+
+const expectedOrigin = process.env.EJ_CANONICAL_ORIGIN || "https://evansjep.vercel.app";
 
 const publicRoutes = [
   "/",
   "/about",
+  "/start",
+  "/studio",
+  "/services",
   "/media",
   "/thinking",
   "/research",
@@ -23,7 +29,7 @@ test("public and historical routes resolve with the correct disclosure policy", 
       expect(html, route).toContain('name="robots" content="noindex, nofollow"');
     } else {
       const canonical =
-        route === "/" ? "https://evansjep.vercel.app" : `https://evansjep.vercel.app${route}`;
+        route === "/" ? expectedOrigin : `${expectedOrigin}${route}`;
       expect(html).toMatch(new RegExp(`rel="canonical" href="${canonical.replaceAll(".", "\\.")}"`));
     }
   }
@@ -62,21 +68,30 @@ test("discovery documents and social imagery return the expected format", async 
   expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /");
   const sitemap = await (await request.get("/sitemap.xml")).text();
   for (const route of publicRoutes)
-    expect(sitemap).toContain(`<loc>https://evansjep.vercel.app${route}</loc>`);
+    expect(sitemap).toContain(`<loc>${expectedOrigin}${route}</loc>`);
+  const otherOrigin =
+    expectedOrigin === "https://evansjep.com" ? "https://evansjep.vercel.app" : "https://evansjep.com";
+  expect(sitemap).not.toContain(otherOrigin);
   expect(sitemap).not.toContain("god-architect");
   expect(sitemap).not.toContain("/ventures</loc>");
   const rss = await request.get("/feed.xml");
   expect(rss.headers()["content-type"]).toContain("application/rss+xml");
-  expect(await rss.text()).toContain("<rss");
+  const rssBody = await rss.text();
+  expect(rssBody).toContain("<rss");
+  expect(rssBody).toContain(`<link>${expectedOrigin}</link>`);
+  expect(rssBody).not.toContain(otherOrigin);
+  const html = await home.text();
+  expect(html).toContain(`property="og:url" content="${expectedOrigin}`);
+  expect(html).toContain(`"url":"${expectedOrigin}"`);
   const image = await request.get("/opengraph-image");
   expect(image.headers()["content-type"]).toContain("image/png");
 });
 
 test("home and editorial pages render and their internal links resolve", async ({ page, request }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1, name: "Entrusted with purpose." })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Beyond the surface." })).toBeVisible();
   await expect(
-    page.getByText("Pursuing understanding, cultivating possibilities and creating lasting value.", { exact: true }),
+    page.getByText("Engineering, research and digital solutions for people building something meaningful.", { exact: true }),
   ).toBeVisible();
   await expect(page.locator(".builder-cinematic")).toBeVisible();
   await page.getByRole("link", { name: "Explore Insights" }).click();
@@ -99,13 +114,13 @@ test("cinematic homepage and biography connect to real editorial and institution
 }) => {
   await page.goto("/");
   await expect(page.locator(".builder-cinematic")).toBeVisible();
-  await page.locator(".home-actions").getByRole("link", { name: "Biography" }).click();
+  await page.locator(".home-founder-story").getByRole("link", { name: "Discover the journey" }).click();
   await expect(page).toHaveURL(/\/about$/u);
-  await expect(page.getByRole("heading", { level: 1, name: "A life devoted to purpose." })).toBeVisible();
-  const portrait = page.locator(".environment-image");
+  await expect(page.getByRole("heading", { level: 1, name: "A life entrusted with purpose." })).toBeVisible();
+  const portrait = page.locator(".cinematic-poster");
   await expect(portrait).toBeVisible();
-  const background = await portrait.evaluate((element) => getComputedStyle(element).backgroundImage);
-  expect(background).not.toBe("none");
+  await expect.poll(() => portrait.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator(".cinematic-toggle")).toHaveCount(0);
   expect(await page.evaluate(async () => {
     const image = new Image();
     image.src = "/photos/evans-jep-hero-enhanced.webp";
@@ -119,7 +134,9 @@ test("cinematic homepage and biography connect to real editorial and institution
   expect(logo.headers()["content-type"]).toContain("image/svg+xml");
   const hero = await request.get("/photos/evans-jep-hero-enhanced.webp");
   expect(hero.headers()["content-type"]).toContain("image/webp");
-  await expect(page.getByRole("link", { name: "Institutional introduction" })).toHaveAttribute("href", "/pectran");
+  await expect(page.getByRole("link", { name: "Discover PECTRAN" })).toHaveAttribute("href", "/pectran");
+  await expect(page.locator(".home-experience").getByRole("link", { name: /Boundaries and dependency direction/ })).toHaveCount(0);
+  await page.locator(".chapter-creation").getByRole("link", { name: "Engineering Library" }).click();
   await expect(page.getByRole("link", { name: /Boundaries and dependency direction/ })).toHaveAttribute(
     "href",
     "/engineering/architecture",
@@ -130,8 +147,10 @@ test("cinematic homepage and biography connect to real editorial and institution
   );
   await expect(page.locator(".home-experience")).toHaveCount(0);
   await page.goto("/");
-  await expect(page.locator(".builder-hero").getByText("Rooted in Christ.", { exact: true })).toBeVisible();
-  await page.getByRole("link", { name: "Read the declaration" }).click();
+  await expect(page.locator(".home-directory").getByText("Rooted in Christ. Committed to excellence.", { exact: true })).toBeVisible();
+  await expect(page.locator(".home-experience").getByRole("heading", { name: /My Word/ })).toHaveCount(0);
+  await page.locator(".home-founder-story").getByRole("link", { name: "Discover the journey" }).click();
+  await page.getByRole("link", { name: "My Word — 2027", exact: true }).click();
   await expect(page).toHaveURL(/\/my-word\/2027$/u);
   await expect(page.getByText("A trophy of His victory.", { exact: true })).toBeVisible();
 });
@@ -155,14 +174,14 @@ test("layouts fit the supported widths and mobile navigation is keyboard operabl
   await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("#main-content")).toBeFocused();
-  const menu = page.locator("summary");
+  const menu = page.getByLabel("Toggle navigation");
   await menu.focus();
   await page.keyboard.press("Enter");
   await expect(page.locator("details.mobile-nav")).toHaveAttribute("open", "");
   await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(
-    page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "Founder", exact: true }),
+    navigationDisclosure(page.getByRole("navigation", { name: "Mobile navigation" }), "Founder"),
   ).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(menu).toBeFocused();
@@ -229,8 +248,12 @@ test("knowledge discovery filters real resources and handles empty results", asy
 });
 
 
-test("public discovery includes Scripture taxonomy without private reflections", async ({ page }) => {
+test("professional discovery separates optional Scripture taxonomy without private reflections", async ({ page }) => {
   await page.goto("/discover?q=bezalel");
+  await expect(page.getByLabel("Resource type")).toHaveValue("professional");
+  await expect(page.getByRole("status")).toHaveText("0 resources found.");
+  await expect(page.getByText("Scripture references and study prompts", { exact: false })).toHaveCount(0);
+  await page.goto("/discover?q=bezalel&source=scripture");
   await expect(page.getByRole("link", { name: "Bezalel", exact: true })).toHaveAttribute(
     "href",
     "/divine-architecture/subjects/bezalel",
@@ -253,7 +276,7 @@ test("research distinguishes approved publications from instructional inquiries"
 });
 
 test("knowledge discovery filters public source types and resets safely", async ({ page }) => {
-  await page.goto("/discover?q=bezalel");
+  await page.goto("/discover?q=bezalel&source=scripture");
   await expect(page.getByRole("link", { name: "Bezalel", exact: true })).toBeVisible();
   await page.getByLabel("Resource type").selectOption("engineering");
   await page.getByRole("button", { name: "Search", exact: true }).click();
@@ -263,9 +286,31 @@ test("knowledge discovery filters public source types and resets safely", async 
   await expect(page.getByRole("link", { name: "Bezalel", exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Clear search", exact: true }).click();
   await expect(page).toHaveURL(/\/discover$/u);
-  await expect(page.getByLabel("Resource type")).toHaveValue("all");
+  await expect(page.getByLabel("Resource type")).toHaveValue("professional");
   await expect(page.getByRole("searchbox", { name: "Search knowledge" })).toHaveValue("");
   await page.goto("/discover?q=bezalel&source=unknown");
-  await expect(page.getByLabel("Resource type")).toHaveValue("all");
+  await expect(page.getByLabel("Resource type")).toHaveValue("professional");
+  await expect(page.getByRole("status")).toHaveText("0 resources found.");
+  await page.goto("/discover?q=bezalel&source=all");
   await expect(page.getByRole("link", { name: "Bezalel", exact: true })).toBeVisible();
+});
+
+test("homepage ends with three concise professional perspectives and a clear invitation", async ({ page }) => {
+  await page.goto("/");
+  const landing = page.locator(".home-experience");
+  await expect(landing.locator(".home-chapter")).toHaveCount(5);
+  for (const chapter of await landing.locator(".home-chapter").all()) {
+    await expect(chapter.getByRole("heading", { level: 2 })).toHaveCount(1);
+    await expect(chapter.locator(".home-chapter-action").getByRole("link")).toHaveCount(1);
+    await expect(chapter.locator(".chapter-evidence").getByRole("heading", { level: 3 })).toHaveCount(1);
+    await expect(chapter.locator(".chapter-evidence-link")).toHaveCount(1);
+  }
+  const perspectives = landing.getByRole("region", { name: "Professional perspectives" });
+  await expect(perspectives.getByRole("heading", { level: 2 })).toHaveCount(3);
+  await expect(perspectives.getByRole("link", { name: "Operating model" })).toHaveAttribute("href", "/about#method");
+  await expect(perspectives.getByRole("link", { name: "Explore research" })).toHaveAttribute("href", "/research");
+  await expect(perspectives.getByRole("link", { name: "Explore Practice Studio" })).toHaveAttribute("href", "/studio");
+  await expect(landing.getByRole("heading", { name: "Created with purpose." })).toHaveCount(0);
+  await expect(landing.locator(".home-closing").getByRole("link", { name: "Explore professional services" })).toHaveAttribute("href", "/services");
+  await expect(landing.locator(".home-closing").getByRole("link", { name: "Contact & enquiry information" })).toHaveAttribute("href", "/contact");
 });

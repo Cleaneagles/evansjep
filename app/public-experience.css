@@ -1,0 +1,117 @@
+/* Route-specific final chapters are self-contained; no repeated directory on inside pages. */
+.page-finale, .home-directory {
+  font-family: var(--sans);
+  background: #101719;
+  color: #f8f9f7;
+  width: 100%;
+  margin-inline: 0;
+}
+@supports (width: 100cqw) {
+  .page-finale, .home-directory {
+    width: 100cqw;
+    margin-inline: calc(50% - 50cqw);
+    padding-inline: max(clamp(1.25rem, 5cqw, 5rem), calc((100cqw - 72rem) / 2));
+  }
+}
+.page-finale { padding-block: clamp(2.75rem, 6vw, 6rem); border-top: 1px solid #687779; }
+.page-finale-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  align-items: center;
+  gap: clamp(1.8rem, 6vw, 5rem);
+}
+.page-finale-reflection h2, .home-directory-invitation h2 {
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 5vw, 4.8rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+  color: #f8f9f7;
+}
+.page-finale-reflection > p, .home-directory-invitation p {
+  color: #d5e0df;
+  max-width: 49ch;
+  line-height: 1.65;
+  margin-top: 1rem;
+}
+.page-finale-next { display: grid; min-width: 0; }
+.page-finale-next-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.3rem;
+  color: #f8f9f7;
+  min-height: 70px;
+  border-block-start: 1px solid #667778;
+}
+.page-finale-next-link:last-child { border-block-end: 1px solid #667778; }
+.page-finale-next-link strong { display: block; font-size: 1.1rem; line-height: 1.35; font-weight: 600; }
+.page-finale-next-link p { color: #ccd9d8; font-size: .9rem; line-height: 1.55; margin-top: .35rem; }
+.page-finale-next-link:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+.page-finale-next-link > span { color: #cbe0da; font-size: 1.35rem; flex: none; }
+.resource-share { margin-top: 1.5rem; min-width: 0; }
+.resource-share-buttons { display: flex; flex-wrap: wrap; gap: .65rem; }
+.resource-share button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 48px;
+  padding: .65rem 1rem;
+  color: #f8f9f7;
+  background: transparent;
+  border: 1px solid #aababa;
+  border-radius: .3rem;
+  font-size: .875rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.resource-share button:first-child { background: #f8f9f7; color: #101719; border-color: #f8f9f7; }
+.resource-share button:first-child:hover { background: #dce8e6; }
+.resource-share button:last-child:hover { background: #263538; }
+.resource-share p.share-feedback { color: #d5e0df; font-size: .875rem; line-height: 1.5; margin-top: .6rem; }
+.manual-share-link { color: #f8f9f7; font-size: .875rem; margin-top: .65rem; display: grid; gap: .35rem; }
+.manual-share-link input { width: 100%; max-width: 32rem; min-height: 44px; background: #fff; color: #171b1c; border: 1px solid #aababa; padding: .5rem; border-radius: .25rem; }
+.page-shell :is(.page-finale, .home-directory) :focus-visible {
+  outline: 2px solid #f8f9f7;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 7px #101719;
+}
+.home-directory { padding-block: clamp(2.25rem, 5vw, 4rem) 1.25rem; border-top: 1px solid #667778; }
+.home-directory-invitation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .62fr);
+  gap: 1.5rem;
+  align-items: end;
+  padding-bottom: clamp(1.5rem, 4vw, 3.25rem);
+  border-bottom: 1px solid #667778;
+}
+.home-directory-invitation h2 { font-size: clamp(2.3rem, 4.3vw, 3.75rem); }
+.home-directory-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  padding-block: clamp(1.5rem, 4vw, 2.75rem);
+}
+.home-directory-brand .brand-lockup-image { filter: invert(1); width: 9rem; }
+.home-directory-tagline { color: #d5e0df; font-size: .9rem; line-height: 1.5; margin-top: .65rem; }
+.home-directory-grid nav { display: grid; align-content: start; min-width: 0; }
+.home-directory-grid h3 { color: #f8f9f7; font-size: .9rem; font-weight: 700; letter-spacing: 0; margin-bottom: .4rem; }
+.home-directory-link { display: flex; align-items: center; min-height: 44px; color: #d5e0df; font-size: .875rem; overflow-wrap: anywhere; }
+.home-directory-link:hover { text-decoration: underline; text-underline-offset: .2em; }
+.home-directory-legal { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding-top: .65rem; border-top: 1px solid #667778; color: #d5e0df; }
+.home-directory-legal nav { display: flex; gap: .6rem 1.25rem; flex-wrap: wrap; }
+@media (max-width: 50rem) {
+  .page-finale-inner, .home-directory-invitation { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .home-directory-invitation .resource-share { margin-top: 0; }
+  .home-directory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  .home-directory-brand, .home-directory-grid nav:last-child { grid-column: 1 / -1; }
+  .home-directory-grid nav:last-child { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .6rem; }
+  .home-directory-grid nav:last-child h3 { grid-column: 1 / -1; }
+}
+@media (max-width: 23rem) {
+  .home-directory-grid { column-gap: .75rem; }
+  .resource-share button { padding-inline: .75rem; }
+}

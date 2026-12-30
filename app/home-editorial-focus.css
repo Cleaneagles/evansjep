@@ -1,0 +1,58 @@
+/* EJ-006D — editorial introductions, not condensed destination pages. */
+html .home-experience > .home-chapter.home-feature {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "intro";
+}
+.home-feature > .home-section-intro {
+  grid-area: intro;
+  max-width: 40rem;
+}
+.home-professional-notes {
+  display: grid;
+  gap: 1px;
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+  background: #e6eeed;
+  color: #171b1c;
+}
+.home-professional-note {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: start;
+  gap: .85rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: #fff;
+  color: #171b1c;
+  min-width: 0;
+}
+.home-professional-note h2 {
+  font-size: clamp(2.15rem, 5vw, 3.05rem);
+  line-height: 1.06;
+  text-wrap: balance;
+}
+.home-professional-note p {
+  color: #435154;
+  line-height: 1.65;
+  max-width: 40ch;
+}
+.home-professional-note .home-link {
+  color: #183940;
+  min-height: 48px;
+  align-self: end;
+  justify-self: start;
+}
+.page-shell:has(.home-experience) .home-professional-note :focus-visible {
+  outline-color: #183940;
+}
+.home-professional-inquiry { background: #f4f5f4; }
+.home-professional-value { background: #183940; color: #fff; }
+.home-professional-value p { color: #e6eeed; }
+.home-professional-value .home-link { color: #fff; }
+.page-shell:has(.home-experience) .home-professional-value :focus-visible { outline-color: #fff; }
+@media (min-width: 62rem) {
+  .home-professional-notes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 50rem) {
+  html .home-experience > .home-chapter.home-feature { padding-block-end: 2.25rem; }
+  .home-professional-notes { padding-block: 1.25rem; }
+  .home-professional-note { padding: 1.5rem 1.25rem; }
+}

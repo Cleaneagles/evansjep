@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import { readContactBody, validateContactPayload } from "@/lib/contact";
 import { contactClient } from "@/lib/supabase";
+import { validContactRequestId, writeContact } from "@/lib/contact-writer";
+import { reserveContactQuota } from "@/lib/contact-rate-limit";
+import { contactOriginAllowed } from "@/lib/contact-origin";
 
 const errors = {
   400: "Submit a valid JSON message.",
@@ -9,8 +12,7 @@ const errors = {
 };
 
 export async function POST(request: Request) {
-  const site = request.headers.get("sec-fetch-site");
-  if (site === "cross-site" || site === "same-site") {
+  if (!contactOriginAllowed(request)) {
     return NextResponse.json({ error: "Submit correspondence from this site." }, { status: 403 });
   }
 
@@ -30,12 +32,26 @@ export async function POST(request: Request) {
   try {
     const client = contactClient();
     if (client) {
-      const { error } = await client.from("contacts").insert({
-        email: validation.email,
-        message: validation.message,
-      });
-      if (!error) return NextResponse.json({ success: true }, { status: 201 });
-      console.error("Contact insert failed");
+      const id = request.headers.get("idempotency-key");
+      if (!id || !validContactRequestId(id)) {
+        return NextResponse.json({ error: "Refresh the form and try again." }, { status: 400 });
+      }
+      const quota = await reserveContactQuota(request, validation.email);
+      if (quota === "limited") {
+        return NextResponse.json(
+          { error: "Too many correspondence attempts. Please try again later." },
+          { status: 429, headers: { "Retry-After": "600", "Cache-Control": "no-store" } },
+        );
+      }
+      if (quota !== "allowed") {
+        return NextResponse.json({ error: "The contact form is currently unavailable." }, { status: 503 });
+      }
+      const result = await writeContact(client, id, validation.email, validation.message);
+      if (result === "accepted") return NextResponse.json({ success: true }, { status: 201 });
+      if (result === "conflict") {
+        return NextResponse.json({ error: "The submission changed. Refresh the form and try again." }, { status: 409 });
+      }
+      console.error("Contact writer unavailable");
     }
   } catch {
     console.error("Contact provider unavailable");

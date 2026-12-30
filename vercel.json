@@ -6,7 +6,17 @@
     "deploymentEnabled": {
       "foundation/evans-jep-identity": false,
       "review/signature-media": false,
-      "review/ej-platform-004ab": false
+      "review/ej-platform-004ab": false,
+      "review/ej-006g2-commercial-acceptance": false,
+      "review/ej-012a-personal-heritage": false,
+      "review/ej-platform-005-cinematic-architecture": false,
+      "review/ej-006g11-domain-readiness": false,
+      "review/ej-006g11-domain-cutover": false,
+      "review/ej-public-release-001": false,
+      "review/ej-public-experience-002": false,
+      "review/ej-public-experience-003": false,
+      "review/ej-cinematic-opening-001": false,
+      "review/ej-progressive-navigation-001": false
     }
   }
 }
