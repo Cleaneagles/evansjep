@@ -2,6 +2,10 @@ import "server-only";
 
 // Public assets are served by the CDN, outside the server function filesystem.
 type SignatureAsset =
+  | "opening-desktop.mp4"
+  | "opening-mobile.mp4"
+  | "opening-desktop.webp"
+  | "opening-mobile.webp"
   | "purpose-loop.mp4"
   | "purpose-loop-v4.mp4"
   | "purpose-architecture-desktop.mp4"

@@ -66,7 +66,8 @@ function HomeDirectory({ origin, year }: Pick<Props, "origin" | "year">) {
       <div className="home-directory-grid">
         <div className="home-directory-brand">
           <BrandLockup />
-          <p className="home-directory-tagline">Faith. Knowledge. Purpose. Creation.</p>
+          <p className="home-directory-tagline">Rooted in Christ. Committed to excellence.</p>
+          <Link className="home-directory-link" href="/about#faith">Faith &amp; Convictions <span aria-hidden="true">↗</span></Link>
         </div>
         <nav aria-label="Learn and apply">
           <h3>Learn &amp; apply</h3>

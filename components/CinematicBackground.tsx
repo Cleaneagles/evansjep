@@ -47,7 +47,7 @@ export function CinematicBackground({ source, poster, mobileSource, mobilePoster
     : Boolean(scenes?.some((scene) => progress >= scene.start && progress < scene.end));
 
   return (
-    <div data-portrait={portraitVisible} data-motion={enabled && movingPoster ? "on" : "off"} className={`builder-cinematic${portraitPoster ? " cinematic-portrait-poster" : ""}`} aria-hidden="true" inert>
+    <div data-portrait={portraitVisible} data-motion={enabled && !failed && (movingPoster || activeSource) ? "on" : "off"} className={`builder-cinematic${portraitPoster ? " cinematic-portrait-poster" : ""}`} aria-hidden="true" inert>
         {poster && <picture>
           {mobilePoster && <source media="(max-width: 50rem)" srcSet={mobilePoster} />}
           <Image className="cinematic-poster" src={poster} alt="" fill sizes="100vw" unoptimized={!portraitPoster || !poster.startsWith("/")} loading="eager" fetchPriority="high" />

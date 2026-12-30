@@ -42,26 +42,26 @@ export default function Home() {
           url: identity.url,
         }}
       />
-      <section className="home-portrait builder-hero ej-opening" aria-labelledby="founder-name">
-        <div className="home-portrait-copy">
-          <h1 id="founder-name">Where ideas take shape.</h1>
-          <p>Explore engineering, research and practical resources to develop your capabilities and build something meaningful.</p>
-          <div className="home-actions">
-            <Link className="home-button" href="#start-here">
-              Find your starting point <Arrow />
-            </Link>
-            <Link className="home-link" href="/about">
-              Biography <Arrow />
-            </Link>
-          </div>
-          <p className="builder-signature">Rooted in Christ.</p>
-        </div>
+      <section className="home-portrait builder-hero ej-opening ej-signature-opening" aria-labelledby="founder-name">
         <div className="ej-opening-visual">
           <CinematicBackground
-            poster={signatureMedia("purpose.webp")}
-            mobilePoster={signatureMedia("purpose-secondary.webp")}
-            movingPoster
+            source={signatureMedia("opening-desktop.mp4")}
+            mobileSource={signatureMedia("opening-mobile.mp4")}
+            poster={signatureMedia("opening-desktop.webp")}
+            mobilePoster={signatureMedia("opening-mobile.webp")}
           />
+        </div>
+        <div className="home-portrait-copy">
+          <h1 id="founder-name">Beyond the surface.</h1>
+          <p>Engineering, research and digital solutions for people building something meaningful.</p>
+          <div className="home-actions">
+            <Link className="home-button" href="/services">
+              Explore services <Arrow />
+            </Link>
+            <Link className="home-link" href="#home-selection-title">
+              Explore my work <Arrow />
+            </Link>
+          </div>
         </div>
       </section>
 
