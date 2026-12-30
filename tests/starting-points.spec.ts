@@ -6,9 +6,9 @@ const ids = ["business", "skills", "website", "idea", "product", "organization"]
 test("starting points lead to complete, useful mobile roadmaps and valid resource links", async ({ page, request }) => {
   await page.setViewportSize({ width: 320, height: 844 });
   await page.goto("/");
-  await page.getByRole("link", { name: "Find your starting point" }).click();
-  await expect(page).toHaveURL(/#start-here$/u);
-  await page.goto("/start");
+  await page.getByLabel("Toggle navigation").click();
+  await page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "Starting points", exact: true }).click();
+  await expect(page).toHaveURL(/\/start$/u);
   const directory = page.getByRole("list", { name: "Choose a starting point" });
   await expect(directory.getByRole("link")).toHaveCount(6);
   for (const id of ids) {

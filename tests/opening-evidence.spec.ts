@@ -7,12 +7,14 @@ test("the opening is concise, distinct and immediately leads to working evidence
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/");
     const hero = page.locator(".ej-opening");
-    await expect(hero.getByRole("heading", { name: "Where ideas take shape." })).toBeInViewport({ ratio: 1 });
-    await expect(hero.getByRole("link", { name: "Find your starting point" })).toHaveAttribute("href", "#start-here");
+    await expect(hero.getByRole("heading", { name: "Beyond the surface." })).toBeInViewport({ ratio: 1 });
+    await expect(hero.getByRole("link", { name: "Explore services" })).toHaveAttribute("href", "/services");
     await expect(hero.getByRole("searchbox")).toHaveCount(0);
     await expect(hero.locator(".ej-opening-visual .cinematic-poster")).toBeVisible();
-    await expect(page.locator(".home-editorial-selection")).toBeInViewport();
-    await expect(hero).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await expect(hero.getByRole("link", { name: "Explore my work" })).toHaveAttribute("href", "#home-selection-title");
+    await expect(hero).toHaveCSS("background-color", "rgb(16, 23, 25)");
+    await hero.getByRole("link", { name: "Explore my work" }).click();
+    await expect(page.locator("#home-selection-title")).toBeInViewport();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }
   await page.setViewportSize({ width: 390, height: 844 });

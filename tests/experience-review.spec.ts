@@ -36,8 +36,8 @@ test("hero navigation is readable, and background motion can be disabled with a 
   await page.setViewportSize({ width: 1363, height: 936 });
   await page.goto("/");
   const header = page.locator(".masthead");
-  await expect(header).toHaveCSS("background-color", "rgb(12, 14, 13)");
-  await expect(header.getByRole("link", { name: "Founder", exact: true })).toHaveCSS("color", "rgb(248, 249, 247)");
+  await expect(header).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(header.getByRole("link", { name: "Founder", exact: true })).toHaveCSS("color", "rgb(23, 27, 28)");
   await page.getByLabel("Toggle navigation").click();
   const preference = page.getByLabel("Background motion", { exact: true });
   await preference.focus();
@@ -85,7 +85,7 @@ test("scroll rhythm is progressive and respects motion preference", async ({ pag
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  await expect(page.locator(".masthead")).toHaveCSS("background-color", "rgb(12, 14, 13)");
+  await expect(page.locator(".masthead")).toHaveCSS("background-color", "rgb(255, 255, 255)");
   const target = page.locator(".chapter-enterprise .home-section-intro");
   await expect(page.locator("html")).toHaveAttribute("data-ej-motion", "on");
   const image = page.locator(".chapter-enterprise .chapter-visual img");

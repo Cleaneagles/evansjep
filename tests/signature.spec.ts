@@ -43,24 +43,31 @@ for (const width of [375, 1440]) {
   });
 }
 
-test("the homepage uses a refined architectural image and respects motion preferences", async ({ page }) => {
+test("the homepage uses a five-scene portrait film and respects motion preferences", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const hero = page.locator(".builder-hero");
   const poster = hero.locator(".cinematic-poster");
-  await expect.poll(() => poster.evaluate((image: HTMLImageElement) => new URL(image.currentSrc).pathname)).toBe("/media/purpose-secondary.webp");
+  await expect.poll(() => poster.evaluate((image: HTMLImageElement) => new URL(image.currentSrc).pathname)).toBe("/media/opening-mobile.webp");
   await expect.poll(() => poster.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
   await expect(hero.locator(".builder-cinematic")).toHaveAttribute("data-motion", "off");
   await expect(page.locator("video")).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await expect(hero.locator(".builder-cinematic")).toHaveAttribute("data-motion", "on");
-  await expect(poster).toHaveCSS("animation-name", "ej-photographic-settle");
+  const film = hero.locator(".cinematic-video");
+  await expect(film).toHaveAttribute("src", "/media/opening-mobile.mp4");
+  await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.videoWidth)).toBe(720);
+  await expect.poll(() => film.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0);
+  await expect(film).toHaveJSProperty("muted", true);
+  await expect(film).toHaveJSProperty("loop", true);
+  await expect(film).toHaveJSProperty("playsInline", true);
   await page.getByLabel("Toggle navigation").click();
   const motion = page.getByLabel("Background motion", { exact: true });
   await motion.selectOption("off");
   await expect(hero.locator(".builder-cinematic")).toHaveAttribute("data-motion", "off");
   await expect(poster).toHaveCSS("animation-name", "none");
+  await expect(film).toHaveCount(0);
   await motion.selectOption("system");
   await expect(hero.locator(".builder-cinematic")).toHaveAttribute("data-motion", "on");
   await page.getByLabel("Toggle navigation").click();

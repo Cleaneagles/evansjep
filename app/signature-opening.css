@@ -1,0 +1,143 @@
+/* EJ-CINEMATIC-OPENING-001 — an original five-scene architectural film.
+ * Keep the first meaningful paint static and all navigation accessible. */
+.page-shell:has(.ej-signature-opening) .masthead {
+  position: absolute;
+  inset: clamp(.65rem, 1.6vw, 1.35rem) 0 auto;
+  margin-inline: auto;
+  width: min(calc(100% - 1.5rem), 72rem);
+  min-height: 4.15rem;
+  padding: .45rem clamp(.6rem, 2vw, 1.25rem);
+  gap: clamp(.25rem, .8vw, .9rem);
+  background: #fff;
+  color: #171b1c;
+  border: 1px solid #e1e3e2;
+  border-radius: .75rem;
+  box-shadow: 0 8px 26px #00000020;
+}
+.page-shell:has(.ej-signature-opening) .masthead :is(a, summary) { color: #171b1c; }
+.page-shell:has(.ej-signature-opening) .masthead .ej-wordmark {
+  font-weight: 550;
+  letter-spacing: -.04em;
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+}
+.page-shell:has(.ej-signature-opening) .masthead .desktop-nav > a { font-weight: 500; }
+.page-shell:has(.ej-signature-opening) .masthead a.masthead-cta {
+  color: #fff;
+  background: #183940;
+  border-color: #183940;
+  font-weight: 550;
+  border-radius: .4rem;
+}
+.page-shell:has(.ej-signature-opening) .masthead a.masthead-cta:hover { background: #254d53; color: #fff; }
+.page-shell:has(.ej-signature-opening) .masthead :focus-visible {
+  outline: 2px solid #183940;
+  outline-offset: 3px;
+  box-shadow: none;
+}
+.page-shell:has(.ej-signature-opening) .masthead .mobile-nav nav.cinematic-menu {
+  inset: calc(100% + .5rem) 0 auto auto;
+  width: min(31rem, calc(100vw - 1.5rem));
+  max-height: min(74dvh, 43rem);
+  background: #101719;
+  color: #f8f9f7;
+}
+.page-shell:has(.ej-signature-opening) .masthead .cinematic-menu a { color: #f8f9f7; }
+.page-shell:has(.ej-signature-opening) .masthead .cinematic-menu :focus-visible { outline-color: #fff; }
+.home-experience .builder-hero.ej-signature-opening {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  align-content: end;
+  width: 100cqw;
+  margin-inline: calc(50% - 50cqw);
+  min-height: max(34rem, 100svh);
+  gap: 0;
+  background: #101719;
+  color: #fff;
+  padding-block: 7rem clamp(2.5rem, 6vw, 6rem);
+  padding-inline: max(clamp(1.25rem, 5cqw, 5rem), calc((100cqw - 72rem) / 2));
+  overflow: hidden;
+}
+.home-experience .ej-signature-opening .ej-opening-visual {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  z-index: -2;
+  background: #101719;
+}
+.home-experience .builder-hero.ej-signature-opening::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #101719ed 0%, #101719bf 35%, #10171927 68%, transparent 100%), linear-gradient(0deg, #101719e8 0%, #10171995 22%, transparent 72%);
+}
+.home-experience .builder-hero.ej-signature-opening .home-portrait-copy {
+  width: 100%;
+  max-width: 42rem;
+  z-index: 1;
+  padding: 0;
+}
+.home-experience .builder-hero.ej-signature-opening .home-portrait-copy h1 {
+  font-family: var(--serif);
+  color: #fff;
+  font-weight: 400;
+  font-size: clamp(4.35rem, 7.7vw, 8rem);
+  letter-spacing: -.035em;
+  line-height: .97;
+  max-width: 12ch;
+  text-shadow: 0 2px 22px #0008;
+}
+.home-experience .builder-hero.ej-signature-opening .home-portrait-copy > p:not(.builder-signature) {
+  color: #fff;
+  font-family: var(--sans);
+  font-size: clamp(1.05rem, 1.65vw, 1.28rem);
+  max-width: 37ch;
+  line-height: 1.5;
+  text-shadow: 0 1px 12px #000c;
+  margin-top: 1.2rem;
+}
+.home-experience .builder-hero.ej-signature-opening .home-actions { gap: .4rem 1.35rem; margin-top: 1.65rem; }
+.home-experience .builder-hero.ej-signature-opening .home-button {
+  background: #fff;
+  color: #171b1c;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  min-height: 52px;
+  padding-inline: 1.3rem;
+  font-weight: 550;
+}
+.home-experience .builder-hero.ej-signature-opening .home-button:hover { background: #e6eeed; color: #171b1c; }
+.home-experience .builder-hero.ej-signature-opening .home-link { color: #fff; font-weight: 550; min-height: 48px; }
+.page-shell:has(.ej-signature-opening) .ej-signature-opening :focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.home-experience .ej-signature-opening .builder-cinematic[data-motion] .cinematic-poster { animation: none; filter: none; }
+.home-experience .ej-signature-opening .cinematic-video { object-fit: cover; object-position: center; }
+.home-experience .ej-signature-opening .home-portrait-copy > * { animation: none; }
+.home-directory-brand .home-directory-link { gap: .35rem; }
+@media (max-width: 75rem) {
+  .page-shell:has(.ej-signature-opening) .masthead .desktop-nav { display: none; }
+  .page-shell:has(.ej-signature-opening) .masthead .masthead-cta { margin-inline-start: auto; }
+}
+@media (max-width: 50rem) {
+  .home-experience .builder-hero.ej-signature-opening { padding-block: 6rem clamp(2rem, 5.5svh, 3.4rem); }
+  .home-experience .builder-hero.ej-signature-opening::after {
+    background: linear-gradient(0deg, #101719fa 0%, #101719e8 25%, #101719d9 43%, #10171966 62%, transparent 83%);
+  }
+  .home-experience .builder-hero.ej-signature-opening .home-portrait-copy h1 { font-size: clamp(3.35rem, 12.1vw, 5.4rem); line-height: .97; max-width: 11ch; }
+  .home-experience .builder-hero.ej-signature-opening .home-portrait-copy > p:not(.builder-signature) { margin-top: .85rem; font-size: clamp(1rem, 4.3vw, 1.15rem); max-width: 32ch; }
+  .home-experience .builder-hero.ej-signature-opening .home-actions { margin-top: 1rem; }
+}
+@media (max-width: 23rem) {
+  .page-shell:has(.ej-signature-opening) .masthead { gap: .15rem; width: calc(100% - 1rem); padding-inline: .35rem; }
+  .page-shell:has(.ej-signature-opening) .masthead .ej-wordmark { font-size: 1.23rem; }
+  .page-shell:has(.ej-signature-opening) .masthead a.masthead-cta { padding-inline: .45rem; }
+  .home-experience .builder-hero.ej-signature-opening { padding-inline: 1rem; }
+  .home-experience .builder-hero.ej-signature-opening .home-actions { gap: .2rem .65rem; }
+}
+
+/* The pale chapter-text token must not leak into the white storefront sample. */
+.home-experience .ej-opening-store .ej-opening-subtotal,
+.home-experience .ej-opening-store .ej-opening-subtotal strong,
+.home-experience .ej-opening-store .ej-opening-demo-note { color: #435154; }

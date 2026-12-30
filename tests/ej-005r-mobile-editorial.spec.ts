@@ -5,13 +5,13 @@ test("EJ-005R: mobile hero and founder story retain readable hierarchy", async (
   for (const width of [320, 375, 390, 430, 768]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1, name: "Where ideas take shape." })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Beyond the surface." })).toBeVisible();
     await expect(page.getByRole("heading", { name: "A life shaped by conviction." })).toBeVisible();
     await expect(page.getByText("Rooted in the values of family, faith and responsibility", { exact: false })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     const hero = page.locator(".home-portrait-copy");
-    await expect(hero.getByRole("link", { name: /Find your starting point/ })).toBeVisible();
-    await expect(hero.getByRole("link", { name: /Biography/ })).toBeVisible();
+    await expect(hero.getByRole("link", { name: /Explore services/ })).toBeVisible();
+    await expect(hero.getByRole("link", { name: /Explore my work/ })).toBeVisible();
   }
 });
 

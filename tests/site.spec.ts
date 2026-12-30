@@ -88,9 +88,9 @@ test("discovery documents and social imagery return the expected format", async 
 
 test("home and editorial pages render and their internal links resolve", async ({ page, request }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1, name: "Where ideas take shape." })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Beyond the surface." })).toBeVisible();
   await expect(
-    page.getByText("Explore engineering, research and practical resources to develop your capabilities and build something meaningful.", { exact: true }),
+    page.getByText("Engineering, research and digital solutions for people building something meaningful.", { exact: true }),
   ).toBeVisible();
   await expect(page.locator(".builder-cinematic")).toBeVisible();
   await page.getByRole("link", { name: "Explore Insights" }).click();
@@ -113,7 +113,7 @@ test("cinematic homepage and biography connect to real editorial and institution
 }) => {
   await page.goto("/");
   await expect(page.locator(".builder-cinematic")).toBeVisible();
-  await page.locator(".home-actions").getByRole("link", { name: "Biography" }).click();
+  await page.locator(".home-founder-story").getByRole("link", { name: "Discover the journey" }).click();
   await expect(page).toHaveURL(/\/about$/u);
   await expect(page.getByRole("heading", { level: 1, name: "A life entrusted with purpose." })).toBeVisible();
   const portrait = page.locator(".cinematic-poster");
@@ -146,7 +146,7 @@ test("cinematic homepage and biography connect to real editorial and institution
   );
   await expect(page.locator(".home-experience")).toHaveCount(0);
   await page.goto("/");
-  await expect(page.locator(".builder-hero").getByText("Rooted in Christ.", { exact: true })).toBeVisible();
+  await expect(page.locator(".home-directory").getByText("Rooted in Christ. Committed to excellence.", { exact: true })).toBeVisible();
   await expect(page.locator(".home-experience").getByRole("heading", { name: /My Word/ })).toHaveCount(0);
   await page.locator(".home-founder-story").getByRole("link", { name: "Discover the journey" }).click();
   await page.getByRole("link", { name: "My Word — 2027", exact: true }).click();
