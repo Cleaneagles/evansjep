@@ -18,7 +18,7 @@ test("EJ-005R: mobile hero and founder story retain readable hierarchy", async (
 test("EJ-005R: mobile navigation and biography chapters are accessible", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await page.locator(".mobile-nav summary").click();
+  await page.locator(".mobile-nav > summary").click();
   await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.locator(".mobile-nav")).not.toHaveAttribute("open", "");

@@ -7,7 +7,9 @@ test("starting points lead to complete, useful mobile roadmaps and valid resourc
   await page.setViewportSize({ width: 320, height: 844 });
   await page.goto("/");
   await page.getByLabel("Toggle navigation").click();
-  await page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "Starting points", exact: true }).click();
+  const menu = page.getByRole("navigation", { name: "Mobile navigation" });
+  await menu.getByRole("button", { name: "Explore", exact: true }).click();
+  await menu.getByRole("link", { name: "Starting points", exact: true }).click();
   await expect(page).toHaveURL(/\/start$/u);
   const directory = page.getByRole("list", { name: "Choose a starting point" });
   await expect(directory.getByRole("link")).toHaveCount(6);

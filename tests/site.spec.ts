@@ -173,14 +173,14 @@ test("layouts fit the supported widths and mobile navigation is keyboard operabl
   await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("#main-content")).toBeFocused();
-  const menu = page.locator("summary");
+  const menu = page.getByLabel("Toggle navigation");
   await menu.focus();
   await page.keyboard.press("Enter");
   await expect(page.locator("details.mobile-nav")).toHaveAttribute("open", "");
   await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(
-    page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "Founder", exact: true }),
+    page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("button", { name: "Founder", exact: true }),
   ).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(menu).toBeFocused();

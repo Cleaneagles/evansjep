@@ -20,10 +20,11 @@ test("wordmark and discovery retain a useful narrow-screen navigation", async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByLabel("Toggle navigation").click();
   const menu = page.getByRole("navigation", { name: "Mobile navigation" });
-  await menu.getByRole("button", { name: "Investigate", exact: true }).click();
-  await expect(menu.getByRole("button", { name: "Investigate", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await menu.getByRole("button", { name: "Insights", exact: true }).click();
   await expect(menu.getByRole("link", { name: "Research inquiries", exact: true })).toHaveAttribute("href", "/research");
-  await menu.getByRole("button", { name: "Build", exact: true }).click();
+  await expect(menu.getByRole("button", { name: "All navigation", exact: true })).toBeVisible();
+  await menu.getByRole("button", { name: "All navigation", exact: true }).click();
+  await menu.getByRole("button", { name: "Focus", exact: true }).click();
   await expect(menu.getByRole("link", { name: "Professional services", exact: true })).toHaveAttribute("href", "/services");
   await page.keyboard.press("Escape");
   await expect(page.locator("details.mobile-nav")).not.toHaveAttribute("open", "");

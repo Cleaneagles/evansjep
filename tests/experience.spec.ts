@@ -46,6 +46,7 @@ test("mobile section navigation has labelled tools, active state and a canonical
   const menu = page.getByRole("navigation", { name: "Mobile navigation" });
   await expect(menu.getByRole("link", { name: "My Library", exact: true })).toHaveAttribute("aria-current", "page");
   await expect(menu.getByRole("link", { name: "Search knowledge", exact: true })).toContainText("Search");
+  await menu.getByRole("button", { name: "Founder", exact: true }).click();
   await expect(menu.getByRole("link", { name: "Faith & Convictions", exact: true })).toHaveAttribute("href", "/about#faith");
   await menu.getByRole("link", { name: "My Library", exact: true }).focus();
   await page.keyboard.press("Escape");

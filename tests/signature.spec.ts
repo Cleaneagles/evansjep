@@ -63,6 +63,7 @@ test("the homepage uses a five-scene portrait film and respects motion preferenc
   await expect(film).toHaveJSProperty("loop", true);
   await expect(film).toHaveJSProperty("playsInline", true);
   await page.getByLabel("Toggle navigation").click();
+  await page.getByRole("button", { name: "Display preferences", exact: true }).click();
   const motion = page.getByLabel("Background motion", { exact: true });
   await motion.selectOption("off");
   await expect(hero.locator(".builder-cinematic")).toHaveAttribute("data-motion", "off");
@@ -107,6 +108,7 @@ test("Biography keeps its mission and receives a contextual final chapter rather
   await expect(page.getByRole("navigation", { name: "Continue from this page" }).getByRole("link", { name: /guiding principles/ })).toHaveAttribute("href", "/principles");
   await page.getByLabel("Toggle navigation").click();
   const menu = page.getByRole("navigation", { name: "Mobile navigation" });
+  await menu.getByRole("button", { name: "Display preferences", exact: true }).click();
   for (const [label, href] of [["Privacy", "/privacy"], ["Accessibility", "/accessibility"], ["RSS", "/feed.xml"]]) {
     await expect(menu.getByRole("link", { name: label, exact: true })).toHaveAttribute("href", href);
   }
@@ -139,12 +141,14 @@ test("manual appearance overrides system preference on reading pages", async ({ 
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/discover");
   await page.getByLabel("Toggle navigation").click();
+  await page.getByRole("button", { name: "Display preferences", exact: true }).click();
   const appearance = page.getByLabel("Appearance", { exact: true });
   await appearance.selectOption("light");
   await expect(page.locator("html")).toHaveAttribute("data-appearance", "light");
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(248, 249, 247)");
   await page.reload();
   await page.getByLabel("Toggle navigation").click();
+  await page.getByRole("button", { name: "Display preferences", exact: true }).click();
   await expect(appearance).toHaveValue("light");
   await appearance.selectOption("dark");
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(12, 14, 13)");

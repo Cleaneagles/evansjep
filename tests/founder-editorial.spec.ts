@@ -9,17 +9,21 @@ test("home profile, compact menu and biography are accessible without hero contr
   await expect(founder.getByRole("link", { name: "Discover the journey" })).toHaveAttribute("href", "/about");
   await page.getByLabel("Toggle navigation").click();
   const menu = page.getByRole("navigation", { name: "Mobile navigation" });
-  await expect(menu.locator(".cinematic-menu-primary a")).toHaveText(["Founder", "PECTRAN", "Insights", "Focus", "Contact"]);
-  for (const name of ["Faith & Convictions", "The Forum", "Search knowledge", "My Library", "Account"]) {
+  for (const name of ["Founder", "Insights", "Explore", "Focus", "Display preferences"]) {
+    await expect(menu.getByRole("button", { name, exact: true })).toBeVisible();
+  }
+  for (const name of ["PECTRAN", "Contact", "Search knowledge", "My Library", "Account"]) {
     await expect(menu.getByRole("link", { name, exact: true })).toBeVisible();
   }
-  for (const name of ["Engineering Library", "Books & Publications", "Research", "The Divine Architecture", "Display preferences"]) {
+  for (const name of ["Faith & Convictions", "The Forum", "Engineering Library", "Research inquiries"]) {
     await expect(menu.getByRole("link", { name, exact: true })).toHaveCount(0);
   }
   await expect(menu.locator(".cinematic-menu-knowledge")).toHaveCount(0);
   await expect(page.locator("footer").getByRole("link", { name: "Engineering Library" })).toHaveAttribute("href", "/engineering");
   await expect(page.locator("footer").getByRole("link", { name: "Books & Publications" })).toHaveAttribute("href", "/books");
-  await menu.getByRole("link", { name: "Founder", exact: true }).click();
+  await menu.getByRole("button", { name: "Founder", exact: true }).click();
+  await expect(menu.getByRole("link", { name: "Faith & Convictions", exact: true })).toHaveAttribute("href", "/about#faith");
+  await menu.getByRole("link", { name: "Biography", exact: true }).click();
   await expect(page).toHaveURL(/\/about$/u);
   await expect(page.locator(".cinematic-poster")).toBeVisible();
   await expect(page.locator(".builder-cinematic")).toHaveAttribute("data-portrait", "true");
