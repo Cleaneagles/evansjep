@@ -25,7 +25,7 @@ export function HomeEditorialSelection() {
   return (
     <section className="home-editorial-selection" aria-labelledby="home-selection-title">
       <header className="ej-selection-heading">
-        <div><h2 id="home-selection-title">Explore something real.</h2><p>Working examples you can try, understand and build upon.</p></div>
+        <div><h2 id="home-selection-title">Explore something real.</h2><p className="ej-selection-summary">Working examples you can try, understand and build upon.</p></div>
         <Link href="/engineering">Browse the library <span aria-hidden="true">↗</span></Link>
       </header>
       <div className="ej-selection-grid">
