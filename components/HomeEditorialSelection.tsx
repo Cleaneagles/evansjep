@@ -1,15 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import { OpeningStorePreview } from "@/components/OpeningStorePreview";
 import { signatureMedia } from "@/lib/signature-media";
 
 const selections = [
-  {
-    title: "Build an online store",
-    description: "Test a working basket and take home a downloadable HTML starter.",
-    href: "/engineering/storefront",
-    kind: "Interactive engineering template",
-    image: "creation.webp",
-  },
   {
     title: "Should an AI agent be allowed to act?",
     description: "Explore how authorization, scope and approval determine action.",
@@ -26,7 +20,7 @@ const selections = [
   },
 ] as const;
 
-/** Curated existing learning destinations, not published news or project claims. */
+/** Curated learning destinations, not published news or project claims. */
 export function HomeEditorialSelection() {
   return (
     <section className="home-editorial-selection" aria-labelledby="home-selection-title">
@@ -35,10 +29,19 @@ export function HomeEditorialSelection() {
         <Link href="/engineering">Browse the library <span aria-hidden="true">↗</span></Link>
       </header>
       <div className="ej-selection-grid">
+        <article className="ej-selection-card ej-selection-feature">
+          <div className="ej-selection-copy">
+            <p className="ej-selection-kind">Interactive engineering template</p>
+            <h3>Build an online store.</h3>
+            <p>Try a real basket calculation, then explore the source and download the starter.</p>
+          </div>
+          <OpeningStorePreview />
+          <Link className="ej-selection-action" href="/engineering/storefront">Open the full example <span aria-hidden="true">→</span></Link>
+        </article>
         {selections.map(item => (
           <article className="ej-selection-card" key={item.href}>
             <Link href={item.href}>
-              <div className="ej-selection-image"><Image src={signatureMedia(item.image)} alt="" fill sizes="(max-width: 50rem) 80vw, 35vw" unoptimized /></div>
+              <div className="ej-selection-image"><Image src={signatureMedia(item.image)} alt="" fill sizes="(max-width: 50rem) 100vw, 35vw" unoptimized /></div>
               <div className="ej-selection-copy">
                 <p className="ej-selection-kind">{item.kind}</p>
                 <h3>{item.title}</h3>
