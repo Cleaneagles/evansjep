@@ -25,6 +25,11 @@ export default function StudioPage() {
       <section id="practice-projects" className={styles.section} aria-labelledby="project-heading">
         <h2 id="project-heading">Choose what to practice.</h2>
         <p>Each project includes a fictional worked scenario, guided tasks, a draft brief and a self-check. Work at your own pace.</p>
+        <div className="ej-applied-surface">
+          <h3>From a template to your own project.</h3>
+          <p>Start with a fictional storefront, then use the project guide to prepare requirements for a website that serves a real purpose.</p>
+          <div className="ej-applied-actions"><Link href="/engineering/storefront">Try a working template</Link><Link href="/studio/website">Prepare your website brief</Link></div>
+        </div>
         <ul className={styles.directory} aria-label="Practice projects">
           {studioProjects.map((project) => (
             <li key={project.id}>

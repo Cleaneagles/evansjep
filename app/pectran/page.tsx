@@ -40,6 +40,17 @@ export default function Pectran() {
           {["Discover and understand", "Originate and architect", "Engineer and validate", "Establish and evolve"].map(step => <li key={step} className="ej-method-step">{step}</li>)}
         </ol>
       </section>
+      <section className="ej-applied-surface" aria-labelledby="pectran-method-example">
+        <h2 id="pectran-method-example">What the method looks like in practice.</h2>
+        <p>Illustrative exercise: a small organization wants members to find and resume shared resources. This is not a PECTRAN deployment or client case study.</p>
+        <dl className="ej-method-example">
+          <div><dt>Discover</dt><dd>Observe where members lose their place.</dd></div>
+          <div><dt>Architect</dt><dd>Define resource, search and bookmark boundaries.</dd></div>
+          <div><dt>Validate</dt><dd>Test whether a member can resume one saved resource.</dd></div>
+          <div><dt>Evolve</dt><dd>Improve the workflow using observed results.</dd></div>
+        </dl>
+        <Link className="ej-applied-link" href="/engineering/product">Work through a product brief <span aria-hidden="true">→</span></Link>
+      </section>
       <EditorialGateway id="pectran-examples" title="Explore applied examples" intro="Instructional exercises from the Engineering Library, not institutional case studies or completed client projects." destinations={learningExamples} />
       <section className="ej-institution-engage" aria-labelledby="pectran-engage">
         <h2 id="pectran-engage" className="ej-editorial-title">Build with intention.</h2>

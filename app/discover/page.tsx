@@ -21,6 +21,14 @@ export default async function Discover({ searchParams }: { searchParams: Promise
         <Link href="/atlas">Explore the Intelligence Atlas</Link>
         <Link href="/journeys">Learning journeys</Link>
       </nav>
+      <section className="ej-applied-surface" aria-labelledby="discover-practice-title">
+        <h2 id="discover-practice-title">Something to try today.</h2>
+        <div className="ej-applied-grid">
+          <article className="ej-applied-tile"><h3>Make a storefront work</h3><p>Change a basket, inspect its logic and take the starter offline.</p><Link href="/engineering/storefront">Try the storefront</Link></article>
+          <article className="ej-applied-tile"><h3>Design a measurable outcome</h3><p>Review a fictional brief and identify what needs to be tested.</p><Link href="/engineering/product">Review the sample brief</Link></article>
+          <article className="ej-applied-tile"><h3>Develop an idea into a brief</h3><p>Use guided exercises to define a practical website project.</p><Link href="/studio/website">Open the website project</Link></article>
+        </div>
+      </section>
       <p>Search public learning materials, approved publication metadata and registered platform destinations.</p>
       {(filters.source === "scripture" || filters.source === "all") && <p>Scripture references and study prompts are not approved theological interpretations.</p>}
       <KnowledgeDirectory records={publicKnowledge()} filters={filters} path="/discover" />

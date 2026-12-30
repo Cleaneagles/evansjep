@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { signatureMedia } from "@/lib/signature-media";
 import { EditorialDistribution } from "@/components/EditorialDistribution";
 import { EditorialGateway } from "@/components/EditorialGateway";
@@ -39,6 +40,16 @@ export default function Thinking() {
         { title: "Explore the publication archive", description: "Browse approved editorial records.", href: "/archive" },
         { title: "Ideas & Collaboration", description: "Explore shared inquiry and professional collaboration.", href: "/collaboration" },
       ]} />
+      <section className="ej-applied-surface" aria-labelledby="insight-apply-title">
+        <h2 id="insight-apply-title">Turn an observation into an inquiry.</h2>
+        <p>Imagine a website has many visits but few people finish a task. Separate the observation from an explanation before choosing a solution.</p>
+        <dl className="ej-method-example">
+          <div><dt>Observation</dt><dd>Some visitors leave before completing the task.</dd></div>
+          <div><dt>Hypothesis</dt><dd>The next step may be difficult to find.</dd></div>
+          <div><dt>Test</dt><dd>Observe a small usability exercise with a clearer next action.</dd></div>
+        </dl>
+        <Link className="ej-applied-link" href="/engineering/research">Learn to design a reproducible experiment <span aria-hidden="true">→</span></Link>
+      </section>
       <EditorialDistribution section="insights" />
       {publications.some(({ collection }) => collection === "thinking") ? (
         <PublicationArchive collection="thinking" />

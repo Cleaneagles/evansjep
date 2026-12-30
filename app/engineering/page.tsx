@@ -18,6 +18,29 @@ export default function EngineeringLibrary() {
         materials are instructional examples, not founder-attributed publications or verified project
         reports.
       </p>
+      <section className="ej-applied-surface" aria-labelledby="featured-template-title">
+        <h2 id="featured-template-title">Learn by building.</h2>
+        <div className="ej-applied-grid">
+          <article className="ej-applied-tile ej-tile-commerce">
+            <div className="ej-mini-store" aria-hidden="true"><span>FORM &amp; FIELD</span><div><i /><i /></div><span>Catalogue → Basket → Total</span></div>
+            <h3>Build an online store</h3>
+            <p>Experiment with the basket and download a runnable HTML starter.</p>
+            <Link href="/engineering/storefront">Explore the online store template</Link>
+          </article>
+          <article className="ej-applied-tile ej-tile-systems">
+            <div className="ej-mini-flow" aria-hidden="true"><span>Request</span><span>Scope &amp; approval</span><span>Decision</span></div>
+            <h3>Test an agent policy</h3>
+            <p>See how scope, authorization and approval constrain tool execution.</p>
+            <Link href="/engineering/agents">Open the agent laboratory</Link>
+          </article>
+          <article className="ej-applied-tile">
+            <div className="ej-mini-brief" aria-hidden="true"><span>Problem</span><span>Outcome</span><span>Evidence</span><span>Scope</span></div>
+            <h3>Plan a product</h3>
+            <p>Review the evidence behind a fictional product brief before writing code.</p>
+            <Link href="/engineering/product">Try the product brief check</Link>
+          </article>
+        </div>
+      </section>
       <EditorialGateway id="engineering-start" title="Start where you are." destinations={[
         { title: "Learn through a structured journey", description: "Follow a sequence of related concepts and exercises.", href: "/journeys" },
         { title: "Understand software systems", description: "Learn why input, output and constraints matter before implementation.", href: "/engineering/software" },
@@ -25,10 +48,6 @@ export default function EngineeringLibrary() {
         { title: "Practice a digital project", description: "Apply technical concepts to an example and prepare a project brief.", href: "/studio/skills" },
         { title: "Continue learning", description: "Return to resources saved on this device.", href: "/my-library" },
       ]} />
-      <section className="ej-featured-template" aria-labelledby="featured-template-title">
-        <div><h2 id="featured-template-title">Build something useful.</h2><p>Try an interactive online store, inspect how its basket works and download an offline HTML starter.</p></div>
-        <Link href="/engineering/storefront">Explore the online store template</Link>
-      </section>
       <LearningIndex />
       <EditorialDistribution section="engineering" />
       <Link href="/my-library">My learning progress</Link>
