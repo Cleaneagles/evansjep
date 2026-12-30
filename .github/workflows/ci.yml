@@ -47,7 +47,7 @@ jobs:
       - run: npm run verify
       - run: npm run test:publishing
       - name: Verify public release using a disposable production-mode build
-        if: github.head_ref == 'review/ej-public-release-001' || github.head_ref == 'review/ej-public-experience-002'
+        if: github.head_ref == 'review/ej-public-release-001' || (github.head_ref == 'review/ej-public-experience-002' || github.head_ref == 'review/ej-public-experience-003')
         env:
           VERCEL: "1"
           VERCEL_ENV: production
@@ -73,7 +73,7 @@ jobs:
 
   official-domain-fixture:
     name: Disposable official-domain production fixture
-    if: github.head_ref == 'review/ej-public-experience-002'
+    if: (github.head_ref == 'review/ej-public-experience-002' || github.head_ref == 'review/ej-public-experience-003')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
