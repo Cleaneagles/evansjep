@@ -12,7 +12,8 @@ export function OpeningStorePreview() {
   const { count, total } = summarizeBasket(basket);
 
   return (
-    <div className="ej-opening-store" role="group" aria-label="Try a sample storefront">
+    <fieldset className="ej-opening-store">
+      <legend className="ej-preview-legend">Try a sample storefront</legend>
       <div className="ej-opening-store-header">
         <strong>FORM &amp; FIELD</strong>
         <span>Sample shop</span>
@@ -27,9 +28,9 @@ export function OpeningStorePreview() {
           <span>{quantity}</span>
           <button type="button" aria-label="Add notebook to sample basket" disabled={quantity === quantityLimit} onClick={() => setBasket(current => changeQuantity(current, notebook.id, 1))}>+</button>
         </div>
-        <p role="status" aria-live="polite">Subtotal ({count}) <strong>{demoCurrency(total)}</strong></p>
+        <p className="ej-opening-subtotal" role="status" aria-live="polite">Subtotal ({count}) <strong>{demoCurrency(total)}</strong></p>
       </div>
       <p className="ej-opening-demo-note">Learning demo · No purchase or saved data.</p>
-    </div>
+    </fieldset>
   );
 }
