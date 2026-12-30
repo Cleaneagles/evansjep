@@ -125,11 +125,12 @@ export function Navbar({ links }: { links: { href: string; label: string }[] }) 
             <Link href="/account" aria-current={current("/account")} aria-label="Account" onClick={closeMenu}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>Account</span></Link>
           </div>
           <div className="ej-menu-discovery">
-            <div className="ej-menu-groups" role="group" aria-label="Explore by purpose">
+            <fieldset className="ej-menu-groups">
+              <legend>Explore by purpose</legend>
               {resourceGroups.map(group => (
                 <button type="button" key={group.id} aria-pressed={group.id === resourceGroup} aria-controls="menu-contextual-links" onClick={() => setResourceGroup(group.id)}>{group.title}</button>
               ))}
-            </div>
+            </fieldset>
             <div className="menu-resource-links" id="menu-contextual-links">
               {activeGroup.links.map(({ href, label }) => (
                 <Link href={href} key={href} aria-current={current(href)} onClick={closeMenu}>{label}</Link>

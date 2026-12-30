@@ -55,11 +55,16 @@
   padding-top: .75rem;
 }
 .ej-menu-groups {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-inline-size: 0;
   display: flex;
   flex-wrap: wrap;
   gap: .35rem;
   align-items: center;
 }
+.ej-menu-groups legend { font-size: .8rem; font-weight: 650; color: #d5e0df; padding: 0; margin-bottom: .5rem; }
 .ej-menu-groups button {
   font: inherit;
   font-size: .83rem;
@@ -118,7 +123,6 @@
 }
 .page-shell .home-experience .ej-home-search-input :focus-visible { outline: 2px solid #17667c; outline-offset: -3px; box-shadow: none; }
 .home-experience .hero-orientation { align-self: center; }
-.home-experience .hero-orientation > a { min-height: 44px; }
 .home-experience > .home-editorial-selection {
   color: #183940;
   background: #fff;
@@ -179,6 +183,7 @@
 .ej-service-proof p { color: #354b4c; line-height: 1.55; }
 .ej-service-proof a { color: #183940; min-height: 44px; display: inline-flex; align-items: center; gap: .5rem; width: fit-content; font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
 .page-shell .ej-service-proof :focus-visible { outline: 2px solid #183940; outline-offset: 3px; box-shadow: none; }
+.home-experience .hero-orientation > a { min-height: 44px; }
 .home-experience .hero-orientation h2 { font-family: var(--serif); font-size: clamp(1.45rem, 2.8vw, 2.15rem); font-weight: 400; line-height: 1.12; }
 @media (max-width: 70rem) {
   .page-shell .masthead .desktop-nav { display: none; }

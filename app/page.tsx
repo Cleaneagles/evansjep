@@ -63,13 +63,15 @@ export default function Home() {
         </div>
         <aside className="hero-orientation" aria-label="Begin exploring">
           <h2>Find something to learn or build.</h2>
-          <form className="ej-home-search" action="/discover" method="get" role="search" aria-label="Search public resources">
+          <search aria-label="Search public resources">
+          <form className="ej-home-search" action="/discover" method="get">
             <label htmlFor="home-resource-query">Search lessons, projects and services</label>
             <div className="ej-home-search-input">
               <input id="home-resource-query" type="search" name="q" maxLength={160} placeholder="Try “online store”" />
               <button type="submit" aria-label="Find resources"><span className="ej-search-symbol" aria-hidden="true" /></button>
             </div>
           </form>
+          </search>
           <Link href="/engineering"><span>Learn a concept</span><Arrow /></Link>
           <Link href="/studio"><span>Practice a skill</span><Arrow /></Link>
           <Link href="/research"><span>Investigate a question</span><Arrow /></Link>
