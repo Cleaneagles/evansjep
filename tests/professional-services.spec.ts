@@ -84,7 +84,12 @@ test("quotation draft validates, reviews, downloads, edits and does not submit o
   expect(await page.evaluate(() => Object.values(localStorage).join(" "))).not.toContain("Revised fictional title");
   expect(await page.evaluate(() => Object.values(sessionStorage).join(" "))).not.toContain("Revised fictional title");
   await page.reload();
+  await expect(page.getByRole("heading", { name: "Quick brief" })).toBeVisible();
+  await expect(page.getByLabel("What should the project achieve?")).toHaveValue("");
+  await expect(page.getByLabel("Project title")).toHaveCount(0);
+  await page.getByRole("button", { name: "Use detailed brief", exact: true }).click();
   await expect(page.getByLabel("Project title")).toHaveValue("");
+  await expect(page.getByLabel("Budget status")).toHaveValue("");
   expect(posts).toBe(0);
 });
 
