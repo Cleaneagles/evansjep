@@ -34,6 +34,7 @@
   line-height: 1.12;
 }
 .ej-nav-back-label { display: none; font-family: var(--sans); font-size: .94rem; font-weight: 500; }
+.ej-nav-preferences:not([open]) .ej-nav-section-label { font: 500 .94rem/1.4 var(--sans); }
 .ej-nav-group[open] > summary .ej-nav-section-label { display: none; }
 .ej-nav-group[open] > summary .ej-nav-back-label { display: flex; }
 .page-shell .masthead .mobile-nav .ej-nav-group[open] > summary { min-height: 48px; }
@@ -63,7 +64,6 @@
   padding: .35rem 0;
   overflow-wrap: anywhere;
 }
-.ej-nav-preferences:not([open]) .ej-nav-section-label { font: 500 .94rem/1.4 var(--sans); }
 .page-shell .masthead .mobile-nav .ej-nav-preferences:not([open]) > summary { min-height: 46px; border-bottom: 0; }
 .page-shell .masthead .ej-progressive-menu .compact-menu-tools { margin-top: .65rem; padding-top: .55rem; }
 .page-shell .masthead .ej-progressive-menu .menu-display-preferences { border-top: 0; padding-top: .45rem; }
