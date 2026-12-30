@@ -7,6 +7,12 @@ import { contactClient } from "@/lib/supabase";
 import styles from "../../studio/studio.module.css";
 import serviceStyles from "../services.module.css";
 
+const appliedExamples: Readonly<Record<string, { title: string; description: string; href: string; action: string }>> = {
+  websites: { title: "Start from a real requirement.", description: "Work through a fictional website project and learn how audience needs become a project brief.", href: "/studio/website", action: "Try the website project" },
+  commerce: { title: "See the purchase journey before you scope it.", description: "Try a fictional storefront with a working basket and inspect the boundary between a demo and a real commerce system.", href: "/engineering/storefront", action: "Open the storefront demonstration" },
+  products: { title: "Prove the outcome before building.", description: "Review a fictional product brief and assess the evidence, minimum scope and observable outcome.", href: "/engineering/product", action: "Try the product brief exercise" },
+};
+
 type Props = { params: Promise<{ id: string }> };
 export const dynamic = "force-dynamic";
 export const dynamicParams = false;
@@ -25,6 +31,7 @@ export default async function ServiceDetail({ params }: Props) {
   const service = findProfessionalService((await params).id);
   if (!service) notFound();
   const correspondenceAvailable = Boolean(contactClient());
+  const example = appliedExamples[service.id];
   return (
     <main className={styles.page}>
       <header className={styles.opening}>
@@ -34,6 +41,11 @@ export default async function ServiceDetail({ params }: Props) {
         <Link href="#project-enquiry" className={styles.primary}>Prepare a project enquiry</Link>
         {!correspondenceAvailable && <p>Enquiry submission is not available on this deployment. You can still prepare and download a private brief.</p>}
       </header>
+      {example && <section className="ej-service-proof" aria-labelledby="service-proof-title">
+        <h2 id="service-proof-title">{example.title}</h2>
+        <p>{example.description} This is a learning example, not a completed client engagement.</p>
+        <Link href={example.href}>{example.action} <span aria-hidden="true">→</span></Link>
+      </section>}
       <section className={styles.outcome} aria-labelledby="service-outcome">
         <h2 id="service-outcome">Who this is for</h2>
         <p>{service.audiences}</p>

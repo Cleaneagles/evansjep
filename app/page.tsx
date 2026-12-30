@@ -10,6 +10,7 @@ import { startingPoints } from "@/lib/starting-points";
 import { professionalServices } from "@/lib/professional-services";
 import { StorefrontDemo } from "@/components/StorefrontDemo";
 import { FocusPolicyPreview } from "@/components/FocusPolicyPreview";
+import { HomeEditorialSelection } from "@/components/HomeEditorialSelection";
 
 const mission = "A founder-led platform for knowledge, technology, enterprise and meaningful creation.";
 
@@ -49,7 +50,7 @@ export default function Home() {
         />
         <div className="home-portrait-copy">
           <h1 id="founder-name">Where ideas take shape.</h1>
-          <p>Explore knowledge, develop your capabilities and turn possibilities into meaningful creations.</p>
+          <p>Explore engineering, research and practical resources to develop your capabilities and build something meaningful.</p>
           <p className="builder-signature">Rooted in Christ.</p>
           <div className="home-actions">
             <Link className="home-button" href="#start-here">
@@ -61,13 +62,22 @@ export default function Home() {
           </div>
         </div>
         <aside className="hero-orientation" aria-label="Begin exploring">
-          <h2>What brings you here?</h2>
+          <h2>Find something to learn or build.</h2>
+          <form className="ej-home-search" action="/discover" method="get" role="search" aria-label="Search public resources">
+            <label htmlFor="home-resource-query">Search lessons, projects and services</label>
+            <div className="ej-home-search-input">
+              <input id="home-resource-query" type="search" name="q" maxLength={160} placeholder="Try “online store”" />
+              <button type="submit" aria-label="Find resources"><span className="ej-search-symbol" aria-hidden="true" /></button>
+            </div>
+          </form>
           <Link href="/engineering"><span>Learn a concept</span><Arrow /></Link>
           <Link href="/studio"><span>Practice a skill</span><Arrow /></Link>
           <Link href="/research"><span>Investigate a question</span><Arrow /></Link>
           <Link href="/services"><span>Get professional project support</span><Arrow /></Link>
         </aside>
       </section>
+
+      <HomeEditorialSelection />
 
       <section className="home-founder-story" aria-labelledby="home-founder-title">
         <figure className="home-founder-image"><Image src={founderPortraits.reflection} alt="Evans Jep in brown traditional attire and a cross necklace" fill sizes="(max-width: 50rem) 100vw, 55vw" unoptimized /></figure>

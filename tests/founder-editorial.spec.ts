@@ -41,26 +41,30 @@ test("white knowledge and publishing surfaces retain contrast in dark appearance
   await expect(page.locator("#publication-catalogue")).toHaveCSS("background-color", "rgb(255, 255, 255)");
 });
 
-test("EJ-006A: founder follows the architectural opening and practical journeys use registered routes", async ({ page }) => {
+test("EJ-006A: the architectural opening leads to evidence, founder and practical journeys", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const width of [320, 390, 768, 1363]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/");
     const sections = page.locator(".home-experience > section");
     await expect(sections.nth(0)).toHaveClass(/builder-hero/u);
-    await expect(sections.nth(1)).toHaveClass("home-founder-story");
-    await expect(sections.nth(2)).toHaveClass("home-principle-strip");
-    await expect(sections.nth(3)).toHaveClass("home-pathways");
-    await expect(sections.nth(4)).toHaveClass(/chapter-creation/u);
+    await expect(sections.nth(1)).toHaveClass("home-editorial-selection");
+    await expect(sections.nth(2)).toHaveClass("home-founder-story");
+    await expect(sections.nth(3)).toHaveClass("home-principle-strip");
+    await expect(sections.nth(4)).toHaveClass("home-pathways");
+    await expect(sections.nth(5)).toHaveClass(/chapter-creation/u);
     await expect(page.locator(".builder-hero .builder-cinematic")).toHaveAttribute("data-portrait", "false");
     await expect(page.locator(".builder-hero .cinematic-portrait-frame")).toHaveCount(0);
     const hero = page.locator(".builder-hero");
     const heroBounds = await hero.boundingBox();
     const founder = page.locator(".home-founder-story");
+    const selectionBounds = await page.locator(".home-editorial-selection").boundingBox();
     const founderBounds = await founder.boundingBox();
     expect(heroBounds).not.toBeNull();
+    expect(selectionBounds).not.toBeNull();
     expect(founderBounds).not.toBeNull();
-    expect(Math.abs((heroBounds?.y ?? 0) + (heroBounds?.height ?? 0) - (founderBounds?.y ?? 0))).toBeLessThanOrEqual(1);
+    expect(Math.abs((heroBounds?.y ?? 0) + (heroBounds?.height ?? 0) - (selectionBounds?.y ?? 0))).toBeLessThanOrEqual(1);
+    expect(Math.abs((selectionBounds?.y ?? 0) + (selectionBounds?.height ?? 0) - (founderBounds?.y ?? 0))).toBeLessThanOrEqual(1);
     const portrait = founder.locator("img");
     await portrait.scrollIntoViewIfNeeded();
     await expect.poll(() => portrait.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
