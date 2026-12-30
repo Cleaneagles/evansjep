@@ -5,6 +5,7 @@ import { expect, test, type Page } from "@playwright/test";
 const routes = ["websites", "commerce", "products", "business", "organizations", "guidance"];
 
 async function fillWebsiteDraft(page: Page) {
+  await page.getByRole("button", { name: "Use detailed brief", exact: true }).click();
   await page.getByLabel("What would you like?").selectOption("quotation");
   await page.getByLabel("Organization or audience type").selectOption("church");
   await page.getByLabel("Current project stage").selectOption("planning");
@@ -52,7 +53,7 @@ test("quotation draft validates, reviews, downloads, edits and does not submit o
   page.on("request", (request) => { if (request.method() === "POST" && request.url().includes("/api/contact")) posts += 1; });
   await page.goto("/services/websites");
   await page.getByRole("button", { name: "Review enquiry draft" }).click();
-  await expect(page.locator("main").getByRole("alert")).toContainText("Choose the type of request.");
+  await expect(page.locator("main").getByRole("alert")).toContainText("Describe the intended outcome in at least 20 characters.");
   await fillWebsiteDraft(page);
   await expect(page.getByRole("heading", { name: "Your prepared enquiry" })).toBeFocused();
   const brief = page.locator("main pre");
@@ -84,6 +85,38 @@ test("quotation draft validates, reviews, downloads, edits and does not submit o
   expect(await page.evaluate(() => Object.values(sessionStorage).join(" "))).not.toContain("Revised fictional title");
   await page.reload();
   await expect(page.getByLabel("Project title")).toHaveValue("");
+  expect(posts).toBe(0);
+});
+
+test("quick enquiry requires only the essentials and optional scope stays private", async ({ page }) => {
+  let posts = 0;
+  page.on("request", (request) => { if (request.method() === "POST" && request.url().includes("/api/contact")) posts += 1; });
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto("/services/commerce");
+  await expect(page.getByRole("heading", { name: "Quick brief" })).toBeVisible();
+  await expect(page.getByLabel("Project title")).toHaveCount(0);
+  await expect(page.getByLabel("Additional context (optional)")).not.toBeVisible();
+  await page.getByLabel("What should the project achieve?").fill("Fictional retailer needs a clearer product catalogue and ordering journey.");
+  await page.getByLabel("Preferred timeframe").selectOption("quarter");
+  await page.getByLabel("Budget status").selectOption("review");
+  await page.getByRole("checkbox", { name: /I confirm that this draft is non-confidential/ }).check();
+  await page.getByRole("button", { name: "Review enquiry draft" }).click();
+  await expect(page.getByRole("heading", { name: "Your prepared enquiry" })).toBeFocused();
+  const brief = page.locator("main pre");
+  await expect(brief).toContainText("Quick project enquiry");
+  await expect(brief).toContainText("To be clarified together");
+  await expect(brief).toContainText("Need a scoped quotation first");
+  await expect(page.getByRole("region", { name: "Send for review" })).toContainText("Your draft has not been submitted.");
+  await page.getByRole("button", { name: "Edit requirements" }).click();
+  await page.getByText("Include scope or context (optional)", { exact: true }).click();
+  await page.getByRole("checkbox", { name: "Product catalogue or storefront" }).check();
+  await page.getByLabel("Additional context (optional)").fill("Synthetic catalogue information only.");
+  await page.getByRole("button", { name: "Review enquiry draft" }).click();
+  await expect(brief).toContainText("- Product catalogue or storefront");
+  await expect(brief).toContainText("Synthetic catalogue information only.");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await expect(page.getByRole("button", { name: "Send message" })).toHaveCount(0);
+  expect(await page.evaluate(() => Object.values(localStorage).join(" ") + Object.values(sessionStorage).join(" "))).not.toContain("Synthetic catalogue information only.");
   expect(posts).toBe(0);
 });
 
