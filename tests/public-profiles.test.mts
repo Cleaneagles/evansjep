@@ -6,6 +6,7 @@ const approved = [
   "https://github.com/evansjep",
   "https://www.youtube.com/@realevansjep",
   "https://www.tiktok.com/@evansjep",
+  "https://www.reddit.com/user/evansjep/",
 ];
 
 test("public profile registry contains only the independently observed destinations for review", () => {

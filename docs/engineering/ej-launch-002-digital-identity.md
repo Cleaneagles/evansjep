@@ -2,13 +2,15 @@
 
 ## Scope and evidence
 
-Owner supplied GitHub, YouTube and TikTok profile destinations and requested the
+Owner supplied GitHub, YouTube, TikTok and Reddit profile destinations and requested the
 integration stage after observing the identity register. On 30 December 2026 the
 GitHub profile displayed Evans Jep and referenced the official domain; the
-YouTube channel and TikTok profile displayed the matching public identity. These
+YouTube channel and TikTok profile displayed the matching public identity. The
+Reddit profile resolved to the canonical user URL with matching handle; the
+owner explicitly confirmed its public professional use. These
 are public-link observations, not platform verification badges.
 
-The three destinations are proposed for the review branch only. The repository's
+The four destinations are proposed for the review branch only. The repository's
 public profile register is intentionally limited to these destinations. Pending
 profiles, private contact details and credentials remain outside public Git and
 metadata. The sameAs array and all social links are derived from this one
@@ -28,7 +30,7 @@ icons, SDKs, tracking parameters, payments or provider resources.
 
 ## Pending owner decisions
 
-Reddit is withheld until public professional-use confirmation. X and Substack
+X and Substack
 require an owner-side destination check. Facebook requires a stable page/profile
 URL rather than a post share; Discord requires an appropriate community target.
 WhatsApp and a custom-domain mailbox require explicit public-contact approval and

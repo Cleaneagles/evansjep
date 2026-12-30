@@ -5,9 +5,10 @@ const profiles = [
   ["GitHub", "https://github.com/evansjep"],
   ["YouTube", "https://www.youtube.com/@realevansjep"],
   ["TikTok", "https://www.tiktok.com/@evansjep"],
+  ["Reddit", "https://www.reddit.com/user/evansjep/"],
 ] as const;
 
-test("homepage and founder page expose the same three profile links; pending platforms remain absent", async ({ page }) => {
+test("homepage and founder page expose the same four profile links; pending platforms remain absent", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const route of ["/", "/about"]) {
     await page.goto(route);
