@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Editorial } from "@/components/Editorial";
+import { PublicProfileLinks } from "@/components/PublicProfileLinks";
 import { biographyPortraitScenes, founderPortraits } from "@/lib/founder-media";
 import { signatureMedia } from "@/lib/signature-media";
 import { biography } from "@/lib/biography";
@@ -116,6 +117,10 @@ export default function About() {
           <p>{biography.professional}</p>
           <p><Link href="/media">Media information</Link></p>
           <p><Link href="/contact">Contact and enquiries</Link></p>
+          <div id="official-profiles" className="ej-founder-profiles">
+            <h3>Connect with Evans Jep</h3>
+            <PublicProfileLinks />
+          </div>
         </section>
         <section className="biography-closing ej-biography-closing"><h2>Creating lasting value and advancing God’s purpose.</h2></section>
       </div>
