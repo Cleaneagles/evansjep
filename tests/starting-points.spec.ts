@@ -1,3 +1,4 @@
+import { navigationDisclosure } from "./helpers/navigation-disclosure";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
@@ -8,7 +9,7 @@ test("starting points lead to complete, useful mobile roadmaps and valid resourc
   await page.goto("/");
   await page.getByLabel("Toggle navigation").click();
   const menu = page.getByRole("navigation", { name: "Mobile navigation" });
-  await menu.getByRole("button", { name: "Explore", exact: true }).click();
+  await navigationDisclosure(menu, "Explore").click();
   await menu.getByRole("link", { name: "Starting points", exact: true }).click();
   await expect(page).toHaveURL(/\/start$/u);
   const directory = page.getByRole("list", { name: "Choose a starting point" });

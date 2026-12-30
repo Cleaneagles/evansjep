@@ -9,3 +9,7 @@ The existing signature white masthead, name-led identity, deep petrol Work CTA a
 ## Acceptance
 
 Existing menu tests were updated to exercise the intentional change in navigation depth while retaining their route, preference and accessibility assertions. Added responsive, keyboard, no-JavaScript and axe tests. Verify the exact review branch with the complete engineering CI and protected preview before founder and independent acceptance. Do not merge or promote without the appropriate approval.
+
+## Native disclosure acceptance correction
+
+The first full browser run (52790174781) passed 91 tests, failed 14 and skipped 10. All 14 failures stopped at a locator that incorrectly assumed a native HTML summary always has the implicit ARIA button role. The ARIA in HTML specification explicitly distinguishes native summary semantics across user agents and prohibits overriding the role of a summary that labels its parent details. The correction is test-only: locate the visible native summary, retain keyboard focus, open/close, route, no-JavaScript, and axe assertions. The approved application source, styles, media and production configuration are unchanged. See https://www.w3.org/TR/html-aria/#el-summary. A fresh complete CI run and the release-branch production fixtures must pass before release.

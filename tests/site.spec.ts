@@ -1,3 +1,4 @@
+import { navigationDisclosure } from "./helpers/navigation-disclosure";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
@@ -180,7 +181,7 @@ test("layouts fit the supported widths and mobile navigation is keyboard operabl
   await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(
-    page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("button", { name: "Founder", exact: true }),
+    navigationDisclosure(page.getByRole("navigation", { name: "Mobile navigation" }), "Founder"),
   ).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(menu).toBeFocused();
