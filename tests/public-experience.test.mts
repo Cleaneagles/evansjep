@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { fixedEndings, publicShareUrl, registeredDetailFamily, resolveEnding } from "../lib/page-endings.ts";
 
-const origin = "https://evansjep.vercel.app";
+const origin = "https://www.evansjep.com";
 const registered = { "/engineering/architecture": "learning", "/start/business": "roadmap" } as const;
 
 test("every public closing chapter provides a prompt and relevant next steps without self-links", () => {
@@ -18,7 +18,10 @@ test("every public closing chapter provides a prompt and relevant next steps wit
 test("only exact registered detail routes may share a canonical link", () => {
   assert.equal(publicShareUrl(origin, "/", registered), origin);
   assert.equal(publicShareUrl(origin, "/about", registered), origin + "/about");
-  assert.equal(publicShareUrl("https://evansjep.com", "/engineering/architecture", registered), "https://evansjep.com/engineering/architecture");
+  for (const approved of [origin, "https://evansjep.com", "https://evansjep.vercel.app"]) {
+    assert.equal(publicShareUrl(approved, "/engineering/architecture", registered), `${approved}/engineering/architecture`);
+  }
+  assert.equal(publicShareUrl("https://www.evansjep.com.evil.example", "/about"), undefined);
   assert.equal(registeredDetailFamily("/engineering/architecture"), "learning");
   assert.equal(publicShareUrl(origin, "/engineering/unknown", registered), undefined);
   for (const path of ["/account", "/my-library", "/client-workspace", "/administration", "/api/contact", "/editorial-library", "/discover?q=private", "/about#private", "//example.com", "/contact", "/services"]) {

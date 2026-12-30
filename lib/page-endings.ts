@@ -1,3 +1,5 @@
+import { isApprovedCanonicalOrigin } from "./canonical-origin.ts";
+
 export type EndingFamily = "founder" | "institution" | "insight" | "research" | "learning" | "practice" | "roadmap" | "publishing" | "faith" | "community" | "services" | "discovery" | "support";
 type Action = { href: string; label: string; description: string };
 type Ending = { title: string; prompt: string; actions: readonly Action[]; share?: false };
@@ -113,7 +115,7 @@ export function resolveEnding(path: string, registered: Readonly<Record<string, 
 }
 
 export function publicShareUrl(origin: string, path: string, registered: Readonly<Record<string, EndingFamily>> = {}): string | undefined {
-  if (origin !== "https://evansjep.vercel.app" && origin !== "https://evansjep.com") return undefined;
+  if (!isApprovedCanonicalOrigin(origin)) return undefined;
   if (path === "/") return origin;
   const ending = resolveEnding(path, registered);
   if (!ending || ending.share === false || !/^\/[a-z0-9-]+(?:\/[a-z0-9-]+){0,3}$/.test(path)) return undefined;

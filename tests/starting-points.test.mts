@@ -35,7 +35,7 @@ test("worksheets contain real guidance and only the selected roadmap status", ()
   assert.match(worksheet, /Define the opportunity\nStatus: To do/);
   assert.match(worksheet, /My notes \(keep private\)/);
   assert.match(worksheet, /https:\/\/evansjep\.vercel\.app\/collaboration\/business/);
-  const officialWorksheet = roadmapWorksheet(point, ["market"], "https://evansjep.com");
-  assert.match(officialWorksheet, /https:\/\/evansjep\.com\/collaboration\/business/);
+  const officialWorksheet = roadmapWorksheet(point, ["market"], "https://www.evansjep.com");
+  assert.match(officialWorksheet, /https:\/\/www\.evansjep\.com\/collaboration\/business/);
   assert.doesNotMatch(officialWorksheet, /evansjep\.vercel\.app/);
 });

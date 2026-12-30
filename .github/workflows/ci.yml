@@ -47,7 +47,7 @@ jobs:
       - run: npm run verify
       - run: npm run test:publishing
       - name: Verify public release using a disposable production-mode build
-        if: github.head_ref == 'review/ej-public-release-001' || (github.head_ref == 'review/ej-public-experience-002' || github.head_ref == 'review/ej-public-experience-003')
+        if: github.ref == 'refs/heads/main' || github.head_ref == 'review/ej-official-origin-001' || github.head_ref == 'review/ej-public-release-001' || (github.head_ref == 'review/ej-public-experience-002' || github.head_ref == 'review/ej-public-experience-003')
         env:
           VERCEL: "1"
           VERCEL_ENV: production
@@ -73,7 +73,7 @@ jobs:
 
   official-domain-fixture:
     name: Disposable official-domain production fixture
-    if: (github.head_ref == 'review/ej-public-experience-002' || github.head_ref == 'review/ej-public-experience-003')
+    if: github.ref == 'refs/heads/main' || github.head_ref == 'review/ej-official-origin-001' || (github.head_ref == 'review/ej-public-experience-002' || github.head_ref == 'review/ej-public-experience-003')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -81,7 +81,8 @@ jobs:
       VERCEL: "1"
       VERCEL_ENV: production
       EJ_PUBLIC_RELEASE_FIXTURE: "1"
-      EJ_CANONICAL_ORIGIN: https://evansjep.com
+      # Exercise the new source default, with no deployment override.
+      EJ_CANONICAL_ORIGIN: ""
       CONTACT_ENABLED: "false"
       EJ_MEMBER_REVIEW: "false"
       EJ_APPWRITE_ACCEPTANCE: "false"

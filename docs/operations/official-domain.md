@@ -113,3 +113,11 @@ Actual registrar ownership verification, exact authoritative DNS snapshot, produ
 deployment identity and source, live routing/TLS, crawlability and manual Android
 acceptance are not established by this branch. M4/M5/M6 still require their own
 user-assisted and independent acceptance and authorization.
+
+## 30 December 2026 — observed production reconciliation (EJ-OFFICIAL-ORIGIN-001)
+
+Production is READY at `bc72299898d71ff0f4352bb9d721d8d705c5a328` following the explicitly authorized PR #35 release. Vercel reported both custom domains verified; `evansjep.com` redirects 308 to `www.evansjep.com`. The prior apex-preferred proposal above is historical, not the observed routing. The live HTML still used the legacy Vercel URL, and the production metadata environment override was absent. Keep the current redirect direction and DNS unchanged.
+
+The review branch makes the verified www origin the source default, shares the exact origin allowlist between metadata and public share URLs, and retains both prior exact literals as compatibility overrides. It uses the existing identity for Open Graph, JSON-LD, sitemap, RSS, worksheets and public share links. The origin is never inferred from request headers and cannot authorize contact, accounts or other providers. Noindex rules and approved-only publication eligibility are unchanged. Legacy production-mode checks and an unset-origin official-domain fixture are both exercised in CI. Do not change hosted environment variables: the default needs none. No registrar transfer, DNS mutation, redirect change, provider writes, production promotion or main merge is authorized by this review.
+
+Upon separate release authorization and independent review, verify the current main SHA and rollback deployment, merge the exact candidate and stage its production build. Confirm canonical URL, Open Graph, JSON-LD, robots, sitemap, RSS, worksheet and share URLs use `https://www.evansjep.com` and that apex redirect, public navigation and hosted contact/identity denials remain intact. Keep the previous deployment available. Search Console property verification and sitemap submission require a separately authorized verified account; no indexation or search ranking is guaranteed.

@@ -79,3 +79,7 @@ visual and independent approval precede production release.
 ## Purposeful public experience (EJ-PUBLIC-EXPERIENCE-002)
 
 See the [experience and open-source qualification](docs/engineering/ej-public-experience-002.md). The homepage is a practical orientation and the only full site directory footer. Registered public sections receive context-specific closing chapters and canonical sharing where suitable. Appearance and motion controls remain in the navigation menu. No new live services or production promotion.
+
+## Official-domain origin reconciliation (EJ-OFFICIAL-ORIGIN-001)
+
+The verified custom apex redirects to `https://www.evansjep.com`, so the source now defaults to that exact HTTPS origin for metadata, sharing and exports. Explicit legacy/apex overrides remain available for tested compatibility. See [the domain release procedure](docs/operations/official-domain.md) and [engineering candidate](docs/engineering/ej-official-origin-001.md). Hosted contact, identity and payments remain gated; this review does not authorize production promotion.

@@ -1,13 +1,6 @@
-const legacyOrigin = "https://evansjep.vercel.app";
-const officialOrigin = "https://evansjep.com";
+import { resolveCanonicalOrigin } from "./canonical-origin.ts";
 
-// Deployment configuration, never derived from Host, forwarded headers or a
-// request parameter. Keep the existing public origin until an approved cutover.
-export function resolveCanonicalOrigin(configured: string | undefined) {
-  if (configured === undefined || configured === "") return legacyOrigin;
-  if (configured === legacyOrigin || configured === officialOrigin) return configured;
-  throw new Error("Invalid EJ_CANONICAL_ORIGIN; use an approved Evans Jep HTTPS origin.");
-}
+export { resolveCanonicalOrigin } from "./canonical-origin.ts";
 
 export const identity = {
   name: "Evans Jep",

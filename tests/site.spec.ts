@@ -2,7 +2,7 @@ import { navigationDisclosure } from "./helpers/navigation-disclosure";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const expectedOrigin = process.env.EJ_CANONICAL_ORIGIN || "https://evansjep.vercel.app";
+const expectedOrigin = process.env.EJ_CANONICAL_ORIGIN || "https://www.evansjep.com";
 
 const publicRoutes = [
   "/",
@@ -69,9 +69,8 @@ test("discovery documents and social imagery return the expected format", async 
   const sitemap = await (await request.get("/sitemap.xml")).text();
   for (const route of publicRoutes)
     expect(sitemap).toContain(`<loc>${expectedOrigin}${route}</loc>`);
-  const otherOrigin =
-    expectedOrigin === "https://evansjep.com" ? "https://evansjep.vercel.app" : "https://evansjep.com";
-  expect(sitemap).not.toContain(otherOrigin);
+  const alternateOrigins = ["https://www.evansjep.com", "https://evansjep.com", "https://evansjep.vercel.app"].filter((origin) => origin !== expectedOrigin);
+  for (const alternate of alternateOrigins) expect(sitemap).not.toContain(alternate);
   expect(sitemap).not.toContain("god-architect");
   expect(sitemap).not.toContain("/ventures</loc>");
   const rss = await request.get("/feed.xml");
@@ -79,7 +78,7 @@ test("discovery documents and social imagery return the expected format", async 
   const rssBody = await rss.text();
   expect(rssBody).toContain("<rss");
   expect(rssBody).toContain(`<link>${expectedOrigin}</link>`);
-  expect(rssBody).not.toContain(otherOrigin);
+  for (const alternate of alternateOrigins) expect(rssBody).not.toContain(alternate);
   const html = await home.text();
   expect(html).toContain(`property="og:url" content="${expectedOrigin}`);
   expect(html).toContain(`"url":"${expectedOrigin}"`);

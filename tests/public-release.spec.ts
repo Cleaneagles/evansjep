@@ -4,8 +4,8 @@ import { expect, test } from "@playwright/test";
 test.skip(process.env.EJ_PUBLIC_RELEASE_FIXTURE !== "1", "Disposable production-mode fixture only");
 
 test("public upgrade is available while unaccepted hosted operations fail closed", async ({ request, page }) => {
-  const origin = process.env.EJ_CANONICAL_ORIGIN || "https://evansjep.vercel.app";
-  const otherOrigin = origin === "https://evansjep.com" ? "https://evansjep.vercel.app" : "https://evansjep.com";
+  const origin = process.env.EJ_CANONICAL_ORIGIN || "https://www.evansjep.com";
+  const alternateOrigins = ["https://www.evansjep.com", "https://evansjep.com", "https://evansjep.vercel.app"].filter((candidate) => candidate !== origin);
   const routes = [
     "/", "/about", "/pectran", "/thinking", "/discover", "/engineering", "/journeys",
     "/start", "/start/website", "/studio", "/studio/website", "/services", "/services/websites",
@@ -21,8 +21,11 @@ test("public upgrade is available while unaccepted hosted operations fail closed
   expect(html).toContain(`rel="canonical" href="${origin}"`);
   expect(html).toContain(`property="og:url" content="${origin}"`);
   expect(html).toContain(`"url":"${origin}"`);
-  const service = await (await request.get("/services/websites")).text();
-  expect(service).toContain(`rel="canonical" href="${origin}/services/websites"`);
+  for (const route of ["/about", "/research", "/engineering", "/services", "/services/websites", "/discover"]) {
+    const body = await (await request.get(route)).text();
+    expect(body, route).toContain(`rel="canonical" href="${origin}${route}"`);
+    expect(body, route).toContain(`property="og:url" content="${origin}${route}"`);
+  }
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toContain("Allow: /");
   expect(robots).toContain(`Sitemap: ${origin}/sitemap.xml`);
@@ -30,16 +33,27 @@ test("public upgrade is available while unaccepted hosted operations fail closed
   expect(sitemap).toContain(`<loc>${origin}/services/websites</loc>`);
   expect(sitemap).not.toContain("/client-workspace");
   expect(sitemap).not.toContain("/account");
-  expect(sitemap).not.toContain(otherOrigin);
+  for (const alternate of alternateOrigins) expect(sitemap).not.toContain(alternate);
+  const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gu)];
+  expect(locations.length).toBeGreaterThan(10);
+  for (const [, location] of locations) expect(new URL(location).origin).toBe(origin);
   const rss = await (await request.get("/feed.xml")).text();
   expect(rss).toContain(`<link>${origin}</link>`);
-  expect(rss).not.toContain(otherOrigin);
+  for (const alternate of alternateOrigins) expect(rss).not.toContain(alternate);
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: {
+      writeText: async (url: string) => { sessionStorage.setItem("fixture-public-share", url); },
+    } });
+  });
+  await page.goto("/discover?q=synthetic-private-query&source=all");
+  await page.getByRole("button", { name: "Copy link" }).click();
+  expect(await page.evaluate(() => sessionStorage.getItem("fixture-public-share"))).toBe(`${origin}/discover`);
   await page.goto("/start/business");
   const downloadEvent = page.waitForEvent("download");
   await page.getByRole("button", { name: "Download worksheet" }).click();
   const worksheet = await readFile(await (await downloadEvent).path(), "utf8");
   expect(worksheet).toContain(`${origin}/collaboration/business`);
-  expect(worksheet).not.toContain(otherOrigin);
+  for (const alternate of alternateOrigins) expect(worksheet).not.toContain(alternate);
   await page.goto("/services");
   await expect(page.getByRole("link", { name: "Explore the project workspace" })).toHaveCount(0);
   await page.goto("/account");
