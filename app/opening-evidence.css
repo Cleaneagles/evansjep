@@ -82,6 +82,8 @@
 .ej-opening-store {
   grid-area: demo;
   min-width: 0;
+  min-inline-size: 0;
+  margin: 0;
   display: grid;
   gap: .85rem;
   padding: clamp(.85rem, 2vw, 1.4rem);
@@ -90,6 +92,7 @@
   border-radius: .35rem;
   color: #183940;
 }
+.ej-preview-legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ej-opening-store-header, .ej-opening-basket {
   display: flex;
   align-items: center;
@@ -110,8 +113,8 @@
 .ej-opening-product > div:last-child { display: grid; gap: .15rem; font-size: .93rem; line-height: 1.35; }
 .ej-opening-product > div:last-child span { color: #435154; font-size: .88rem; }
 .ej-opening-basket { border-top: 1px solid #ccd8d5; padding-top: .7rem; }
-.ej-opening-basket p { color: #183940; font-size: .85rem; display: grid; line-height: 1.35; }
-.ej-opening-basket p strong { font-size: 1rem; }
+.ej-opening-subtotal { color: #183940; font-size: .85rem; display: grid; line-height: 1.35; }
+.ej-opening-subtotal strong { font-size: 1rem; }
 .ej-opening-quantity { display: flex; align-items: center; gap: .65rem; font-variant-numeric: tabular-nums; font-weight: 650; }
 .ej-opening-quantity button {
   min-height: 44px;
@@ -165,7 +168,7 @@
   .home-experience .ej-selection-grid { grid-template-columns: minmax(0, 1fr); }
   .home-experience .ej-selection-feature { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "demo" "action"; gap: .8rem; }
   .home-experience .ej-selection-heading h2 { font-size: clamp(2.25rem, 9vw, 3.25rem); }
-  .home-experience .ej-selection-heading p { margin-top: .3rem; font-size: .93rem; }
+  .home-experience .ej-selection-heading .ej-selection-summary { margin-top: .3rem; font-size: .93rem; }
   .home-experience .ej-discovery .hero-orientation { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 24rem) {
