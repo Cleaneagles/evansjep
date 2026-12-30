@@ -42,16 +42,10 @@ export default function Home() {
           url: identity.url,
         }}
       />
-      <section className="home-portrait builder-hero" aria-labelledby="founder-name">
-        <CinematicBackground
-          poster={signatureMedia("purpose.webp")}
-          mobilePoster={signatureMedia("purpose-secondary.webp")}
-          movingPoster
-        />
+      <section className="home-portrait builder-hero ej-opening" aria-labelledby="founder-name">
         <div className="home-portrait-copy">
           <h1 id="founder-name">Where ideas take shape.</h1>
           <p>Explore engineering, research and practical resources to develop your capabilities and build something meaningful.</p>
-          <p className="builder-signature">Rooted in Christ.</p>
           <div className="home-actions">
             <Link className="home-button" href="#start-here">
               Find your starting point <Arrow />
@@ -60,23 +54,15 @@ export default function Home() {
               Biography <Arrow />
             </Link>
           </div>
+          <p className="builder-signature">Rooted in Christ.</p>
         </div>
-        <aside className="hero-orientation" aria-label="Begin exploring">
-          <h2>Find something to learn or build.</h2>
-          <search aria-label="Search public resources">
-          <form className="ej-home-search" action="/discover" method="get">
-            <label htmlFor="home-resource-query">Search lessons, projects and services</label>
-            <div className="ej-home-search-input">
-              <input id="home-resource-query" type="search" name="q" maxLength={160} placeholder="Try “online store”" />
-              <button type="submit" aria-label="Find resources"><span className="ej-search-symbol" aria-hidden="true" /></button>
-            </div>
-          </form>
-          </search>
-          <Link href="/engineering"><span>Learn a concept</span><Arrow /></Link>
-          <Link href="/studio"><span>Practice a skill</span><Arrow /></Link>
-          <Link href="/research"><span>Investigate a question</span><Arrow /></Link>
-          <Link href="/services"><span>Get professional project support</span><Arrow /></Link>
-        </aside>
+        <div className="ej-opening-visual">
+          <CinematicBackground
+            poster={signatureMedia("purpose.webp")}
+            mobilePoster={signatureMedia("purpose-secondary.webp")}
+            movingPoster
+          />
+        </div>
       </section>
 
       <HomeEditorialSelection />
@@ -114,6 +100,25 @@ export default function Home() {
           ))}
         </ul>
       </section>
+
+      <div className="ej-discovery">
+        <aside className="hero-orientation" aria-label="Begin exploring">
+          <h2>Find something to learn or build.</h2>
+          <search aria-label="Search public resources">
+          <form className="ej-home-search" action="/discover" method="get">
+            <label htmlFor="home-resource-query">Search lessons, projects and services</label>
+            <div className="ej-home-search-input">
+              <input id="home-resource-query" type="search" name="q" maxLength={160} placeholder="Try “online store”" />
+              <button type="submit" aria-label="Find resources"><span className="ej-search-symbol" aria-hidden="true" /></button>
+            </div>
+          </form>
+          </search>
+          <Link href="/engineering"><span>Learn a concept</span><Arrow /></Link>
+          <Link href="/studio"><span>Practice a skill</span><Arrow /></Link>
+          <Link href="/research"><span>Investigate a question</span><Arrow /></Link>
+          <Link href="/services"><span>Get professional project support</span><Arrow /></Link>
+        </aside>
+      </div>
 
       <aside className="home-commercial" aria-labelledby="home-commercial-title">
         <div className="home-commercial-intro">
