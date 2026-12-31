@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import NextImage from "next/image";
 import { type ChangeEvent, useEffect, useMemo, useState } from "react";
 import { type BrandDraft, type BrandIdentityKey, type BrandBriefKey, type BrandColorKey, type BrandMark, type BrandTypography, brandBriefFields, brandColorFields, brandContrastRows, brandFileName, brandFonts, brandIdentityFields, brandIssues, brandMarkNames, brandMarks, brandPalettes, brandProjectBytes, brandTypography, brandVisualReady, createBrandDraft, readBrandDraft, validBrandColor } from "@/lib/brand-kit";
 import { type BrandAssetType, brandAssetNames, brandAssetSvg, brandSvgDataUri, buildBrandArchive } from "@/lib/brand-kit-assets";
@@ -45,7 +46,7 @@ export function BrandIdentityBuilder() {
   const active = prepared?.draft === draft ? prepared : null;
   useEffect(() => {
     const files = active?.files;
-    return () => { files?.forEach(({ url }) => URL.revokeObjectURL(url)); };
+    return () => { for (const file of files || []) URL.revokeObjectURL(file.url); };
   }, [active]);
 
   const issues = useMemo(() => brandIssues(draft), [draft]);
@@ -151,7 +152,7 @@ export function BrandIdentityBuilder() {
       </section>
       <section id="brand-preview" className={styles.section} aria-labelledby="brand-preview-heading">
         <div className={styles.sectionOpening}><h2 id="brand-preview-heading">See the actual artwork.</h2><p>The preview renders the same editable vector assets you can take with you. The export also includes monochrome, standalone mark and favicon files.</p></div>
-        {previews.length ? <div className={styles.brandPreviewGrid}>{previews.map(({ type, src }) => <figure className={styles.brandArtwork} key={type}><img src={src} alt={`${draft.identity.name} — ${brandAssetNames[type]}`} /><figcaption>{brandAssetNames[type]}</figcaption></figure>)}</div> : <p className={styles.panel}>Enter your brand name, valid initials and colour values to generate the artwork.</p>}
+        {previews.length ? <div className={styles.brandPreviewGrid}>{previews.map(({ type, src }) => <figure className={styles.brandArtwork} key={type}><NextImage unoptimized src={src} width={type === "avatar" ? 1024 : 1200} height={type === "avatar" ? 1024 : type === "social-card" ? 630 : 300} alt={`${draft.identity.name} — ${brandAssetNames[type]}`} /><figcaption>{brandAssetNames[type]}</figcaption></figure>)}</div> : <p className={styles.panel}>Enter your brand name, valid initials and colour values to generate the artwork.</p>}
         {contrast && <div className={styles.brandSpecimen} style={{ backgroundColor: draft.colors.surface, color: draft.colors.ink }}><p>Typography specimen</p><h3 style={{ fontFamily: brandFonts[draft.typography].heading, color: draft.colors.primary }}>{draft.identity.name.trim() || "Your brand name"}</h3><p style={{ fontFamily: brandFonts[draft.typography].body }}>{draft.identity.tagline.trim() || "Make your message clear and consistent."}</p></div>}
       </section>
       <section id="brand-files" className={styles.section} aria-labelledby="brand-files-heading">
