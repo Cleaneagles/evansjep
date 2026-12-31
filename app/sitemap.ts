@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "/products/business-launch-kit",
       "/products/commerce-launch-kit",
       "/products/brand-identity-kit",
+      "/products/marketing-launch-kit",
       "/templates",
       ...websiteTemplates.map(({ id }) => `/templates/${id}`),
       "/services",

@@ -123,3 +123,14 @@ CSV and project JSON form a thirteen-file ZIP; two high-resolution PNGs are
 prepared locally alongside it. The starter does not guarantee exclusivity,
 name rights or trademark clearance. No new dependency or external account is
 required. See [product acceptance](docs/engineering/ej-product-004-brand-identity-kit.md).
+
+### Digital Marketing & Content Launch Kit (EJ-PRODUCT-005)
+
+The marketing kit at `/products/marketing-launch-kit` joins a real campaign
+brief to up to fourteen editable scheduled content slots, channel-specific
+UTM links, local copy assembly, manual budget and performance calculations,
+and a ten-file downloadable ZIP. The package includes an offline dashboard,
+calendar CSV/ICS, captions, links, performance CSV and reusable project JSON.
+It never publishes, measures visits, sends messages or spends money. No new
+dependency or external account is required. See [product acceptance and
+measurement boundaries](docs/engineering/ej-product-005-marketing-launch-kit.md).

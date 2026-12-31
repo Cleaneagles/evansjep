@@ -9,7 +9,7 @@ test("public upgrade is available while unaccepted hosted operations fail closed
   const routes = [
     "/", "/about", "/pectran", "/thinking", "/discover", "/engineering", "/journeys",
     "/start", "/start/website", "/studio", "/studio/website", "/services", "/services/websites",
-    "/products", "/products/business-launch-kit", "/products/commerce-launch-kit", "/products/brand-identity-kit",
+    "/products", "/products/business-launch-kit", "/products/commerce-launch-kit", "/products/brand-identity-kit", "/products/marketing-launch-kit",
     "/templates", "/templates/service-business", "/templates/creative-portfolio", "/templates/organization",
     "/books", "/my-library", "/community", "/collaboration", "/contact", "/media",
   ];
@@ -23,7 +23,7 @@ test("public upgrade is available while unaccepted hosted operations fail closed
   expect(html).toContain(`rel="canonical" href="${origin}"`);
   expect(html).toContain(`property="og:url" content="${origin}"`);
   expect(html).toContain(`"url":"${origin}"`);
-  for (const route of ["/about", "/research", "/engineering", "/services", "/services/websites", "/discover", "/products", "/products/business-launch-kit", "/products/commerce-launch-kit", "/products/brand-identity-kit", "/templates", "/templates/service-business", "/templates/creative-portfolio", "/templates/organization"]) {
+  for (const route of ["/about", "/research", "/engineering", "/services", "/services/websites", "/discover", "/products", "/products/business-launch-kit", "/products/commerce-launch-kit", "/products/brand-identity-kit", "/products/marketing-launch-kit", "/templates", "/templates/service-business", "/templates/creative-portfolio", "/templates/organization"]) {
     const body = await (await request.get(route)).text();
     expect(body, route).toContain(`rel="canonical" href="${origin}${route}"`);
     expect(body, route).toContain(`property="og:url" content="${origin}${route}"`);
@@ -33,7 +33,7 @@ test("public upgrade is available while unaccepted hosted operations fail closed
   expect(robots).toContain(`Sitemap: ${origin}/sitemap.xml`);
   const sitemap = await (await request.get("/sitemap.xml")).text();
   expect(sitemap).toContain(`<loc>${origin}/services/websites</loc>`);
-  for (const path of ["/products", "/products/business-launch-kit", "/products/commerce-launch-kit", "/products/brand-identity-kit", "/templates", "/templates/service-business", "/templates/creative-portfolio", "/templates/organization"]) expect(sitemap).toContain(`<loc>${origin}${path}</loc>`);
+  for (const path of ["/products", "/products/business-launch-kit", "/products/commerce-launch-kit", "/products/brand-identity-kit", "/products/marketing-launch-kit", "/templates", "/templates/service-business", "/templates/creative-portfolio", "/templates/organization"]) expect(sitemap).toContain(`<loc>${origin}${path}</loc>`);
   expect(sitemap).not.toContain("/client-workspace");
   expect(sitemap).not.toContain("/account");
   for (const alternate of alternateOrigins) expect(sitemap).not.toContain(alternate);

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { pageMetadata } from "@/lib/metadata";
 import styles from "./products.module.css";
 
-export const metadata = pageMetadata("Digital products and launch kits", "Practical original tools to shape a brand, plan a business, create a website and launch a product catalogue you own.", "/products");
+export const metadata = pageMetadata("Digital products and launch kits", "Practical original tools to shape a brand, plan a business, create a website, launch a catalogue and plan measurable campaigns.", "/products");
 
 export default function ProductsPage() {
   return (
@@ -42,6 +42,13 @@ export default function ProductsPage() {
             <p>Define your audience and promise, choose a visual system and generate usable brand artwork from your own identity details.</p>
             <ul><li>Editable SVG logos, avatar, favicon and social card</li><li>Contrast-tested colour and typography tokens</li><li>Private positioning brief, offline guidelines and PNG downloads</li></ul>
             <Link className={styles.primary} href="/products/brand-identity-kit">Open Brand Identity Launch Kit</Link>
+          </article>
+          <article className={styles.card}>
+            <p className={styles.eyebrow}>Digital Marketing &amp; Content Launch Kit · Free starter</p>
+            <h3>Turn your message into a measurable campaign.</h3>
+            <p>Build a campaign brief and editable content calendar, write your posts, generate tracking links and record results from your own channels.</p>
+            <ul><li>14 editable content slots and tracking-link builder</li><li>Budget, cost, conversion and revenue-per-ad-spend calculations</li><li>Importable calendar and offline campaign files</li></ul>
+            <Link className={styles.primary} href="/products/marketing-launch-kit">Open Digital Marketing &amp; Content Launch Kit</Link>
           </article>
         </div>
       </section>
