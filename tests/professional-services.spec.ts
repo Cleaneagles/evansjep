@@ -32,6 +32,7 @@ test("professional service catalogue, detail pages and roadmap connections resol
     await page.goto(`/services/${id}`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     await expect(page.getByRole("button", { name: "Review enquiry draft" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Quick brief" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Scope boundaries" })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
     expect(sitemap).toContain(`/services/${id}</loc>`);
@@ -61,7 +62,10 @@ test("quotation draft validates, reviews, downloads, edits and does not submit o
   await expect(brief).toContainText("Church or faith organization");
   await expect(brief).toContainText("NGN 100000-200000 (fictional)");
   await expect(brief).toContainText("not a quotation, agreement, order");
-  await expect(page.getByRole("region", { name: "Send for review" })).toContainText("Direct correspondence is currently unavailable");
+  const correspondence = page.getByRole("region", { name: "Send for review" });
+  await expect(correspondence).toContainText("The website contact form is currently unavailable");
+  await expect(correspondence.getByRole("link", { name: "Contact Evans Jep by email" })).toHaveAttribute("href", "/contact");
+  await expect(correspondence.getByRole("link", { name: "Open email app" })).toHaveAttribute("href", "mailto:hello@evansjep.com");
   await expect(page.getByRole("button", { name: "Send message" })).toHaveCount(0);
   const file = page.waitForEvent("download");
   await page.getByRole("button", { name: "Download enquiry", exact: true }).click();
@@ -97,7 +101,13 @@ test("quick enquiry requires only the essentials and optional scope stays privat
   let posts = 0;
   page.on("request", (request) => { if (request.method() === "POST" && request.url().includes("/api/contact")) posts += 1; });
   await page.setViewportSize({ width: 320, height: 844 });
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: {
+      writeText: async (value: string) => { Reflect.set(window, "__fixtureCopiedEnquiry", value); },
+    } });
+  });
   await page.goto("/services/commerce");
+  await expect(page.getByRole("link", { name: "Open email app" })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Quick brief" })).toBeVisible();
   await expect(page.getByLabel("Project title")).toHaveCount(0);
   await expect(page.getByLabel("Additional context (optional)")).not.toBeVisible();
@@ -111,7 +121,21 @@ test("quick enquiry requires only the essentials and optional scope stays privat
   await expect(brief).toContainText("Quick project enquiry");
   await expect(brief).toContainText("To be clarified together");
   await expect(brief).toContainText("Need a scoped quotation first");
-  await expect(page.getByRole("region", { name: "Send for review" })).toContainText("Your draft has not been submitted.");
+  const correspondence = page.getByRole("region", { name: "Send for review" });
+  await expect(correspondence).toContainText("Your draft has not been submitted.");
+  await expect(correspondence).toContainText("hello@evansjep.com");
+  await expect(correspondence.getByRole("link", { name: "Open email app" })).toHaveAttribute("href", "mailto:hello@evansjep.com");
+  await expect(correspondence.getByRole("link", { name: "Contact Evans Jep by email" })).toHaveAttribute("href", "/contact");
+  await page.getByRole("button", { name: "Copy enquiry", exact: true }).click();
+  const reviewedText = await brief.textContent();
+  expect(reviewedText).toBeTruthy();
+  await expect.poll(() => page.evaluate(() => Reflect.get(window, "__fixtureCopiedEnquiry"))).toBe(reviewedText);
+  const downloaded = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download enquiry", exact: true }).click();
+  const download = await downloaded;
+  expect(download.suggestedFilename()).toBe("evans-jep-commerce-enquiry.txt");
+  expect(await readFile(await download.path(), "utf8")).toBe(reviewedText);
+  // Inspect the mailto href without opening a real email client or sending anything.
   await page.getByRole("button", { name: "Edit requirements" }).click();
   await page.getByText("Include scope or context (optional)", { exact: true }).click();
   await page.getByRole("checkbox", { name: "Product catalogue or storefront" }).check();
@@ -135,9 +159,17 @@ test("service surfaces pass automated light and dark accessibility checks", asyn
       let result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
       expect(result.violations, `${route} ${colorScheme}`).toEqual([]);
       if (route.endsWith("websites")) {
+        await page.getByLabel("What should the project achieve?").fill("A fictional website with accessible public information.");
+        await page.getByLabel("Preferred timeframe").selectOption("flexible");
+        await page.getByLabel("Budget status").selectOption("review");
+        await page.getByRole("checkbox", { name: /I confirm that this draft is non-confidential/ }).check();
+        await page.getByRole("button", { name: "Review enquiry draft" }).click();
+        result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+        expect(result.violations, `quick review ${colorScheme}`).toEqual([]);
+        await page.getByRole("button", { name: "Edit requirements" }).click();
         await fillWebsiteDraft(page);
         result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
-        expect(result.violations, `review ${colorScheme}`).toEqual([]);
+        expect(result.violations, `detailed review ${colorScheme}`).toEqual([]);
       }
     }
   }

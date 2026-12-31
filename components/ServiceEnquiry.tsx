@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ContactForm } from "@/components/ContactForm";
+import { publicContact } from "@/lib/public-contact";
 import { audienceOptions, budgetOptions, buildQuickServiceBrief, buildServiceBrief, draftLimits, emptyServiceDraft, onboardingChecklist, requestOptions, stageOptions, timelineOptions, type ProfessionalService, type ServiceDraft } from "@/lib/professional-services";
 import styles from "@/app/studio/studio.module.css";
 import serviceStyles from "@/app/services/services.module.css";
@@ -153,8 +154,12 @@ export function ServiceEnquiry({ service, correspondenceAvailable }: { service: 
               </>
             ) : (
               <>
-                <p>Direct correspondence is currently unavailable on this deployment. Your draft has not been submitted. You may download or copy it, then use the contact channel when it is available.</p>
-                <Link href="/contact" className={styles.resource}>Check contact availability</Link>
+                <p>The website contact form is currently unavailable. Your draft has not been submitted.</p>
+                <p>Copy or download your enquiry, then open your email application. Paste the draft or attach the downloaded file, review the message, and choose whether to send it to {publicContact.email}. No response time or acceptance is guaranteed.</p>
+                <div className={styles.controls}>
+                  <a href={publicContact.href} className={styles.primary}>Open email app</a>
+                  <Link href="/contact" className={styles.resource}>Contact Evans Jep by email</Link>
+                </div>
               </>
             )}
             <Link href="/privacy" className={styles.resource}>How your information is handled</Link>

@@ -91,3 +91,19 @@ test("quick brief validates canonical scope, explicit budget status and non-conf
   assert.match(enriched.message, /NGN 100000–200000/);
   assert.ok(enriched.message.length <= SERVICE_MESSAGE_LIMIT);
 });
+
+
+test("every registered service supports a quick brief and a complete bounded optional scope", () => {
+  for (const service of professionalServices) {
+    const essentials = { ...emptyServiceDraft, outcome: "A fictional outcome for initial discussion and review.", timeline: "flexible", budget: "undecided", acknowledged: true };
+    const quick = buildQuickServiceBrief(service.id, essentials);
+    assert.ok(quick.ok, service.id);
+    assert.ok(quick.message.includes(`Service: ${service.title}`));
+    assert.ok(quick.message.includes("To be clarified together"));
+    const complete = buildQuickServiceBrief(service.id, { ...essentials, context: "x".repeat(draftLimits.context), outcome: "y".repeat(draftLimits.outcome), scope: service.scope.map((option) => option.id), budget: "range", budgetRange: "NGN 100000–200000 (synthetic)" });
+    assert.ok(complete.ok, service.id);
+    assert.ok(complete.message.length <= SERVICE_MESSAGE_LIMIT);
+    for (const option of service.scope) assert.ok(complete.message.includes(`- ${option.label}`));
+    assert.ok(onboardingChecklist(service, complete.message).includes(service.boundaries));
+  }
+});
