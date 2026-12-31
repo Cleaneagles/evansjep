@@ -1,5 +1,7 @@
 # EJ-006G.11 — official domain readiness
 
+> **Current candidate:** follow the final observed production reconciliation below. The earlier apex-preferred plan is retained only as historical context; the present candidate uses www as the canonical default, with apex → www routing unchanged. No DNS or hosting change is authorized.
+
 ## Scope and authority
 
 The owner reports purchase of `evansjep.com` through Spaceship on 29 December

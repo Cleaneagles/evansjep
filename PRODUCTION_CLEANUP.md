@@ -1,5 +1,7 @@
 # Production Cleanup Summary — evansjep.com
 
+> **Historical snapshot (26 June 2026).** This record documents an earlier repository state, not current launch readiness. Its route counts, technical claims, former venture references and configuration are superseded; the former `lib/site-config.ts` module was retired in EJ-LAUNCH-010. Current identity authority is `lib/identity.ts`, `lib/public-profiles.ts` and `lib/public-contact.ts`. Use the current README and operations runbook for release decisions.
+
 **Status:** ✅ **PRODUCTION READY**  
 **Date:** 2026-06-26  
 **Build:** Clean | TypeScript: ✓ | Next.js: ✓ | All Routes Static

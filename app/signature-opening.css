@@ -16,8 +16,8 @@
 }
 .page-shell:has(.ej-signature-opening) .masthead :is(a, summary) { color: #171b1c; }
 .page-shell:has(.ej-signature-opening) .masthead .ej-wordmark {
-  font-weight: 550;
-  letter-spacing: -.04em;
+  font-weight: 750;
+  letter-spacing: -.045em;
   font-size: clamp(1.3rem, 2.2vw, 1.75rem);
 }
 .page-shell:has(.ej-signature-opening) .masthead .desktop-nav > a { font-weight: 500; }
