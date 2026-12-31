@@ -2,7 +2,7 @@ import Link from "next/link";
 import { pageMetadata } from "@/lib/metadata";
 import styles from "./products.module.css";
 
-export const metadata = pageMetadata("Digital products and launch kits", "Practical original tools to help you plan a business and create a website you own.", "/products");
+export const metadata = pageMetadata("Digital products and launch kits", "Practical original tools to plan a business, create a website and launch a product catalogue you own.", "/products");
 
 export default function ProductsPage() {
   return (
@@ -28,6 +28,13 @@ export default function ProductsPage() {
             <p>Define your audience, offer and validation test. Compare your own sales and cost assumptions, calculate break-even and cash flow, then take the files with you.</p>
             <ul><li>Editable business plan and evidence record</li><li>Three financial scenarios and 12-month cash flows</li><li>Launch checklist and spreadsheet-ready CSVs</li></ul>
             <Link className={styles.primary} href="/products/business-launch-kit">Open Business Launch Kit</Link>
+          </article>
+          <article className={styles.card}>
+            <p className={styles.eyebrow}>Digital Commerce Launch Kit · Free starter</p>
+            <h3>Put your products in a working storefront.</h3>
+            <p>Create a catalogue with your own products, prices and inventory. Test a usable basket, understand costs privately, and publish your own independent store when ready.</p>
+            <ul><li>Responsive catalogue and stock-capped basket</li><li>Private inventory, contribution and margin calculations</li><li>Offline storefront and order-request workflow</li></ul>
+            <Link className={styles.primary} href="/products/commerce-launch-kit">Open Digital Commerce Launch Kit</Link>
           </article>
         </div>
       </section>

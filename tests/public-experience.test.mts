@@ -3,7 +3,7 @@ import test from "node:test";
 import { fixedEndings, publicShareUrl, registeredDetailFamily, resolveEnding } from "../lib/page-endings.ts";
 
 const origin = "https://www.evansjep.com";
-const registered = { "/engineering/architecture": "learning", "/start/business": "roadmap", "/templates/service-business": "practice", "/products/business-launch-kit": "practice" } as const;
+const registered = { "/engineering/architecture": "learning", "/start/business": "roadmap", "/templates/service-business": "practice", "/products/business-launch-kit": "practice", "/products/commerce-launch-kit": "practice" } as const;
 
 test("every public closing chapter provides a prompt and relevant next steps without self-links", () => {
   for (const path of Object.keys(fixedEndings)) {
@@ -27,6 +27,8 @@ test("only exact registered detail routes may share a canonical link", () => {
   assert.equal(publicShareUrl(origin, "/templates/service-business", registered), origin + "/templates/service-business");
   assert.equal(publicShareUrl(origin, "/templates/unknown", registered), undefined);
   assert.equal(publicShareUrl(origin, "/products/business-launch-kit", registered), `${origin}/products/business-launch-kit`);
+  assert.equal(publicShareUrl(origin, "/products/commerce-launch-kit", registered), `${origin}/products/commerce-launch-kit`);
+  assert.equal(publicShareUrl(origin, "/products/commerce-launch-kit?draft=private", registered), undefined);
   assert.equal(publicShareUrl(origin, "/products/unknown", registered), undefined);
   assert.equal(publicShareUrl(origin, "/products/business-launch-kit?draft=private", registered), undefined);
   for (const path of ["/account", "/my-library", "/client-workspace", "/administration", "/api/contact", "/editorial-library", "/discover?q=private", "/about#private", "//example.com", "/contact", "/services"]) {

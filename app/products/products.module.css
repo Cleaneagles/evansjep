@@ -68,3 +68,7 @@
   .primary, .secondary { width: 100%; justify-self: stretch; }
   .fileButtons { display: grid; }
 }
+.commercePreviewCanvas { min-width: 0; background: #e6eeed; padding: clamp(.4rem, 2vw, 1rem); display: grid; justify-items: center; }
+.commercePreviewFrame, .commercePreviewPhone { display: block; width: 100%; height: min(48rem, 80vh); min-height: 26rem; border: 1px solid #708583; background: #fff; }
+.commercePreviewPhone { max-width: 390px; }
+.secondary:disabled, .primary:disabled { cursor: not-allowed; opacity: .65; }
