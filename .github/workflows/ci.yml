@@ -74,7 +74,7 @@ jobs:
 
   official-domain-fixture:
     name: Disposable official-domain production fixture
-    if: github.ref == 'refs/heads/main' || github.head_ref == 'review/ej-official-origin-001' || (github.head_ref == 'review/ej-public-experience-002' || github.head_ref == 'review/ej-public-experience-003')
+    if: github.ref == 'refs/heads/main' || github.head_ref == 'review/ej-official-origin-001' || (github.head_ref == 'review/ej-public-experience-002' || github.head_ref == 'review/ej-public-experience-003') || github.head_ref == 'review/ej-digital-products-005'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
