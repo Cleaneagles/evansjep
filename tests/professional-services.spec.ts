@@ -60,7 +60,9 @@ test("quotation draft validates, reviews, downloads, edits and does not submit o
   await expect(brief).toContainText("Church or faith organization");
   await expect(brief).toContainText("NGN 100000-200000 (fictional)");
   await expect(brief).toContainText("not a quotation, agreement, order");
-  await expect(page.getByRole("region", { name: "Send for review" })).toContainText("Direct correspondence is currently unavailable");
+  const correspondence = page.getByRole("region", { name: "Send for review" });
+  await expect(correspondence).toContainText("The website contact form is currently unavailable");
+  await expect(correspondence.getByRole("link", { name: "Contact Evans Jep by email" })).toHaveAttribute("href", "/contact");
   await expect(page.getByRole("button", { name: "Send message" })).toHaveCount(0);
   const file = page.waitForEvent("download");
   await page.getByRole("button", { name: "Download enquiry", exact: true }).click();

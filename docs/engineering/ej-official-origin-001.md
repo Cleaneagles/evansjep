@@ -20,3 +20,10 @@ The current six-service catalogue and locally generated project brief already su
 4. After founder approval, measure only aggregate funnel outcomes and verified real lead response with appropriate privacy safeguards. Do not fabricate clients, testimonials, earnings, prices or availability.
 
 No external correspondence, provider configuration, search-account access or live customer data is included in this change.
+
+## EJ-LAUNCH-008 — 31 December 2026 reconciliation
+
+- Main advanced to `c6888d7fa7b6b723a7c5ce9efb0e99485444663b` through merged PR #41. The public domain still pointed at the previously approved deployment, and PR #41 had no recorded independent approval. Its promotion remains withheld at the founder's direction. This review branch incorporates current **source**, not a claim that PR #41 is publicly served.
+- Compare all changed paths against the common baseline; the 16 origin files and 18 identity/correspondence files from #41 are disjoint. Preserve both sets; no history rewrite or main mutation.
+- The production-mode fixture now checks the four official profile links, matching Person sameAs and canonical URL, exact direct email, unavailable hosted contact form, and PECTRAN separation under both legacy and default www origins. It uses only the existing disposable fixture; no real email, account or provider action.
+- Repeated focused Node 24 origin, share and worksheet tests locally: 9/9 passed. Full CI on the reconciled exact head, independent review, separate founder release approval and PR #41 promotion/order remain required. This work does not authorize merging or deploying #39.

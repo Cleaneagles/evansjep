@@ -54,6 +54,35 @@ test("public upgrade is available while unaccepted hosted operations fail closed
   const worksheet = await readFile(await (await downloadEvent).path(), "utf8");
   expect(worksheet).toContain(`${origin}/collaboration/business`);
   for (const alternate of alternateOrigins) expect(worksheet).not.toContain(alternate);
+  // The official-origin migration must preserve the approved identity and
+  // direct correspondence introduced by PR #41, even in production mode.
+  const profiles = [
+    ["GitHub", "https://github.com/evansjep"],
+    ["YouTube", "https://www.youtube.com/@realevansjep"],
+    ["TikTok", "https://www.tiktok.com/@evansjep"],
+    ["Reddit", "https://www.reddit.com/user/evansjep/"],
+  ] as const;
+  for (const route of ["/", "/about"]) {
+    await page.goto(route);
+    const group = page.getByRole("navigation", { name: "Official profiles" });
+    await expect(group).toHaveCount(1);
+    await expect(group.getByRole("link")).toHaveCount(profiles.length);
+    for (const [name, href] of profiles) {
+      await expect(group.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
+    }
+  }
+  await page.goto("/");
+  const jsonLd = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const person = jsonLd.map((value) => JSON.parse(value)).find((value) => value["@type"] === "Person");
+  expect(person?.url).toBe(origin);
+  expect(person?.sameAs).toEqual(profiles.map(([, href]) => href));
+  await page.goto("/contact");
+  const correspondence = page.getByRole("region", { name: "Email Evans Jep" });
+  await expect(correspondence.getByRole("link", { name: "hello@evansjep.com", exact: true })).toHaveAttribute("href", "mailto:hello@evansjep.com");
+  await expect(page.getByRole("button", { name: "Send message" })).toHaveCount(0);
+  await page.goto("/pectran");
+  await expect(page.locator('a[href="mailto:hello@evansjep.com"]')).toHaveCount(0);
+  await expect(page.getByRole("navigation", { name: "Official profiles" })).toHaveCount(0);
   await page.goto("/services");
   await expect(page.getByRole("link", { name: "Explore the project workspace" })).toHaveCount(0);
   await page.goto("/account");

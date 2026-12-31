@@ -134,8 +134,8 @@ export function ServiceEnquiry({ service, correspondenceAvailable }: { service: 
               </>
             ) : (
               <>
-                <p>Direct correspondence is currently unavailable on this deployment. Your draft has not been submitted. You may download or copy it, then use the contact channel when it is available.</p>
-                <Link href="/contact" className={styles.resource}>Check contact availability</Link>
+                <p>The website contact form is currently unavailable. Your draft has not been submitted. Copy or download it, then use the official email on the contact page to send it yourself.</p>
+                <Link href="/contact" className={styles.resource}>Contact Evans Jep by email</Link>
               </>
             )}
             <Link href="/privacy" className={styles.resource}>How your information is handled</Link>
