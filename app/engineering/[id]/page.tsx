@@ -64,6 +64,7 @@ export default async function LessonPage({ params }: Props) {
           <StorefrontDownload />
           <h3>Build beyond this demo</h3>
           <p>Replace the sample catalogue, choose a real content and inventory model, then design server-side validation, accessibility, payment authorization and delivery. The starter deliberately implements none of these live commerce capabilities.</p>
+          <Link href="/products/commerce-launch-kit">Build a storefront with your own products and inventory</Link>
           <Link href="/templates">Customize a real website starter</Link>
           <Link href="/studio/website">Prepare a website project brief</Link>
           <Link href="/services/commerce">Explore professional commerce development</Link>

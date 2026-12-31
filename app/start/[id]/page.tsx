@@ -32,6 +32,8 @@ export default async function StartingPointPage({ params }: Props) {
         <p>{point.introduction}</p>
         {point.id === "website" && <Link href="/templates">Explore the Website Launch Kit</Link>}
         {point.id === "business" && <Link href="/products/business-launch-kit">Open the Business Launch Kit</Link>}
+        {point.id === "business" && <Link href="/products/commerce-launch-kit">Build a working product catalogue</Link>}
+        {(point.id === "website" || point.id === "business") && <Link href="/products/brand-identity-kit">Create your brand identity</Link>}
       </header>
       <RoadmapPlanner key={point.id} point={point} origin={identity.url} serviceHref={service ? `/services/${service.id}` : undefined} />
     </main>

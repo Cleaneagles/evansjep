@@ -103,3 +103,23 @@ Amounts are estimates entered by the visitor; exported CSVs are value
 snapshots, not live workbook formulas. It requires no new dependencies,
 account, payment, hosted storage or backend. See the
 [product acceptance and model boundaries](docs/engineering/ej-product-002-business-launch-kit.md).
+
+### Digital Commerce Launch Kit (EJ-PRODUCT-003)
+
+The commerce kit at `/products/commerce-launch-kit` builds a genuine standalone
+catalogue from up to eight user-provided products. It includes a responsive
+storefront, interactive stock-capped basket, local order-request download, private
+inventory and margin calculations, editable project JSON and spreadsheet-ready
+inventory CSV. No live checkout, customer records or inventory synchronization
+is introduced. See [product acceptance and boundaries](docs/engineering/ej-product-003-commerce-launch-kit.md).
+
+### Brand Identity Launch Kit (EJ-PRODUCT-004)
+
+The brand kit at `/products/brand-identity-kit` produces genuinely usable
+brand artwork from visitor-supplied public identity details, a selected
+starter mark and customizable colours and fonts. A private positioning brief,
+contrast checks, seven editable SVG assets, offline guidelines, design tokens,
+CSV and project JSON form a thirteen-file ZIP; two high-resolution PNGs are
+prepared locally alongside it. The starter does not guarantee exclusivity,
+name rights or trademark clearance. No new dependency or external account is
+required. See [product acceptance](docs/engineering/ej-product-004-brand-identity-kit.md).
