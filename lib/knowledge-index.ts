@@ -6,6 +6,7 @@ import { publications, publicationPath, collectionNames } from "./publications";
 import { researchInquiries } from "./research-inquiries";
 import { professionalServices } from "./professional-services";
 import { studioProjects } from "./practice-studio";
+import { websiteTemplates } from "./website-kit";
 import { startingPoints } from "./starting-points";
 import type { KnowledgeResource } from "./knowledge-search";
 
@@ -30,6 +31,7 @@ export function publicKnowledge(): KnowledgeResource[] {
     ["Enterprise ecosystem", "Institutional direction and approved venture records", "/enterprise"],
     ["Impact & Legacy", "Documented contributions and long-term aspirations", "/impact"],
     ["Learning Journeys", "Structured technical learning", "/journeys"],
+    ["Website Launch Kit", "Customize and download real responsive offline website starters and launch guidance", "/templates"],
     ["Practice Studio", "Guided applied projects, worked examples and project briefs", "/studio"],
     ["Professional Services", "Project development services and structured project enquiry preparation", "/services"],
     ["Living Knowledge Archive", "Approved public records", "/archive"],
@@ -50,6 +52,9 @@ export function publicKnowledge(): KnowledgeResource[] {
     })),
     ...studioProjects.map<KnowledgeResource>((project) => ({
       id: `practice:${project.id}`, title: project.title, description: project.description, category: "Practice project", source: "platform", kind: "destination", href: `/studio/${project.id}`,
+    })),
+    ...websiteTemplates.map<KnowledgeResource>((template) => ({
+      id: `template:${template.id}`, title: template.name, description: template.description, category: "Website template", source: "platform", kind: "destination", href: `/templates/${template.id}`,
     })),
     ...startingPoints.map<KnowledgeResource>((point) => ({
       id: `roadmap:${point.id}`, title: point.title, description: point.introduction, category: "Practical roadmap", source: "platform", kind: "destination", href: `/start/${point.id}`,

@@ -83,3 +83,11 @@ See the [experience and open-source qualification](docs/engineering/ej-public-ex
 ## Official-domain origin reconciliation (EJ-OFFICIAL-ORIGIN-001)
 
 The verified custom apex redirects to `https://www.evansjep.com`, so the source now defaults to that exact HTTPS origin for metadata, sharing and exports. Explicit legacy/apex overrides remain available for tested compatibility. See [the domain release procedure](docs/operations/official-domain.md) and [engineering candidate](docs/engineering/ej-official-origin-001.md). Hosted contact, identity and payments remain gated; this review does not authorize production promotion.
+
+### Website Launch Kit (EJ-PRODUCT-001)
+
+The `/templates` catalogue offers three original, editable static website
+starters. Each template has a sandboxed live preview and exports a complete
+offline ZIP (HTML/CSS, reusable project JSON, a tailored brief and a launch
+guide). Drafts stay in page memory. No account, backend, hosting, checkout or
+new dependency is required. See [product acceptance](docs/engineering/ej-product-001-website-launch-kit.md).

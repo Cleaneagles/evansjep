@@ -39,6 +39,7 @@ export default async function ServiceDetail({ params }: Props) {
         <h1>{service.title}</h1>
         <p>{service.description}</p>
         <Link href="#project-enquiry" className={styles.primary}>Prepare a project enquiry</Link>
+        {service.id === "websites" && <p><Link href="/templates">Build independently with a free website starter</Link></p>}
         {!correspondenceAvailable && <p>The website form is unavailable. You can still prepare a private brief and send it yourself using the official email on the contact page.</p>}
       </header>
       {example && <section className="ej-service-proof" aria-labelledby="service-proof-title">

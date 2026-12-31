@@ -3,7 +3,7 @@ import test from "node:test";
 import { fixedEndings, publicShareUrl, registeredDetailFamily, resolveEnding } from "../lib/page-endings.ts";
 
 const origin = "https://www.evansjep.com";
-const registered = { "/engineering/architecture": "learning", "/start/business": "roadmap" } as const;
+const registered = { "/engineering/architecture": "learning", "/start/business": "roadmap", "/templates/service-business": "practice" } as const;
 
 test("every public closing chapter provides a prompt and relevant next steps without self-links", () => {
   for (const path of Object.keys(fixedEndings)) {
@@ -24,6 +24,8 @@ test("only exact registered detail routes may share a canonical link", () => {
   assert.equal(publicShareUrl("https://www.evansjep.com.evil.example", "/about"), undefined);
   assert.equal(registeredDetailFamily("/engineering/architecture"), "learning");
   assert.equal(publicShareUrl(origin, "/engineering/unknown", registered), undefined);
+  assert.equal(publicShareUrl(origin, "/templates/service-business", registered), origin + "/templates/service-business");
+  assert.equal(publicShareUrl(origin, "/templates/unknown", registered), undefined);
   for (const path of ["/account", "/my-library", "/client-workspace", "/administration", "/api/contact", "/editorial-library", "/discover?q=private", "/about#private", "//example.com", "/contact", "/services"]) {
     assert.equal(publicShareUrl(origin, path, registered), undefined, path);
   }
