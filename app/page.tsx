@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { JsonLd } from "@/components/JsonLd";
 import { identity } from "@/lib/identity";
+import { publicIdentitySameAs } from "@/lib/public-profiles";
 import { pageMetadata } from "@/lib/metadata";
 import { startingPoints } from "@/lib/starting-points";
 import { professionalServices } from "@/lib/professional-services";
@@ -40,6 +41,7 @@ export default function Home() {
           "@type": "Person",
           name: identity.name,
           url: identity.url,
+          sameAs: publicIdentitySameAs,
         }}
       />
       <section className="home-portrait builder-hero ej-opening ej-signature-opening" aria-labelledby="founder-name">

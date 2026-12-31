@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { type EndingFamily, publicShareUrl, resolveEnding } from "@/lib/page-endings";
 import { BrandLockup } from "./BrandLockup";
+import { PublicProfileLinks } from "./PublicProfileLinks";
 
 function ShareResource({ url }: { url: string }) {
   const [status, setStatus] = useState("");
@@ -90,6 +91,10 @@ function HomeDirectory({ origin, year }: Pick<Props, "origin" | "year">) {
           <Link className="home-directory-link" href="/community">Forum</Link>
           <Link className="home-directory-link" href="/my-library">My Library</Link>
         </nav>
+      </div>
+      <div className="home-directory-connect">
+        <h3>Connect with Evans Jep</h3>
+        <PublicProfileLinks />
       </div>
       <div className="home-directory-legal">
         <small>© {year} Evans Jep</small>
