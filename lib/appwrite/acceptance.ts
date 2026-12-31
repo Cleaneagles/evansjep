@@ -5,7 +5,7 @@ import { reviewOrigin } from "./policy.ts";
 export const ACCEPTANCE_PROJECT = "evans-jep-acceptance";
 export const ACCEPTANCE_ENDPOINT = "https://nyc.cloud.appwrite.io/v1";
 
-export function acceptanceTarget(env: NodeJS.ProcessEnv) {
-  if (env.EJ_APPWRITE_ACCEPTANCE !== "true" || !reviewOrigin(env)) return null;
+export function acceptanceTarget(env: NodeJS.ProcessEnv, buildContext?: string) {
+  if (env.EJ_APPWRITE_ACCEPTANCE !== "true" || !reviewOrigin(env, buildContext)) return null;
   return { endpoint: ACCEPTANCE_ENDPOINT, projectId: ACCEPTANCE_PROJECT };
 }

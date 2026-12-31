@@ -10,6 +10,7 @@ const child = spawn(
   {
     env: {
       ...process.env,
+      EJ_LOCAL_REVIEW: "true",
       EJ_MEMBER_REVIEW: "true",
       EJ_APPWRITE_ACCEPTANCE: "false",
       EJ_MEMBER_ORIGIN: origin,
@@ -39,7 +40,7 @@ try {
     }
     await delay(200);
   }
-  assert.equal(ready, true, "local review application should start");
+  assert.equal(ready, true, "local review build required: EJ_LOCAL_REVIEW=true npm run build");
 
   const post = (body, requestedOrigin = origin) => ({
     method: "POST",

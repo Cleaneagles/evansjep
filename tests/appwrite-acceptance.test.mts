@@ -8,6 +8,7 @@ import {
 
 test("acceptance target is an exact isolated project; default and hosted environments cannot connect", () => {
   const local = {
+    EJ_LOCAL_REVIEW: "true",
     EJ_MEMBER_REVIEW: "true",
     EJ_MEMBER_ORIGIN: "http://127.0.0.1:4180",
     EJ_APPWRITE_ACCEPTANCE: "true",
@@ -21,11 +22,15 @@ test("acceptance target is an exact isolated project; default and hosted environ
     {},
     { ...local, EJ_APPWRITE_ACCEPTANCE: "false" },
     { ...local, EJ_MEMBER_REVIEW: "false" },
+    { ...local, EJ_LOCAL_REVIEW: "false" },
+    { ...local, NETLIFY: "true", CONTEXT: "production" },
     { ...local, VERCEL: "1" },
     { ...local, VERCEL_ENV: "preview" },
     { ...local, EJ_MEMBER_ORIGIN: "https://evansjep.vercel.app" },
   ])
     assert.equal(acceptanceTarget(variant), null);
+  assert.equal(acceptanceTarget(local, "public-production"), null);
+  assert.equal(acceptanceTarget(local, "hosted-review"), null);
   // Public env overrides cannot redirect scoped sessions or fixture keys.
   assert.deepEqual(
     acceptanceTarget({

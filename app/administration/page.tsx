@@ -26,7 +26,7 @@ export default async function Administration() {
           Administrative review is disabled until the isolated acceptance project and server-controlled
           roles are verified.
         </p>
-        {commercialReviewAvailable(process.env) && <p><Link href="/client-workspace">Review the fictional commercial workspace</Link> without live authority or customer records.</p>}
+        {commercialReviewAvailable(process.env, process.env.EJ_BUILD_DEPLOYMENT ?? "unclassified") && <p><Link href="/client-workspace">Review the fictional commercial workspace</Link> without live authority or customer records.</p>}
       </main>
     );
   const user = await currentMember().catch(() => null);

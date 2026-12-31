@@ -1,4 +1,6 @@
 // No provider credentials or network access in this pure policy module.
+import { isLocalReview } from "../deployment-context.js";
+
 export function localOrigin(value: string | undefined): string | null {
   if (!value) return null;
   try {
@@ -15,9 +17,9 @@ export function localOrigin(value: string | undefined): string | null {
   }
 }
 
-export function reviewOrigin(env: NodeJS.ProcessEnv): string | null {
+export function reviewOrigin(env: NodeJS.ProcessEnv, buildContext?: string): string | null {
   // Local-only development package. A separate reviewed change is required for hosted activation.
-  if (env.EJ_MEMBER_REVIEW !== "true" || env.VERCEL || env.VERCEL_ENV) return null;
+  if (env.EJ_MEMBER_REVIEW !== "true" || !isLocalReview(env, buildContext)) return null;
   return localOrigin(env.EJ_MEMBER_ORIGIN);
 }
 

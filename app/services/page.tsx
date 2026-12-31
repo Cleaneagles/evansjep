@@ -50,7 +50,7 @@ export default function ServicesPage() {
           {deliveryStages.map((step) => <li key={step.title}><h3>{step.title}</h3><p>{step.detail}</p><div className={serviceStyles.evidence}><strong>Expected output</strong><span>{step.evidence}</span></div></li>)}
         </ol>
       </section>
-      {commercialReviewAvailable(process.env) && <section className={styles.outcome} aria-labelledby="service-workspace"><h2 id="service-workspace">A clearer way to manage your project.</h2><p>Explore the illustrative client and founder project experience, from enquiry and proposal review to milestones and handover. This is a fictional interactive review, not a live account or booking.</p><Link href="/client-workspace" className={styles.primary}>Explore the project workspace</Link></section>}
+      {commercialReviewAvailable(process.env, process.env.EJ_BUILD_DEPLOYMENT ?? "unclassified") && <section className={styles.outcome} aria-labelledby="service-workspace"><h2 id="service-workspace">A clearer way to manage your project.</h2><p>Explore the illustrative client and founder project experience, from enquiry and proposal review to milestones and handover. This is a fictional interactive review, not a live account or booking.</p><Link href="/client-workspace" className={styles.primary}>Explore the project workspace</Link></section>}
       <section className={styles.next} aria-labelledby="service-unsure">
         <h2 id="service-unsure">Not ready to enquire?</h2>
         <p>Explore a starting-point roadmap or work through a practice project first. General research, publishing and institutional collaboration remain separate from service enquiries.</p>

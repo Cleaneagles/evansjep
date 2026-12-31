@@ -18,6 +18,7 @@ jobs:
     timeout-minutes: 20
     env:
       NEXT_TELEMETRY_DISABLED: "1"
+      EJ_LOCAL_REVIEW: "true"
       # The signature film requires an H.264 decoder in browser tests.
       CHROMIUM_EXECUTABLE_PATH: /usr/bin/google-chrome
     steps:
@@ -99,6 +100,38 @@ jobs:
       - run: npx --no-install playwright install --with-deps chromium
       - run: npm run build
       - run: npx --no-install playwright test tests/public-release.spec.ts
+
+  netlify-context-fixture:
+    name: Disposable Netlify production-context fixture
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      NETLIFY: "true"
+      CONTEXT: production
+      EJ_NETLIFY_RELEASE: production
+      EJ_PUBLIC_RELEASE_FIXTURE: "1"
+      EJ_CANONICAL_ORIGIN: ""
+      # Deliberately hostile enable flags, no credentials or provider connection.
+      EJ_LOCAL_REVIEW: "true"
+      EJ_MEMBER_REVIEW: "true"
+      EJ_MEMBER_ORIGIN: http://127.0.0.1:4173
+      EJ_APPWRITE_ACCEPTANCE: "true"
+      CONTACT_ENABLED: "true"
+      CHROMIUM_EXECUTABLE_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: npm run build
+      # Netlify build markers may be absent from runtime functions. Exercise exactly that condition.
+      - run: env -u NETLIFY -u CONTEXT -u EJ_NETLIFY_RELEASE npx --no-install playwright test tests/public-release.spec.ts
 
   contact-authority:
     name: Disposable PostgreSQL contact authority

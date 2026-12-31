@@ -37,3 +37,10 @@ features remain isolated. Keep the existing origin until separately authorized
 ### Official-domain reconciliation
 
 The authorized public release (PR #35) is live on the verified custom domain. The current redirect direction is apex to www. Follow the current reconciliation section of [the official-domain procedure](official-domain.md) rather than the historical apex-preferred proposal. The new origin default is independent of authentication or contact authority. Release and rollback still require the exact candidate, full checks and separate authorization.
+
+### Commercial-hosting candidate
+
+See [the commercial hosting and payment readiness procedure](commercial-hosting.md).
+Do not connect a new host, set the production indexing flag, or change DNS until
+separately authorized. Rebuild local-review fixtures with `EJ_LOCAL_REVIEW=true`
+and use the same flag at runtime; no local-review artifact may be hosted.

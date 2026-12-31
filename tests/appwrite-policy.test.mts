@@ -15,9 +15,14 @@ const grant = { user_id: user.$id, publication_id: "book-a", status: "active" };
 const book = { $id: "book-a", status: "approved", format: "pdf", private_file_id: "file-a" };
 
 test("review gate requires explicit loopback and rejects hosted/disabled environments", () => {
-  const env = { EJ_MEMBER_REVIEW: "true", EJ_MEMBER_ORIGIN: "http://127.0.0.1:3000" };
+  const env = { EJ_LOCAL_REVIEW: "true", EJ_MEMBER_REVIEW: "true", EJ_MEMBER_ORIGIN: "http://127.0.0.1:3000" };
   assert.equal(reviewOrigin(env), env.EJ_MEMBER_ORIGIN);
   assert.equal(reviewOrigin({}), null);
+  assert.equal(reviewOrigin({ ...env, EJ_LOCAL_REVIEW: "false" }), null);
+  assert.equal(reviewOrigin({ ...env, NETLIFY: "true", CONTEXT: "deploy-preview" }), null);
+  assert.equal(reviewOrigin(env, "public-production"), null);
+  assert.equal(reviewOrigin(env, "hosted-review"), null);
+  assert.equal(reviewOrigin(env, "unclassified"), null);
   assert.equal(reviewOrigin({ ...env, VERCEL: "1" }), null);
   assert.equal(reviewOrigin({ ...env, VERCEL_ENV: "preview" }), null);
   assert.equal(reviewOrigin({ ...env, EJ_MEMBER_ORIGIN: "https://evansjep.vercel.app" }), null);

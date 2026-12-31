@@ -9,12 +9,12 @@ export const SESSION_COOKIE = "ej_review_session";
 export const SESSION_SECONDS = 604800;
 
 export function configuredOrigin() {
-  return reviewOrigin(process.env);
+  return reviewOrigin(process.env, process.env.EJ_BUILD_DEPLOYMENT ?? "unclassified");
 }
 
 function baseClient() {
   assertAppwriteConfigured();
-  const target = acceptanceTarget(process.env);
+  const target = acceptanceTarget(process.env, process.env.EJ_BUILD_DEPLOYMENT ?? "unclassified");
   if (!target) throw new Error("Isolated member acceptance not configured");
   return new Client().setEndpoint(target.endpoint).setProject(target.projectId);
 }
@@ -46,7 +46,7 @@ export function workspaceClient() {
 export function workspaceAvailable() {
   return Boolean(
     configuredOrigin() &&
-      acceptanceTarget(process.env) &&
+      acceptanceTarget(process.env, process.env.EJ_BUILD_DEPLOYMENT ?? "unclassified") &&
       process.env.EJ_WORKSPACE_REVIEW === "true" &&
       process.env.APPWRITE_WORKSPACE_KEY,
   );
@@ -71,7 +71,7 @@ export function complimentaryClient() {
 export function editorialAvailable() {
   return Boolean(
     configuredOrigin() &&
-      acceptanceTarget(process.env) &&
+      acceptanceTarget(process.env, process.env.EJ_BUILD_DEPLOYMENT ?? "unclassified") &&
       process.env.EJ_EDITORIAL_REVIEW === "true" &&
       process.env.APPWRITE_EDITORIAL_KEY,
   );
@@ -79,7 +79,7 @@ export function editorialAvailable() {
 export function libraryAvailable() {
   return Boolean(
     configuredOrigin() &&
-      acceptanceTarget(process.env) &&
+      acceptanceTarget(process.env, process.env.EJ_BUILD_DEPLOYMENT ?? "unclassified") &&
       process.env.EJ_LIBRARY_REVIEW === "true" &&
       process.env.APPWRITE_LIBRARY_KEY,
   );
