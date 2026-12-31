@@ -13,7 +13,7 @@ A free starter that lets an independent seller enter their own details, add one 
 
 ## Export
 
-The ZIP contains six real files: index.html (publish only this file), project.json (private reusable project), inventory.csv (private unit costs, price and margin), order-handling.txt, launch-checklist.txt and README.md. CSV user text is safely quoted and apostrophe-prefixed. The storefront works offline, with no server or new dependency.
+Prepare the ZIP, then use its native download link. Edits and imports invalidate the prepared download so it cannot represent stale stock or prices. The ZIP contains six real files: index.html (publish only this file), project.json (private reusable project), inventory.csv (private unit costs, price and margin), order-handling.txt, launch-checklist.txt and README.md. CSV user text is safely quoted and apostrophe-prefixed. The storefront works offline, with no server or new dependency.
 
 ## Acceptance
 

@@ -15,7 +15,7 @@ test("seller builds a real storefront, tests the basket, exports and reopens the
   test.setTimeout(90_000);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/products/commerce-launch-kit");
-  await page.getByRole("button", { name: "Download commerce kit (ZIP)", exact: true }).click();
+  await page.getByRole("button", { name: "Prepare commerce kit (ZIP)", exact: true }).click();
   const errors = page.getByRole("region", { name: "Your launch files" }).getByRole("alert");
   await expect(errors).toContainText("Complete the catalogue");
   for (const [label, value] of [
@@ -40,8 +40,14 @@ test("seller builds a real storefront, tests the basket, exports and reopens the
   await expect(preview.getByRole("button", { name: "Download order request" })).toBeDisabled();
   await preview.getByRole("button", { name: "Clear basket" }).click();
   await expect(preview.locator("#total")).toHaveText(/0\.00/);
-  const downloadEvent = page.waitForEvent("download");
-  await page.getByRole("button", { name: "Download commerce kit (ZIP)", exact: true }).click();
+  const prepare = page.getByRole("button", { name: "Prepare commerce kit (ZIP)", exact: true });
+  await prepare.scrollIntoViewIfNeeded();
+  await prepare.click();
+  const downloadLink = page.getByRole("link", { name: "Download commerce kit (ZIP)", exact: true });
+  await expect(downloadLink).toHaveAttribute("download", "north-supply-commerce-kit.zip");
+  await expect(page.getByRole("region", { name: "Your launch files" }).getByRole("status")).toContainText("Commerce kit ready");
+  const downloadEvent = page.waitForEvent("download", { timeout: 15_000 });
+  await downloadLink.click();
   const download = await downloadEvent;
   expect(download.suggestedFilename()).toBe("north-supply-commerce-kit.zip");
   const zip = await readFile(await download.path());
@@ -61,6 +67,7 @@ test("seller builds a real storefront, tests the basket, exports and reopens the
   expect(files.get("inventory.csv")).toContain("632.51");
   const project = files.get("project.json") || "";
   await page.getByLabel("Store name", { exact: true }).fill("Changed");
+  await expect(downloadLink).toHaveCount(0);
   await page.getByLabel("Reopen commerce project JSON", { exact: true }).setInputFiles({ name: "project.json", mimeType: "application/json", buffer: Buffer.from(project) });
   await expect(page.getByLabel("Store name", { exact: true })).toHaveValue("North Supply");
   await page.getByLabel("Reopen commerce project JSON", { exact: true }).setInputFiles({ name: "invalid.json", mimeType: "application/json", buffer: Buffer.from("{}") });
@@ -75,7 +82,7 @@ test("seller builds a real storefront, tests the basket, exports and reopens the
   await offline.goto(pathToFileURL(localPath).href);
   await offline.getByRole("button", { name: "Add one USB cable (CABLE-1)" }).click();
   await expect(offline.locator("#total")).toHaveText(/1,200\.00/);
-  const requestEvent = offline.waitForEvent("download");
+  const requestEvent = offline.waitForEvent("download", { timeout: 15_000 });
   await offline.getByRole("button", { name: "Download order request" }).click();
   const order = await requestEvent;
   expect(order.suggestedFilename()).toBe("order-request.txt");

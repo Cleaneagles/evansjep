@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { type ChangeEvent, useMemo, useState } from "react";
+import { type ChangeEvent, useEffect, useMemo, useState } from "react";
 import { businessCurrencies, formatBusinessMoney, type BusinessCurrency } from "@/lib/business-kit";
 import { type CommerceDraft, type CommerceItemKey, type CommerceStoreKey, type CommerceTheme, commerceFileName, commerceImageBytes, commerceInventory, commerceIssues, commerceItemFields, commerceProductLimit, commerceProjectBytes, commerceStoreFields, commerceThemes, createCommerceDraft, newCommerceItem, nextCommerceItemId, readCommerceDraft, validCommerceImage } from "@/lib/commerce-kit";
 import { buildCommerceArchive, renderCommerceStorefront } from "@/lib/commerce-kit-archive";
@@ -32,6 +32,14 @@ export function CommerceLaunchBuilder() {
   const [showIssues, setShowIssues] = useState(false);
   const [phone, setPhone] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [prepared, setPrepared] = useState<{ draft: CommerceDraft; url: string; name: string } | null>(null);
+  // A prepared file belongs to the exact immutable draft from which it was built.
+  // Any edit or import invalidates the link immediately.
+  const activePackage = prepared?.draft === draft ? prepared : null;
+  useEffect(() => {
+    const url = activePackage?.url;
+    return () => { if (url) URL.revokeObjectURL(url); };
+  }, [activePackage]);
   const issues = useMemo(() => commerceIssues(draft), [draft]);
   const model = useMemo(() => commerceInventory(draft), [draft]);
   const preview = useMemo(() => model ? renderCommerceStorefront(draft, "preview") : "", [draft, model]);
@@ -105,13 +113,14 @@ export function CommerceLaunchBuilder() {
     setStatus("Draft prepared for download. Keep it private because it includes unit costs.");
   }
 
-  function exportPackage() {
+  function preparePackage() {
     setShowIssues(true); setError(""); setStatus("");
     if (!model) { setError("Complete the catalogue fields listed below, or save the unfinished project as JSON."); return; }
     try {
       const zip = buildCommerceArchive(draft);
-      downloadFile(new Blob([zip.buffer], { type: "application/zip" }), `${commerceFileName(draft)}-commerce-kit.zip`);
-      setStatus("Commerce kit prepared for download. Extract it and open index.html independently.");
+      const url = URL.createObjectURL(new Blob([zip.buffer], { type: "application/zip" }));
+      setPrepared({ draft, url, name: `${commerceFileName(draft)}-commerce-kit.zip` });
+      setStatus("Commerce kit ready. Select Download commerce kit to save the ZIP.");
     } catch { setError("The package could not be created. Save your project and review your inputs."); }
   }
 
@@ -178,7 +187,7 @@ export function CommerceLaunchBuilder() {
       <section className={styles.section} id="commerce-files" aria-labelledby="commerce-files-heading">
         <div className={styles.sectionOpening}><h2 id="commerce-files-heading">Your launch files</h2><p>Export a working offline storefront, reusable project, inventory CSV, order-handling guide, launch checklist and README. Publish only index.html after review; keep the remaining files private.</p></div>
         <div className={styles.panel}>
-          <div className={styles.fileButtons}><button type="button" className={styles.primary} disabled={busy} onClick={exportPackage}>Download commerce kit (ZIP)</button><button type="button" className={styles.secondary} disabled={busy} onClick={saveDraft}>Save project JSON</button><button type="button" className={styles.secondary} disabled={busy} onClick={reset}>New blank project</button></div>
+          <div className={styles.fileButtons}><button type="button" className={activePackage ? styles.secondary : styles.primary} disabled={busy} onClick={preparePackage}>Prepare commerce kit (ZIP)</button>{activePackage && <a className={styles.primary} href={activePackage.url} download={activePackage.name}>Download commerce kit (ZIP)</a>}<button type="button" className={styles.secondary} disabled={busy} onClick={saveDraft}>Save project JSON</button><button type="button" className={styles.secondary} disabled={busy} onClick={reset}>New blank project</button></div>
           <div className={styles.field}><label htmlFor="commerce-import">Reopen commerce project JSON</label><input id="commerce-import" type="file" accept=".json,application/json" disabled={busy} onChange={(event) => void importProject(event)} /></div>
           {busy && <p role="status">Reading local file…</p>}
           {error && <p role="alert" className={styles.issues}>{error}</p>}
