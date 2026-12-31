@@ -112,3 +112,14 @@ storefront, interactive stock-capped basket, local order-request download, priva
 inventory and margin calculations, editable project JSON and spreadsheet-ready
 inventory CSV. No live checkout, customer records or inventory synchronization
 is introduced. See [product acceptance and boundaries](docs/engineering/ej-product-003-commerce-launch-kit.md).
+
+### Brand Identity Launch Kit (EJ-PRODUCT-004)
+
+The brand kit at `/products/brand-identity-kit` produces genuinely usable
+brand artwork from visitor-supplied public identity details, a selected
+starter mark and customizable colours and fonts. A private positioning brief,
+contrast checks, seven editable SVG assets, offline guidelines, design tokens,
+CSV and project JSON form a thirteen-file ZIP; two high-resolution PNGs are
+prepared locally alongside it. The starter does not guarantee exclusivity,
+name rights or trademark clearance. No new dependency or external account is
+required. See [product acceptance](docs/engineering/ej-product-004-brand-identity-kit.md).

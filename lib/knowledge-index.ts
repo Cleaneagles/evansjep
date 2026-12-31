@@ -33,6 +33,7 @@ export function publicKnowledge(): KnowledgeResource[] {
     ["Learning Journeys", "Structured technical learning", "/journeys"],
     ["Digital products and launch kits", "Free practical tools, editable project files and downloadable launch resources", "/products"],
     ["Business Launch Kit", "Prepare a business plan, compare sales scenarios, calculate break-even and cash flow, and download planning files", "/products/business-launch-kit"],
+    ["Brand Identity Launch Kit", "Create an editable visual identity, original starter logo assets, colour contrast checks, brand guidelines, design tokens and positioning brief", "/products/brand-identity-kit"],
     ["Digital Commerce Launch Kit", "Build a product catalogue, calculate private inventory costs and export an independent storefront with a working basket and order-request files", "/products/commerce-launch-kit"],
     ["Website Launch Kit", "Customize and download real responsive offline website starters and launch guidance", "/templates"],
     ["Practice Studio", "Guided applied projects, worked examples and project briefs", "/studio"],

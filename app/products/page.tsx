@@ -2,7 +2,7 @@ import Link from "next/link";
 import { pageMetadata } from "@/lib/metadata";
 import styles from "./products.module.css";
 
-export const metadata = pageMetadata("Digital products and launch kits", "Practical original tools to plan a business, create a website and launch a product catalogue you own.", "/products");
+export const metadata = pageMetadata("Digital products and launch kits", "Practical original tools to shape a brand, plan a business, create a website and launch a product catalogue you own.", "/products");
 
 export default function ProductsPage() {
   return (
@@ -35,6 +35,13 @@ export default function ProductsPage() {
             <p>Create a catalogue with your own products, prices and inventory. Test a usable basket, understand costs privately, and publish your own independent store when ready.</p>
             <ul><li>Responsive catalogue and stock-capped basket</li><li>Private inventory, contribution and margin calculations</li><li>Offline storefront and order-request workflow</li></ul>
             <Link className={styles.primary} href="/products/commerce-launch-kit">Open Digital Commerce Launch Kit</Link>
+          </article>
+          <article className={styles.card}>
+            <p className={styles.eyebrow}>Brand Identity Launch Kit · Free starter</p>
+            <h3>Make your identity consistent.</h3>
+            <p>Define your audience and promise, choose a visual system and generate usable brand artwork from your own identity details.</p>
+            <ul><li>Editable SVG logos, avatar, favicon and social card</li><li>Contrast-tested colour and typography tokens</li><li>Private positioning brief, offline guidelines and PNG downloads</li></ul>
+            <Link className={styles.primary} href="/products/brand-identity-kit">Open Brand Identity Launch Kit</Link>
           </article>
         </div>
       </section>
