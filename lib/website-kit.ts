@@ -101,7 +101,7 @@ export function createWebsiteDraft(template: WebsiteTemplate): WebsiteDraft {
 
 export function validWebsiteEmail(value: string): boolean {
   return value.length <= websiteLimits.email &&
-    /^[a-z0-9._+\-]+@[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$/i.test(value);
+    /^[a-z0-9._+-]+@[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$/i.test(value);
 }
 
 export function validWebsiteImage(value: string): boolean {
@@ -119,7 +119,10 @@ export function validWebsiteImage(value: string): boolean {
 
 function boundedText(value: unknown, limit: number, required = false): value is string {
   return typeof value === "string" && value.length <= limit &&
-    !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/u.test(value) &&
+    !Array.from(value).some((character) => {
+      const code = character.charCodeAt(0);
+      return code === 127 || (code < 32 && ![9, 10, 13].includes(code));
+    }) &&
     (!required || value.trim().length > 0);
 }
 

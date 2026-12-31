@@ -31,6 +31,8 @@ export function publicKnowledge(): KnowledgeResource[] {
     ["Enterprise ecosystem", "Institutional direction and approved venture records", "/enterprise"],
     ["Impact & Legacy", "Documented contributions and long-term aspirations", "/impact"],
     ["Learning Journeys", "Structured technical learning", "/journeys"],
+    ["Digital products and launch kits", "Free practical tools, editable project files and downloadable launch resources", "/products"],
+    ["Business Launch Kit", "Prepare a business plan, compare sales scenarios, calculate break-even and cash flow, and download planning files", "/products/business-launch-kit"],
     ["Website Launch Kit", "Customize and download real responsive offline website starters and launch guidance", "/templates"],
     ["Practice Studio", "Guided applied projects, worked examples and project briefs", "/studio"],
     ["Professional Services", "Project development services and structured project enquiry preparation", "/services"],

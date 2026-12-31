@@ -1,0 +1,70 @@
+.page { display: grid; gap: clamp(2.2rem, 5vw, 4.5rem); min-width: 0; padding-block: clamp(1.6rem, 5vw, 4rem); color: var(--ink); }
+.intro { background: #183940; color: #fff; padding: clamp(1.5rem, 6vw, 4.5rem); display: grid; gap: 1.25rem; min-width: 0; }
+.intro p { max-width: 70ch; color: #e6eeed; }
+.eyebrow { font-size: .86rem; font-weight: 700; letter-spacing: .025em; }
+.page h1, .page h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.035em; line-height: 1.08; text-wrap: balance; overflow-wrap: anywhere; }
+.page h1 { font-size: clamp(2.65rem, 6.8vw, 5.6rem); max-width: 21ch; }
+.page h2 { font-size: clamp(1.9rem, 4vw, 3.2rem); }
+.page h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.3; }
+.page h4 { font-size: 1.1rem; line-height: 1.4; }
+.catalogue { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr)); gap: 1rem; }
+.card { min-width: 0; display: grid; align-content: start; gap: 1rem; padding: clamp(1.25rem, 4vw, 2.25rem); background: #fff; color: #171b1c; border: 1px solid #a8b9b8; }
+.card ul { margin: 0; padding-inline-start: 1.25rem; }
+.card p, .card li { color: #435154; }
+.primary, .secondary { display: inline-flex; align-items: center; justify-content: center; justify-self: start; min-height: 48px; padding: .75rem 1.15rem; border-radius: .25rem; border: 1px solid #183940; font: inherit; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; white-space: normal; overflow-wrap: anywhere; }
+.primary { background: #183940; color: #fff; }
+.secondary { color: #183940; background: #fff; }
+.intro .primary { background: #fff; color: #183940; border-color: #fff; }
+.textLink { color: inherit; text-decoration: underline; text-underline-offset: .2em; min-height: 44px; display: inline-flex; align-items: center; justify-self: start; }
+.section, .sectionOpening, .builder { display: grid; gap: 1.25rem; min-width: 0; }
+.section { scroll-margin-top: 5rem; }
+.builder { gap: clamp(2.25rem, 6vw, 4.5rem); }
+.sectionOpening p { max-width: 76ch; color: var(--graphite); }
+.steps { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.steps a { color: #183940; background: #e6eeed; border: 1px solid #a8b9b8; text-decoration: none; font-weight: 650; min-height: 44px; display: inline-flex; align-items: center; padding: .5rem .8rem; border-radius: .2rem; }
+.panel, .resultPanel { display: grid; gap: 1.15rem; min-inline-size: 0; min-width: 0; border: 1px solid #a8b9b8; margin: 0; padding: clamp(1rem, 3vw, 2rem); background: #fff; color: #171b1c; }
+.panel legend { color: #183940; font-weight: 700; padding-inline: .4rem; background: #fff; }
+.fieldGrid, .three { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-width: 0; gap: clamp(1rem, 3vw, 1.5rem); }
+.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.field { display: grid; align-content: start; min-width: 0; gap: .42rem; }
+.field label { font-weight: 650; font-size: .92rem; color: #171b1c; }
+.field input, .field textarea, .field select { display: block; width: 100%; min-width: 0; min-height: 45px; border: 1px solid #708583; border-radius: .25rem; color: #171b1c; background: #fff; padding: .65rem; font: inherit; }
+.field textarea { resize: vertical; }
+.field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: #85201a; border-width: 2px; }
+.field input[type="file"] { overflow: hidden; }
+.hint, .limitations { font-size: .88rem; color: #435154; line-height: 1.6; overflow-wrap: anywhere; }
+.issues, .negative { color: #85201a; font-weight: 650; overflow-wrap: anywhere; }
+.issues { margin: 0; padding-inline-start: 1.25rem; }
+.warning { padding: .9rem; background: #fff5eb; color: #713e1a; border: 1px solid #c3a57f; }
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin: 0; }
+.metrics > div { background: #e6eeed; padding: 1rem; min-width: 0; display: grid; gap: .4rem; }
+.metrics dt { font-size: .85rem; font-weight: 600; color: #435154; }
+.metrics dd { font-size: clamp(1.15rem, 2.3vw, 1.8rem); color: #183940; margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.scenario { border: 1px solid #a8b9b8; background: #f4f7f6; display: grid; align-content: start; min-width: 0; gap: 1rem; padding: 1rem; }
+.scenario h4 { color: #183940; }
+.scenarioValues { display: grid; margin: 0; gap: .85rem; }
+.scenarioValues > div { display: grid; gap: .18rem; min-width: 0; }
+.scenarioValues dt { color: #435154; font-size: .82rem; }
+.scenarioValues dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.tableWrap { min-width: 0; }
+.cashTable { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: clamp(.72rem, 1.5vw, .92rem); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.cashTable caption { text-align: start; font-weight: 650; padding-block: .5rem; }
+.cashTable th, .cashTable td { border-block-end: 1px solid #c9d4d2; text-align: start; padding: .5rem .3rem; vertical-align: top; }
+.cashTable th { color: #183940; }
+.cashTable th:first-child { width: 17%; }
+.checkItem { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); gap: .7rem; align-items: start; min-height: 44px; padding-block: .45rem; border-block-end: 1px solid #c9d4d2; cursor: pointer; }
+.checkItem input { width: 1.2rem; height: 1.2rem; margin: .15rem 0 0; accent-color: #183940; }
+.checkItem > span { display: grid; gap: .2rem; }
+.phase { display: block; color: #435154; font-size: .78rem; font-weight: 650; }
+.fileButtons { display: flex; flex-wrap: wrap; gap: .7rem; }
+.status { color: #183940; font-weight: 650; }
+.support { background: #e6eeed; color: #171b1c; padding: clamp(1.2rem, 4vw, 2.5rem); display: grid; gap: .9rem; }
+.page :focus-visible { outline: 3px solid #183940; outline-offset: 3px; box-shadow: 0 0 0 5px #fff; }
+@media (max-width: 55rem) {
+  .three { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 36rem) {
+  .fieldGrid, .metrics { grid-template-columns: minmax(0, 1fr); }
+  .primary, .secondary { width: 100%; justify-self: stretch; }
+  .fileButtons { display: grid; }
+}

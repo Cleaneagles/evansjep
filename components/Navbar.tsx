@@ -48,7 +48,7 @@ const sections: Record<string, Section> = {
       { href: "/start", label: "Starting points" },
       { href: "/engineering", label: "Engineering Library" },
       { href: "/studio", label: "Practice Studio" },
-      { href: "/templates", label: "Website Launch Kit" },
+      { href: "/products", label: "Digital products & launch kits" },
       { href: "/journeys", label: "Learning journeys" },
     ],
     resources: [

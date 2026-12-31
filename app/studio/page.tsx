@@ -28,7 +28,7 @@ export default function StudioPage() {
         <div className="ej-applied-surface">
           <h3>From a template to your own project.</h3>
           <p>Customize and download your own website, or study the fictional storefront and prepare a project brief.</p>
-          <div className="ej-applied-actions"><Link href="/templates">Customize a real website template</Link><Link href="/engineering/storefront">Try a working learning example</Link><Link href="/studio/website">Prepare your website brief</Link></div>
+          <div className="ej-applied-actions"><Link href="/products/business-launch-kit">Build your own business plan</Link><Link href="/templates">Customize a real website template</Link><Link href="/engineering/storefront">Try a working learning example</Link><Link href="/studio/website">Prepare your website brief</Link></div>
         </div>
         <ul className={styles.directory} aria-label="Practice projects">
           {studioProjects.map((project) => (

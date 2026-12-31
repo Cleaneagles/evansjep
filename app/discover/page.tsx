@@ -16,7 +16,7 @@ export default async function Discover({ searchParams }: { searchParams: Promise
       <nav className="knowledge-destinations" aria-label="Knowledge destinations">
         <Link href="/start">Find your starting point</Link>
         <Link href="/studio">Practice Studio</Link>
-        <Link href="/templates">Website Launch Kit</Link>
+        <Link href="/products">Digital products &amp; launch kits</Link>
         <Link href="/services">Explore project services</Link>
         <Link href="/archive">Approved publication archive</Link>
         <Link href="/atlas">Explore the Intelligence Atlas</Link>

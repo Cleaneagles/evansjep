@@ -37,6 +37,7 @@ export default async function StudioProjectPage({ params }: Props) {
         <h2 id="practice-outcome">What you will prepare</h2>
         <p>{project.outcome}</p>
         {project.id === "website" && <p><Link href="/templates">Customize and download your own website</Link></p>}
+        {project.id === "business" && <p><Link href="/products/business-launch-kit">Create your own business plan and financial model</Link></p>}
         {point && <Link href={`/start/${point.id}`}>Review the related roadmap</Link>}
       </section>
       <section className={styles.scenario} aria-labelledby="practice-example">

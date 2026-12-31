@@ -117,7 +117,7 @@ export default function Home() {
           </search>
           <Link href="/engineering"><span>Learn a concept</span><Arrow /></Link>
           <Link href="/studio"><span>Practice a skill</span><Arrow /></Link>
-          <Link href="/templates"><span>Customize a website template</span><Arrow /></Link>
+          <Link href="/products"><span>Explore practical launch kits</span><Arrow /></Link>
           <Link href="/research"><span>Investigate a question</span><Arrow /></Link>
           <Link href="/services"><span>Get professional project support</span><Arrow /></Link>
         </aside>

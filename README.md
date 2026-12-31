@@ -91,3 +91,15 @@ starters. Each template has a sandboxed live preview and exports a complete
 offline ZIP (HTML/CSS, reusable project JSON, a tailored brief and a launch
 guide). Drafts stay in page memory. No account, backend, hosting, checkout or
 new dependency is required. See [product acceptance](docs/engineering/ej-product-001-website-launch-kit.md).
+
+### Business Launch Kit (EJ-PRODUCT-002)
+
+The `/products` catalogue connects independent users to the Website Launch Kit
+and the new Business Launch Kit at `/products/business-launch-kit`. The latter
+includes an editable working plan, evidence record, defined financial
+assumptions, three sales scenarios, break-even and 12-month cash flow, a
+self-reported checklist, local draft import/export and a seven-file ZIP.
+Amounts are estimates entered by the visitor; exported CSVs are value
+snapshots, not live workbook formulas. It requires no new dependencies,
+account, payment, hosted storage or backend. See the
+[product acceptance and model boundaries](docs/engineering/ej-product-002-business-launch-kit.md).

@@ -5,7 +5,7 @@ import { type ChangeEvent, useState } from "react";
 import {
   createWebsiteDraft, readWebsiteDraft, renderWebsite, validWebsiteImage,
   websiteDraftIssues, websiteFileName, websiteLimits, websiteThemes,
-  type WebsiteDraft, type WebsiteTemplate, type WebsiteTheme,
+  type WebsiteTemplate, type WebsiteTheme,
 } from "@/lib/website-kit";
 import { buildWebsiteArchive } from "@/lib/website-kit-archive";
 import styles from "@/app/templates/templates.module.css";
@@ -171,10 +171,11 @@ export function WebsiteTemplateBuilder({ template }: { template: WebsiteTemplate
               <h2 id="preview-title">Live preview</h2>
               <p>Responsive layout · your content</p>
             </div>
-            <div className={styles.switcher} role="group" aria-label="Preview width">
+            <fieldset className={styles.switcher}>
+              <legend>Preview width</legend>
               <button type="button" aria-pressed={!phone} onClick={() => setPhone(false)}>Available width</button>
               <button type="button" aria-pressed={phone} onClick={() => setPhone(true)}>Phone</button>
-            </div>
+            </fieldset>
           </header>
           <div className={styles.previewCanvas}>
             <iframe className={phone ? styles.phoneFrame : styles.frame} srcDoc={renderWebsite(template, draft)} title="Live website preview" sandbox="" />

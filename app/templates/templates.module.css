@@ -18,11 +18,11 @@
 .thumbnail iframe { border: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
 .cardContent { padding: clamp(1.2rem, 3vw, 1.8rem); display: flex; flex-direction: column; gap: .9rem; min-width: 0; }
 .cardContent p { color: #435154; }
-.cardContent .primary { margin-top: auto; align-self: flex-start; }
 .primary, .secondary { min-height: 48px; padding: .7rem 1.05rem; display: inline-flex; align-items: center; justify-content: center; text-align: center; justify-self: start; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; border-radius: .3rem; border: 1px solid #183940; white-space: normal; overflow-wrap: anywhere; }
 .primary { background: #183940; color: #fff; }
 .intro .primary { background: #fff; color: #183940; border-color: #fff; }
 .secondary { color: #183940; background: #fff; }
+.cardContent .primary { margin-top: auto; align-self: flex-start; }
 .primary:disabled { cursor: not-allowed; opacity: .65; }
 .launchGuide { padding: clamp(1.25rem, 4vw, 2.75rem); display: grid; gap: 1.4rem; background: #e6eeed; color: #171b1c; min-width: 0; }
 .launchGuide > div { display: grid; gap: .85rem; }
@@ -43,7 +43,8 @@
 .previewHeader { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
 .previewHeader h2 { font-size: 1.85rem; }
 .previewHeader p { font-size: .85rem; color: var(--graphite); }
-.switcher { display: flex; flex-wrap: wrap; gap: .35rem; }
+.switcher { border: 0; padding: 0; margin: 0; min-inline-size: 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+.switcher legend { font-size: .82rem; color: var(--graphite); padding-bottom: .35rem; }
 .switcher button { background: #fff; color: #183940; border: 1px solid #183940; border-radius: .2rem; min-height: 44px; font: inherit; font-size: .85rem; padding: .45rem .7rem; cursor: pointer; }
 .switcher button[aria-pressed="true"] { background: #183940; color: #fff; }
 .previewCanvas { display: flex; justify-content: center; background: #e6eeed; border: 1px solid #a8b9b8; padding: .45rem; min-width: 0; }

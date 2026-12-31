@@ -40,6 +40,7 @@ export default async function ServiceDetail({ params }: Props) {
         <p>{service.description}</p>
         <Link href="#project-enquiry" className={styles.primary}>Prepare a project enquiry</Link>
         {service.id === "websites" && <p><Link href="/templates">Build independently with a free website starter</Link></p>}
+        {(service.id === "business" || service.id === "commerce") && <p><Link href="/products/business-launch-kit">Prepare a working business plan and financial model</Link></p>}
         {!correspondenceAvailable && <p>The website form is unavailable. You can still prepare a private brief and send it yourself using the official email on the contact page.</p>}
       </header>
       {example && <section className="ej-service-proof" aria-labelledby="service-proof-title">

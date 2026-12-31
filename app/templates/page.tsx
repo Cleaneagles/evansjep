@@ -9,7 +9,8 @@ export default function TemplateCatalogue() {
   return (
     <main className={styles.page}>
       <header className={styles.intro}>
-        <p className={styles.eyebrow}>Digital products / Website Launch Kit</p>
+        <Link href="/products" className={styles.textLink}>All launch kits</Link>
+        <p className={styles.eyebrow}>Website Launch Kit</p>
         <h1>Build a website that belongs to you.</h1>
         <p>Choose an original design, add your content and download the working website. Start with a free, self-contained HTML and CSS package that you can open offline, edit and host independently.</p>
         <a href="#template-collection" className={styles.primary}>Explore the templates</a>
