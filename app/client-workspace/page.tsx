@@ -11,6 +11,6 @@ export const metadata = {
 };
 
 export default function ClientWorkspacePage() {
-  if (!commercialReviewAvailable(process.env)) notFound();
+  if (!commercialReviewAvailable(process.env, process.env.EJ_BUILD_DEPLOYMENT ?? "unclassified")) notFound();
   return <CommercialWorkspace />;
 }

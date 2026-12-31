@@ -17,7 +17,9 @@ npm ci
 npm run dev
 ```
 
-The site builds without credentials. Copy `.env.example` to `.env.local` only when using an approved test contact environment. Keep contact disabled for ordinary development.
+Ordinary builds are unindexed and do not expose synthetic review routes. For the full local engineering suite, explicitly opt in for both build and runtime: `EJ_LOCAL_REVIEW=true npm run verify` (or set the same local environment variable in your shell on Windows). Never deploy a local-review build.
+
+The site builds without credentials. Copy `.env.example` to `.env.local` only for approved local review; keep contact disabled for ordinary development.
 
 | Command | Purpose |
 | --- | --- |
@@ -61,7 +63,7 @@ Five knowledge landing pages now integrate the approved-only acceptance reading 
 
 ## Professional services and commercial operations review (EJ-006H)
 
-The services catalogue connects structured, device-local enquiry preparation to a fictional client/founder workspace. The interactive preview exercises enquiry triage, proposal revision, non-binding scope confirmation, milestone rework/acceptance, example communication, reconciled illustrative billing allocations and an activity trail. All state is transient, the review route is unavailable in the Vercel production environment, and no live authentication, payments, communication, customer data or provider resources are introduced. See [EJ-006H commercial architecture and release gates](docs/engineering/ej-006h-commercial-workspace.md).
+The services catalogue connects structured, device-local enquiry preparation to a fictional client/founder workspace. The interactive preview exercises enquiry triage, proposal revision, non-binding scope confirmation, milestone rework/acceptance, example communication, reconciled illustrative billing allocations and an activity trail. All state is transient, the review route is available only in an explicitly opted-in local build and runtime, and no live authentication, payments, communication, customer data or provider resources are introduced. See [EJ-006H commercial architecture and release gates](docs/engineering/ej-006h-commercial-workspace.md).
 
 ## Contact authority acceptance (EJ-006G.5)
 
@@ -123,3 +125,33 @@ CSV and project JSON form a thirteen-file ZIP; two high-resolution PNGs are
 prepared locally alongside it. The starter does not guarantee exclusivity,
 name rights or trademark clearance. No new dependency or external account is
 required. See [product acceptance](docs/engineering/ej-product-004-brand-identity-kit.md).
+
+### Digital Marketing & Content Launch Kit (EJ-PRODUCT-005)
+
+The marketing kit at `/products/marketing-launch-kit` joins a real campaign
+brief to up to fourteen editable scheduled content slots, channel-specific
+UTM links, local copy assembly, manual budget and performance calculations,
+and a ten-file downloadable ZIP. The package includes an offline dashboard,
+calendar CSV/ICS, captions, links, performance CSV and reusable project JSON.
+It never publishes, measures visits, sends messages or spends money. No new
+dependency or external account is required. See [product acceptance and
+measurement boundaries](docs/engineering/ej-product-005-marketing-launch-kit.md).
+
+### Professional launch packages (EJ-PRODUCT-006)
+
+The five independent starter kits remain free. The
+`/products/launch-packages` destination compares three proposed professional
+service scopes, lets visitors specify project outcomes and readiness, and
+generates a reviewed quotation enquiry and six-file local dossier. The
+enquiry opens the established official email channel only at the visitor's
+explicit action. No published prices, commitments, checkout, payment,
+customer database or provider activation. See
+[commercial packaging and acceptance](docs/engineering/ej-product-006-commercial-packaging.md).
+
+### Commercial hosting readiness (EJ-PRODUCT-008)
+
+Provider-aware build classification keeps previews and unknown builds unindexed,
+and requires explicit local build and runtime opt-in for synthetic review. A
+Netlify candidate adapter and disposable production-context fixture are provided;
+no hosted account or DNS change is made. Contact and payment remain disabled.
+See [hosting and payment readiness](docs/operations/commercial-hosting.md).

@@ -3,7 +3,7 @@ import test from "node:test";
 import { fixedEndings, publicShareUrl, registeredDetailFamily, resolveEnding } from "../lib/page-endings.ts";
 
 const origin = "https://www.evansjep.com";
-const registered = { "/engineering/architecture": "learning", "/start/business": "roadmap", "/templates/service-business": "practice", "/products/business-launch-kit": "practice", "/products/commerce-launch-kit": "practice", "/products/brand-identity-kit": "practice" } as const;
+const registered = { "/engineering/architecture": "learning", "/start/business": "roadmap", "/templates/service-business": "practice", "/products/business-launch-kit": "practice", "/products/commerce-launch-kit": "practice", "/products/brand-identity-kit": "practice", "/products/marketing-launch-kit": "practice", "/products/launch-packages": "practice" } as const;
 
 test("every public closing chapter provides a prompt and relevant next steps without self-links", () => {
   for (const path of Object.keys(fixedEndings)) {
@@ -31,6 +31,10 @@ test("only exact registered detail routes may share a canonical link", () => {
   assert.equal(publicShareUrl(origin, "/products/commerce-launch-kit?draft=private", registered), undefined);
   assert.equal(publicShareUrl(origin, "/products/brand-identity-kit", registered), `${origin}/products/brand-identity-kit`);
   assert.equal(publicShareUrl(origin, "/products/brand-identity-kit?draft=private", registered), undefined);
+  assert.equal(publicShareUrl(origin, "/products/marketing-launch-kit", registered), `${origin}/products/marketing-launch-kit`);
+  assert.equal(publicShareUrl(origin, "/products/marketing-launch-kit?draft=private", registered), undefined);
+  assert.equal(publicShareUrl(origin, "/products/launch-packages", registered), `${origin}/products/launch-packages`);
+  assert.equal(publicShareUrl(origin, "/products/launch-packages?draft=private", registered), undefined);
   assert.equal(publicShareUrl(origin, "/products/unknown", registered), undefined);
   assert.equal(publicShareUrl(origin, "/products/business-launch-kit?draft=private", registered), undefined);
   for (const path of ["/account", "/my-library", "/client-workspace", "/administration", "/api/contact", "/editorial-library", "/discover?q=private", "/about#private", "//example.com", "/contact", "/services"]) {

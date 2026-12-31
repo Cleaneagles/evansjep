@@ -1,5 +1,12 @@
+const { resolveDeploymentContext } = require("./lib/deployment-context.js");
+
+const deploymentContext = resolveDeploymentContext(process.env);
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Non-secret build authority. Netlify's provider markers need not exist in functions.
+  // Next inlines this value; runtime flags cannot turn a hosted build into local review.
+  env: { EJ_BUILD_DEPLOYMENT: deploymentContext },
   reactStrictMode: true,
   poweredByHeader: false,
   eslint: { ignoreDuringBuilds: true },
@@ -18,7 +25,7 @@ const nextConfig = {
             key: "Content-Security-Policy",
             value: "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'",
           },
-          ...(process.env.VERCEL_ENV !== "production"
+          ...(deploymentContext !== "public-production"
             ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]
             : []),
         ],

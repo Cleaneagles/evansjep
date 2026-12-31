@@ -13,12 +13,24 @@ test("hosted production denies synthetic project and member review even with req
   const env = {
     VERCEL: "1",
     VERCEL_ENV: "production",
+    EJ_LOCAL_REVIEW: "true",
     EJ_MEMBER_REVIEW: "true",
     EJ_MEMBER_ORIGIN: "http://127.0.0.1:4173",
     EJ_APPWRITE_ACCEPTANCE: "true",
     EJ_WORKSPACE_REVIEW: "true",
   };
-  assert.equal(reviewOrigin(env), null);
-  assert.equal(acceptanceTarget(env), null);
-  assert.equal(commercialReviewAvailable(env), false);
+  const { VERCEL: _vercel, VERCEL_ENV: _vercelEnv, ...runtime } = env;
+  for (const variant of [
+    env,
+    { ...runtime, NETLIFY: "true", CONTEXT: "production", EJ_NETLIFY_RELEASE: "production" },
+    { ...runtime, NETLIFY: "true", CONTEXT: "deploy-preview" },
+  ]) {
+    assert.equal(reviewOrigin(variant), null);
+    assert.equal(acceptanceTarget(variant), null);
+    assert.equal(commercialReviewAvailable(variant), false);
+  }
+  // Netlify functions may not receive the build markers.
+  assert.equal(reviewOrigin(runtime, "public-production"), null);
+  assert.equal(acceptanceTarget(runtime, "public-production"), null);
+  assert.equal(commercialReviewAvailable(runtime, "public-production"), false);
 });

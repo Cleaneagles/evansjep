@@ -7,6 +7,8 @@ import { Account, AppwriteException, Client, Query, Storage, TablesDB, Users } f
 import { chromium } from "@playwright/test";
 import { ACCEPTANCE_ENDPOINT, ACCEPTANCE_PROJECT } from "../lib/appwrite/acceptance.ts";
 
+import { resolveDeploymentContext } from "../lib/deployment-context.js";
+
 const origin = "http://127.0.0.1:4184";
 const auth = "/api/member/auth";
 const profile = "/api/member/profile";
@@ -72,8 +74,7 @@ const supported =
   !process.env.DEBUG &&
   !process.env.NODE_DEBUG &&
   !process.env.NODE_OPTIONS &&
-  !process.env.VERCEL &&
-  !process.env.VERCEL_ENV &&
+  resolveDeploymentContext(process.env) === "local-review" &&
   process.stdin.isTTY &&
   process.stdout.isTTY &&
   keys.every((key) => process.env[key]) &&
@@ -278,6 +279,7 @@ async function run() {
       PATH: process.env.PATH,
       HOME: process.env.HOME,
       NODE_EXTRA_CA_CERTS: process.env.NODE_EXTRA_CA_CERTS,
+      EJ_LOCAL_REVIEW: "true",
       EJ_MEMBER_REVIEW: "true",
       EJ_APPWRITE_ACCEPTANCE: "true",
       EJ_MEMBER_ORIGIN: origin,

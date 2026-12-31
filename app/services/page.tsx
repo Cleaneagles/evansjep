@@ -38,6 +38,11 @@ export default function ServicesPage() {
           ))}
         </ul>
       </section>
+      <section className={styles.outcome} aria-labelledby="launch-packages">
+        <h2 id="launch-packages">Planning a complete launch?</h2>
+        <p>Compare proposed packages for a business blueprint, professional presence or commerce launch. Prepare a coordinated scope and quotation enquiry.</p>
+        <Link className={styles.primary} href="/products/launch-packages">Compare professional launch packages</Link>
+      </section>
       <section className={styles.section} aria-labelledby="engagement-process">
         <h2 id="engagement-process">How project engagement works.</h2>
         <p>A proposed process for consideration, not an indication that a project has been accepted or scheduled.</p>
@@ -45,7 +50,7 @@ export default function ServicesPage() {
           {deliveryStages.map((step) => <li key={step.title}><h3>{step.title}</h3><p>{step.detail}</p><div className={serviceStyles.evidence}><strong>Expected output</strong><span>{step.evidence}</span></div></li>)}
         </ol>
       </section>
-      {commercialReviewAvailable(process.env) && <section className={styles.outcome} aria-labelledby="service-workspace"><h2 id="service-workspace">A clearer way to manage your project.</h2><p>Explore the illustrative client and founder project experience, from enquiry and proposal review to milestones and handover. This is a fictional interactive review, not a live account or booking.</p><Link href="/client-workspace" className={styles.primary}>Explore the project workspace</Link></section>}
+      {commercialReviewAvailable(process.env, process.env.EJ_BUILD_DEPLOYMENT ?? "unclassified") && <section className={styles.outcome} aria-labelledby="service-workspace"><h2 id="service-workspace">A clearer way to manage your project.</h2><p>Explore the illustrative client and founder project experience, from enquiry and proposal review to milestones and handover. This is a fictional interactive review, not a live account or booking.</p><Link href="/client-workspace" className={styles.primary}>Explore the project workspace</Link></section>}
       <section className={styles.next} aria-labelledby="service-unsure">
         <h2 id="service-unsure">Not ready to enquire?</h2>
         <p>Explore a starting-point roadmap or work through a practice project first. General research, publishing and institutional collaboration remain separate from service enquiries.</p>

@@ -28,7 +28,7 @@ export default function AccountPage() {
           <Link href="/engineering">Explore the Engineering Library</Link>
         </section>
       )}
-      {commercialReviewAvailable(process.env) && <section aria-labelledby="client-review-link"><h2 id="client-review-link">Project workspace review</h2><p>Walk through fictional projects and proposal reviews without a live account.</p><Link href="/client-workspace">Explore the project workspace</Link></section>}
+      {commercialReviewAvailable(process.env, process.env.EJ_BUILD_DEPLOYMENT ?? "unclassified") && <section aria-labelledby="client-review-link"><h2 id="client-review-link">Project workspace review</h2><p>Walk through fictional projects and proposal reviews without a live account.</p><Link href="/client-workspace">Explore the project workspace</Link></section>}
       <p>
         <Link href="/my-library">Return to My Library</Link>
         {(workspaceAvailable() || editorialAvailable() || libraryAvailable()) && (

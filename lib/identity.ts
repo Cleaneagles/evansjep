@@ -14,4 +14,4 @@ export const identity = {
   url: resolveCanonicalOrigin(process.env.EJ_CANONICAL_ORIGIN),
 } as const;
 
-export const canIndex = process.env.VERCEL_ENV === "production";
+export const canIndex = process.env.EJ_BUILD_DEPLOYMENT === "public-production";
