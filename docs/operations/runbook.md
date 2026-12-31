@@ -33,3 +33,7 @@ promote the acceptance stack to release the public site. The contact provider
 has a source-level denial in this candidate and all member/authorization
 features remain isolated. Keep the existing origin until separately authorized
 [domain cutover](official-domain.md).
+
+### Official-domain reconciliation
+
+The authorized public release (PR #35) is live on the verified custom domain. The current redirect direction is apex to www. Follow the current reconciliation section of [the official-domain procedure](official-domain.md) rather than the historical apex-preferred proposal. The new origin default is independent of authentication or contact authority. Release and rollback still require the exact candidate, full checks and separate authorization.

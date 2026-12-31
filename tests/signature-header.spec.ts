@@ -9,6 +9,8 @@ test("signature header action and mark fit without overlap, and the action opens
     const brand = header.getByRole("link", { name: "Evans Jep home" });
     const cta = header.getByRole("link", { name: "Work with me" });
     await expect(brand).toBeVisible();
+    await expect(brand.locator(".ej-wordmark")).toHaveCSS("font-weight", "750");
+    await expect(brand.locator(".ej-wordmark")).toHaveCSS("color", "rgb(23, 27, 28)");
     await expect(cta).toBeVisible();
     await expect(cta).toHaveAttribute("href", "/services");
     const brandBounds = await brand.boundingBox();
@@ -28,4 +30,5 @@ test("signature header action and mark fit without overlap, and the action opens
   await page.getByRole("link", { name: "Work with me" }).click();
   await expect(page).toHaveURL(/\/services$/u);
   await expect(page.getByRole("heading", { level: 1, name: "Build with clarity and purpose." })).toBeVisible();
+  await expect(page.locator(".masthead .ej-wordmark")).toHaveCSS("font-weight", "750");
 });

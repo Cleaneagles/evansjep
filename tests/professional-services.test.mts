@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildServiceBrief, deliveryStages, draftLimits, emptyServiceDraft, findProfessionalService, onboardingChecklist, professionalServices, serviceForRoadmap, SERVICE_MESSAGE_LIMIT, type ServiceDraft } from "../lib/professional-services.ts";
+import { buildQuickServiceBrief, buildServiceBrief, deliveryStages, draftLimits, emptyServiceDraft, findProfessionalService, onboardingChecklist, professionalServices, serviceForRoadmap, SERVICE_MESSAGE_LIMIT, type ServiceDraft } from "../lib/professional-services.ts";
 import { startingPoints } from "../lib/starting-points.ts";
 
 const valid: ServiceDraft = {
@@ -66,4 +66,44 @@ test("maximum permitted plain-text draft fits the existing correspondence limit"
   const result = buildServiceBrief("websites", { ...valid, project: "x".repeat(draftLimits.project), outcome: "y".repeat(draftLimits.outcome), context: "z".repeat(draftLimits.context), budgetRange: "b".repeat(draftLimits.budgetRange), scope: service.scope.map((item) => item.id) });
   assert.ok(result.ok);
   assert.ok(result.message.length < SERVICE_MESSAGE_LIMIT);
+});
+
+test("quick brief captures only the essentials and leaves scope for discussion", () => {
+  const result = buildQuickServiceBrief("websites", { ...emptyServiceDraft, outcome: valid.outcome, timeline: "quarter", budget: "review", acknowledged: true, project: "UNUSED_TITLE", email: "private@example.invalid" });
+  assert.ok(result.ok);
+  assert.match(result.message, /Quick project enquiry/);
+  assert.match(result.message, /To be clarified together/);
+  assert.match(result.message, /Need a scoped quotation first/);
+  assert.doesNotMatch(result.message, /UNUSED_TITLE|private@example.invalid/);
+  assert.match(result.message, /not a quotation, agreement, order/);
+});
+
+test("quick brief validates canonical scope, explicit budget status and non-confidential acknowledgment", () => {
+  const minimal = { ...emptyServiceDraft, outcome: valid.outcome, timeline: "quarter", budget: "review", acknowledged: true };
+  for (const invalid of [null, [], {}, { ...minimal, outcome: "Short" }, { ...minimal, timeline: "unknown-option" }, { ...minimal, budget: "invalid" }, { ...minimal, budget: "range" }, { ...minimal, scope: ["payment"] }, { ...minimal, scope: ["content", "content"] }, { ...minimal, scope: null }, { ...minimal, context: "bad\u0000text" }, { ...minimal, acknowledged: false }]) {
+    assert.equal(buildQuickServiceBrief("websites", invalid).ok, false);
+  }
+  assert.equal(buildQuickServiceBrief("unknown", minimal).ok, false);
+  const enriched = buildQuickServiceBrief("websites", { ...minimal, scope: ["content"], context: "Approved example context.", budget: "range", budgetRange: "NGN 100000–200000 (synthetic)" });
+  assert.ok(enriched.ok);
+  assert.match(enriched.message, /- Content, pages and updates/);
+  assert.match(enriched.message, /Approved example context/);
+  assert.match(enriched.message, /NGN 100000–200000/);
+  assert.ok(enriched.message.length <= SERVICE_MESSAGE_LIMIT);
+});
+
+
+test("every registered service supports a quick brief and a complete bounded optional scope", () => {
+  for (const service of professionalServices) {
+    const essentials = { ...emptyServiceDraft, outcome: "A fictional outcome for initial discussion and review.", timeline: "flexible", budget: "undecided", acknowledged: true };
+    const quick = buildQuickServiceBrief(service.id, essentials);
+    assert.ok(quick.ok, service.id);
+    assert.ok(quick.message.includes(`Service: ${service.title}`));
+    assert.ok(quick.message.includes("To be clarified together"));
+    const complete = buildQuickServiceBrief(service.id, { ...essentials, context: "x".repeat(draftLimits.context), outcome: "y".repeat(draftLimits.outcome), scope: service.scope.map((option) => option.id), budget: "range", budgetRange: "NGN 100000–200000 (synthetic)" });
+    assert.ok(complete.ok, service.id);
+    assert.ok(complete.message.length <= SERVICE_MESSAGE_LIMIT);
+    for (const option of service.scope) assert.ok(complete.message.includes(`- ${option.label}`));
+    assert.ok(onboardingChecklist(service, complete.message).includes(service.boundaries));
+  }
 });

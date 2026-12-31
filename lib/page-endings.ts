@@ -1,3 +1,5 @@
+import { isApprovedCanonicalOrigin } from "./canonical-origin.ts";
+
 export type EndingFamily = "founder" | "institution" | "insight" | "research" | "learning" | "practice" | "roadmap" | "publishing" | "faith" | "community" | "services" | "discovery" | "support";
 type Action = { href: string; label: string; description: string };
 type Ending = { title: string; prompt: string; actions: readonly Action[]; share?: false };
@@ -80,7 +82,7 @@ export const fixedEndings: Readonly<Record<string, EndingFamily>> = {
   "/pectran": "institution", "/enterprise": "institution",
   "/thinking": "insight", "/principles": "insight", "/focus": "insight", "/atlas": "insight",
   "/research": "research", "/engineering": "learning", "/journeys": "learning",
-  "/studio": "practice", "/start": "roadmap", "/books": "publishing", "/archive": "publishing",
+  "/studio": "practice", "/templates": "practice", "/products": "practice", "/start": "roadmap", "/books": "publishing", "/archive": "publishing",
   "/faith": "faith", "/my-word": "faith", "/my-word/2027": "faith",
   "/divine-architecture": "faith", "/divine-architecture/creation": "faith",
   "/divine-architecture/created-in-his-image": "faith", "/divine-architecture/pillars": "faith",
@@ -93,7 +95,7 @@ export const fixedEndings: Readonly<Record<string, EndingFamily>> = {
 };
 
 const detailFamilies: Readonly<Record<string, EndingFamily>> = {
-  engineering: "learning", studio: "practice", start: "roadmap", services: "services",
+  engineering: "learning", studio: "practice", templates: "practice", products: "practice", start: "roadmap", services: "services",
   thinking: "insight", research: "research", books: "publishing", writing: "publishing",
   "divine-architecture": "faith",
 };
@@ -113,7 +115,7 @@ export function resolveEnding(path: string, registered: Readonly<Record<string, 
 }
 
 export function publicShareUrl(origin: string, path: string, registered: Readonly<Record<string, EndingFamily>> = {}): string | undefined {
-  if (origin !== "https://evansjep.vercel.app" && origin !== "https://evansjep.com") return undefined;
+  if (!isApprovedCanonicalOrigin(origin)) return undefined;
   if (path === "/") return origin;
   const ending = resolveEnding(path, registered);
   if (!ending || ending.share === false || !/^\/[a-z0-9-]+(?:\/[a-z0-9-]+){0,3}$/.test(path)) return undefined;

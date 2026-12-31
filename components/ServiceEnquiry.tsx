@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ContactForm } from "@/components/ContactForm";
-import { audienceOptions, budgetOptions, buildServiceBrief, draftLimits, emptyServiceDraft, onboardingChecklist, requestOptions, stageOptions, timelineOptions, type ProfessionalService, type ServiceDraft } from "@/lib/professional-services";
+import { publicContact } from "@/lib/public-contact";
+import { audienceOptions, budgetOptions, buildQuickServiceBrief, buildServiceBrief, draftLimits, emptyServiceDraft, onboardingChecklist, requestOptions, stageOptions, timelineOptions, type ProfessionalService, type ServiceDraft } from "@/lib/professional-services";
 import styles from "@/app/studio/studio.module.css";
 import serviceStyles from "@/app/services/services.module.css";
 
@@ -22,6 +23,7 @@ function SelectField({ id, label, value, options, onChange }: { id: string; labe
 }
 
 export function ServiceEnquiry({ service, correspondenceAvailable }: { service: ProfessionalService; correspondenceAvailable: boolean }) {
+  const [detailed, setDetailed] = useState(false);
   const [draft, setDraft] = useState<ServiceDraft>(emptyServiceDraft);
   const [review, setReview] = useState("");
   const [errors, setErrors] = useState<string[]>([]);
@@ -42,7 +44,7 @@ export function ServiceEnquiry({ service, correspondenceAvailable }: { service: 
 
   function prepare(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const result = buildServiceBrief(service.id, draft);
+    const result = detailed ? buildServiceBrief(service.id, draft) : buildQuickServiceBrief(service.id, draft);
     if (result.ok) {
       setErrors([]);
       setReview(result.message);
@@ -71,13 +73,35 @@ export function ServiceEnquiry({ service, correspondenceAvailable }: { service: 
     }
   }
 
+  const scopeAndContext = (
+    <div className={serviceStyles.additionalFields}>
+      <fieldset className={serviceStyles.scopes}>
+        <legend>What scope should be considered?</legend>
+        <p>{detailed ? "Select at least one. Final scope is subject to review." : "Optional. Leave scope for discussion if you are unsure."}</p>
+        {service.scope.map((option) => <label key={option.id} className={serviceStyles.option}><input type="checkbox" checked={draft.scope.includes(option.id)} onChange={(event) => edit("scope", event.target.checked ? [...draft.scope, option.id] : draft.scope.filter((id) => id !== option.id))} />{option.label}</label>)}
+      </fieldset>
+      <div className={serviceStyles.field}>
+        <label htmlFor="service-context">Additional context (optional)</label>
+        <p id="service-context-hint">{service.contextPrompt}</p>
+        <textarea id="service-context" aria-describedby="service-context-hint" value={draft.context} rows={4} maxLength={draftLimits.context} onChange={(event) => edit("context", event.target.value)} />
+      </div>
+    </div>
+  );
+
   return (
     <section id="project-enquiry" className={styles.section} aria-labelledby="enquiry-title">
       <h2 id="enquiry-title">Prepare your project enquiry.</h2>
       <p>Describe your requirements for initial review. The draft is generated on your device, not saved or sent automatically. Avoid confidential information, account credentials and personal records. Download the draft before leaving this page.</p>
       {!review ? (
         <form className={serviceStyles.form} noValidate onSubmit={prepare}>
-          <div className={serviceStyles.fields}>
+          <div className={serviceStyles.mode}>
+            <div>
+              <h3>{detailed ? "Detailed brief" : "Quick brief"}</h3>
+              <p>{detailed ? "Define the audience, request, stage and scope for a more complete discussion." : "Start with your intended outcome, timeframe and budget status. More detail is optional."}</p>
+            </div>
+            <button type="button" className={styles.secondary} onClick={() => { setDetailed(!detailed); setErrors([]); setStatus(""); }}>{detailed ? "Use quick brief" : "Use detailed brief"}</button>
+          </div>
+          {detailed && <div className={serviceStyles.fields}>
             <SelectField id="service-request" label="What would you like?" value={draft.request} options={requestOptions} onChange={(value) => edit("request", value)} />
             <SelectField id="service-audience" label="Organization or audience type" value={draft.audience} options={audienceOptions} onChange={(value) => edit("audience", value)} />
             <SelectField id="service-stage" label="Current project stage" value={draft.stage} options={stageOptions} onChange={(value) => edit("stage", value)} />
@@ -85,21 +109,11 @@ export function ServiceEnquiry({ service, correspondenceAvailable }: { service: 
               <label htmlFor="service-project">Project title</label>
               <input id="service-project" value={draft.project} maxLength={draftLimits.project} required onChange={(event) => edit("project", event.target.value)} placeholder="A short, non-confidential title" />
             </div>
-          </div>
+          </div>}
           <div className={serviceStyles.field}>
             <label htmlFor="service-outcome-text">What should the project achieve?</label>
             <p id="service-outcome-hint">Describe the intended outcome and who it should serve. At least 20 characters.</p>
             <textarea id="service-outcome-text" aria-describedby="service-outcome-hint" value={draft.outcome} rows={4} maxLength={draftLimits.outcome} required onChange={(event) => edit("outcome", event.target.value)} />
-          </div>
-          <fieldset className={serviceStyles.scopes}>
-            <legend>What scope should be considered?</legend>
-            <p>Select at least one. Final scope is subject to review.</p>
-            {service.scope.map((option) => <label key={option.id} className={serviceStyles.option}><input type="checkbox" checked={draft.scope.includes(option.id)} onChange={(event) => edit("scope", event.target.checked ? [...draft.scope, option.id] : draft.scope.filter((id) => id !== option.id))} />{option.label}</label>)}
-          </fieldset>
-          <div className={serviceStyles.field}>
-            <label htmlFor="service-context">Additional context (optional)</label>
-            <p id="service-context-hint">{service.contextPrompt}</p>
-            <textarea id="service-context" aria-describedby="service-context-hint" value={draft.context} rows={4} maxLength={draftLimits.context} onChange={(event) => edit("context", event.target.value)} />
           </div>
           <div className={serviceStyles.fields}>
             <SelectField id="service-timeline" label="Preferred timeframe" value={draft.timeline} options={timelineOptions} onChange={(value) => edit("timeline", value)} />
@@ -110,6 +124,12 @@ export function ServiceEnquiry({ service, correspondenceAvailable }: { service: 
               <input id="service-budget-range" aria-describedby="service-budget-hint" required maxLength={draftLimits.budgetRange} value={draft.budgetRange} onChange={(event) => edit("budgetRange", event.target.value)} placeholder="Currency and approximate range" />
             </div>}
           </div>
+          {detailed ? scopeAndContext : (
+            <details className={serviceStyles.optionalDetails}>
+              <summary>Include scope or context (optional)</summary>
+              {scopeAndContext}
+            </details>
+          )}
           <label className={serviceStyles.option}><input type="checkbox" required checked={draft.acknowledged} onChange={(event) => edit("acknowledged", event.target.checked)} />I confirm that this draft is non-confidential and understand that it does not book, authorize or commit either party to work.</label>
           {errors.length > 0 && <div tabIndex={-1} ref={errorSummary} className={serviceStyles.errors} role="alert"><h3>Review the following before continuing.</h3><ul>{errors.map((error) => <li key={error}>{error}</li>)}</ul></div>}
           <button type="submit" className={styles.primary}>Review enquiry draft</button>
@@ -134,8 +154,12 @@ export function ServiceEnquiry({ service, correspondenceAvailable }: { service: 
               </>
             ) : (
               <>
-                <p>The website contact form is currently unavailable. Your draft has not been submitted. Copy or download it, then use the official email on the contact page to send it yourself.</p>
-                <Link href="/contact" className={styles.resource}>Contact Evans Jep by email</Link>
+                <p>The website contact form is currently unavailable. Your draft has not been submitted.</p>
+                <p>Copy or download your enquiry, then open your email application. Paste the draft or attach the downloaded file, review the message, and choose whether to send it to {publicContact.email}. No response time or acceptance is guaranteed.</p>
+                <div className={styles.controls}>
+                  <a href={publicContact.href} className={styles.primary}>Open email app</a>
+                  <Link href="/contact" className={styles.resource}>Contact Evans Jep by email</Link>
+                </div>
               </>
             )}
             <Link href="/privacy" className={styles.resource}>How your information is handled</Link>

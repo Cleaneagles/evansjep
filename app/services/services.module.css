@@ -40,6 +40,14 @@
   min-width: 0;
 }
 .form > button { justify-self: start; }
+.mode { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; border-bottom: 1px solid #c4d0cf; padding-bottom: 1rem; }
+.mode > div { flex: 1 1 16rem; min-width: 0; }
+.mode h3 { font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 400; line-height: 1.2; margin-bottom: .5rem; }
+.mode p { color: #435154; line-height: 1.55; }
+.additionalFields { display: grid; gap: 1rem; min-width: 0; }
+.optionalDetails { border: 1px solid #c4d0cf; padding: 1rem; min-width: 0; }
+.optionalDetails summary { min-height: 44px; padding-block: .55rem; cursor: pointer; font-weight: 650; color: #183940; }
+.optionalDetails[open] .additionalFields { padding-top: .75rem; }
 .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
 .field { display: grid; gap: .5rem; align-content: start; min-width: 0; }
 .field label, .scopes legend { font-weight: 650; color: #171b1c; }

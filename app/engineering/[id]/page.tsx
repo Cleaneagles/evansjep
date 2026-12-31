@@ -58,12 +58,13 @@ export default async function LessonPage({ params }: Props) {
       )}
       {l.id === "storefront" && (
         <section id="storefront-template" className="ej-applied-surface ej-storefront-lesson" aria-labelledby="storefront-template-title">
-          <h2 id="storefront-template-title">Try the online store template.</h2>
+          <h2 id="storefront-template-title">Try the online store learning example.</h2>
           <p>Change the quantities and watch the subtotal update. The downloadable starter is a self-contained HTML file with CSS and JavaScript; it runs offline with fictional data.</p>
           <StorefrontDemo />
           <StorefrontDownload />
           <h3>Build beyond this demo</h3>
           <p>Replace the sample catalogue, choose a real content and inventory model, then design server-side validation, accessibility, payment authorization and delivery. The starter deliberately implements none of these live commerce capabilities.</p>
+          <Link href="/templates">Customize a real website starter</Link>
           <Link href="/studio/website">Prepare a website project brief</Link>
           <Link href="/services/commerce">Explore professional commerce development</Link>
         </section>

@@ -117,6 +117,7 @@ export default function Home() {
           </search>
           <Link href="/engineering"><span>Learn a concept</span><Arrow /></Link>
           <Link href="/studio"><span>Practice a skill</span><Arrow /></Link>
+          <Link href="/products"><span>Explore practical launch kits</span><Arrow /></Link>
           <Link href="/research"><span>Investigate a question</span><Arrow /></Link>
           <Link href="/services"><span>Get professional project support</span><Arrow /></Link>
         </aside>
@@ -147,7 +148,7 @@ export default function Home() {
           <p>Develop the understanding required to reason about, design and build digital systems.</p>
         </div>
         <article className="chapter-evidence chapter-store" aria-labelledby="evidence-store">
-          <p className="chapter-evidence-kind">Interactive template</p>
+          <p className="chapter-evidence-kind">Interactive learning example</p>
           <h3 id="evidence-store">Build an online store.</h3>
           <p>Try adding items to a fictional basket. See how a storefront connects a product catalogue to quantity and subtotal logic.</p>
           <StorefrontDemo />

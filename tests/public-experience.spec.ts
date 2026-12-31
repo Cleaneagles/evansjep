@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const origin = process.env.EJ_CANONICAL_ORIGIN || "https://evansjep.vercel.app";
+const origin = process.env.EJ_CANONICAL_ORIGIN || "https://www.evansjep.com";
 
 test("the homepage offers visible direct pathways and is the only site-directory footer", async ({ page }) => {
   for (const width of [320, 390, 768, 1363]) {

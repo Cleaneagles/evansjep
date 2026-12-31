@@ -239,6 +239,47 @@ export function buildServiceBrief(serviceId: string, input: unknown): BriefResul
   return message.length <= SERVICE_MESSAGE_LIMIT ? { ok: true, message } : { ok: false, errors: ["The draft is too long for correspondence. Shorten the text before reviewing."] };
 }
 
+/**
+ * A lower-friction, device-local preparation path. The detailed brief keeps its
+ * existing strict requirements. Do not infer a title, organization or budget.
+ */
+export function buildQuickServiceBrief(serviceId: string, input: unknown): BriefResult {
+  const service = findProfessionalService(serviceId);
+  if (!service || !input || typeof input !== "object" || Array.isArray(input)) return { ok: false, errors: ["Choose a registered service and prepare a valid draft."] };
+  const draft = input as Record<string, unknown>;
+  const outcome = cleanText(draft.outcome, draftLimits.outcome);
+  const context = cleanText(draft.context, draftLimits.context);
+  const timeline = labelFor(timelineOptions, draft.timeline);
+  const budget = labelFor(budgetOptions, draft.budget);
+  const budgetRange = cleanText(draft.budgetRange, draftLimits.budgetRange);
+  const errors: string[] = [];
+  const validScope = Array.isArray(draft.scope) && draft.scope.length <= service.scope.length && new Set(draft.scope).size === draft.scope.length && draft.scope.every((id) => service.scope.some((option) => option.id === id));
+  const selected = validScope ? (draft.scope as unknown[]) : [];
+  if (!outcome || outcome.length < 20) errors.push("Describe the intended outcome in at least 20 characters.");
+  if (!timeline) errors.push("Choose an intended timeline.");
+  if (!budget) errors.push("Choose a budget status.");
+  if (draft.budget === "range" && (!budgetRange || budgetRange.length < 3)) errors.push("Enter the indicative range and currency, or change your budget status.");
+  if (!validScope) errors.push("Choose only distinct, available scope items.");
+  if (context === null) errors.push("Keep the context within the allowed length and use plain text.");
+  if (draft.acknowledged !== true) errors.push("Confirm that the brief is non-confidential and does not create a commitment.");
+  if (errors.length) return { ok: false, errors };
+
+  const scope = service.scope.filter((option) => selected.includes(option.id));
+  const message = [
+    "EVANS JEP — Quick project enquiry",
+    `Service: ${service.title}`,
+    `Intended outcome: ${outcome}`,
+    `Requested timing: ${timeline}`,
+    `Budget status: ${budget}${draft.budget === "range" ? ` — ${budgetRange}` : ""}`,
+    "Requested scope:",
+    ...(scope.length ? scope.map((option) => `- ${option.label}`) : ["To be clarified together"]),
+    `Context: ${context || "Not provided"}`,
+    "Further details, scope and availability remain subject to review.",
+    "This is a non-confidential request for discussion and review, not a quotation, agreement, order or authorization to start work.",
+  ].join("\n");
+  return message.length <= SERVICE_MESSAGE_LIMIT ? { ok: true, message } : { ok: false, errors: ["The draft is too long for correspondence. Shorten the text before reviewing."] };
+}
+
 export function onboardingChecklist(service: ProfessionalService, message: string) {
   return [
     message,
