@@ -16,7 +16,8 @@ test("business plan can be calculated, exported, restored and updated at phone w
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/products/business-launch-kit");
   await page.getByRole("button", { name: "Download business kit (.zip)", exact: true }).click();
-  await expect(page.getByRole("alert")).toContainText("Complete the highlighted");
+  const fileErrors = page.getByRole("region", { name: "Keep the work you have done." }).getByRole("alert");
+  await expect(fileErrors).toContainText("Complete the highlighted");
   for (const [label, value] of [
     ["Business or project name (required)", "North Studio"],
     ["Target customer (required)", "Local retailers"],
@@ -72,7 +73,7 @@ test("business plan can be calculated, exported, restored and updated at phone w
   await expect(page.getByLabel("Business or project name (required)", { exact: true })).toHaveValue("North Studio");
   await expect(page.getByRole("checkbox", { name: /Speak to potential customers/ })).toBeChecked();
   await page.getByLabel("Reopen a saved business project", { exact: true }).setInputFiles({ name: "invalid.json", mimeType: "application/json", buffer: Buffer.from("{}") });
-  await expect(page.getByRole("alert")).toContainText("not a valid Business Launch Kit");
+  await expect(fileErrors).toContainText("not a valid Business Launch Kit");
   await expect(page.getByLabel("Business or project name (required)", { exact: true })).toHaveValue("North Studio");
   await page.getByLabel("Low monthly sales (units)", { exact: true }).fill("20");
   await page.getByRole("button", { name: "Check assumptions", exact: true }).click();

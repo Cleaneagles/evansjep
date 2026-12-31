@@ -22,8 +22,12 @@ test("edited content previews, exports, restores and opens as an independent web
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/templates/service-business");
   await page.getByLabel("Website name", { exact: true }).fill("North Studio");
-  await page.getByLabel("Headline", { exact: true }).fill("A clearer direction.");
-  await page.getByLabel("Colour palette", { exact: true }).selectOption("blue");
+  const headline = page.getByRole("textbox", { name: "Headline", exact: true });
+  await expect(headline).toBeVisible();
+  await headline.fill("A clearer direction.");
+  await expect(headline).toHaveValue("A clearer direction.");
+  await expect(headline).toHaveAccessibleName("Headline");
+  await page.getByRole("combobox", { name: "Colour palette", exact: true }).selectOption("blue");
   await page.getByLabel("Service 1 title", { exact: true }).fill("Design direction");
   await page.getByLabel("Public email (optional)", { exact: true }).fill("hello@example.test");
   const preview = page.frameLocator('iframe[title="Live website preview"]');

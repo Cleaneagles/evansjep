@@ -105,31 +105,37 @@ export function WebsiteTemplateBuilder({ template }: { template: WebsiteTemplate
         <section className={styles.editor} id="website-editor" aria-label="Website customization">
           <fieldset className={styles.fieldset}>
             <legend>Brand and introduction</legend>
-            <label className={styles.field}>Website name
-              <input value={draft.name} maxLength={websiteLimits.name} onChange={(e) => edit("name", e.target.value)} />
-            </label>
-            <label className={styles.field}>Colour palette
-              <select value={draft.theme} onChange={(e) => {
+            <div className={styles.field}>
+              <label htmlFor="website-name">Website name</label>
+              <input id="website-name" value={draft.name} maxLength={websiteLimits.name} onChange={(e) => edit("name", e.target.value)} />
+            </div>
+            <div className={styles.field}>
+              <label htmlFor="website-theme">Colour palette</label>
+              <select id="website-theme" value={draft.theme} onChange={(e) => {
                 const theme = e.target.value as WebsiteTheme;
                 if (Object.hasOwn(websiteThemes, theme)) setDraft((current) => ({ ...current, theme }));
               }}>
                 {Object.entries(websiteThemes).map(([id, theme]) => <option key={id} value={id}>{theme.label}</option>)}
               </select>
-            </label>
-            <label className={styles.field}>Headline
-              <textarea rows={2} value={draft.headline} maxLength={websiteLimits.headline} onChange={(e) => edit("headline", e.target.value)} />
-            </label>
-            <label className={styles.field}>Introduction
-              <textarea rows={4} value={draft.introduction} maxLength={websiteLimits.introduction} onChange={(e) => edit("introduction", e.target.value)} />
-            </label>
-            <label className={styles.field}>Hero image (optional)
-              <input type="file" accept="image/png,image/jpeg,image/webp" onChange={loadImage} aria-describedby="image-help" />
-            </label>
+            </div>
+            <div className={styles.field}>
+              <label htmlFor="website-headline">Headline</label>
+              <textarea id="website-headline" rows={2} value={draft.headline} maxLength={websiteLimits.headline} onChange={(e) => edit("headline", e.target.value)} />
+            </div>
+            <div className={styles.field}>
+              <label htmlFor="website-introduction">Introduction</label>
+              <textarea id="website-introduction" rows={4} value={draft.introduction} maxLength={websiteLimits.introduction} onChange={(e) => edit("introduction", e.target.value)} />
+            </div>
+            <div className={styles.field}>
+              <label htmlFor="website-image">Hero image (optional)</label>
+              <input id="website-image" type="file" accept="image/png,image/jpeg,image/webp" onChange={loadImage} aria-describedby="image-help" />
+            </div>
             <p id="image-help" className={styles.note}>PNG, JPEG or WebP, up to 2 MB. It will be included in the downloaded website. Remove sensitive image metadata before selecting a file.</p>
             {draft.image && <>
-              <label className={styles.field}>Image description
-                <input value={draft.imageAlt} maxLength={websiteLimits.imageAlt} onChange={(e) => edit("imageAlt", e.target.value)} />
-              </label>
+              <div className={styles.field}>
+                <label htmlFor="website-image-description">Image description</label>
+                <input id="website-image-description" value={draft.imageAlt} maxLength={websiteLimits.imageAlt} onChange={(e) => edit("imageAlt", e.target.value)} />
+              </div>
               <button className={styles.secondary} type="button" onClick={() => setDraft((current) => ({ ...current, image: "", imageAlt: "" }))}>Remove image</button>
             </>}
           </fieldset>
@@ -137,29 +143,34 @@ export function WebsiteTemplateBuilder({ template }: { template: WebsiteTemplate
             <legend>{template.cardHeading}</legend>
             {slots.map((slot, index) => (
               <div key={slot} className={styles.item}>
-                <label className={styles.field}>{template.cardLabel} {index + 1} title
-                  <input value={draft.items[index].title} maxLength={websiteLimits.title} onChange={(e) => editItem(index, "title", e.target.value)} />
-                </label>
-                <label className={styles.field}>{template.cardLabel} {index + 1} description
-                  <textarea rows={3} value={draft.items[index].description} maxLength={websiteLimits.description} onChange={(e) => editItem(index, "description", e.target.value)} />
-                </label>
+                <div className={styles.field}>
+                  <label htmlFor={`website-${slot}-title`}>{template.cardLabel} {index + 1} title</label>
+                  <input id={`website-${slot}-title`} value={draft.items[index].title} maxLength={websiteLimits.title} onChange={(e) => editItem(index, "title", e.target.value)} />
+                </div>
+                <div className={styles.field}>
+                  <label htmlFor={`website-${slot}-description`}>{template.cardLabel} {index + 1} description</label>
+                  <textarea id={`website-${slot}-description`} rows={3} value={draft.items[index].description} maxLength={websiteLimits.description} onChange={(e) => editItem(index, "description", e.target.value)} />
+                </div>
               </div>
             ))}
           </fieldset>
           <fieldset className={styles.fieldset}>
             <legend>About and correspondence</legend>
-            <label className={styles.field}>About
-              <textarea rows={6} value={draft.about} maxLength={websiteLimits.about} onChange={(e) => edit("about", e.target.value)} />
-            </label>
-            <label className={styles.field}>Public email (optional)
-              <input type="email" value={draft.email} maxLength={websiteLimits.email} onChange={(e) => edit("email", e.target.value)} />
-            </label>
+            <div className={styles.field}>
+              <label htmlFor="website-about">About</label>
+              <textarea id="website-about" rows={6} value={draft.about} maxLength={websiteLimits.about} onChange={(e) => edit("about", e.target.value)} />
+            </div>
+            <div className={styles.field}>
+              <label htmlFor="website-email">Public email (optional)</label>
+              <input id="website-email" type="email" value={draft.email} maxLength={websiteLimits.email} onChange={(e) => edit("email", e.target.value)} />
+            </div>
             <p className={styles.note}>The exported website uses an ordinary email link. It does not collect visitor data or submit messages.</p>
           </fieldset>
           <div className={styles.fileActions}>
-            <label className={styles.field}>Reopen saved project
-              <input type="file" accept=".json,application/json" onChange={importProject} />
-            </label>
+            <div className={styles.field}>
+              <label htmlFor="website-project-file">Reopen saved project</label>
+              <input id="website-project-file" type="file" accept=".json,application/json" onChange={importProject} />
+            </div>
             <button type="button" className={styles.secondary} onClick={reset}>Restore starter</button>
             {error && <p className={styles.error} role="alert">{error}</p>}
             <a className={styles.textLink} href="#website-preview">Preview and download</a>
