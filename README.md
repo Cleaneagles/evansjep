@@ -134,3 +134,14 @@ calendar CSV/ICS, captions, links, performance CSV and reusable project JSON.
 It never publishes, measures visits, sends messages or spends money. No new
 dependency or external account is required. See [product acceptance and
 measurement boundaries](docs/engineering/ej-product-005-marketing-launch-kit.md).
+
+### Professional launch packages (EJ-PRODUCT-006)
+
+The five independent starter kits remain free. The
+`/products/launch-packages` destination compares three proposed professional
+service scopes, lets visitors specify project outcomes and readiness, and
+generates a reviewed quotation enquiry and six-file local dossier. The
+enquiry opens the established official email channel only at the visitor's
+explicit action. No published prices, commitments, checkout, payment,
+customer database or provider activation. See
+[commercial packaging and acceptance](docs/engineering/ej-product-006-commercial-packaging.md).

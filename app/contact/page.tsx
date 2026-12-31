@@ -35,7 +35,8 @@ export default async function Contact({searchParams}: {searchParams: Promise<{to
       <section>
         <h2>Project or service enquiry?</h2>
         <p>Explore service scopes and prepare a non-confidential project draft before sharing it through the correspondence channel.</p>
-        <Link href="/services">Explore professional services</Link>
+        <p><Link href="/services">Explore professional services</Link></p>
+        <p><Link href="/products/launch-packages">Prepare a launch package quotation enquiry</Link></p>
       </section>
       {available && <ContactForm initialMessage={pathway ? `Inquiry: ${pathway.title}\n\n` : ""} />}
       <Link className="text-link" href="/privacy">

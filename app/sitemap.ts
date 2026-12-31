@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "/start",
       "/studio",
       "/products",
+      "/products/launch-packages",
       "/products/business-launch-kit",
       "/products/commerce-launch-kit",
       "/products/brand-identity-kit",

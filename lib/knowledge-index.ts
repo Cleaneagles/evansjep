@@ -32,6 +32,7 @@ export function publicKnowledge(): KnowledgeResource[] {
     ["Impact & Legacy", "Documented contributions and long-term aspirations", "/impact"],
     ["Learning Journeys", "Structured technical learning", "/journeys"],
     ["Digital products and launch kits", "Free practical tools, editable project files and downloadable launch resources", "/products"],
+    ["Professional launch packages", "Compare proposed business, professional presence and commerce scopes; prepare a non-confidential quotation enquiry and downloadable acceptance matrix", "/products/launch-packages"],
     ["Business Launch Kit", "Prepare a business plan, compare sales scenarios, calculate break-even and cash flow, and download planning files", "/products/business-launch-kit"],
     ["Brand Identity Launch Kit", "Create an editable visual identity, original starter logo assets, colour contrast checks, brand guidelines, design tokens and positioning brief", "/products/brand-identity-kit"],
     ["Digital Marketing & Content Launch Kit", "Plan a campaign, build a content calendar, write social and email posts, generate tracking links and record actual budget and performance", "/products/marketing-launch-kit"],

@@ -1,0 +1,71 @@
+import { readFile } from "node:fs/promises";
+import { expect, test } from "@playwright/test";
+
+test("professional packages are linked from products, services and contact", async ({ page }) => {
+  await page.goto("/products");
+  await page.getByRole("link", { name: "Compare professional launch packages", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Bring the pieces of your launch together." })).toBeVisible();
+  await page.goto("/services");
+  await expect(page.getByRole("link", { name: "Compare professional launch packages", exact: true })).toHaveAttribute("href", "/products/launch-packages");
+  await page.goto("/contact");
+  await expect(page.getByRole("link", { name: "Prepare a launch package quotation enquiry", exact: true })).toHaveAttribute("href", "/products/launch-packages");
+});
+
+test("phone user prepares a genuine scoped enquiry and dossier, without submitting it", async ({ page }) => {
+  test.setTimeout(60_000);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/products/launch-packages");
+  await expect(page.getByRole("radio", { name: "Professional Presence", exact: true })).toBeChecked();
+  await expect(page.getByRole("link", { name: "Open email draft", exact: true })).toHaveCount(0);
+  await page.getByRole("radio", { name: "Commerce Launch", exact: true }).check();
+  await expect(page.getByRole("link", { name: "Prepare with Digital Commerce Launch Kit", exact: true })).toHaveAttribute("href", "/products/commerce-launch-kit");
+  const prepare = page.getByRole("button", { name: "Prepare enquiry and dossier", exact: true });
+  await prepare.click();
+  const section = page.getByRole("region", { name: "Review and keep your project brief." });
+  await expect(section.getByRole("alert")).toContainText("Enter a project name");
+  await page.getByLabel("Project name (required)", { exact: true }).fill("Market & Co.");
+  await page.getByLabel("Intended outcome (required)", { exact: true }).fill("Create a responsive catalogue with an order request workflow.");
+  await page.getByLabel("Requested timing", { exact: true }).selectOption("month");
+  await page.getByLabel("Indicative budget and currency (optional)", { exact: true }).fill("NGN 100,000");
+  await page.getByLabel("Audience and intended outcome defined", { exact: true }).selectOption("ready");
+  await page.getByLabel("Content and asset usage rights reviewed", { exact: true }).selectOption("help");
+  await page.getByRole("checkbox", { name: /I confirm this is a non-confidential enquiry only/ }).check();
+  await prepare.click();
+  const message = await page.getByLabel("Reviewed enquiry message", { exact: true }).inputValue();
+  expect(message).toContain("Package: Commerce Launch");
+  expect(message).toContain("NGN 100,000");
+  expect(message).toContain("No price, availability, booking, order, payment");
+  const mail = new URL((await page.getByRole("link", { name: "Open email draft", exact: true }).getAttribute("href")) || "");
+  expect(mail.protocol).toBe("mailto:");
+  expect(mail.pathname).toBe("hello@evansjep.com");
+  expect(mail.searchParams.get("body")).toBe(message);
+  const zipLink = page.getByRole("link", { name: "Download launch dossier (ZIP)", exact: true });
+  await expect(zipLink).toHaveAttribute("download", "commerce-launch-dossier.zip");
+  const download = page.waitForEvent("download");
+  await zipLink.click();
+  const zip = await readFile(await (await download).path());
+  let offset = 0;
+  const files = new Map<string, string>();
+  while (zip.readUInt32LE(offset) === 0x04034b50) {
+    const size = zip.readUInt32LE(offset + 18);
+    const length = zip.readUInt16LE(offset + 26);
+    const name = zip.toString("utf8", offset + 30, offset + 30 + length);
+    const start = offset + 30 + length + zip.readUInt16LE(offset + 28);
+    files.set(name, zip.toString("utf8", start, start + size)); offset = start + size;
+  }
+  expect(files.size).toBe(6);
+  expect(files.get("enquiry.txt")).toBe(message + "\n");
+  expect(files.get("proposed-deliverables.csv")).toContain("Catalogue and order journey");
+  expect(files.get("readiness.csv")).toContain("Needs help");
+  await page.getByRole("radio", { name: "Launch Blueprint", exact: true }).check();
+  await expect(zipLink).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Open email draft", exact: true })).toHaveCount(0);
+  await page.getByLabel("Reopen launch project JSON", { exact: true }).setInputFiles({ name: "project.json", mimeType: "application/json", buffer: Buffer.from(files.get("project.json") || "") });
+  await expect(page.getByRole("radio", { name: "Commerce Launch", exact: true })).toBeChecked();
+  await expect(page.getByLabel("Project name (required)", { exact: true })).toHaveValue("Market & Co.");
+  await expect(page.getByRole("checkbox", { name: /I confirm this is a non-confidential enquiry only/ })).not.toBeChecked();
+  await page.getByLabel("Reopen launch project JSON", { exact: true }).setInputFiles({ name: "invalid.json", mimeType: "application/json", buffer: Buffer.from("{}") });
+  await expect(section.getByRole("alert")).toContainText("could not be reopened");
+  await expect(page.getByLabel("Project name (required)", { exact: true })).toHaveValue("Market & Co.");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});

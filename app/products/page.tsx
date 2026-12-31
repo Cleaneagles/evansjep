@@ -12,6 +12,11 @@ export default function ProductsPage() {
         <h1>Build something you can put to work.</h1>
         <p>Start with a practical tool for a real project. Customize with your own inputs, download the actual files, and decide whether to continue independently or request professional support.</p>
       </header>
+      <section className={styles.support} aria-labelledby="launch-package-heading">
+        <h2 id="launch-package-heading">A coordinated launch, shaped around your project.</h2>
+        <p>If you need more than independent tools, compare three proposed professional launch packages and prepare a brief for a scoped quotation.</p>
+        <Link className={styles.primary} href="/products/launch-packages">Compare professional launch packages</Link>
+      </section>
       <section className={styles.section} aria-labelledby="products-heading">
         <h2 id="products-heading">Launch kits</h2>
         <div className={styles.catalogue}>

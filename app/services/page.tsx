@@ -38,6 +38,11 @@ export default function ServicesPage() {
           ))}
         </ul>
       </section>
+      <section className={styles.outcome} aria-labelledby="launch-packages">
+        <h2 id="launch-packages">Planning a complete launch?</h2>
+        <p>Compare proposed packages for a business blueprint, professional presence or commerce launch. Prepare a coordinated scope and quotation enquiry.</p>
+        <Link className={styles.primary} href="/products/launch-packages">Compare professional launch packages</Link>
+      </section>
       <section className={styles.section} aria-labelledby="engagement-process">
         <h2 id="engagement-process">How project engagement works.</h2>
         <p>A proposed process for consideration, not an indication that a project has been accepted or scheduled.</p>

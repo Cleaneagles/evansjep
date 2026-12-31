@@ -95,3 +95,19 @@
 @media (max-width: 36rem) {
   .marketingChannels, .marketingRatios { grid-template-columns: minmax(0,1fr); }
 }
+
+.packageChoice { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+.packageChoice legend { font-weight: 700; color: #183940; padding-block: .6rem; }
+.packageGrid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+.packageCard { display: grid; align-content: start; gap: 1rem; min-width: 0; padding: clamp(1rem,2.5vw,1.75rem); background: #fff; color: #171b1c; border: 2px solid #a8b9b8; }
+.packageCard[data-selected="true"] { border-color: #183940; background: #e6eeed; }
+.packageCard ul { padding-inline-start: 1.15rem; margin: 0; }
+.packageLabel { display: flex; align-items: center; gap: .7rem; min-height: 44px; font-size: clamp(1.15rem,2vw,1.55rem); font-weight: 700; color: #183940; cursor: pointer; }
+.packageLabel input { flex: none; width: 1.2rem; height: 1.2rem; accent-color: #183940; }
+.packageEvidence { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; min-width: 0; }
+.packageEvidence article { display: grid; align-content: start; gap: .6rem; padding: 1rem; background: #f4f7f6; min-width: 0; overflow-wrap: anywhere; }
+.packageProcess { display: grid; gap: 0; padding-inline-start: 1.6rem; margin: 0; }
+.packageProcess li { border-block-end: 1px solid #a8b9b8; padding: 1rem .5rem; }
+.packageProcess h3 { color: var(--ink); margin-block-end: .4rem; }
+@media (max-width: 55rem) { .packageGrid { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 36rem) { .packageEvidence { grid-template-columns: minmax(0,1fr); } }
